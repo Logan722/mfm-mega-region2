@@ -58,12 +58,16 @@ when Dawn says something new in chat, add it here in the same session.
 - **Release day: Monday.** The story week runs Monday to Sunday (US Central), the same week as the Weekly Scheduler.
   New chapters go live on Monday in one push.
 
-## 3b. Sermon questions and age ranges (Dawn, Nov 28 2026)
+## 3b. Sermon questions and all-ages games (Dawn, Nov 28 2026)
 
 - **No "Who preached …?", "… was preached on which programme?" or "which event" questions.** They were removed from the bank and `tools/quiz_messages.py` no longer makes them.
 - Sermon questions test **what was taught**: the main teaching points of each week's Healing & Deliverance Hour and Open Heaven Encounter messages (and other sermons), in the minister's own wording. Source: the key points / lessons approved in that week's sermon review (claude/hd-wNN-production-status.md, claude/ohe-wNN-production-status.md) and the published sermon description. Never from a rough transcript alone. Pack `messages`.
 - **Every game is fun first and teaches every time.** Adults (20s–30s, 30s–50s) should want to share it ("let's play this, I'm learning a lot"); teens should want to compete ("beat me"); never long or boring.
-- **Games are designed for specific age ranges** (for example young children, older children, teens, 20s–30s, 30s–50s+), with a balanced mix across them. **Age ranges are never shown in the games.** The design targets the age; the label does not.
+- **Every game is for all ages** (Dawn, Nov 28 2026; replaces the earlier "one game per age range" idea). No game is built for, or labelled with, an age range. Families and groups play the same game together, each on their own level.
+- **Every game has levels: Kids, Easy, Normal, Challenge.** Kids mode = easier content (simpler words, best-known stories, picture clues), more time, bigger tap targets, fewer steps, earlier hints. Challenge = deeper content, less time, speed bonus, for teens and adults who want to compete. "Kids" is the only level that names an age; no other age labels anywhere.
+- **Kids mode scores fairly:** a Kids mode result counts on the leaderboard like Easy, so nobody gains by choosing Kids mode.
+- A game may naturally lean to one age (e.g. Noah's Pairs for children); it still stays open and playable for everyone.
+- When a new game is designed, write its Kids and Challenge content at the same time; a game does not ship without its Kids mode.
 
 ## 4. Games and the leaderboard
 
