@@ -6,10 +6,15 @@ const post = async (b, ip = '1.1.1.1') => { const r = await handle(new Request('
 const get = async () => { const r = await handle(new Request('http://localhost/', { method: 'GET' }), store); return r.json(); };
 const wk = weekOf();
 // rotation
-ok('week 1 = connect', await gotw(store, '2026-11-23') === 'connect');
-ok('week 2 = wheel', await gotw(store, '2026-11-30') === 'wheel');
-ok('week 8 = pairs', await gotw(store, '2027-01-11') === 'pairs');
-ok('week 9 = story', await gotw(store, '2027-01-18') === 'story');
+ok('launch week = wheel', await gotw(store, '2026-11-30') === 'wheel');
+ok('connections gets its turn on Jan 4', await gotw(store, '2027-01-04') === 'connect');
+ok('week 8 = pairs (after the 4 new-game weeks)', await gotw(store, '2027-02-15') === 'pairs');
+ok('new game debuts: crossword Dec 7', await gotw(store, '2026-12-07') === 'cross');
+ok('tline Dec 14', await gotw(store, '2026-12-14') === 'tline');
+ok('emoji Dec 21', await gotw(store, '2026-12-21') === 'emoji');
+ok('escape Dec 28', await gotw(store, '2026-12-28') === 'escape');
+ok('turns carry on: bquiz Jan 11', await gotw(store, '2027-01-11') === 'bquiz');
+ok('week 9 = story', await gotw(store, '2027-02-22') === 'story');
 ok('saved pick sticks', JSON.parse(mem.get('gotw/2026-11-30')).g === 'wheel');
 const g = await gotw(store, wk);
 const B = { dev: 'abcdefghijkl0001', nick: 'Grace', branch: 'MFM Dallas', place: 'MFM Dallas', day: '' };
@@ -38,13 +43,26 @@ ok('board counts all games now', v.totals.players >= 5, JSON.stringify(v.totals)
 // stats see all games
 const st = await playStats(store, wk);
 ok('stats include non-featured games', st.whoami && st.whoami.players === 1 && st.wheel && st.pairs, JSON.stringify(st));
-// stats-based pick after week 8: make 'build' the most returned game two weeks back
-const w9 = '2027-01-25', w8 = '2027-01-18', w7 = '2027-01-11';
-for (const [h, days] of [['aa', ['2027-01-11', '2027-01-12']], ['bb', ['2027-01-12', '2027-01-14']], ['cc', ['2027-01-13']]]) for (const dd of days.map(x=>x.replace('2027-01-1','2027-01-2'))) mem.set(`s/${w8}/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
-mem.set(`s/${w8}/dd/2027-01-21/connect`, JSON.stringify({ h: 'dd', mode: 'connect', pts: 100 }));
+// stats-based pick after the first turns: make 'build' the most returned game two weeks back
+const w9 = '2027-03-01', w8 = '2027-02-22';
+for (const [h, days] of [['aa', ['2027-02-22', '2027-02-23']], ['bb', ['2027-02-23', '2027-02-25']], ['cc', ['2027-02-24']]]) for (const dd of days) mem.set(`s/${w8}/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
+mem.set(`s/${w8}/dd/2027-02-24/connect`, JSON.stringify({ h: 'dd', mode: 'connect', pts: 100 }));
 ok('week 10 picks the most-returned game', await gotw(store, w9) === 'build', JSON.parse(mem.get('gotw/' + w9)).g);
 // a game can't be featured 3 weeks running
-mem.set('gotw/2027-02-01', JSON.stringify({ g: 'build' })); mem.set('gotw/2027-01-25', JSON.stringify({ g: 'build' }));
-for (const [h, days] of [['aa', ['2027-02-01', '2027-02-02']]]) for (const dd of days) mem.set(`s/2027-02-01/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
-const w11 = await gotw(store, '2027-02-08'); ok('no 3rd week in a row', w11 !== 'build', w11);
+mem.set('gotw/2027-03-08', JSON.stringify({ g: 'build' })); mem.set('gotw/2027-03-01', JSON.stringify({ g: 'build' }));
+for (const [h, days] of [['aa', ['2027-03-08', '2027-03-09']]]) for (const dd of days) mem.set(`s/2027-03-08/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
+const w11 = await gotw(store, '2027-03-15'); ok('no 3rd week in a row', w11 !== 'build', w11);
+// a new game can't score before it comes out (today is before Dec 7 only while testing early)
+if (weekOf() < '2026-12-21') { const [s2] = await post({ ...B, dev: 'abcdefghijkl0099', mode: 'emoji', pts: 600, score: 3, n: 6 }); ok('emoji refused before Dec 21', s2 === 400); }
 console.log(`${pass}/${pass + fail} passed`);
+// the shelf (Dawn, Nov 28): 7 at a time; launch week shows Connections and Who Am I?, later weeks the 2 most played last week
+{
+  const { shelf } = await import('../../../../netlify/functions/leaderboard.mjs');
+  const s1 = await shelf(store, '2026-11-30', 'wheel'); ok('launch shelf = quiz, word, connect, whoami', JSON.stringify(s1) === '["bquiz","word","connect","whoami"]', JSON.stringify(s1));
+  for (const [h, n] of [['p1', 4], ['p2', 3], ['p3', 2], ['p4', 1]]) for (let i = 0; i < n; i++) mem.set(`s/2027-01-04/${h}${i}/2027-01-05/${['build', 'pairs', 'dverse', 'word'][['p1', 'p2', 'p3', 'p4'].indexOf(h)]}`, JSON.stringify({ h, mode: 'x', pts: 1 }));
+  const s2 = await shelf(store, '2027-01-11', 'bquiz'); ok('after the crossword is out: 3 most played (crossword + stories fixed)', JSON.stringify(s2) === '["build","pairs","dverse"]', JSON.stringify(s2));
+  const s3 = await shelf(store, '2027-01-11', 'build'); ok('saved shelf sticks for the week', JSON.stringify(s3) === '["build","pairs","dverse"]');
+  const s4 = await shelf(store, '2026-11-30', 'wheel'); ok('before the crossword: 4 changing tiles', s4.length === 4 && !s4.includes('cross') && !s4.includes('story'), JSON.stringify(s4));
+  const s5 = await shelf(store, '2026-12-14', 'tline'); ok('crossword out: 3 changing tiles', s5.length === 3 && !s5.includes('cross'), JSON.stringify(s5));
+  console.log(`${pass}/${pass + fail} passed (with shelf)`);
+}

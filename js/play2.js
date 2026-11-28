@@ -337,7 +337,7 @@
   }
   function loadBoard(fresh) {
     return fetch(LB_URL + (fresh ? '?fresh=' + Date.now() : ''), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r; return r.json(); })
-      .then(function (d) { LB = d; LB_OK = true; LB_LIVE = true; if (d && d.gotw) X.serverGotw = d.gotw; renderBoard(); })
+      .then(function (d) { LB = d; LB_OK = true; LB_LIVE = true; if (d && d.gotw) X.serverGotw = d.gotw; if (d && d.shelf) X.serverShelf = d.shelf; renderBoard(); if (X.paintShelf) X.paintShelf(); })
       .catch(function () { LB_OK = false; renderBoard(); });
   }
   /* poll while the leaderboard is on screen and the tab is visible: updates as people play */

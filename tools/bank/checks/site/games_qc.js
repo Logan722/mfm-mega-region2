@@ -24,14 +24,19 @@ require('fs').mkdirSync(OUT, { recursive: true });
         return { over: s.scrollHeight - s.clientHeight, x: r('.st-x'), pts: r('.st-pts'), card: r('.st-body>.st-card') || r('.st-body>*'), w: innerWidth }; });
       if (f) console.log('FIT', `${tag}-${n}`, JSON.stringify(f)); };
     // page
-    const tiles = await p.$$eval('.gg .gt', a => a.length); ok('11 tiles', tiles === 11, tiles);
+    const tiles = await p.$$eval('.gg .gt', a => a.filter(t => getComputedStyle(t).display !== 'none').length);
+    // the shelf (Dawn, Nov 28): 7 at a time = 6 tiles + the live room (on phones the Game of the Week is the banner, so 5 tiles)
+    ok('shelf shows 7 with the live room', tiles === (mob ? 5 : 6) && !!(await p.$('section#live')), tiles);
     const gname = await p.$eval('.gw [data-gotw-name]', e => e.textContent); ok('gotw painted', gname && gname !== 'Game of the Week', gname);
     ok('page no overflow', (await over()) <= 0);
     await p.$eval('#games', e => e.scrollIntoView()); await p.waitForTimeout(400); await p.screenshot({ path: `${OUT}/${tag}-page-games.png`, fullPage: false });
     const close = async () => { for (let k = 0; k < 3; k++) { if (await p.evaluate(() => document.getElementById('play-app').hidden)) break; await p.keyboard.press('Escape'); await p.waitForTimeout(350); } };
     const S = () => p.evaluate(() => window.PG.get());
     // On phones the Game of the Week has no tile in the shelf (it is the banner above), so open it from its "Play now" button
-    const play = async (id) => { const sel = (await p.$eval(`.gt[data-game="${id}"]`, t => getComputedStyle(t).display !== 'none')) ? `.gt[data-game="${id}"] .pg-btn` : '[data-gotw-play]';
+    // games that are resting this week (not on the shelf) still open from a link, so test them that way
+    const play = async (id) => { const shown = await p.$eval(`.gt[data-game="${id}"]`, t => getComputedStyle(t).display !== 'none'), isG = await p.evaluate((id) => window.PG.gotwId() === id, id);
+      if (!shown && !isG) { await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400); return; }
+      const sel = shown ? `.gt[data-game="${id}"] .pg-btn` : '[data-gotw-play]';
       await p.$eval(sel, b => b.scrollIntoView({ block: 'center' })); await p.click(sel); await p.waitForTimeout(400); };
     const who = async () => { if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC'); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(500); } };
     const cards = async (n) => { const r = await p.evaluate(() => { const c = document.querySelector('#play-app .st-card'); if (!c) return null; const s = document.getElementById('play-app').getBoundingClientRect(); const r = c.getBoundingClientRect(); return { w: r.width, l: r.left, right: s.width - r.right }; }); return r; };

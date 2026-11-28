@@ -28,20 +28,23 @@ import { getStore } from '@netlify/blobs';
 
 export const BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Revival & Solution Center","MFM Tulsa","MFM Nashville","MFM Mega Region 2 Youth Church"];
 export const VISITORS = 'Visitors & friends';
-const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600 };
+const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000 };
 // full marks: a score this high is 100 board points (Blitz has no ceiling, so a very strong run counts as full marks)
-export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600 };
+export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000 };
 export const STORIES = ['joseph-1', 'joseph-2', 'joseph-3', 'christmas-1', 'joseph-4', 'joseph-5', 'david-1', 'david-2', 'david-3', 'david-4', 'noah-1'];
-export const GAMES_LB = ['bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story'];
-const FIRST_ONLY = { daily: 1, word: 1, connect: 1, dverse: 1, wheel: 1 };
+export const GAMES_LB = ['bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story', 'emoji', 'tline', 'cross', 'escape'];
+// new games (Dawn, Nov 28): each comes out on its Monday and is Game of the Week that week (same DEBUT in js/gotw.js); no scores before then
+export const DEBUT = { '2026-12-07': 'cross', '2026-12-14': 'tline', '2026-12-21': 'emoji', '2026-12-28': 'escape' };
+export const RELEASE = Object.fromEntries(Object.entries(DEBUT).map(([d, g]) => [g, d]));
+const FIRST_ONLY = { daily: 1, word: 1, connect: 1, dverse: 1, wheel: 1, cross: 1, escape: 1 };   // escape: the week's room, first run of the week
 // most points one right answer / found item can earn (word and dverse are one-puzzle games, checked by CAP only)
-const PER = { daily: 150, quiz: 200, kids: 150, blitz: 150, connect: 200, wheel: 150, whoami: 500, build: 500, pairs: 100, story: 100 };
+const PER = { daily: 150, quiz: 200, kids: 150, blitz: 150, connect: 200, wheel: 150, whoami: 500, build: 500, pairs: 100, story: 100, emoji: 200, tline: 500, escape: 250 };
 const EXTRA = { wheel: 100, story: 100 };   // bonus words; story walk + prayer moments
 export const GAME = (m) => (String(m).startsWith('story') ? 'story' : { daily: 'bquiz', quiz: 'bquiz', kids: 'bquiz', blitz: 'bquiz' }[m] || m);
 const baseMode = (m) => String(m).split('~')[0];
 export const lpOf = (mode, pts) => Math.max(0, Math.min(100, Math.round(pts / FULL[baseMode(mode)] * 100)));
-export const ORDER = ['connect', 'wheel', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'];
-export const ROT_START = '2026-11-23';   // the Monday the rotation starts (week 1); set to the go-live week
+export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'];
+export const ROT_START = '2026-11-30';   // the Monday the rotation starts (week 1); set to the go-live week
 const BAD = /(https?:|www\.|\.(com|net|org)\b|\b(fuck\w*|shit\w*|bitch\w*|nigg\w*|porn\w*|pussy|asshole|bastard|satan\w*|sex\w*)\b)/i;
 const ORIGINS = ['https://mfmmegaregion2usa.org', 'https://www.mfmmegaregion2usa.org', 'https://mfmmegaregion2usa.netlify.app'];
 
@@ -58,7 +61,7 @@ async function hashId(dev) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mfm-play:' + dev));
   return [...new Uint8Array(b)].slice(0, 5).map((x) => x.toString(16).padStart(2, '0')).join('');
 }
-function weekIndex(week) { return Math.max(0, Math.round((Date.parse(week) - Date.parse(ROT_START)) / (7 * 864e5))); }
+function weekIndex(week) { return Math.max(0, Math.round((Date.parse(week) - Date.parse(ROT_START)) / (7 * 864e5)) - Object.keys(DEBUT).filter((d) => d < week).length); }
 function prevWeek(week, n = 1) { return new Date(Date.parse(week) - n * 7 * 864e5).toISOString().slice(0, 10); }
 export async function playStats(store, week) {
   const per = {};   // game -> device -> set of days
@@ -75,17 +78,40 @@ export async function gotw(store, week) {
   const saved = await store.get(`gotw/${week}`, { type: 'json' });
   if (saved && saved.g) return saved.g;
   const i = weekIndex(week); let g;
-  if (i < ORDER.length) g = ORDER[i];
+  if (DEBUT[week]) g = DEBUT[week];
+  else if (i < ORDER.length) g = ORDER[i];
   else {
     const a = await playStats(store, prevWeek(week)), b = await playStats(store, prevWeek(week, 2));
     const last = await store.get(`gotw/${prevWeek(week)}`, { type: 'json' }), last2 = await store.get(`gotw/${prevWeek(week, 2)}`, { type: 'json' });
     const blocked = last && last2 && last.g === last2.g ? last.g : null;
     const score = (x) => ((a[x] || {}).returning || 0) * 3 + ((b[x] || {}).returning || 0) * 2 + ((a[x] || {}).players || 0) + ((b[x] || {}).players || 0) * 0.5;
-    const cands = ORDER.filter((x) => x !== blocked);
+    const cands = ORDER.concat(Object.keys(RELEASE).filter((x) => RELEASE[x] <= week)).filter((x) => x !== blocked);
     g = cands.reduce((best, x) => (score(x) > score(best) ? x : best), cands[i % cands.length]);
   }
   await store.setJSON(`gotw/${week}`, { g, at: Date.now() });
   return g;
+}
+// The shelf (Dawn, Nov 28 2026): 7 on /play at a time = the live room + 6 game tiles. Fixed: Bible Stories and Mini Crossword
+// (once it is out) and the live room. The other tiles change every Monday: the Game of the Week + the games most played the
+// week before. The rest rest, and can come back later. Same rule in js/games2.js.
+export const FIXED = ['story', 'cross'];
+export const TILES = 6;
+export const SHELF_START = { '2026-11-30': ['bquiz', 'word', 'connect', 'whoami'] };   // launch week: no play stats yet
+export async function shelf(store, week, g) {
+  const saved = await store.get(`shelf/${week}`, { type: 'json' });
+  if (saved && Array.isArray(saved.s)) return saved.s;
+  if (SHELF_START[week]) return SHELF_START[week];
+  const out = (x) => RELEASE[x] && RELEASE[x] > week;
+  const fixed = FIXED.filter((x) => !out(x)), n = TILES - new Set(fixed.concat([g])).size;
+  const pool = ORDER.concat(Object.keys(RELEASE).filter((x) => !out(x))).filter((x) => !FIXED.includes(x) && x !== g);
+  const st = await playStats(store, prevWeek(week));
+  const score = (x) => ((st[x] || {}).players || 0) * 10 + ((st[x] || {}).returning || 0);
+  const hot = pool.filter((x) => score(x) > 0).sort((a, b) => score(b) - score(a) || pool.indexOf(a) - pool.indexOf(b));
+  const start = Math.max(0, ORDER.indexOf(g));
+  const rest = ORDER.slice(start + 1).concat(ORDER.slice(0, start)).filter((x) => pool.includes(x) && !hot.includes(x));
+  const s = hot.concat(rest).slice(0, n);
+  await store.setJSON(`shelf/${week}`, { s, at: Date.now() });
+  return s;
 }
 function emptyBoard(week, g) { return { v: 2, week, gotw: g, players: {}, updated: Date.now(), built: 0 }; }
 // a player's totals: board points (lp, Game of the Week doubled) and each game's real points (raw)
@@ -117,7 +143,7 @@ function view(agg) {
   if (new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hour12: false }).format(new Date(nextMon)) === '1') nextMon -= 3600e3;
   const games = {}; for (const g of GAMES_LB) games[g] = { players: top(r.games[g].players).map(({ branch, ...x }) => x), branches: top(r.games[g].branches), n: r.games[g].players.length };
   return {
-    week: agg.week, gotw: agg.gotw, resetsAt: new Date(nextMon).toISOString(), updated: agg.updated, scoring: 'all-games-v2',
+    week: agg.week, gotw: agg.gotw, shelf: agg.shelf || [], resetsAt: new Date(nextMon).toISOString(), updated: agg.updated, scoring: 'all-games-v2',
     totals: { players: r.all.length, branches: r.branches.length, pts: r.all.reduce((s, p) => s + p.pts, 0) },
     branches: top(r.branches),
     players: top(r.all).map(({ branch, ...x }) => x),
@@ -135,6 +161,7 @@ function standing(agg, h, g) {
 async function rebuild(store, week) {
   const g = await gotw(store, week);
   const agg = emptyBoard(week, g);
+  agg.shelf = await shelf(store, week, g);
   const { blobs } = await store.list({ prefix: `s/${week}/` });
   for (const b of blobs) {
     const s = await store.get(b.key, { type: 'json' }); if (!s || !(baseMode(s.mode) in FULL)) continue;
@@ -182,6 +209,7 @@ export async function handle(req, store, ip = '') {
   const q = typeof b.q === 'string' && /^[A-Za-z0-9_-]{1,30}[01](,[A-Za-z0-9_-]{1,30}[01]){0,99}$/.test(b.q) ? b.q : '';   // per-question right (1) / wrong (0), for difficulty stats
   if (!(mode in CAP)) return json({ ok: false, error: 'mode' }, 400, origin);
   if (mode === 'story') { if (!STORIES.includes(ch)) return json({ ok: false, error: 'chapter' }, 400, origin); }
+  if (RELEASE[mode] && day < RELEASE[mode]) return json({ ok: false, error: 'not out yet' }, 400, origin);
   if (!/^[a-z0-9]{12,40}$/i.test(dev)) return json({ ok: false, error: 'device' }, 400, origin);
   if (!nick || BAD.test(nick) || BAD.test(place)) return json({ ok: false, error: 'name' }, 400, origin);
   if (!Number.isFinite(pts) || pts < 0 || pts > CAP[mode]) return json({ ok: false, error: 'points' }, 400, origin);
@@ -195,7 +223,8 @@ export async function handle(req, store, ip = '') {
   const rl = (await store.get(rk, { type: 'json' })) || { c: 0 };
   if (rl.c >= 40) return json({ ok: false, error: 'slow down' }, 429, origin);
   await store.setJSON(rk, { c: rl.c + 1 });
-  if (mode === 'story') { mode = 'story~' + ch; day = 'wk'; }   // each chapter counts once a week (best run)
+  if (mode === 'story') { mode = 'story~' + ch; day = 'wk'; }
+  if (mode === 'escape') day = 'wk';   // one room a week: the first run of the week counts   // each chapter counts once a week (best run)
   const h = await hashId(dev), key = `s/${week}/${h}/${day}/${mode}`, g = GAME(mode);
   const prev = await store.get(key, { type: 'json' });
   const agg = await board(store, week);   // read (or rebuild) the board BEFORE adding this score, so it is never counted twice
@@ -211,7 +240,7 @@ export async function handle(req, store, ip = '') {
     counted = true;
   }
   const after = tally(p, agg.gotw).lp, featured = g === agg.gotw;
-  const reason = counted ? (after === before ? 'your best for this game today is already counted' : '') : FIRST_ONLY[baseMode(mode)] ? 'first play of the day already counted' : g === 'story' ? 'your best run of this chapter this week is higher' : 'your best today is higher';
+  const reason = counted ? (after === before ? 'your best for this game today is already counted' : '') : baseMode(mode) === 'escape' ? 'your first escape of this week already counted' : FIRST_ONLY[baseMode(mode)] ? 'first play of the day already counted' : g === 'story' ? 'your best run of this chapter this week is higher' : 'your best today is higher';
   return json({ ok: true, counted, added: after - before, reason, featured, game: g, h, me: standing(agg, h, g) }, 200, origin);
 }
 

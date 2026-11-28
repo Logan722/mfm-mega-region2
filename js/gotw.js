@@ -11,7 +11,11 @@
     imposter: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="26" r="8" class="w"/><circle cx="46" cy="26" r="8" class="w"/><circle cx="32" cy="20" r="9" class="f"/><path d="M4 54c0-9 6-15 14-15s14 6 14 15ZM32 54c0-9 6-15 14-15s14 6 14 15Z" class="w"/><path d="M18 56c0-10 6-17 14-17s14 7 14 17Z" class="f"/><path d="M28 19h8" class="s2"/></svg>',
     charades: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="20" rx="4" class="f"/><circle cx="32" cy="38" r="10" class="w"/><path d="M14 60c0-9 8-14 18-14s18 5 18 14Z" class="w"/><path d="M8 30l6 4M56 30l-6 4" class="s"/></svg>',
     pairs: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52l-6 12H12Z" class="w"/><path d="M14 40V26h36v14" class="w2"/><path d="M22 26l10-10 10 10" class="f"/><circle cx="24" cy="33" r="3" class="d"/><circle cx="40" cy="33" r="3" class="d"/></svg>',
-    story: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18c8-4 16-3 24 2 8-5 16-6 24-2v32c-8-4-16-3-24 2-8-5-16-6-24-2Z" class="w"/><path d="M32 20v32" class="s2"/><path d="M20 40c-3-5 1-9 3-13 2 4 6 6 3 12" class="f"/><circle cx="44" cy="32" r="5" class="d"/></svg>'
+    story: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18c8-4 16-3 24 2 8-5 16-6 24-2v32c-8-4-16-3-24 2-8-5-16-6-24-2Z" class="w"/><path d="M32 20v32" class="s2"/><path d="M20 40c-3-5 1-9 3-13 2 4 6 6 3 12" class="f"/><circle cx="44" cy="32" r="5" class="d"/></svg>',
+    emoji: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="10" class="w"/><circle cx="21" cy="30" r="7" class="f"/><circle cx="43" cy="30" r="7" class="o"/><path d="M14 44h36" class="s2"/><circle cx="52" cy="12" r="6" class="d"/></svg>',
+    tline: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32h52" class="s2"/><rect x="6" y="12" width="14" height="14" rx="3" class="f"/><rect x="25" y="38" width="14" height="14" rx="3" class="w"/><rect x="44" y="12" width="14" height="14" rx="3" class="o"/><circle cx="13" cy="32" r="3" class="d"/><circle cx="32" cy="32" r="3" class="d"/><circle cx="51" cy="32" r="3" class="d"/></svg>',
+    cross: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="2" class="w"/><rect x="24" y="8" width="16" height="16" rx="2" class="f"/><rect x="40" y="8" width="16" height="16" rx="2" class="w"/><rect x="24" y="24" width="16" height="16" rx="2" class="w"/><rect x="8" y="40" width="16" height="16" rx="2" class="w2"/><rect x="24" y="40" width="16" height="16" rx="2" class="o"/><rect x="40" y="40" width="16" height="16" rx="2" class="w"/></svg>',
+    escape: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="4" class="w"/><rect x="20" y="12" width="24" height="40" rx="2" class="w2"/><circle cx="38" cy="33" r="3" class="d"/><rect x="40" y="38" width="16" height="14" rx="3" class="f"/><path d="M44 38v-4a4 4 0 0 1 8 0v4" class="s2"/></svg>'
   };
   var G = {
     bquiz: { name: 'Quiz', line: 'Daily 10, a fresh quiz, a 60-second speed round, kids questions or a team battle. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
@@ -24,16 +28,26 @@
     imposter: { name: 'Imposter', line: 'Everyone sees the same secret word except one. Give clues, then find the imposter.', badges: ['Team', '3+ players'], group: 1 },
     charades: { name: 'Charades', line: 'Phone on your forehead. Your team acts it out. Guess as many as you can in 60 seconds.', badges: ['Team'], group: 1 },
     pairs: { name: 'Noah’s Pairs', line: 'Find the animals two by two. Made for children, fun for everyone.', badges: ['Kids', 'Solo', 'Team'], lb: 1, team: 1 },
-    story: { name: 'Bible Stories', line: 'Play through a Bible story as an animated storybook. Choose your character, answer as the story unfolds, and it keeps going.', badges: ['Story', 'Solo', 'Kids'], lb: 1 }
+    story: { name: 'Bible Stories', line: 'Play through a Bible story as an animated storybook. Choose your character, answer as the story unfolds, and it keeps going.', badges: ['Story', 'Solo', 'Kids'], lb: 1 },
+    /* new games (Dawn, Nov 28): one a Monday, each starting as Game of the Week (Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28); every game for all ages, with Kids / Easy / Normal / Challenge */
+    emoji: { name: 'Emoji Bible', line: 'Guess the Bible story, person or verse from the emojis, then read it in the KJV.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-21' },
+    tline: { name: 'Timeline', line: 'Put the events of a Bible story in the right order. Every card shows its scripture.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-14' },
+    cross: { name: 'Mini Crossword', line: 'A small Bible crossword every day. Every clue comes with its verse.', badges: ['Daily', 'Solo', 'Kids'], lb: 1, from: '2026-12-07' },
+    escape: { name: 'Escape Room', line: 'A new Bible escape room every Monday. Solve the locks from the scripture to get out.', badges: ['Weekly', 'Solo', 'Kids'], lb: 1, from: '2026-12-28' }
   };
-  var COL = { bquiz: ['#2c63d6', '#1d46a6'], word: ['#1f9d63', '#127046'], connect: ['#8a5cc7', '#5c3797'], wheel: ['#e2511f', '#a3330e'], dverse: ['#c48a1f', '#86590f'], whoami: ['#11908f', '#0a5e5d'], build: ['#d6336c', '#9a1d4a'], imposter: ['#44557a', '#232d46'], charades: ['#ff8a3d', '#c9501a'], pairs: ['#3fa34d', '#246f30'], story: ['#7a3fa0', '#4f2470'] };
+  var COL = { bquiz: ['#2c63d6', '#1d46a6'], word: ['#1f9d63', '#127046'], connect: ['#8a5cc7', '#5c3797'], wheel: ['#e2511f', '#a3330e'], dverse: ['#c48a1f', '#86590f'], whoami: ['#11908f', '#0a5e5d'], build: ['#d6336c', '#9a1d4a'], imposter: ['#44557a', '#232d46'], charades: ['#ff8a3d', '#c9501a'], pairs: ['#3fa34d', '#246f30'], story: ['#7a3fa0', '#4f2470'], emoji: ['#f0a31a', '#b36a00'], tline: ['#2f8fd0', '#1b5f91'], cross: ['#5a6fd8', '#3445a0'], escape: ['#b8442f', '#7d2817'] };
   /* weeks 1-8: each scorable game gets one turn; after that the server picks from play stats (netlify/functions/leaderboard.mjs uses the same ORDER and ROT_START) */
-  var ORDER = ['connect', 'wheel', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'], ROT_START = '2026-11-23';
+  var ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'], ROT_START = '2026-11-30';
+  /* a new game starts as Game of the Week on the Monday it comes out; the weekly turns carry on around it (same DEBUT in leaderboard.mjs) */
+  var DEBUT = { '2026-12-07': 'cross', '2026-12-14': 'tline', '2026-12-21': 'emoji', '2026-12-28': 'escape' };
+  function turn(wk) { var i = Math.max(0, Math.round((Date.parse(wk) - Date.parse(ROT_START)) / (7 * 864e5))); Object.keys(DEBUT).forEach(function (d) { if (d < wk) i--; }); return ORDER[((i % ORDER.length) + ORDER.length) % ORDER.length]; }
+  function out(id) { var g = G[id]; return !!(g && g.from && W.today() < g.from); }
   function ct() { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p; }
   function monday() { var p = ct(), dow = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[p.weekday]; return new Date(Date.parse(p.year + '-' + p.month + '-' + p.day + 'T12:00:00Z') - dow * 864e5).toISOString().slice(0, 10); }
   function left() { var p = ct(), dow = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[p.weekday], h = 24 - (+p.hour % 24) - (+p.minute > 0 ? 1 : 0); var d = 6 - dow; if (h >= 24) { h -= 24; d++; } return d > 0 ? d + 'd ' + h + 'h' : h + 'h'; }
   var W = window.GOTW = { ICON: ICON, G: G, COL: COL, ORDER: ORDER, ROT_START: ROT_START, server: null, monday: monday, left: left,
-    id: function () { if (W.server && G[W.server]) return W.server; var i = Math.max(0, Math.round((Date.parse(monday()) - Date.parse(ROT_START)) / (7 * 864e5))); return ORDER[i % ORDER.length]; },
+    DEBUT: DEBUT, out: out, today: function () { var p = ct(); return p.year + '-' + p.month + '-' + p.day; },
+    id: function () { var wk = monday(); if (DEBUT[wk]) return DEBUT[wk]; if (W.server && G[W.server] && !out(W.server)) return W.server; return turn(wk); },
     href: function (id) { return (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? 'play.html' : '/play') + '?play=' + id; } };
   /* homepage card */
   function paint() {
@@ -51,7 +65,7 @@
   function locked(card) {
     var k = card.querySelector('.k'); if (k) k.innerHTML = 'Play &amp; Grow &middot; coming Monday';
     card.querySelectorAll('[data-gw-name]').forEach(function (e) { e.textContent = 'Something big is coming'; });
-    card.querySelectorAll('[data-gw-line]').forEach(function (e) { e.textContent = 'Eleven Bible games, animated Bible Stories and a live room to play with friends anywhere. Opens Monday, November 30 at 9:00 AM Central.'; });
+    card.querySelectorAll('[data-gw-line]').forEach(function (e) { e.textContent = 'Bible games, animated Bible Stories and a live room to play with friends anywhere. Opens Monday, November 30 at 9:00 AM Central.'; });
     card.querySelectorAll('[data-gw-ico]').forEach(function (e) { e.innerHTML = '<svg viewBox="0 0 96 112" aria-hidden="true"><path d="M26 50V34a22 22 0 0 1 44 0v16" fill="none" stroke="#ffe3a3" stroke-width="10" stroke-linecap="round"/><rect x="10" y="46" width="76" height="60" rx="16" fill="#e3b04b"/><rect x="16" y="52" width="64" height="48" rx="11" fill="#142240"/><path d="M48 94c-8-1-12-7-10-14 2-5 7-8 6-15 6 3 12 9 13 16 1 8-3 13-9 13z" fill="#ff9a3c"/></svg>'; e.style.setProperty('--c', '#2f4f8f'); e.style.setProperty('--c2', '#142240'); });
     var chips = card.querySelector('.pg-chips'); if (chips) chips.innerHTML = '<span class="pg-chip">&#128274; Opens in <b data-gw-cd>&nbsp;</b></span>';
     card.querySelectorAll('[data-gw-play]').forEach(function (a) { a.setAttribute('href', '/play'); a.textContent = 'See what\u2019s coming'; });

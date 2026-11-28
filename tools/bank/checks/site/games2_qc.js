@@ -1,0 +1,130 @@
+// Play-throughs for the newer games (Dawn, Nov 28 2026): Emoji Bible, Timeline, Mini Crossword, Escape Room.
+// Every level (Kids, Easy, Normal, Challenge), computer and phone, plus the release gate (no tile before its Monday).
+// Run with the local server:  node tools/bank/server/server.mjs . 8095 &   then   GAMES=emoji node tools/bank/checks/site/games2_qc.js
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8095/play.html';
+const OUT = process.env.OUT || require('path').join(require('os').tmpdir(), 'games2-qc');
+require('fs').mkdirSync(OUT, { recursive: true });
+const ONLY = (process.env.GAMES || 'emoji,tline,cross,escape').split(',');
+const REL = { cross: '2026-12-07', tline: '2026-12-14', emoji: '2026-12-21', escape: '2026-12-28' };
+const res = []; const ok = (tag, name, cond, extra) => res.push({ tag, name, ok: !!cond, extra: extra == null ? '' : String(extra) });
+const ctx = async (br, at, o) => { const c = await br.newContext(o); await c.clock.install({ time: new Date(at) }); return c; };
+const after = (d, h = 16) => new Date(Date.parse(d + 'T00:00:00Z') + (1 + 0) * 864e5 + h * 36e5).toISOString();   // the day after release, 10-11 AM CT
+
+const PLAY = {
+  async escape(p, lv) {
+    await p.screenshot({ path: `${OUT}/${p._tag}-escape-${lv}-room.png` });
+    await p.click('#play-app .es-go'); await p.waitForTimeout(300);
+    for (let k = 0; k < 4; k++) {
+      const L = await p.evaluate(() => { const s = window.PG.get(); return { a: s.Lk.a, o0: s.Lk.o[0], form: !!document.querySelector('#play-app .es-form') }; });
+      if (L.form) {
+        if (k === 0) { await p.fill('#play-app .es-form input', 'WRONG'); await p.click('#play-app .es-form button'); await p.waitForTimeout(200); }
+        await p.fill('#play-app .es-form input', L.a); await p.click('#play-app .es-form button');
+      } else await p.click(`#play-app .es-o[data-o="${L.o0.replace(/"/g, '\\"')}"]`);
+      await p.waitForTimeout(300);
+      if (k === 1) await p.screenshot({ path: `${OUT}/${p._tag}-escape-${lv}-open.png` });
+      await p.click('#play-app .es-next'); await p.waitForTimeout(300);
+    }
+  },
+  async cross(p, lv) {
+    const es = await p.evaluate(() => window.PG.get().P.e);
+    let first = true;
+    for (const e of es) {
+      const todo = await p.evaluate((e) => { const s = window.PG.get(); const out = []; for (let i = 0; i < e.a.length; i++) { const r = e.d === 'a' ? e.r : e.r + i, c = e.d === 'a' ? e.c + i : e.c; if (s.fill[r][c] === ' ') out.push([r, c, e.a[i]]); } return out; }, e);
+      if (!todo.length) continue;
+      const [r, c] = todo[0];
+      await p.click(`#play-app .cw-c[data-r="${r}"][data-c="${c}"]`); await p.waitForTimeout(40);
+      if (await p.evaluate((d) => window.PG.get().dir !== d, e.d)) { await p.click(`#play-app .cw-c[data-r="${r}"][data-c="${c}"]`); await p.waitForTimeout(40); }
+      for (const [, , ch] of todo) { if (await p.evaluate(() => window.PG.get().done)) break; await p.click(`#play-app .cw-k[data-k="${ch}"]`); await p.waitForTimeout(30); }
+      if (first) { await p.screenshot({ path: `${OUT}/${p._tag}-cross-${lv}-typing.png` }); first = false; }
+    }
+    await p.waitForTimeout(400);
+  },
+  async tline(p, lv) {
+    for (let k = 0; k < 4; k++) {
+      const st = await p.evaluate(() => { const s = window.PG.get(); return s && s.phase === 'tl' ? { i: s.i, n: s.list.length, over: s.over } : null; });
+      if (!st) break;
+      if (!st.over) {
+        // first check with one swap left wrong (shows the feedback), then sort it properly
+        for (let guard = 0; guard < 20; guard++) {
+          const pos = await p.evaluate(() => window.PG.get().cards.map((c) => c.pos));
+          const i = pos.findIndex((v, j) => v !== j); if (i < 0) break;
+          const j = pos.indexOf(i);
+          await p.click(`#play-app .tl-c[data-i="${i}"]`); await p.click(`#play-app .tl-c[data-i="${j}"]`); await p.waitForTimeout(60);
+        }
+        if (k === 0) await p.screenshot({ path: `${OUT}/${p._tag}-tline-${lv}-sorted.png` });
+        await p.click('#play-app .tl-check'); await p.waitForTimeout(300);
+        if (k === 0) await p.screenshot({ path: `${OUT}/${p._tag}-tline-${lv}-reveal.png` });
+      }
+      await p.click('#play-app .tl-next'); await p.waitForTimeout(350);
+      if (st.i >= st.n - 1) break;
+    }
+  },
+  // answer every puzzle right; returns final state
+  async emoji(p, lv) {
+    for (let k = 0; k < 8; k++) {
+      const s = await p.evaluate(() => { const s = window.PG.get(); return s && s.phase === 'em' ? { a: s.p.a, over: s.over, i: s.i, n: s.list.length } : null; });
+      if (!s) break;
+      if (!s.over) { await p.click(`#play-app .em-o[data-o="${s.a.replace(/"/g, '\\"')}"]`); await p.waitForTimeout(250); }
+      if (k === 0) await p.screenshot({ path: `${OUT}/${p._tag}-emoji-${lv}-reveal.png` });
+      const last = s.i >= s.n - 1;
+      await p.click('#play-app .em-next'); await p.waitForTimeout(350);
+      if (last) break;
+    }
+  }
+};
+
+async function who(p) { if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC'); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(500); } }
+async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b) { await b.click(); await p.waitForTimeout(200); } }
+
+(async () => {
+  const b = await chromium.launch();
+  for (const id of ONLY) {
+    if (!PLAY[id]) continue;
+    for (const [tag, vw, vh, mob] of [['d', 1440, 900, false], ['m', 390, 844, true]]) {
+      // before release: no tile, and a direct link says when it opens
+      {
+        const c = await ctx(b, new Date(Date.parse(REL[id] + 'T00:00:00Z') - 864e5 + 16 * 36e5).toISOString(), { viewport: { width: vw, height: vh }, isMobile: mob, hasTouch: mob });
+        const p = await c.newPage(); await p.goto(BASE + '?play=' + id, { waitUntil: 'networkidle' }); await p.waitForTimeout(700);
+        ok(tag, `${id}: no tile before ${REL[id]}`, !(await p.$(`.gg .gt[data-game="${id}"]`)));
+        const t = await p.evaluate(() => (document.querySelector('#play-app .st-fine') || {}).textContent || '');
+        ok(tag, `${id}: early link says when it opens`, /Opens/.test(t), t.slice(0, 60));
+        await c.close();
+      }
+      const c = await ctx(b, after(REL[id]), { viewport: { width: vw, height: vh }, isMobile: mob, hasTouch: mob });
+      const p = await c.newPage(); p._tag = tag; const errs = [];
+      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/leaderboard|live-status|about:blank|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
+      await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+      ok(tag, `${id}: tile shows after release`, await p.$(`.gg .gt[data-game="${id}"]`));
+      ok(tag, `${id}: is Game of the Week in its first week`, await p.evaluate(() => window.PG.gotwId()) === id, await p.evaluate(() => window.PG.gotwId()));
+      ok(tag, `${id}: "New this week" tag`, await p.$(`.gg .gt[data-game="${id}"] .gt-new`));
+      for (const lv of ['k', 'e', 'n', 'c']) {
+        await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400); await closeHelp(p);
+        if (lv === 'k') await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
+        await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(p);
+        await p.waitForSelector('#play-app .lv-grid', { timeout: 6000 });
+        if (lv === 'k') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
+        await p.click(`#play-app [data-lv=${lv}]`); await p.waitForTimeout(700); await closeHelp(p);
+        await p.screenshot({ path: `${OUT}/${tag}-${id}-${lv}-play.png` });
+        const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        const wide = await p.evaluate(() => { const s = document.getElementById('play-app'), W = s.clientWidth, bad = []; s.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && r.right > W + 2 && !e.closest('.st-confetti')) bad.push(e.className || e.tagName); }); return bad.slice(0, 3); });
+        ok(tag, `${id} ${lv}: nothing off screen`, over <= 0 && !wide.length, wide.join(' '));
+        await PLAY[id](p, lv);
+        await p.waitForTimeout(500);
+        await p.screenshot({ path: `${OUT}/${tag}-${id}-${lv}-result.png` });
+        const st = await p.evaluate(() => { const s = window.PG.get(); return { pts: s.pts, score: s.score, n: s.n, res: !!document.querySelector('#play-app .gx-res') }; });
+        ok(tag, `${id} ${lv}: result screen`, st.res, JSON.stringify(st));
+        ok(tag, `${id} ${lv}: all right`, st.score === st.n, JSON.stringify(st));
+        ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000 })[id], st.pts);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+      }
+      // team play (games that have it)
+      ok(tag, `${id}: no JS errors`, !errs.length, errs.slice(0, 3).join(' | '));
+      await c.close();
+    }
+  }
+  await b.close();
+  for (const r of res) console.log((r.ok ? 'PASS' : 'FAIL') + ' ' + r.tag + ' ' + r.name + (r.extra ? ' — ' + r.extra : ''));
+  console.log(`${res.filter((r) => r.ok).length}/${res.length} passed`);
+  process.exit(res.every((r) => r.ok) ? 0 : 1);
+})();

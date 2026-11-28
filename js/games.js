@@ -557,6 +557,8 @@
   var ROUND = { connect: function (o) { cnStart(o); }, wheel: function (o) { whStart(o); }, dverse: function (o) { dvStart(o); }, whoami: function (o) { waStart(o); }, build: function (o) { vbStart(o); } };
   var _teamSetup = teamSetup;
   teamSetup = function (id, round, opts) { _teamSetup(id, round || ROUND[id], opts); };
+  /* shared helpers for the newer games in js/games2.js */
+  X.lib = { chooser: chooser, result: result, frame: frame, bind: bind, bindAll: bindAll, teamBar: teamBar, teamSetup: teamSetup, teamNext: teamNext, loadingCard: loadingCard, loadFail: loadFail, load: load, seenPick: seenPick, setS: setS, topPts: topPts, msg: msg, shake: shake, popAt: popAt, withPlayer: withPlayer, ensureOpen: ensureOpen, clearAll: clearAll, later: later, every: every, helpBtn: helpBtn, howList: howList, showHelp: showHelp, firstHelp: firstHelp, S: S, today: today, shuffle: shuffle, rnd: rnd };
 })();
 
 /* Phones: "Pick your game" two-row shelf (dots + swipe hint) and swipeable "How it works" steps. CSS hides these above 700px. */

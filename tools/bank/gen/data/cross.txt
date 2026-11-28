@@ -1,0 +1,222 @@
+# Mini Crossword clue bank (Dawn, Nov 28 2026).
+# ANSWER|clue for Kids and Easy|clue for Normal and Challenge|ref|lowest level (k = all levels, n = Normal+Challenge, c = Challenge)
+# The answer word must appear in the verse in all 3 KJV texts (tools/bank/gen/gen_cross.py checks it), and the verse is
+# shown with the answers when the puzzle is done. ___ in a clue stands for the answer.
+ARK|Noah built a big boat called the ___|It was made of gopher wood|Genesis 6:14|k
+DOVE|A bird Noah sent out of the ark|It came back with an olive leaf|Genesis 8:11|k
+LAMB|A baby sheep|Behold the ___ of God|John 1:29|k
+LION|A big cat that roars|The righteous are bold as a ___|Proverbs 28:1|k
+EDEN|The first garden|God planted a garden eastward in ___|Genesis 2:8|k
+ADAM|The first man|He gave names to every living creature|Genesis 2:19|k
+EVE|The first woman|The mother of all living|Genesis 3:20|k
+NOAH|He built the ark|He found grace in the eyes of the LORD|Genesis 6:8|k
+MOSES|He led Israel out of Egypt|His name: drawn out of the water|Exodus 2:10|k
+EGYPT|Joseph ruled over this land|Joseph was set over all the land of ___|Genesis 41:41|k
+JONAH|He was inside a great fish|The prophet sent to Nineveh|Jonah 1:17|k
+FISH|A great one swallowed Jonah|The LORD had prepared a great ___|Jonah 1:17|k
+BREAD|Jesus is the ___ of life|Man shall not live by ___ alone|Matthew 4:4|k
+WINE|Jesus turned water into ___|The first miracle, at Cana: water made ___|John 2:9|k
+WATER|Jesus walked on it|Jesus offered living ___ at the well|John 4:10|k
+SEA|Moses parted the Red ___|The LORD caused the ___ to go back by a strong east wind|Exodus 14:21|k
+STAR|The wise men followed it|We have seen his ___ in the east|Matthew 2:2|k
+GOLD|A gift of the wise men|___, frankincense and myrrh|Matthew 2:11|k
+MYRRH|A gift of the wise men|Gold, frankincense and ___|Matthew 2:11|n
+KING|David became one|___ of kings, and Lord of lords|Revelation 19:16|k
+CROWN|A king wears one|The ___ of life, for him that endureth|James 1:12|k
+SHEEP|A shepherd looks after them|Rejoice with me; I have found my ___ which was lost|Luke 15:6|k
+SLING|David used it against Goliath|In David's hand with five smooth stones|1 Samuel 17:40|k
+STONE|David threw one at Goliath|The angel rolled it back from the door|Matthew 28:2|k
+HARP|David played it|When David played it, the evil spirit departed from Saul|1 Samuel 16:23|k
+RAVEN|A black bird Noah sent out|The first bird Noah sent out of the ark|Genesis 8:7|n
+OIL|The widow's jar of ___ kept flowing|It stayed when there were no more vessels|2 Kings 4:6|k
+FIRE|Moses saw a bush on ___|Is not my word like as a ___?|Jeremiah 23:29|k
+BUSH|It burned but did not burn up|Where the angel of the LORD appeared to Moses|Exodus 3:2|k
+ROD|Aaron's staff that became a serpent|Aaron cast it down before Pharaoh|Exodus 7:10|n
+MANNA|Bread from heaven in the desert|It tasted like wafers made with honey|Exodus 16:31|k
+TEN|How many commandments?|The number of words on the tables of the covenant|Exodus 34:28|k
+TWELVE|How many disciples did Jesus call?|Jesus called his ___ disciples|Matthew 10:1|k
+SEVEN|Naaman dipped this many times|Naaman dipped himself ___ times in Jordan|2 Kings 5:14|k
+FORTY|Days and nights of rain|Rain was upon the earth ___ days and ___ nights|Genesis 7:12|k
+THREE|Days Jonah was in the fish|Jonah was in the belly of the fish ___ days|Jonah 1:17|k
+FIVE|Smooth stones David chose|David chose ___ smooth stones out of the brook|1 Samuel 17:40|k
+CROSS|Jesus died on it|Take up his ___ daily, and follow me|Luke 9:23|k
+TOMB|Jesus rose from it|Joseph laid the body in his own new ___|Matthew 27:60|k
+ANGEL|Gabriel was one|The ___ of the Lord rolled back the stone|Matthew 28:2|k
+PRAY|Talk to God|___ without ceasing|1 Thessalonians 5:17|k
+LOVE|God is ___|He that loveth not knoweth not God; for God is ___|1 John 4:8|k
+JOY|Fruit of the Spirit: love, ___, peace|The ___ of the LORD is your strength|Nehemiah 8:10|k
+PEACE|Jesus said: ___, be still|What Jesus said to the wind and the sea|Mark 4:39|k
+FAITH|Believing God|It cometh by hearing|Romans 10:17|k
+HOPE|Faith, ___ and charity|___ maketh not ashamed|Romans 5:5|n
+GRACE|Noah found ___ in the eyes of the LORD|By ___ are ye saved through faith|Ephesians 2:8|n
+MERCY|God's kindness that endures for ever|His ___ endureth for ever|Psalm 136:1|n
+LIGHT|God said, Let there be ___|The first thing God spoke into being|Genesis 1:3|k
+WORD|In the beginning was the ___|The ___ was with God, and the ___ was God|John 1:1|k
+LAMP|Thy word is a ___ unto my feet|Thy word is a ___ unto my feet, and a light unto my path|Psalm 119:105|k
+SALT|Lot's wife became a pillar of ___|She looked back and became a pillar of ___|Genesis 19:26|k
+RAIN|It fell on the earth for forty days|The ___ was upon the earth forty days|Genesis 7:12|k
+CLOUD|A pillar of ___ by day|God led Israel by a pillar of ___ by day|Exodus 13:21|k
+SHIP|Jonah found one going to Tarshish|Jonah paid the fare and went down into it|Jonah 1:3|k
+NET|Fishermen cast it|It brake with a great multitude of fishes|Luke 5:6|k
+TREE|Zacchaeus climbed one|A sycomore ___|Luke 19:4|k
+FIG|The tree Jesus cursed, and it withered|The ___ tree which thou cursedst is withered away|Mark 11:21|n
+VINE|Jesus said: I am the ___|I am the ___, ye are the branches|John 15:5|k
+SEED|The sower sowed it|The kingdom is like a grain of mustard ___|Matthew 13:31|k
+WHEAT|Gather the ___ into my barn|Gathered into the barn; the tares are burned|Matthew 13:30|n
+BARN|Gather the wheat into my ___|Where the wheat is gathered in the parable|Matthew 13:30|n
+GOSHEN|Where Israel lived in Egypt|Israel dwelt in the country of ___|Genesis 47:27|c
+JORDAN|River where Jesus was baptized|Jesus came from Galilee to ___ unto John|Matthew 3:13|k
+ZION|Upon mount ___ shall be deliverance|Upon mount ___ shall be deliverance (Obadiah)|Obadiah 1:17|n
+SINAI|Mountain where God gave the law|The LORD came down upon mount ___|Exodus 19:20|n
+CARMEL|Mountain where fire fell for Elijah|Elijah gathered Israel unto mount ___|1 Kings 18:19|n
+BABEL|A tall tower|Where the LORD confounded the language|Genesis 11:9|k
+NINEVEH|City where Jonah preached|An exceeding great city of three days' journey|Jonah 3:3|n
+CANA|Town of Jesus' first miracle|A marriage in ___ of Galilee|John 2:1|n
+JUDAH|The tribe of King David|The sceptre shall not depart from ___|Genesis 49:10|n
+DAVID|He beat Goliath|Samuel anointed him with the horn of oil|1 Samuel 16:13|k
+SAUL|His name before he was Paul|___, ___, why persecutest thou me?|Acts 9:4|n
+PAUL|He wrote many letters in the Bible|Saul, who also is called ___|Acts 13:9|k
+PETER|He walked on the water to Jesus|He came down out of the ship and walked on the water|Matthew 14:29|k
+JOHN|He baptized Jesus|Jesus came to Jordan to be baptized of him|Matthew 3:13|k
+MARY|The mother of Jesus|The virgin's name was ___|Luke 1:27|k
+MARTHA|Mary's busy sister|___, ___, thou art careful and troubled|Luke 10:41|n
+LAZARUS|Jesus raised him from the dead|___, come forth|John 11:43|k
+RUTH|She said: thy God my God|She said, whither thou goest, I will go|Ruth 1:16|k
+NAOMI|Ruth's mother-in-law|Wife of Elimelech|Ruth 1:2|n
+ESTHER|A brave queen|The king loved her and made her queen|Esther 2:17|k
+HAMAN|The enemy Mordecai would not bow to|Mordecai bowed not, nor did him reverence|Esther 3:2|n
+JOB|A patient man who trusted God|A perfect and upright man in the land of Uz|Job 1:1|n
+ABRAHAM|God promised him many children|A father of many nations|Genesis 17:5|k
+ISAAC|Abraham's son of promise|Sarah's son, born in Abraham's old age|Genesis 21:3|k
+JACOB|He dreamed of a ladder|Thy name shall be called no more ___, but Israel|Genesis 32:28|k
+ESAU|He sold his birthright for food|He despised his birthright|Genesis 25:34|n
+JOSEPH|He had a coat of many colours|Israel loved him more than all his children|Genesis 37:3|k
+AARON|Moses' brother|His rod became a serpent before Pharaoh|Exodus 7:10|n
+JOSHUA|He led Israel into Canaan|The LORD said, I have given into thine hand Jericho|Joshua 6:2|k
+CALEB|He asked for a mountain at 85|Joshua gave him Hebron for an inheritance|Joshua 14:13|c
+GIDEON|He led three hundred men|He asked God for a sign with a fleece|Judges 6:36|n
+SAMSON|A very strong man|He pulled down the house with all his might|Judges 16:30|k
+DELILAH|She found out Samson's secret|A woman in the valley of Sorek|Judges 16:4|n
+SAMUEL|He heard God call at night|Speak; for thy servant heareth|1 Samuel 3:10|k
+HANNAH|She prayed for a son|She called her son Samuel|1 Samuel 1:20|n
+ELI|The old priest who taught Samuel|He perceived that the LORD had called the child|1 Samuel 3:8|n
+ELIJAH|Ravens fed him|He went up by a whirlwind into heaven|2 Kings 2:11|k
+ELISHA|He got a double portion|The spirit of Elijah doth rest on ___|2 Kings 2:15|n
+DANIEL|He was put in a lions' den|He was cast into the den of lions|Daniel 6:16|k
+ENOCH|He walked with God|He was not; for God took him|Genesis 5:24|c
+ABEL|He kept sheep; Cain's brother|A keeper of sheep|Genesis 4:2|n
+CAIN|Adam's son who tilled the ground|A tiller of the ground|Genesis 4:2|n
+SETH|Another son God gave Adam and Eve|Appointed instead of Abel|Genesis 4:25|c
+LOT|Abraham's nephew|Abram took him, his brother's son|Genesis 12:5|n
+SARAH|Abraham's wife|She laughed within herself|Genesis 18:12|k
+REBEKAH|She gave water at the well|She came out with her pitcher upon her shoulder|Genesis 24:15|n
+RACHEL|Jacob loved her|Jacob served seven years for her|Genesis 29:18|n
+LEAH|Laban's elder daughter|Laban's elder daughter|Genesis 29:16|c
+MIRIAM|Moses' sister who sang|The prophetess took a timbrel in her hand|Exodus 15:20|c
+DEBORAH|A judge under a palm tree|A prophetess who judged Israel|Judges 4:5|n
+BOAZ|He married Ruth|A mighty man of wealth, of Elimelech's family|Ruth 2:1|n
+JESSE|David's father|Samuel said to him, Are here all thy children?|1 Samuel 16:11|n
+GOLIATH|The giant from Gath|A champion of Gath|1 Samuel 17:4|k
+NATHAN|The prophet who spoke to David|He said to David, Thou art the man|2 Samuel 12:7|c
+SOLOMON|He asked God for wisdom|The LORD appeared to him in Gibeon in a dream|1 Kings 3:5|k
+SHEBA|Her queen visited Solomon|Her queen came to prove him with hard questions|1 Kings 10:1|n
+JEZEBEL|A wicked queen|Ahab's wife who stirred him up|1 Kings 21:25|c
+AHAB|The king who opposed Elijah|Art thou he that troubleth Israel? he asked|1 Kings 18:17|n
+JABEZ|He prayed: enlarge my coast|God granted him that which he requested|1 Chronicles 4:10|c
+EZRA|The scribe who read the law|The priest brought the law before the congregation|Nehemiah 8:2|c
+ISAIAH|A great prophet|The vision of ___ the son of Amoz|Isaiah 1:1|n
+AMOS|A herdman who became a prophet|Among the herdmen of Tekoa|Amos 1:1|c
+MATTHEW|A tax collector who followed Jesus|Sitting at the receipt of custom|Matthew 9:9|n
+LUKE|A doctor friend of Paul|The beloved physician|Colossians 4:14|c
+THOMAS|He wanted to see the nail prints|Reach hither thy finger, Jesus said to him|John 20:27|n
+JUDAS|He betrayed Jesus|One of the twelve, who came with a great multitude|Matthew 26:47|n
+PILATE|He washed his hands|He saw that he could prevail nothing|Matthew 27:24|n
+STEPHEN|He prayed for those who stoned him|Lord Jesus, receive my spirit|Acts 7:59|n
+PHILIP|He preached in Samaria|He went down to the city of Samaria|Acts 8:5|n
+LYDIA|She sold purple cloth|A seller of purple, whose heart the Lord opened|Acts 16:14|c
+SILAS|He sang in prison with Paul|At midnight Paul and ___ prayed|Acts 16:25|n
+TIMOTHY|Paul's son in the faith|My own son in the faith|1 Timothy 1:2|n
+DORCAS|A woman full of good works|Tabitha, by interpretation called ___|Acts 9:36|c
+GABRIEL|The angel sent to Mary|The angel sent to Nazareth|Luke 1:26|k
+MICHAEL|The archangel|___ the archangel|Jude 1:9|c
+HEAVEN|God created the ___ and the earth|In the beginning God created the ___|Genesis 1:1|k
+EARTH|God made the heaven and the ___|The ___ is the LORD's, and the fulness thereof|Psalm 24:1|k
+SUN|It stood still for Joshua|It stood still in the midst of heaven|Joshua 10:13|k
+MOON|It stayed still with the sun for Joshua|It stayed until the people had avenged themselves|Joshua 10:13|k
+TEMPLE|Solomon built one|Jesus found the money changers there|John 2:14|k
+ALTAR|Elijah built one on Mount Carmel|Elijah built one with twelve stones|1 Kings 18:32|n
+TRUMPET|It was blown at Jericho|The people shouted at its sound|Joshua 6:5|n
+WALL|Jericho's fell down flat|It fell down flat when the people shouted|Joshua 6:20|k
+GATE|Enter in at the strait ___|Wide is the ___ that leadeth to destruction|Matthew 7:13|n
+DOOR|Jesus said: I am the ___|By me if any man enter in, he shall be saved|John 10:9|k
+KEYS|The ___ of the kingdom of heaven|Given to Peter: the ___ of the kingdom|Matthew 16:19|n
+ROCK|The wise man built on it|The wise man built his house upon a ___|Matthew 7:24|k
+SAND|The foolish man built on it|The foolish man built his house upon the ___|Matthew 7:26|k
+HOUSE|In my Father's ___ are many mansions|In my Father's ___ are many mansions|John 14:2|n
+BABE|Baby Jesus wrapped in swaddling clothes|Ye shall find the ___ wrapped in swaddling clothes|Luke 2:12|n
+MANGER|Baby Jesus was laid in one|There was no room for them in the inn|Luke 2:7|k
+CAMEL|It cannot go through the eye of a needle|Easier for it to go through the eye of a needle|Matthew 19:24|k
+COLT|Jesus rode one into Jerusalem|They brought it to Jesus and cast their garments on it|Mark 11:7|n
+FROGS|They covered the land of Egypt|They came up and covered the land of Egypt|Exodus 8:6|k
+LOCUSTS|John ate them with wild honey|His meat was ___ and wild honey|Matthew 3:4|n
+HONEY|John ate locusts and wild ___|His meat was locusts and wild ___|Matthew 3:4|k
+MILK|A land flowing with ___ and honey|A good land, flowing with ___ and honey|Exodus 3:8|n
+GRAPES|The spies carried a big bunch of them|One cluster was carried between two upon a staff|Numbers 13:23|n
+OLIVE|The dove brought an ___ leaf|In her mouth was an ___ leaf pluckt off|Genesis 8:11|k
+EAGLES|They shall mount up with wings as ___|They that wait upon the LORD shall mount up with wings as ___|Isaiah 40:31|n
+SERPENT|It tricked Eve|More subtil than any beast of the field|Genesis 3:1|n
+COAT|Joseph's ___ of many colours|Israel made him a ___ of many colours|Genesis 37:3|k
+ROBE|David cut a piece of Saul's ___|David cut off the skirt of Saul's ___ privily|1 Samuel 24:4|n
+MANTLE|Elijah's cloak|Elisha took it up and smote the waters|2 Kings 2:13|n
+SWORD|The ___ of the Spirit|The ___ of the Spirit, which is the word of God|Ephesians 6:17|k
+SHIELD|The ___ of faith|Above all, taking the ___ of faith|Ephesians 6:16|k
+HELMET|The ___ of salvation|Take the ___ of salvation|Ephesians 6:17|n
+TRUTH|Loins girt about with ___|Stand therefore, having your loins girt about with ___|Ephesians 6:14|n
+AMEN|The last word of the Bible|The last word of Revelation|Revelation 22:21|k
+HOSANNA|The crowd cried this with palm branches|Blessed is the King of Israel that cometh in the name of the Lord|John 12:13|n
+ABBA|Whereby we cry, ___, Father|The Spirit of adoption: we cry ___, Father|Romans 8:15|c
+ALPHA|I am ___ and Omega|I am ___ and Omega, the beginning and the ending|Revelation 1:8|n
+OMEGA|I am Alpha and ___|I am Alpha and ___, the beginning and the ending|Revelation 1:8|n
+SABBATH|The day of rest|Remember the ___ day, to keep it holy|Exodus 20:8|n
+PSALMS|A book of songs in the Bible|Written in the law of Moses, the prophets, and the ___|Luke 24:44|c
+GOSPEL|Good news to tell everyone|Preach the ___ to every creature|Mark 16:15|k
+CHURCH|Upon this rock I will build my ___|The gates of hell shall not prevail against it|Matthew 16:18|k
+SPIRIT|The fruit of the ___|The fruit of the ___ is love, joy, peace|Galatians 5:22|k
+HOLY|The angels around God's throne cry this three times|___, ___, ___, is the LORD of hosts|Isaiah 6:3|k
+SAVIOUR|Unto you is born a ___|Unto you is born this day in the city of David a ___|Luke 2:11|n
+CHRIST|I can do all things through ___|I can do all things through ___ which strengtheneth me|Philippians 4:13|k
+JESUS|Thou shalt call his name ___|He shall save his people from their sins|Matthew 1:21|k
+LORD|The ___ is my shepherd|The ___ is my shepherd; I shall not want|Psalm 23:1|k
+GOD|In the beginning ___ created|In the beginning ___ created the heaven and the earth|Genesis 1:1|k
+SON|God gave his only begotten ___|He gave his only begotten ___|John 3:16|k
+BLOOD|When I see the ___, I will pass over you|A token upon the houses in Egypt|Exodus 12:13|n
+PRISON|Paul and Silas were put in the inner ___|They were thrust into the inner ___|Acts 16:24|n
+CHAINS|They fell off Peter's hands|They fell off from his hands when the angel came|Acts 12:7|n
+PIT|Joseph's brothers cast him into one|It was empty; there was no water in it|Genesis 37:24|k
+WELL|Jesus sat by Jacob's ___|Jacob's ___ was there|John 4:6|k
+BASKET|Saul was let down a wall in one|They let him down by the wall in a ___|Acts 9:25|n
+LADDER|Jacob dreamed of one|Set up on the earth, its top reached to heaven|Genesis 28:12|k
+RAINBOW|Bright colours, round about God's throne|There was a ___ round about the throne|Revelation 4:3|k
+STORM|A great ___ of wind came on the sea|The waves beat into the ship|Mark 4:37|k
+WIND|Jesus told it to be still|He arose, and rebuked the ___|Mark 4:39|k
+THORNS|A crown of ___|They platted a crown of ___|Matthew 27:29|n
+TALENTS|The parable of the five ___|Unto one he gave five ___|Matthew 25:15|n
+PEARL|One ___ of great price|The merchant sold all he had to buy it|Matthew 13:46|n
+LEAVEN|A little ___ leaveneth the whole lump|A little ___ leaveneth the whole lump|Galatians 5:9|c
+MUSTARD|The smallest seed in Jesus' story|A grain of ___ seed|Matthew 13:31|n
+LILIES|Consider the ___ of the field|They toil not, neither do they spin|Matthew 6:28|n
+CANDLE|Don't hide it under a bushel|Men do not light one and put it under a bushel|Matthew 5:15|n
+BUSHEL|Don't hide a candle under it|A candle is not put under it, but on a candlestick|Matthew 5:15|c
+TOWER|They built one at Babel|A city and a ___, whose top may reach unto heaven|Genesis 11:4|k
+HEAL|Jesus came to ___ the brokenhearted|He hath sent me to ___ the brokenhearted|Luke 4:18|n
+FAST|Esther asked the Jews to ___ for her|Neither eat nor drink three days|Esther 4:16|n
+PRAISE|Let every thing that hath breath ___ the LORD|The last verse of the Psalms|Psalm 150:6|k
+SANG|Paul and Silas prayed and ___ at midnight|At midnight they prayed, and ___ praises unto God|Acts 16:25|k
+SHOUT|The people did this, and Jericho's wall fell|The people shouted with a great ___|Joshua 6:20|k
+DREAM|Joseph had one about sheaves|Joseph dreamed a ___ and told his brethren|Genesis 37:5|k
+RIDDLE|Samson put forth one|Samson put one forth to the thirty companions|Judges 14:12|c
+FLEECE|Gideon's sign of wool|Gideon put a ___ of wool in the floor|Judges 6:37|n
+CORN|Joseph's brothers came to buy it|Ten brethren went down to buy it in Egypt|Genesis 42:3|n
+FAMINE|Seven years of it came after the good years|It shall consume the land|Genesis 41:30|n
+CUP|Joseph's silver ___ was hidden in a sack|Put in the sack's mouth of the youngest|Genesis 44:2|n
+SACK|The cup was found in Benjamin's ___|Where the cup was found|Genesis 44:12|c

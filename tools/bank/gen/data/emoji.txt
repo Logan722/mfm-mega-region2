@@ -1,0 +1,193 @@
+# Emoji Bible puzzles (Dawn, Nov 28 2026). One per line:
+# level | kind | group | emojis | answer | ref | words that must be in that verse (;) | did-you-know line (optional, must match the verse)
+# level: k = Kids, e = Easy, n = Normal, c = Challenge.  kind: S = story/event, V = verse/saying, P = person.
+# group: puzzles with the same group never come up in the same round.
+# Rules: God is never drawn (light, fire, cloud, voice only); women are 🧕; KJV wording; checked by tools/bank/gen/gen_emoji.py against 3 KJV texts.
+
+k|S|creation|🌍🌞🌙⭐🌳🐟|God creates the world|Genesis 1:1|created;heaven;earth|In six days God made everything, and on the seventh day He rested.
+k|S|ark|🚢🌧️🐘🦒🐘🦒|Noah's ark|Genesis 7:9|two and two;noah;ark|The animals went into the ark two and two.
+k|S|rainbow|🌈☁️🤝|The rainbow promise|Genesis 9:13|bow in the cloud;covenant|The rainbow is the token of God's covenant that a flood would never again destroy the earth.
+k|S|jonah|🌊🐟🧔3️⃣|Jonah and the great fish|Jonah 1:17|great fish;three days|Jonah was in the belly of the fish three days and three nights.
+k|S|daniel6|🦁🦁🙏🧔|Daniel in the lions' den|Daniel 6:16|den of lions;daniel|God shut the lions' mouths, and Daniel was not hurt.
+k|S|goliath|🧒🪨🛡️🗡️💥|David and Goliath|1 Samuel 17:49|stone;slang;forehead|David took one stone and a sling and trusted the LORD.
+k|S|mosesbaby|👶🧺🌊🧕|Baby Moses in the basket|Exodus 2:3|ark of bulrushes;child|His mother hid him in a basket of bulrushes by the river.
+k|S|redsea|🌊🚶🚶🌊|Crossing the Red Sea|Exodus 14:22|dry ground;sea|Israel walked through the sea on dry ground.
+k|S|loaves|🍞🍞🍞🍞🍞🐟🐟👦|Five loaves and two fishes|John 6:9|five barley loaves;two small fishes;lad|A boy's small lunch fed a great crowd, with twelve baskets left over.
+k|S|walkwater|🌊🚶⛵😮|Jesus walks on the water|Matthew 14:25|walking on the sea|In the fourth watch of the night Jesus came to them walking on the sea.
+k|S|lostsheep|🐑🔍❤️|The lost sheep|Luke 15:4|lost;sheep|The shepherd leaves the ninety and nine to find the one that was lost.
+k|S|bush|🔥🌳👟|The burning bush|Exodus 3:2|bush;burned with fire|The bush burned with fire, but it was not burnt up.
+k|S|jericho|🎺🎺🧱💥|The walls of Jericho|Joshua 6:20|trumpets;wall fell down flat|The people shouted, and the wall fell down flat.
+k|S|coat|🧥🌈👦|Joseph's coat of many colours|Genesis 37:3|coat of many colours|Jacob made Joseph a coat of many colours.
+k|S|dove|🕊️🌿🚢|The dove brings an olive leaf|Genesis 8:11|dove;olive leaf|The olive leaf showed Noah the waters were going down.
+k|S|wiseman|🏠🪨☔💨|The wise man built on the rock|Matthew 7:24|wise man;rock|Hearing Jesus' words and doing them is building on the rock.
+k|S|storm|⛵🌊😴🌬️|Jesus calms the storm|Mark 4:39|peace, be still|Jesus said, Peace, be still, and there was a great calm.
+k|S|zacchaeus|🧔🌳⬆️👀|Zacchaeus climbs the tree|Luke 19:4|sycomore tree|Zacchaeus was little, so he climbed a sycomore tree to see Jesus.
+k|S|samuel3|👦🛏️👂🌙|God calls young Samuel|1 Samuel 3:10|samuel;speak;thy servant heareth|Samuel answered, Speak; for thy servant heareth.
+k|S|frogs|🐸🐸🐸🏠|The plague of frogs|Exodus 8:6|frogs|The frogs covered the land of Egypt.
+k|S|manna|☁️🍞🍞⛺|Manna from heaven|Exodus 16:4|rain bread from heaven|Every morning God gave Israel bread from heaven.
+k|S|tomb|🪨➡️🕳️👼|The empty tomb|Matthew 28:6|he is risen|The angel said, He is not here: for he is risen.
+k|S|furnace|🔥🔥🧔🧔🧔🧔|The fiery furnace|Daniel 3:25|four men;fire|Three men were thrown in, but four were seen walking in the fire.
+k|S|lastsupper|🍞🍷🧔👥|The Last Supper|Matthew 26:26|took bread;blessed it|Jesus took bread, blessed it, broke it and gave it to the disciples.
+k|S|babel|🧱🧱🧱🗼🗣️❓|The tower of Babel|Genesis 11:9|babel;confound the language|God confounded their language at Babel.
+k|S|lazarus|🪦➡️🚶😀|Lazarus comes back to life|John 11:43|lazarus, come forth|Jesus cried with a loud voice, Lazarus, come forth.
+k|S|blindb|🧔🦯➡️👀😀|Blind Bartimaeus sees|Mark 10:52|received his sight|Jesus said, thy faith hath made thee whole, and he received his sight.
+k|S|passover|🐑🩸🚪🏠|The first Passover|Exodus 12:13|blood;pass over you|When God saw the blood on the door, He passed over that house.
+k|V|ps23|🐑👨‍🌾💚|The LORD is my shepherd|Psalm 23:1|lord is my shepherd|Psalm 23 was written by David, who was a shepherd himself.
+k|V|jn316|❤️🌍🎁✝️|For God so loved the world|John 3:16|so loved the world|God gave His only begotten Son, that whoever believes should have everlasting life.
+k|V|lamp|💡🦶📖|Thy word is a lamp unto my feet|Psalm 119:105|lamp unto my feet|God's word shows us the way to walk, like a lamp in the dark.
+k|V|light|💡🌍|I am the light of the world|John 8:12|light of the world|Whoever follows Jesus shall not walk in darkness.
+k|V|pray|🙏⏰♾️|Pray without ceasing|1 Thessalonians 5:17|pray without ceasing|Prayer is not only for church; we can talk to God all day.
+k|V|alltg|💪🙌✝️|I can do all things through Christ|Philippians 4:13|do all things through christ|Our strength comes from Christ.
+k|P|noahp|🔨🚢🌧️🌈|Noah|Genesis 6:14|make thee an ark|God told Noah to make an ark of gopher wood.
+k|P|davidp|🐑🎵🪨👑|David|1 Samuel 16:13|david;anointed|David looked after sheep, played the harp, and became king.
+k|P|josephp|🧥💭🌾👑|Joseph|Genesis 41:41|joseph;over all the land of egypt|Joseph went from the pit and the prison to ruling over Egypt.
+k|P|danielp|🙏🦁👑🏛️|Daniel|Daniel 6:10|daniel;prayed|Daniel prayed three times a day, even when it was against the law.
+k|P|jonahp|⛵🌊🐟🏙️|Jonah|Jonah 3:3|jonah;nineveh|After the fish, Jonah went to Nineveh as God had said.
+k|P|mosesp|🔥🌳🪄🌊📜|Moses|Exodus 14:21|moses;stretched out his hand over the sea|Moses stretched out his hand, and the LORD divided the sea.
+e|S|loaves|👥👥👥🍞🐟🧺🧺|Jesus feeds five thousand|Matthew 14:21|five thousand men|About five thousand men ate, besides women and children.
+e|S|waterwine|💧🏺➡️🍷🎉|Water turned into wine|John 2:9|water that was made wine|This was the first miracle of Jesus, at a wedding in Cana.
+e|S|shepherds|🌟🐑🐑🧔👼|The shepherds hear the angels|Luke 2:8|shepherds;flock by night|Angels told shepherds in the fields that a Saviour was born.
+e|S|wisemen|⭐🐫🐫🎁|The wise men bring gifts|Matthew 2:11|gold;frankincense;myrrh|The wise men gave gold, frankincense and myrrh.
+e|S|ladder|🪜😴⭐👼|Jacob's ladder|Genesis 28:12|ladder;angels of god|Jacob dreamed of a ladder reaching to heaven with angels on it.
+e|S|esther|🧕👑🏰|Esther becomes queen|Esther 2:17|queen;esther|Esther was made queen in the place of Vashti.
+e|S|ravens|🐦🍞🍖🧔🏞️|Ravens feed Elijah|1 Kings 17:6|ravens brought him bread|Ravens brought Elijah bread and flesh, morning and evening.
+e|S|prodigal|🧑➡️🐷🐷➡️🏠🤗|The prodigal son|Luke 15:16|swine|The son came home, and his father ran and kissed him.
+e|S|samaritan|🤕🛣️🧔🐴🫒|The good Samaritan|Luke 10:34|oil and wine;own beast|The Samaritan showed mercy to a stranger who was hurt.
+e|S|rooster|🐓3️⃣😢|Peter denies Jesus|Matthew 26:34|cock crow;deny me thrice|Peter said he did not know Jesus three times before the cock crew.
+e|S|entry|🌿🌿🐴👏|Jesus rides into Jerusalem|John 12:13|branches of palm trees;hosanna|The people took palm branches and cried Hosanna.
+e|S|wisdom|👑🙏🧠|Solomon asks for wisdom|1 Kings 3:9|understanding heart|Solomon asked for an understanding heart, not riches.
+e|S|pentecost|🔥🗣️🌬️👥|The Day of Pentecost|Acts 2:3|cloven tongues like as of fire|Tongues like fire sat on each of them, and they spoke with other tongues.
+e|S|sower|👨‍🌾🌱🪨🌾|The parable of the sower|Matthew 13:3|sower went forth to sow|The seed is the word; good ground hears it and bears fruit.
+e|S|mustard|🌰➡️🌳🐦|The mustard seed|Matthew 13:31|grain of mustard seed|The least of all seeds grows into a tree the birds rest in.
+e|S|baptism|🌊🕊️☁️|Jesus is baptized|Matthew 3:16|descending like a dove|The Spirit of God came down like a dove.
+e|S|well|🧕🏺💧🧔☀️|The woman at the well|John 4:7|woman of samaria;draw water|Jesus offered her living water.
+e|S|gabriel|👼🧕💬👶|The angel visits Mary|Luke 1:26|angel gabriel|The angel Gabriel was sent from God to Nazareth.
+e|S|calf|🐄✨🥇🎶|The golden calf|Exodus 32:4|molten calf|While Moses was on the mountain, the people made a golden calf.
+e|S|carmel|🐂🔥💧💧💧⛰️|Fire on Mount Carmel|1 Kings 18:38|fire of the lord fell|The fire fell and burned up the sacrifice and even the water.
+e|S|ascension|🙌☁️⬆️👀|Jesus goes up to heaven|Acts 1:9|cloud received him|A cloud received Him out of their sight.
+e|S|solomonbaby|👶🧕🧕⚖️👑|Solomon and the two mothers|1 Kings 3:25|divide the living child|Solomon's wise judgment showed who the real mother was.
+e|S|feet|🧔💧🦶🧼|Jesus washes the disciples' feet|John 13:5|wash the disciples' feet|Jesus showed that the greatest is the one who serves.
+e|S|reddoor|🧕🔴🧵🪟|Rahab's scarlet thread|Joshua 2:18|line of scarlet thread|The scarlet thread in the window kept Rahab's family safe.
+e|S|lions7|🦁💪🧔|Samson and the lion|Judges 14:6|rent him;spirit of the lord|The Spirit of the LORD came upon Samson, and he tore the lion.
+e|V|vine|🍇🌿🧔|I am the vine, ye are the branches|John 15:5|i am the vine|Without Jesus we can do nothing.
+e|V|bread|🍞❤️🧔|I am the bread of life|John 6:35|bread of life|He that comes to Jesus shall never hunger.
+e|V|salt|🧂🌍|Ye are the salt of the earth|Matthew 5:13|salt of the earth|Believers are to make a difference in the world, like salt.
+e|V|armour|🛡️⚔️🪖|Put on the whole armour of God|Ephesians 6:11|whole armour of god|God's armour helps us stand against the wiles of the devil.
+e|V|mountains|⛰️➡️🌊🙏|Faith that moves mountains|Mark 11:23|this mountain;removed|Jesus said whoever believes and does not doubt shall have what he says.
+e|V|knock|🚪✊👂|Behold, I stand at the door, and knock|Revelation 3:20|stand at the door;knock|Jesus waits for us to open the door to Him.
+e|V|ask|🙏🔍🚪|Ask, and it shall be given you|Matthew 7:7|ask;seek;knock|Ask, seek, knock: God answers those who pray.
+e|V|worry|🌸👗🐦|Consider the lilies of the field|Matthew 6:28|lilies of the field|If God clothes the lilies, He will surely care for you.
+e|P|estherp|🧕👑🙏🏰|Esther|Esther 4:16|fast;perish|Esther fasted and prayed, then went in to the king.
+e|P|samsonp|💪🦁💇🏛️|Samson|Judges 16:17|razor;nazarite unto god|Samson's strength was linked to his Nazarite vow.
+e|P|peterp|🎣🌊🐓🗝️|Peter|Matthew 14:29|peter;walked on the water|Peter walked on the water to go to Jesus.
+e|P|paulp|💡🛣️✍️⛓️|Paul|Acts 9:4|saul, saul|Saul met Jesus on the road and became Paul the apostle.
+e|P|elijahp|🐦🔥🌪️🐎|Elijah|2 Kings 2:11|elijah;whirlwind|Elijah went up by a whirlwind into heaven.
+e|P|ruthp|🧕🌾👣❤️|Ruth|Ruth 1:16|whither thou goest|Ruth said to Naomi, thy God my God.
+e|P|abrahamp|⭐⭐⭐👴⛺|Abraham|Genesis 15:5|tell the stars|God promised Abraham children as many as the stars.
+n|S|walkfaith|🙏🦶🌊🧔⬇️|Peter begins to sink|Matthew 14:30|beginning to sink|When Peter saw the wind boisterous, he was afraid and began to sink.
+n|S|saul9|🐎💡😵🛣️|Saul on the road to Damascus|Acts 9:3|light from heaven;damascus|A light from heaven shined round about him.
+n|S|prison16|⛓️🎶🌙🌍💥|Paul and Silas in prison|Acts 16:26|great earthquake;bands were loosed|At midnight they prayed and sang praises, and the doors opened.
+n|S|isaac|🧔👦⛰️🐏🌿|God provides a ram|Genesis 22:13|ram;thicket|God provided a ram in the place of Isaac.
+n|S|silver|💰3️⃣0️⃣🤝|Judas agrees to betray Jesus|Matthew 26:15|thirty pieces of silver|Judas sold out his Master for thirty pieces of silver.
+n|S|catch|🎣🐟🐟🐟🛶💥|The great catch of fish|Luke 5:6|great multitude of fishes|At Jesus' word, the net brake with fish.
+n|S|ear|🗡️👂🌙|Peter cuts off a servant's ear|John 18:10|malchus;right ear|Jesus touched the ear and healed him (Luke 22:51).
+n|S|sheaves|🌾🌾🌾🌾🌾💭|Joseph's dream of the sheaves|Genesis 37:7|sheaves;obeisance|In the dream, his brothers' sheaves bowed down to his sheaf.
+n|S|wall|✋✍️🧱👑😨|The writing on the wall|Daniel 5:5|fingers of a man's hand|Daniel read the writing: Mene, Mene, Tekel, Upharsin.
+n|S|rock17|🪄🪨💧🏜️|Water from the rock|Exodus 17:6|smite the rock;water|God gave the people water from the rock at Horeb.
+n|S|kine|🐄🐄🐄🐄🐄🐄🐄💭👑|Pharaoh's dream of seven cows|Genesis 41:2|seven well favoured kine|Seven good years and seven years of famine.
+n|S|delilah|🧕✂️💇💪|Samson and Delilah|Judges 16:19|seven locks|When his hair was shaven, his strength went from him.
+n|S|pillars|🏛️💪🏛️💥|Samson pulls down the pillars|Judges 16:30|bowed himself with all his might|Samson prayed one last time and God strengthened him.
+n|S|virgins|🪔🪔🪔🪔🪔🌙🚪|The ten virgins|Matthew 25:1|ten virgins;lamps|Five were wise and had oil ready: be ready for His coming.
+n|S|coin|🧕🪙🔍🧹|The lost coin|Luke 15:8|piece;sweep the house|There is joy in heaven over one sinner that repents.
+n|S|talents|💰💰💰💰💰👨‍💼🧳|The parable of the talents|Matthew 25:15|five talents|Use what God has given you; be faithful in little.
+n|S|bushel|🕯️🧺❌|A candle under a bushel|Matthew 5:15|candle;bushel|Let your light shine before men.
+n|S|wilderness|🏜️4️⃣0️⃣🪨➡️🍞|Jesus is tempted in the wilderness|Matthew 4:3|stones be made bread|Jesus answered every temptation with It is written.
+n|S|boyjesus|👦🏛️📜👴👴|The boy Jesus in the temple|Luke 2:46|temple;doctors|At twelve, Jesus was found in the temple asking questions.
+n|S|roof|🛏️⬇️🏠👥👥|Friends let the sick man down through the roof|Mark 2:4|uncovered the roof|Their faith brought their friend to Jesus.
+n|S|hem|🧕✋🧥✨|The woman touches Jesus' garment|Mark 5:27|touched his garment|Her faith made her whole.
+n|S|swine|🐷🐷🐷🌊⛰️|The demons go into the swine|Mark 5:13|swine;sea|The man who was set free sat clothed and in his right mind.
+n|S|harp|🎵🧒👑😠|David plays the harp for Saul|1 Samuel 16:23|harp|When David played, the evil spirit departed from Saul.
+n|S|hannah|🧕🙏😢👶|Hannah prays for a son|1 Samuel 1:27|for this child i prayed|God answered Hannah, and she gave Samuel back to the LORD.
+n|S|cloudfire|☁️🔥🌙☀️🚶|The pillar of cloud and fire|Exodus 13:21|pillar of a cloud;pillar of fire|God led His people by day and by night.
+n|S|salt19|🧕↩️🧂🔥🏙️|Lot's wife looks back|Genesis 19:26|pillar of salt|Jesus said, Remember Lot's wife (Luke 17:32).
+n|S|wrestle|🤼🌅🦵|Jacob wrestles until daybreak|Genesis 32:24|wrestled;breaking of the day|Jacob would not let go without a blessing.
+n|S|corn|👬👬👬🐪🌾🇪🇬|Joseph's brothers go to Egypt for corn|Genesis 42:3|buy corn in egypt|The famine brought the brothers to Joseph.
+n|S|anoint16|🧓🫒📯👦|Samuel anoints David|1 Samuel 16:13|horn of oil;anointed|The Spirit of the LORD came upon David from that day.
+n|S|temple|🏛️🔨🪵👑|Solomon builds the temple|1 Kings 6:14|built the house|Solomon built the house of the LORD.
+n|S|sheba|👸🐪🐪💎❓|The queen of Sheba visits Solomon|1 Kings 10:1|queen of sheba|She came to prove him with hard questions.
+n|S|image|🗿🥇👑🙇|The golden image|Daniel 3:1|image of gold|Shadrach, Meshach and Abed-nego would not bow.
+n|S|siloam|👁️💧🏊👀|The blind man washes in Siloam|John 9:7|pool of siloam|He went, washed, and came seeing.
+n|S|cleanse|🔀💰🕊️🏛️|Jesus drives out the money changers|John 2:15|scourge of small cords|Jesus said, make not my Father's house an house of merchandise.
+n|S|gethsemane|🌙🌳🙏😴😴|Jesus prays in Gethsemane|Matthew 26:36|gethsemane|Jesus prayed, nevertheless not as I will, but as thou wilt.
+n|S|kiss|🌙🔦🤝💋|Judas betrays Jesus with a kiss|Matthew 26:49|kissed him|The sign was a kiss.
+n|S|pilate|🧼🙌⚖️|Pilate washes his hands|Matthew 27:24|washed his hands|Pilate said, I am innocent of the blood of this just person.
+n|S|viper|🔥🐍✋🏝️|Paul and the viper|Acts 28:3|viper;fire|Paul shook it off into the fire and felt no harm.
+n|S|peterfree|👼⛓️💡🚪🌙|An angel frees Peter from prison|Acts 12:7|chains fell off|The church prayed without ceasing for Peter.
+n|S|ninetynine|👴🧕👶😂|Sarah laughs at the promise|Genesis 18:12|sarah laughed|Is any thing too hard for the LORD? (Genesis 18:14)
+n|S|balaam|🐴💬🧔🗡️👼|Balaam's donkey speaks|Numbers 22:28|opened the mouth of the ass|The donkey saw the angel before Balaam did.
+n|S|mantle|🧥⬇️🌊|Elisha takes up Elijah's mantle|2 Kings 2:13|mantle|Elisha struck the water with the mantle and it parted.
+n|S|esthertime|🧕👑⏳🙏|Esther: for such a time as this|Esther 4:14|such a time as this|Mordecai told Esther she had come to the kingdom for such a time.
+n|V|word29|🔥🔨🪨|Is not my word like as a fire?|Jeremiah 23:29|like as a fire;hammer;rock in pieces|One of the brand scriptures of MFM.
+n|V|eagles|🦅⬆️🏃|They shall mount up with wings as eagles|Isaiah 40:31|wings as eagles|They that wait upon the LORD shall renew their strength.
+n|V|door|🐑🚪🧔|I am the door|John 10:9|i am the door|By Him if any man enter in, he shall be saved.
+n|V|world|🗣️🌍📖|Go ye into all the world|Mark 16:15|preach the gospel to every creature|The Great Commission: tell everyone the good news.
+n|V|camel|🐪🪡🕳️|A camel through the eye of a needle|Matthew 19:24|camel;eye of a needle|With God all things are possible.
+n|V|fruit|🍇❤️😊🕊️|The fruit of the Spirit|Galatians 5:22|fruit of the spirit|Love, joy, peace, longsuffering, gentleness, goodness, faith.
+n|V|strong|🦁🙏💪|The righteous are bold as a lion|Proverbs 28:1|bold as a lion|The wicked flee when no man pursueth.
+n|V|joy|😊💪|The joy of the LORD is your strength|Nehemiah 8:10|joy of the lord is your strength|Nehemiah told the people not to be sorry, but to rejoice.
+n|P|johnb|🦗🍯🏜️🌊|John the Baptist|Matthew 3:4|locusts and wild honey|John prepared the way for Jesus.
+n|P|nicodemus|🌙🧔❓👶|Nicodemus|John 3:2|came to jesus by night|Jesus told him, Ye must be born again.
+n|P|gideonp|🐑💧🎺🏺🔥|Gideon|Judges 7:20|trumpets;pitchers;lamps|God won the battle with only three hundred men.
+n|P|elishap|🧥🌊🪓🫒|Elisha|2 Kings 2:15|elijah doth rest on elisha|Elisha asked for a double portion of Elijah's spirit.
+n|P|deborah|🧕🌴⚖️|Deborah|Judges 4:5|palm tree of deborah|Deborah judged Israel under a palm tree.
+n|P|thomas|✋👀🤔✝️|Thomas|John 20:27|reach hither thy finger|Thomas said, My Lord and my God.
+n|P|stephen|🪨🪨🙏👀☁️|Stephen|Acts 7:59|stephen;receive my spirit|Stephen prayed for those who stoned him.
+c|S|fleece|🐑💧🌙☀️|Gideon's fleece|Judges 6:37|fleece of wool|Gideon asked for a sign with a fleece, and God answered twice.
+c|S|sunstill|☀️⏸️🌙⚔️|The sun stands still|Joshua 10:13|sun stood still|There was no day like that before it or after it.
+c|S|naaman|🧔🌊7️⃣✨|Naaman dips seven times in the Jordan|2 Kings 5:14|seven times in jordan|His flesh came again like the flesh of a little child.
+c|S|axe|🪓🌊⬆️|The axe head floats|2 Kings 6:6|iron did swim|Elisha cut a stick, cast it in, and the iron swam.
+c|S|widowoil|🧕🏺🏺🏺🫒|The widow's oil|2 Kings 4:6|oil stayed|The oil flowed until there were no more vessels.
+c|S|gourd|🌿☀️🐛😠|Jonah's gourd|Jonah 4:7|worm;gourd|God taught Jonah to care for the people of Nineveh.
+c|S|riddle|🦁🐝🍯|Samson's riddle of the honey|Judges 14:8|bees;honey;carcase of the lion|Out of the strong came forth sweetness.
+c|S|kine2|🍽️🥕💧👦👦👦👦|Daniel refuses the king's food|Daniel 1:12|pulse;water|After ten days they looked fairer and fatter.
+c|S|grass|👑🌾🐂🌧️|Nebuchadnezzar eats grass like an ox|Daniel 4:33|did eat grass as oxen|He learned that the most High rules in the kingdom of men.
+c|S|fishcoin|🎣🐟🪙🏛️|The coin in the fish's mouth|Matthew 17:27|piece of money|Peter paid the tribute with a coin from a fish.
+c|S|figtree|🌳❌🍂|The withered fig tree|Mark 11:21|fig tree;withered|Jesus taught them, Have faith in God.
+c|S|spikenard|🧕🏺🦶💨|Mary anoints Jesus' feet|John 12:3|spikenard;feet|The house was filled with the smell of the ointment.
+c|S|emmaus|🚶🚶🛣️🍞👀|The road to Emmaus|Luke 24:13|emmaus|Their eyes were opened when He broke the bread.
+c|S|breakfast|🔥🐟🍞🌅🛶|Breakfast by the sea|John 21:9|fire of coals;fish|Jesus asked Peter three times, Lovest thou me?
+c|S|eutychus|🕯️🪟😴⬇️|Eutychus falls from the window|Acts 20:9|eutychus;window|Paul embraced him, and he was alive.
+c|S|shipwreck|🚢💥🌊🏝️|Paul's shipwreck|Acts 27:41|ran the ship aground|All 276 people on board came safe to land.
+c|S|basket9|🧺🧱🌙🏃|Saul let down the wall in a basket|Acts 9:25|basket|The disciples saved Saul from those who plotted to kill him.
+c|S|tabitha|🧕🧵🧥🙏⬆️|Tabitha is raised to life|Acts 9:40|tabitha, arise|Many believed in the Lord because of it.
+c|S|grapes|🍇🍇🪵👬|The spies carry a cluster of grapes|Numbers 13:23|cluster of grapes|It took two men on a staff to carry one cluster.
+c|S|serpentpole|🐍🔶🏳️👀|The serpent of brass on a pole|Numbers 21:9|serpent of brass|Whoever looked at it lived (see John 3:14).
+c|S|smallvoice|🌬️💥🔥🤫|The still small voice|1 Kings 19:12|still small voice|God was not in the wind, the earthquake or the fire.
+c|S|handcloud|🌧️☁️✋🙏|A cloud like a man's hand|1 Kings 18:44|little cloud;man's hand|Elijah prayed seven times before the rain came.
+c|S|juniper|🌳😴👼🍞💧|The angel feeds Elijah|1 Kings 19:5|juniper tree;angel|The angel said, Arise and eat.
+c|S|zarephath|🧕🍞🫒♾️|The widow's flour and oil|1 Kings 17:16|barrel of meal;cruse of oil|The meal and oil did not run out.
+c|S|robe|✂️🧥👑🕳️|David cuts Saul's robe|1 Samuel 24:4|skirt of saul's robe|David would not touch the LORD's anointed.
+c|S|arrows|🏹🏹🏹👦🌾|Jonathan's arrows|1 Samuel 20:36|arrows|The arrows were a secret warning for David.
+c|S|lionbear|🐑🦁🐻🧒|David kills the lion and the bear|1 Samuel 17:34|lion;bear|David's victories as a shepherd gave him faith for Goliath.
+c|S|nehemiah|🧱🔨⚔️5️⃣2️⃣|The wall is finished in 52 days|Nehemiah 6:15|wall was finished|They built with one hand and held a weapon with the other.
+c|S|gopher|🪵📏🔨🚢|Noah builds the ark of gopher wood|Genesis 6:14|gopher wood|Noah did all that God commanded him.
+c|S|baker|🍷🍞🧺🧺🧺💭|Joseph explains the baker's dream|Genesis 40:16|three white baskets|Joseph said, Do not interpretations belong to God?
+c|S|jairus|🛏️✋🧔⬆️|Jairus' daughter is raised|Mark 5:41|talitha cumi|Talitha cumi means, Damsel, I say unto thee, arise.
+c|V|bones|🔥🦴🗣️|As a burning fire shut up in my bones|Jeremiah 20:9|fire shut up in my bones|One of the brand scriptures of MFM.
+c|V|mountainfire|⛰️🔥☁️🌑|The mountain burned with fire|Deuteronomy 4:11|mountain burned with fire|One of the brand scriptures of MFM.
+c|V|zion|⛰️🛡️🙌|Upon mount Zion shall be deliverance|Obadiah 1:17|mount zion;deliverance|One of the brand scriptures of MFM.
+c|V|waters|🌊🔥🚶🛡️|When thou passest through the waters|Isaiah 43:2|through the waters;fire|The flame shall not kindle upon thee.
+c|V|lionjudah|🦁👑📜|The Lion of the tribe of Juda|Revelation 5:5|lion of the tribe of juda|He prevailed to open the book.
+c|V|mote|👁️🪵🔍|The mote and the beam|Matthew 7:3|mote;beam|First cast the beam out of thine own eye.
+c|V|sparrow|🐦🐦🪙|Not one sparrow falls without your Father|Matthew 10:29|sparrows|Fear not, ye are of more value than many sparrows.
+c|V|keys|🗝️🗝️👑☁️|The keys of the kingdom of heaven|Matthew 16:19|keys of the kingdom|Whatever is bound on earth shall be bound in heaven.
+c|V|hearing|👂📖➡️🙏|Faith cometh by hearing|Romans 10:17|faith cometh by hearing|Hearing comes by the word of God.
+c|V|weapon|🛡️⚔️❌|No weapon that is formed against thee shall prosper|Isaiah 54:17|no weapon;prosper|This is the heritage of the servants of the LORD.
+c|P|enoch|🚶🙏⬆️❌🪦|Enoch|Genesis 5:24|enoch walked with god|He was not, for God took him.
+c|P|jabez|🙏🗺️↔️|Jabez|1 Chronicles 4:10|jabez;enlarge my coast|God granted him that which he requested.
+c|P|caleb|👴💪⛰️8️⃣5️⃣|Caleb|Joshua 14:10|fourscore and five years|At 85 Caleb said, give me this mountain.
+c|P|barnabas|🤝💰🦶|Barnabas|Acts 4:37|land;laid it at the apostles' feet|His name means the son of consolation.
+c|P|lydia|🧕🟣👂❤️|Lydia|Acts 16:14|lydia;purple|The Lord opened her heart.
+c|P|methuselah|👴9️⃣6️⃣9️⃣|Methuselah|Genesis 5:27|nine hundred sixty and nine years|He is the oldest man recorded in the Bible.
+c|P|hezekiah|👑🤒🙏☀️⬅️|Hezekiah|2 Kings 20:11|shadow ten degrees backward|God added fifteen years to his life.
+

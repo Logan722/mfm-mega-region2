@@ -1,0 +1,463 @@
+/* Play & Grow — the newer games (Dawn, Nov 28 2026).
+   One new game a Monday, each starting as Game of the Week (js/gotw.js DEBUT): Mini Crossword (Dec 7), Timeline (Dec 14),
+   Emoji Bible (Dec 21), Escape Room (Dec 28). Every game is for all ages: Kids, Easy, Normal and Challenge.
+   Kids mode = easier content, more time, bigger buttons, hints; a Kids score counts like Easy on the leaderboard.
+   A game's tile only appears on the Monday it comes out (no "coming soon" cards). Content: /js/games/<id>.json, built
+   and checked against the KJV by tools/bank/gen/gen_<id>.py. */
+(function () {
+  var X = window.PG, W = window.GOTW; if (!X || !X.lib || !W) return;
+  var L = X.lib, esc = X.esc, ls = X.ls, fmt = X.fmt, G = W.G, ICON = W.ICON;
+  var NEW = ['emoji', 'tline', 'cross', 'escape'];
+
+  /* ---------------------------------------------------------------- how to play */
+  X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person or a verse.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read the verse it comes from (KJV). Kids mode has bigger buttons, no timer and a free hint.'];
+  X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows its scripture.'];
+  X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. Every clue has its verse.', 'Finish fast for more points. One new puzzle a day for each level.'];
+  X.HOW.escape = ['You are locked in a room from a Bible story. Each lock opens with an answer from the scripture.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
+
+  /* ---------------------------------------------------------------- levels (same four in every new game) */
+  var LV = {
+    k: { name: 'Kids', line: 'Bigger buttons, more time, hints', mult: 0.7 },
+    e: { name: 'Easy', line: 'Well-known stories', mult: 0.7 },
+    n: { name: 'Normal', line: 'A real test', mult: 0.85 },
+    c: { name: 'Challenge', line: 'Less time, harder, speed bonus', mult: 1 }
+  };
+  var LV_ORDER = ['k', 'e', 'n', 'c'];
+  X.LV = LV;
+  function lvLast(id) { var v = (ls('mfm-lv') || {})[id]; return LV[v] ? v : 'e'; }
+  function lvSave(id, v) { var o = ls('mfm-lv') || {}; o[id] = v; ls('mfm-lv', o); }
+  function pickLevel(id, go) {
+    L.ensureOpen(); L.setS({ title: G[id].name }); var last = lvLast(id);
+    L.frame('<div class="st-card gx-choose lv-pick"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + esc(G[id].name) + '</p><h2 class="st-h">Choose your level</h2>' +
+      '<div class="lv-grid">' + LV_ORDER.map(function (k) { return '<button type="button" class="lv-b lv-' + k + (k === last ? ' on' : '') + '" data-lv="' + k + '"' + (k === last ? ' data-focus' : '') + '><b>' + LV[k].name + '</b><small>' + LV[k].line + '</small></button>'; }).join('') + '</div>' +
+      '<p class="st-fine">Kids counts like Easy on the leaderboard. Challenge can score the most.</p></div>');
+    L.bindAll('[data-lv]', function (b) { var v = b.getAttribute('data-lv'); lvSave(id, v); go(v); });
+  }
+  function lvRadios(id) { var last = lvLast(id); return '<fieldset class="tm-n lv-r"><legend>Level</legend>' + LV_ORDER.map(function (k) { return '<label><input type="radio" name="lv" value="' + k + '"' + (k === last ? ' checked' : '') + '><span>' + LV[k].name + '</span></label>'; }).join('') + '</fieldset>'; }
+  function lvRead(id) { return function (f) { var v = (f.querySelector('input[name=lv]:checked') || {}).value || 'e'; lvSave(id, v); return { lv: v }; }; }
+  /* the game's intro: Solo -> level -> play; Team -> teams + level -> play */
+  function intro(id, solo, team, soloLabel, teamOpts) {
+    if (W.out(id)) { soon(id); return; }
+    L.chooser(id, function () { pickLevel(id, function (lv) { solo(lv); }); }, team, soloLabel);
+    if (!team) { var t = document.querySelector('#play-app [data-m=team]'); if (t) t.remove(); }
+    else { var tb = document.querySelector('#play-app [data-m=team]'); if (tb) { var nb = tb.cloneNode(true); tb.parentNode.replaceChild(nb, tb); nb.addEventListener('click', function () { L.teamSetup(id, team, Object.assign({ extra: lvRadios(id), read: lvRead(id) }, teamOpts || {})); }); } }
+    L.firstHelp(id);
+  }
+  function soon(id) {
+    L.ensureOpen(); L.setS({ title: G[id].name });
+    var d = new Date(G[id].from + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    L.frame('<div class="st-card gx-choose"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">New game</p><h2 class="st-h">' + esc(G[id].name) + '</h2><p class="st-fine">Opens ' + esc(d) + ' at 9:00 AM Central, as the Game of the Week.</p><button type="button" class="pg-btn light wide gx-more">See the other games</button></div>');
+    L.bind('.gx-more', function () { X.close(); X.scrollToId('games'); });
+  }
+  function pts(lv, raw) { return Math.round(raw * LV[lv].mult); }
+  function kidsCls(lv) { return lv === 'k' ? 'lv-kids' : ''; }
+
+  /* ---------------------------------------------------------------- tiles: a new game's tile appears on its Monday */
+  function relAt(d) { return Date.parse(d + 'T15:00:00Z'); }   /* 9:00 AM Central */
+  function tiles() {
+    var grid = document.querySelector('.gg .gg-grid'); if (!grid) return;
+    NEW.slice().reverse().forEach(function (id) {
+      var g = G[id]; if (!g || grid.querySelector('[data-game="' + id + '"]') || Date.now() < relAt(g.from)) return;
+      var isNew = Date.now() < relAt(g.from) + 7 * 864e5;
+      var a = document.createElement('article'); a.className = 'pg-tile gt c-' + id + (isNew ? ' is-new' : ''); a.setAttribute('data-game', id);
+      a.innerHTML = '<div class="pg-art"><span class="gw-tag" hidden>Game of the Week</span>' + (isNew ? '<span class="gt-new"><i></i>New this week</span>' : '') + '<span class="gt-ico" data-ico="' + id + '">' + ICON[id] + '</span></div><div class="pg-body"><h3>' + esc(g.name) + '</h3><p>' + esc(g.line) + '</p><div class="gt-badges">' + g.badges.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</div><button type="button" class="pg-btn dark" data-mode="' + id + '">Play</button></div>';
+      grid.insertBefore(a, grid.firstChild);
+    });
+    if (X.paintGotw) X.paintGotw();
+  }
+  /* ---------------------------------------------------------------- the shelf: 7 at a time (Dawn, Nov 28 2026)
+     the live room + 6 game tiles. Fixed: Bible Stories, Mini Crossword (once it is out), the live room. The other tiles change
+     every Monday: the Game of the Week + the games most played last week (the leaderboard picks them; same rule in
+     netlify/functions/leaderboard.mjs). The others rest and can come back. */
+  var FIXED = ['story', 'cross'], TILES = 6, SHELF_START = { '2026-11-30': ['bquiz', 'word', 'connect', 'whoami'] };
+  function shelfIds() {
+    var g = X.gotwId(), fixed = FIXED.filter(function (x) { return G[x] && !W.out(x); });
+    var ok = function (x) { return G[x] && !W.out(x) && FIXED.indexOf(x) < 0 && x !== g; };
+    var pop = (X.serverShelf || SHELF_START[W.monday()] || []).filter(ok);
+    var O = W.ORDER.concat(NEW), at = Math.max(0, O.indexOf(g)), rest = O.slice(at + 1).concat(O.slice(0, at)).filter(function (x) { return ok(x) && pop.indexOf(x) < 0; });
+    var out = [g]; fixed.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    pop.concat(rest).forEach(function (x) { if (out.length < TILES && out.indexOf(x) < 0) out.push(x); });
+    out.splice(out.indexOf('story'), 1); out.push('story');   /* Game of the Week first, Bible Stories last */
+    return out;
+  }
+  X.shelfIds = shelfIds;
+  X.paintShelf = function () {
+    var grid = document.querySelector('.gg .gg-grid'); if (!grid) return;
+    var ids = shelfIds();
+    grid.querySelectorAll('.gt').forEach(function (t) { t.classList.toggle('gt-rest', ids.indexOf(t.getAttribute('data-game')) < 0); });
+    ids.slice().reverse().forEach(function (id) { var t = grid.querySelector('.gt[data-game="' + id + '"]'); if (t) grid.insertBefore(t, grid.firstChild); });
+    grid.setAttribute('data-n', ids.length);
+  };
+  tiles();
+  X.paintShelf();
+
+  /* ================================================================ Emoji Bible */
+  var EM_N = 6, EM_T = { k: 0, e: 30, n: 20, c: 15 }, EM_OPT = { k: 3, e: 4, n: 4, c: 6 };
+  var EM_POOL = { k: ['k'], e: ['e', 'k'], n: ['n', 'e'], c: ['c', 'n'] };
+  X.games.emoji = function () { intro('emoji', function (lv) { emStart(lv, null); }, function (o) { emStart(o.T.opt.lv, o); }, 'Play 6 puzzles', { perLabel: 'Puzzles per team', pers: [2, 3, 5] }); };
+  function emPick(d, lv, n) {
+    /* mostly this level, two from the level below; never two from the same story in one round; rarely a repeat */
+    var lo = EM_POOL[lv][1], own = d.filter(function (x) { return x.l === lv; }), low = lo ? d.filter(function (x) { return x.l === lo; }) : [];
+    var a = L.seenPick('mfm-em-' + lv, own.length, Math.min(own.length, n + 4), Math.random).map(function (i) { return own[i]; });
+    var b = low.length ? L.seenPick('mfm-em-' + lo, low.length, Math.min(low.length, 4), Math.random).map(function (i) { return low[i]; }) : [];
+    var nOwn = b.length ? n - Math.min(2, Math.floor(n / 3)) : n, out = [], gs = {};
+    function add(x) { if (out.length < n && !gs[x.g] && out.indexOf(x) < 0) { out.push(x); gs[x.g] = 1; } }
+    a.forEach(function (x) { if (out.length < nOwn) add(x); }); b.forEach(add); a.forEach(add);
+    return L.shuffle(out);
+  }
+  function emOpts(d, p, lv) {
+    var near = lv === 'k' || lv === 'e' ? { k: 1, e: 1 } : { e: 1, n: 1, c: 1 };
+    var same = d.filter(function (x) { return x.k === p.k && x.a !== p.a && near[x.l] && x.g !== p.g; });
+    return L.shuffle(L.shuffle(same).slice(0, EM_OPT[lv] - 1).map(function (x) { return x.a; }).concat([p.a]));
+  }
+  function emStart(lv, team) {
+    L.loadingCard();
+    L.load('emoji').then(function (d) {
+      var list;
+      if (team) { var T = team.T; if (!T.emList || T.turn === 0) T.emList = emPick(d, lv, T.per * T.teams.length); list = [T.emList[T.turn % T.emList.length]]; }   /* one puzzle a turn */
+      else list = emPick(d, lv, EM_N);
+      L.setS({ title: 'Emoji Bible · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
+      emNext();
+    }, L.loadFail);
+  }
+  function emNext() {
+    var s = L.S(), p = s.list[s.i]; s.p = p; s.opts = emOpts(s.d, p, s.lv); s.wrong = []; s.over = false; s.hint = false; s.t0 = Date.now(); s.phase = 'em';
+    emFrame(); L.clearAll();
+    if (EM_T[s.lv]) L.every(function () {
+      var left = EM_T[s.lv] - (Date.now() - s.t0) / 1000, bar = document.querySelector('#play-app .em-time i'), tx = document.querySelector('#play-app .em-time b');
+      if (bar) bar.style.width = Math.max(0, left / EM_T[s.lv] * 100) + '%'; if (tx) tx.textContent = Math.max(0, Math.ceil(left));
+      if (left <= 0 && !s.over) { L.clearAll(); emDone(false, 'Time is up'); }
+    }, 200);
+  }
+  function emWorth(s) {
+    if (s.lv === 'k') return pts('k', s.wrong.length ? 100 : 200);   /* no timer for Kids: right first time = the same as a fast Easy answer */
+    var t = EM_T[s.lv], left = Math.max(0, t - (Date.now() - s.t0) / 1000);
+    return pts(s.lv, 100 + Math.round(100 * left / t) - (s.hint ? 50 : 0));
+  }
+  function emFrame() {
+    var s = L.S(), p = s.p, kids = s.lv === 'k';
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng em ' + kidsCls(s.lv) + '">' + L.helpBtn('emoji') +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Emoji Bible') + ' &middot; ' + LV[s.lv].name + '</p>' +
+      '<p class="em-q">' + ({ S: 'Which Bible story is this?', V: 'Which verse is this?', P: 'Who is this?' })[p.k] + '</p>' +
+      '<div class="em-clue" aria-label="Emoji clue">' + esc(p.e) + '</div>' +
+      (EM_T[s.lv] && !s.over ? '<div class="em-time" aria-hidden="true"><span><i></i></span><b>' + EM_T[s.lv] + '</b></div>' : '') +
+      (s.over ? emReveal(s) : '') +
+      '<div class="wa-opts em-opts n' + s.opts.length + '">' + s.opts.map(function (o) { var bad = s.wrong.indexOf(o) >= 0, good = s.over && o === p.a; return '<button type="button" class="wa-o em-o' + (bad ? ' bad' : '') + (good ? ' good' : '') + '" data-o="' + esc(o) + '"' + (bad || s.over ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<p class="gx-msg" aria-live="polite"></p>' +
+      (s.over ? '<button type="button" class="pg-btn gold wide em-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next puzzle' : s.team ? 'Done' : 'See my score') + '</button>'
+        : (kids || s.lv === 'e') ? '<button type="button" class="pg-btn ghost em-hint"' + (s.hint ? ' disabled' : '') + '>' + (s.hint ? 'Hint: it is in ' + esc(p.r.replace(/ \d+:\d+$/, '')) : kids ? 'Show a hint' : 'Hint (&minus;50)') + '</button>' : '') +
+      '</div>', s.team ? 'team' : '');
+    L.bindAll('.em-o', function (b) { emGuess(b.getAttribute('data-o'), b); });
+    L.bind('.em-hint', function () { s.hint = true; emFrame(); });
+    L.bind('.em-next', function () {
+      if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">' + esc(s.p.a) + ' &middot; ' + esc(s.p.r) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; emNext(); } else emEnd();
+    });
+  }
+  function emReveal(s) {
+    var p = s.p;
+    return '<div class="wa-ans ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : 'It was: ') + esc(p.a) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' +
+      '<blockquote class="wd-verse gx-v em-v">&ldquo;' + esc(p.v) + '&rdquo;<cite><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.r) + ' (KJV)</a></cite></blockquote>' +
+      (p.x ? '<p class="em-x"><b>Did you know?</b> ' + esc(p.x) + '</p>' : '');
+  }
+  function emGuess(o, b) {
+    var s = L.S(); if (s.over) return;
+    if (o === s.p.a) { emDone(true); return; }
+    s.wrong.push(o); L.shake(b);
+    if (s.lv === 'k' && s.wrong.length < 2) { emFrame(); L.msg('Not quite. Try again!'); return; }
+    emDone(false);
+  }
+  function emDone(ok, why) {
+    var s = L.S(); L.clearAll(); s.over = true; s.got = ok;
+    var secs = (Date.now() - s.t0) / 1000;
+    if (ok) { s.gain = emWorth(s); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(EM_T[s.lv] && secs < 6 ? '⚡' : '✅'); }
+    else { s.gain = 0; s.marks.push(0); s.grid.push('❌'); }
+    L.topPts(); emFrame(); if (why) L.msg(why);
+  }
+  function emEnd() {
+    var s = L.S(); s.score = s.right; s.n = s.list.length;
+    L.result({ id: 'emoji', lb: 'emoji', win: s.right >= s.n - 1, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">puzzles solved</span>',
+      rank: s.right === s.n ? 'Emoji master!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every puzzle comes from a verse you can read again. Try another level next time.',
+      k: 'Emoji Bible · ' + LV[s.lv].name, shareTitle: 'Emoji Bible (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { emStart(s.lv, null); } });
+  }
+
+  /* ================================================================ Timeline */
+  var TL_N = { k: 4, e: 5, n: 6, c: 7 }, TL_TRIES = { k: 99, e: 4, n: 3, c: 3 }, TL_RANK = { k: 0, e: 1, n: 2, c: 3 }, TL_ROUND = 3;
+  var TL_BASE = [500, 350, 250, 150];
+  X.games.tline = function () { intro('tline', function (lv) { tlStart(lv, null); }, function (o) { tlStart(o.T.opt.lv, o); }, 'Play 3 timelines', { perLabel: 'Timelines per team', pers: [1, 2, 3] }); };
+  function tlSets(d, lv, n) {
+    var ok = d.sets.filter(function (x) { return x.lv.indexOf(lv) >= 0; });
+    return L.seenPick('mfm-tl-' + lv, ok.length, Math.min(n, ok.length), Math.random).map(function (i) { return ok[i]; });
+  }
+  function tlCards(set, lv) {
+    var el = set.ev.map(function (e, i) { return Object.assign({ o: i }, e); }).filter(function (e) { return TL_RANK[e.l] <= TL_RANK[lv]; });
+    var mine = L.shuffle(el.filter(function (e) { return e.l === lv; })), rest = L.shuffle(el.filter(function (e) { return e.l !== lv; }));
+    var want = lv === 'k' ? TL_N.k : Math.min(mine.length, lv === 'c' ? 3 : 2);
+    var pick = mine.slice(0, want).concat(rest).slice(0, TL_N[lv]);
+    if (pick.length < TL_N[lv]) pick = pick.concat(mine.slice(want)).slice(0, TL_N[lv]);
+    pick.sort(function (a, b) { return a.o - b.o; });
+    pick.forEach(function (e, i) { e.pos = i; });
+    var sh; do { sh = L.shuffle(pick.slice()); } while (sh.filter(function (e, i) { return e.pos === i; }).length > Math.floor(pick.length / 2));
+    return sh;
+  }
+  function tlStart(lv, team) {
+    L.loadingCard();
+    L.load('tline').then(function (d) {
+      var list;
+      if (team) { var T = team.T; if (!T.tlList || T.turn === 0) T.tlList = tlSets(d, lv, T.per * T.teams.length); list = [T.tlList[T.turn % T.tlList.length]]; }
+      else list = tlSets(d, lv, TL_ROUND);
+      L.setS({ title: 'Timeline · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
+      tlNext();
+    }, L.loadFail);
+  }
+  function tlNext() {
+    var s = L.S(); s.set = s.list[s.i]; s.cards = tlCards(s.set, s.lv); s.sel = -1; s.tries = 0; s.lock = {}; s.over = false; s.t0 = Date.now(); s.phase = 'tl';
+    tlFrame();
+    L.clearAll(); if (s.lv === 'c') L.every(function () { var t = document.querySelector('#play-app .tl-clock'); if (t) t.textContent = Math.floor((Date.now() - s.t0) / 1000) + 's'; }, 500);
+  }
+  function tlFrame(note) {
+    var s = L.S(), cards = s.cards, max = TL_TRIES[s.lv];
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng tl ' + kidsCls(s.lv) + '">' + L.helpBtn('tline') +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Timeline') + ' &middot; ' + LV[s.lv].name + (s.lv === 'c' && !s.over ? ' &middot; <span class="tl-clock">0s</span>' : '') + '</p>' +
+      '<h2 class="st-h tl-h">' + esc(s.set.t) + '</h2>' +
+      '<p class="tl-sub">' + (s.over ? (s.got ? 'In order!' : 'Here is the right order') + ' &middot; tap a card to read its verse' : 'First at the top, last at the bottom. Tap two cards to swap them.' + (max < 99 ? ' ' + (max - s.tries) + (max - s.tries === 1 ? ' check' : ' checks') + ' left.' : '')) + '</p>' +
+      '<ol class="tl-list">' + cards.map(function (c, i) {
+        var lk = s.lock[i], sel = s.sel === i;
+        if (s.over) return '<li class="tl-c done' + (s.wrongAt && s.wrongAt[c.pos] ? ' was' : '') + '"><details><summary><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '<small>' + esc(c.r) + '</small></span></summary><blockquote class="tl-v">&ldquo;' + esc(c.v) + '&rdquo; <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a></blockquote></details></li>';
+        return '<li><button type="button" class="tl-c' + (lk ? ' ok' : '') + (sel ? ' sel' : '') + '" data-i="' + i + '"' + (lk ? ' disabled aria-disabled="true"' : '') + ' aria-pressed="' + sel + '"><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '</span>' + (lk ? '<span class="tl-ok" aria-label="in the right place">&#10003;</span>' : '') + '</button></li>';
+      }).join('') + '</ol>' +
+      '<p class="gx-msg" aria-live="polite"></p>' +
+      (s.over ? (s.got ? '<div class="wa-ans ok"><b>' + (s.tries === 1 ? 'First try!' : 'Solved in ' + s.tries + ' checks') + '</b><span>+' + s.gain + '</span></div>' : '') + '<button type="button" class="pg-btn gold wide tl-next" data-focus>' + (s.team ? 'Done' : s.i < s.list.length - 1 ? 'Next timeline' : 'See my score') + '</button>'
+        : '<button type="button" class="pg-btn gold wide tl-check">Check the order</button>') + '</div>', s.team ? 'team' : '');
+    if (note) L.msg(note);
+    L.bindAll('.tl-c[data-i]', function (b) { tlTap(+b.getAttribute('data-i')); });
+    L.bind('.tl-check', tlCheck);
+    L.bind('.tl-next', function () {
+      if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">' + esc(s.set.t) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; tlNext(); } else tlEnd();
+    });
+  }
+  function tlTap(i) {
+    var s = L.S(); if (s.over || s.lock[i]) return;
+    if (s.sel < 0) { s.sel = i; tlFrame(); return; }
+    if (s.sel === i) { s.sel = -1; tlFrame(); return; }
+    var a = s.cards[s.sel]; s.cards[s.sel] = s.cards[i]; s.cards[i] = a; s.sel = -1; tlFrame();
+  }
+  function tlCheck() {
+    var s = L.S(); if (s.over) return; s.tries++;
+    var wrong = 0; s.cards.forEach(function (c, i) { if (c.pos === i) s.lock[i] = 1; else wrong++; });
+    if (!wrong) {
+      L.clearAll(); s.over = true; s.got = true;
+      var raw = s.lv === 'c' ? Math.round((TL_BASE[Math.min(s.tries, 4) - 1] * 0.8) + Math.max(0, 100 - (Date.now() - s.t0) / 600)) : TL_BASE[Math.min(s.tries, 4) - 1];
+      s.gain = pts(s.lv, raw); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(['🟩', '🟨', '🟧', '🟧'][Math.min(s.tries, 4) - 1]);
+      L.topPts(); tlFrame(); if (!s.team) X.confetti(); return;
+    }
+    if (s.tries >= TL_TRIES[s.lv]) {
+      L.clearAll(); s.over = true; s.got = false; s.gain = 0; s.marks.push(0); s.grid.push('🟥');
+      s.wrongAt = {}; s.cards.forEach(function (c, i) { if (c.pos !== i) s.wrongAt[c.pos] = 1; });
+      s.cards = s.cards.slice().sort(function (a, b) { return a.pos - b.pos; }); tlFrame(); return;
+    }
+    s.sel = -1; tlFrame(wrong === 1 ? '1 card is in the wrong place' : wrong + ' cards are in the wrong place');
+  }
+  function tlEnd() {
+    var s = L.S(); s.score = s.right; s.n = s.list.length;
+    L.result({ id: 'tline', lb: 'tline', win: s.right === s.n, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">timelines in order</span>',
+      rank: s.right === s.n ? 'Master of the story!' : s.right ? 'Well done!' : 'Read the story again!', msg: 'Every card has its verse. Knowing the order helps you understand the whole story.',
+      k: 'Timeline · ' + LV[s.lv].name, shareTitle: 'Timeline (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' in order (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { tlStart(s.lv, null); } });
+  }
+
+  /* ================================================================ Mini Crossword (one puzzle a day per level) */
+  var CW_LIMIT = { k: 360, e: 300, n: 240, c: 180 };
+  X.games.cross = function () { intro('cross', function (lv) { cwStart(lv, false); }, null, 'Today&rsquo;s puzzle'); };
+  function cwKey(lv, day) { return 'mfm-cw-' + day + '-' + lv; }
+  function cwStart(lv, practice) {
+    L.loadingCard();
+    L.load('cross').then(function (d) {
+      var day = L.today(), list = d.p[lv], idx = practice ? Math.floor(Math.random() * list.length) : (X.dayNo(day) - 1 + list.length * 50) % list.length, P = list[idx];
+      var sv = practice ? null : ls(cwKey(lv, day));
+      var fill = sv && sv.fill ? sv.fill : P.g.map(function (row) { return row.replace(/[A-Z]/g, ' '); });
+      L.setS({ title: 'Mini Crossword · ' + LV[lv].name, today: day, d: d, lv: lv, P: P, fill: fill.map(function (r) { return r.split(''); }), practice: !!practice, daily: !practice, hints: sv ? sv.hints || 0 : 0, wrongs: {}, t0: Date.now() - (sv ? sv.ms || 0 : 0), phase: 'cw', marks: [] });
+      var s = L.S(); var e0 = P.e[0]; s.cur = { r: e0.r, c: e0.c }; s.dir = e0.d;
+      if (sv && sv.done) { s.pts = sv.pts || 0; s.done = true; cwEnd(true); return; }
+      cwFrame();
+      L.clearAll(); L.every(function () { var t = document.querySelector('#play-app .cw-clock'); if (t) t.textContent = cwTime(Date.now() - s.t0); if (!s.practice && !s.done) cwSave(); }, 1000);
+    }, L.loadFail);
+  }
+  function cwTime(ms) { var t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function cwSave() { var s = L.S(); if (!s || s.phase !== 'cw' || s.practice) return; ls(cwKey(s.lv, s.today), { fill: s.fill.map(function (r) { return r.join(''); }), hints: s.hints, ms: Date.now() - s.t0, done: !!s.done, pts: s.done ? s.pts : 0 }); }
+  function cwEntry(s, r, c, d) { return s.P.e.filter(function (e) { return e.d === d && (d === 'a' ? e.r === r && c >= e.c && c < e.c + e.a.length : e.c === c && r >= e.r && r < e.r + e.a.length); })[0]; }
+  function cwCells(e) { var out = []; for (var i = 0; i < e.a.length; i++) out.push(e.d === 'a' ? [e.r, e.c + i] : [e.r + i, e.c]); return out; }
+  function cwClue(s, e) { var c = s.d.clues[e.id]; return (s.lv === 'k' || s.lv === 'e') ? c[0] : c[1]; }
+  function cwFrame(note) {
+    var s = L.S(), P = s.P, cur = cwEntry(s, s.cur.r, s.cur.c, s.dir) || cwEntry(s, s.cur.r, s.cur.c, s.dir === 'a' ? 'd' : 'a');
+    if (cur) s.dir = cur.d;
+    var on = {}; if (cur) cwCells(cur).forEach(function (x) { on[x[0] + ',' + x[1]] = 1; });
+    var nums = {}; P.e.forEach(function (e) { nums[e.r + ',' + e.c] = e.n; });
+    var cell = Math.min(52, Math.floor(Math.min(window.innerWidth - 48, 420) / P.w));
+    var grid = '<div class="cw-grid" style="--n:' + P.w + ';--cs:' + cell + 'px" role="grid" aria-label="Crossword">' + P.g.map(function (row, r) {
+      return row.split('').map(function (ch, c) {
+        if (ch === '.') return '<span class="cw-b" aria-hidden="true"></span>';
+        var k = r + ',' + c, v = s.fill[r][c] === ' ' ? '' : s.fill[r][c], isCur = s.cur.r === r && s.cur.c === c;
+        return '<button type="button" class="cw-c' + (on[k] ? ' on' : '') + (isCur ? ' cur' : '') + (s.wrongs[k] ? ' bad' : '') + (s.done ? ' ok' : '') + '" data-r="' + r + '" data-c="' + c + '" aria-label="Row ' + (r + 1) + ' column ' + (c + 1) + (v ? ', ' + v : ', empty') + '">' + (nums[k] ? '<i>' + nums[k] + '</i>' : '') + '<b>' + esc(v) + '</b></button>';
+      }).join('');
+    }).join('') + '</div>';
+    var letters = s.lv === 'k' ? cwBank(s) : 'QWERTYUIOP|ASDFGHJKL|ZXCVBNM';
+    var kb = '<div class="cw-kb' + (s.lv === 'k' ? ' bank' : '') + '">' + letters.split('|').map(function (row) { return '<div>' + row.split('').map(function (ch) { return '<button type="button" class="cw-k" data-k="' + ch + '">' + ch + '</button>'; }).join('') + (row === letters.split('|').slice(-1)[0] ? '<button type="button" class="cw-k del" data-k="DEL" aria-label="Delete">&#9003;</button>' : '') + '</div>'; }).join('') + '</div>';
+    L.frame('<div class="st-card ng cw ' + kidsCls(s.lv) + '">' + L.helpBtn('cross') +
+      '<p class="st-k">' + (s.practice ? 'Practice' : 'Today&rsquo;s puzzle') + ' &middot; ' + LV[s.lv].name + ' &middot; <span class="cw-clock">' + cwTime(Date.now() - s.t0) + '</span></p>' +
+      (cur ? '<div class="cw-bar"><button type="button" class="cw-arr" data-mv="-1" aria-label="Previous clue">&#8249;</button><button type="button" class="cw-clue" aria-label="Switch across and down"><b>' + cur.n + ' ' + (cur.d === 'a' ? 'Across' : 'Down') + '</b><span>' + esc(cwClue(s, cur)) + '</span></button><button type="button" class="cw-arr" data-mv="1" aria-label="Next clue">&#8250;</button></div>' : '') +
+      grid + '<p class="gx-msg" aria-live="polite"></p>' + kb +
+      '<div class="cw-acts"><button type="button" class="pg-btn ghost cw-reveal">' + (s.lv === 'k' ? 'Show a letter' : 'Show a letter (&minus;50)') + '</button><button type="button" class="pg-btn ghost cw-check">Check</button></div></div>');
+    if (note) L.msg(note);
+    L.bindAll('.cw-c', function (b) { var r = +b.getAttribute('data-r'), c = +b.getAttribute('data-c'); if (s.cur.r === r && s.cur.c === c) s.dir = s.dir === 'a' ? 'd' : 'a'; else { s.cur = { r: r, c: c }; if (!cwEntry(s, r, c, s.dir)) s.dir = s.dir === 'a' ? 'd' : 'a'; } cwFrame(); });
+    L.bindAll('.cw-k', function (b) { cwType(b.getAttribute('data-k')); });
+    L.bind('.cw-clue', function () { var o = s.dir === 'a' ? 'd' : 'a'; if (cwEntry(s, s.cur.r, s.cur.c, o)) { s.dir = o; cwFrame(); } });
+    L.bindAll('.cw-arr', function (b) { cwMove(+b.getAttribute('data-mv')); });
+    L.bind('.cw-reveal', cwReveal);
+    L.bind('.cw-check', function () { cwCheck(true); });
+  }
+  function cwBank(s) {
+    var seen = {}, out = []; s.P.e.forEach(function (e) { e.a.split('').forEach(function (ch) { if (!seen[ch]) { seen[ch] = 1; out.push(ch); } }); });
+    out.sort(); var rows = []; for (var i = 0; i < out.length; i += 7) rows.push(out.slice(i, i + 7).join(''));
+    return rows.join('|');
+  }
+  function cwMove(step) {
+    var s = L.S(), es = s.P.e, cur = cwEntry(s, s.cur.r, s.cur.c, s.dir), i = es.indexOf(cur), nx = es[(i + step + es.length) % es.length];
+    var empty = cwCells(nx).filter(function (x) { return s.fill[x[0]][x[1]] === ' '; })[0] || [nx.r, nx.c];
+    s.dir = nx.d; s.cur = { r: empty[0], c: empty[1] }; cwFrame();
+  }
+  function cwType(k) {
+    var s = L.S(); if (s.done) return; var r = s.cur.r, c = s.cur.c, cur = cwEntry(s, r, c, s.dir); if (!cur) return;
+    var cells = cwCells(cur), at = cells.findIndex(function (x) { return x[0] === r && x[1] === c; });
+    if (k === 'DEL') {
+      if (s.fill[r][c] !== ' ') s.fill[r][c] = ' '; else if (at > 0) { var p = cells[at - 1]; s.fill[p[0]][p[1]] = ' '; s.cur = { r: p[0], c: p[1] }; }
+      delete s.wrongs[s.cur.r + ',' + s.cur.c]; cwFrame(); return;
+    }
+    s.fill[r][c] = k; delete s.wrongs[r + ',' + c];
+    var nx = cells.slice(at + 1).filter(function (x) { return s.fill[x[0]][x[1]] === ' '; })[0] || cells[Math.min(at + 1, cells.length - 1)];
+    s.cur = { r: nx[0], c: nx[1] };
+    if (cwFull(s)) { cwCheck(false); return; }
+    cwFrame();
+  }
+  function cwFull(s) { return s.P.g.every(function (row, r) { return row.split('').every(function (ch, c) { return ch === '.' || s.fill[r][c] !== ' '; }); }); }
+  function cwCheck(shown) {
+    var s = L.S(), bad = 0; s.wrongs = {};
+    s.P.g.forEach(function (row, r) { row.split('').forEach(function (ch, c) { if (ch !== '.' && s.fill[r][c] !== ' ' && s.fill[r][c] !== ch) { s.wrongs[r + ',' + c] = 1; bad++; } }); });
+    if (!bad && cwFull(s)) { cwWin(); return; }
+    cwFrame(bad ? (bad === 1 ? '1 letter is not right yet' : bad + ' letters are not right yet') : shown ? 'So far so good!' : '');
+  }
+  function cwReveal() {
+    var s = L.S(), cur = cwEntry(s, s.cur.r, s.cur.c, s.dir); if (!cur || s.done) return;
+    var cells = cwCells(cur), x = cells.filter(function (y) { return s.fill[y[0]][y[1]] !== s.P.g[y[0]][y[1]]; })[0]; if (!x) { cwMove(1); return; }
+    s.fill[x[0]][x[1]] = s.P.g[x[0]][x[1]]; delete s.wrongs[x[0] + ',' + x[1]]; if (s.lv !== 'k') s.hints++;
+    if (cwFull(s)) { cwCheck(false); return; } cwFrame();
+  }
+  function cwWin() {
+    var s = L.S(); L.clearAll(); s.done = true;
+    var secs = (Date.now() - s.t0) / 1000, raw = Math.max(200, Math.round(600 + 400 * Math.max(0, 1 - secs / CW_LIMIT[s.lv]) - s.hints * 50));
+    s.pts = pts(s.lv, Math.min(1000, raw)); s.secs = secs; cwSave(); cwEnd(false);
+  }
+  function cwEnd(again) {
+    var s = L.S(), P = s.P; s.score = P.e.length; s.n = P.e.length;
+    var list = '<div class="cw-ans">' + P.e.map(function (e) { var c = s.d.clues[e.id]; return '<details><summary><b>' + e.n + ' ' + (e.d === 'a' ? 'Across' : 'Down') + ': ' + esc(e.a) + '</b><span>' + esc(cwClue(s, e)) + '</span></summary><blockquote>&ldquo;' + esc(c[3]) + '&rdquo; <a href="' + esc(c[4]) + '" target="_blank" rel="noopener">' + esc(c[2]) + ' (KJV)</a></blockquote></details>'; }).join('') + '</div>';
+    L.result({ id: 'cross', lb: again || s.practice ? null : 'cross', daily: !s.practice, win: true, big: '<span class="gx-num">' + (s.secs ? cwTime(s.secs * 1000) : '&#10003;') + '</span><span class="gx-cap">' + (s.secs ? 'to finish' : 'done today') + '</span>',
+      rank: s.hints ? 'Solved!' : 'Solved with no help!', msg: again ? 'You have finished today’s puzzle. Tap any answer to read its verse.' : 'Tap any answer to read the verse it comes from.', extra: list,
+      k: 'Mini Crossword · ' + LV[s.lv].name, shareTitle: 'Mini Crossword (' + LV[s.lv].name + ')', shareLine: (s.secs ? 'solved in ' + cwTime(s.secs * 1000) : 'solved') + (s.hints ? '' : ' with no help'),
+      againLabel: 'Practice another', again: function () { cwStart(s.lv, true); } });
+  }
+  var oldKey = X.key;
+  X.key = function (e) {
+    var s = L.S();
+    if (s && s.phase === 'cw' && !s.done) {
+      if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); cwType(e.key.toUpperCase()); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); cwType('DEL'); return; }
+      if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); cwMove(e.shiftKey ? -1 : 1); return; }
+      if (e.key === ' ') { e.preventDefault(); var o = s.dir === 'a' ? 'd' : 'a'; if (cwEntry(s, s.cur.r, s.cur.c, o)) { s.dir = o; cwFrame(); } return; }
+      var mv = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (mv) { e.preventDefault(); var r = s.cur.r + mv[0], c = s.cur.c + mv[1]; if (s.P.g[r] && s.P.g[r][c] && s.P.g[r][c] !== '.') { s.cur = { r: r, c: c }; s.dir = mv[0] ? 'd' : 'a'; if (!cwEntry(s, r, c, s.dir)) s.dir = mv[0] ? 'a' : 'd'; cwFrame(); } return; }
+      return;
+    }
+    if (oldKey) oldKey(e);
+  };
+
+  /* ================================================================ Escape Room (a new room every Monday) */
+  var ES_NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20, thirty: 30, forty: 40 };
+  X.games.escape = function () { intro('escape', function (lv) { esStart(lv); }, null, 'This week&rsquo;s room'); };
+  function esRoom(d) {
+    var wk = W.monday(), rs = d.rooms, i = Math.round((Date.parse(wk) - Date.parse(rs[0].week)) / (7 * 864e5));
+    return rs[((Math.max(0, i) % rs.length) + rs.length) % rs.length];
+  }
+  function esStart(lv) {
+    L.loadingCard();
+    L.load('escape').then(function (d) {
+      var R = esRoom(d), done = (ls('mfm-es-done') || {})[W.monday() + '|' + R.id];
+      L.setS({ title: 'Escape Room · ' + LV[lv].name, today: L.today(), lv: lv, R: R, i: 0, right: 0, n: R.locks.length, marks: [], phase: 'es', replay: !!done, t0: 0 });
+      esIntro();
+    }, L.loadFail);
+  }
+  function esLocks(s) { return '<div class="es-locks" aria-label="' + s.right + ' of ' + s.n + ' locks open">' + s.R.locks.map(function (x, k) { return '<span class="' + (k < s.right ? 'open' : k === s.i ? 'cur' : '') + '" aria-hidden="true">' + (k < s.right ? '🔓' : '🔒') + '</span>'; }).join('') + '</div>'; }
+  function esIntro() {
+    var s = L.S(), R = s.R;
+    L.frame('<div class="st-card ng es ' + kidsCls(s.lv) + '">' + L.helpBtn('escape') + '<p class="st-k">This week&rsquo;s room &middot; ' + LV[s.lv].name + '</p><div class="es-emo" aria-hidden="true">' + esc(R.e) + '</div><h2 class="st-h">' + esc(R.title) + '</h2><p class="es-ref">' + esc(R.ref) + '</p><p class="es-intro">' + esc(R.intro) + '</p>' + esLocks(s) +
+      (s.replay ? '<p class="st-fine">You escaped this room already this week. Play again for fun; the first escape is the one that counts. A new room opens Monday.</p>' : '') +
+      '<button type="button" class="pg-btn gold wide xl es-go" data-focus>Enter the room</button></div>');
+    L.bind('.es-go', function () { s.t0 = Date.now(); esLock(); });
+  }
+  function esLock() {
+    var s = L.S(), Lk = s.R.locks[s.i]; s.Lk = Lk; s.hints = 0; s.wrong = 0; s.tried = []; s.open = false;
+    var kids = s.lv === 'k', easy = s.lv === 'e';
+    s.mode = kids ? 'pick3' : easy || Lk.t === 'pick' ? 'pick' : Lk.t;
+    s.opts = s.mode === 'pick3' ? L.shuffle(Lk.o.slice(0, 3)) : s.mode === 'pick' ? L.shuffle(Lk.o.slice(0, 4)) : null;
+    esFrame();
+    L.clearAll(); if (s.lv === 'c') L.every(function () { var t = document.querySelector('#play-app .es-clock'); if (t) t.textContent = esTime(Date.now() - s.t0); }, 1000);
+  }
+  function esTime(ms) { var t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function esMasked(Lk) { var v = esc(Lk.v); if (Lk.t === 'word') v = v.replace(new RegExp('\\b' + Lk.a + '\\b', 'i'), '<mark>' + Lk.a.replace(/./g, '_ ') + '</mark>'); return v; }
+  function esFrame(note) {
+    var s = L.S(), Lk = s.Lk, kids = s.lv === 'k';
+    var verse = s.open ? '<blockquote class="wd-verse gx-v es-v">&ldquo;' + esc(Lk.v) + '&rdquo;<cite><a href="' + esc(Lk.u) + '" target="_blank" rel="noopener">' + esc(Lk.ref) + ' (KJV)</a></cite></blockquote>'
+      : (kids || s.hints >= 2) ? '<blockquote class="wd-verse gx-v es-v">&ldquo;' + esMasked(Lk) + '&rdquo;<cite>' + esc(Lk.ref) + ' (KJV)</cite></blockquote>'
+      : s.hints === 1 ? '<p class="es-look">Look it up: <b>' + esc(Lk.ref) + '</b></p>' : '';
+    var input = s.open ? '' : s.mode === 'pick3' || s.mode === 'pick' ? '<div class="wa-opts es-opts n' + s.opts.length + '">' + s.opts.map(function (o) { var bad = s.tried.indexOf(o) >= 0; return '<button type="button" class="wa-o es-o' + (bad ? ' bad' : '') + '" data-o="' + esc(o) + '"' + (bad ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>'
+      : '<form class="es-form" autocomplete="off"><label class="es-in"><span>' + (s.mode === 'num' ? 'Enter the number' : 'Enter the word (' + Lk.a.length + ' letters)') + '</span><input name="a" ' + (s.mode === 'num' ? 'inputmode="numeric" maxlength="4"' : 'maxlength="' + (Lk.a.length + 4) + '" autocapitalize="characters" spellcheck="false"') + ' required></label><button class="pg-btn gold" type="submit">Unlock</button></form>';
+    L.frame('<div class="st-card ng es ' + kidsCls(s.lv) + '">' + L.helpBtn('escape') +
+      '<p class="st-k">' + esc(s.R.title) + ' &middot; Lock ' + (s.i + 1) + ' of ' + s.n + (s.lv === 'c' ? ' &middot; <span class="es-clock">' + esTime(Date.now() - s.t0) + '</span>' : '') + '</p>' + esLocks(s) +
+      '<div class="es-lock' + (s.open ? ' open' : '') + '" aria-hidden="true">' + (s.open ? '🔓' : '🔒') + '</div>' +
+      '<h2 class="st-h es-q">' + esc(kids ? Lk.kq : Lk.q) + '</h2>' + verse + input + '<p class="gx-msg" aria-live="polite"></p>' +
+      (s.open ? '<div class="wa-ans ok"><b>Unlocked: ' + esc(Lk.t === 'word' ? Lk.o[0] : Lk.a) + '</b><span>+' + s.gain + '</span></div><button type="button" class="pg-btn gold wide es-next" data-focus>' + (s.i < s.n - 1 ? 'Next lock' : 'Open the door') + '</button>'
+        : kids ? '' : '<button type="button" class="pg-btn ghost es-hint"' + (s.hints >= 2 ? ' disabled' : '') + '>' + (s.hints === 0 ? 'Hint: where is it? (&minus;50)' : s.hints === 1 ? 'Hint: show the verse (&minus;50)' : 'No more hints') + '</button>') + '</div>');
+    if (note) L.msg(note);
+    L.bindAll('.es-o', function (b) { esTry(b.getAttribute('data-o'), b); });
+    var f = document.querySelector('#play-app .es-form'); if (f) { f.addEventListener('submit', function (e) { e.preventDefault(); esTry(f.a.value, f.a); }); setTimeout(function () { try { f.a.focus(); } catch (e) {} }, 80); }
+    L.bind('.es-hint', function () { if (s.hints < 2) { s.hints++; esFrame(); } });
+    L.bind('.es-next', function () { if (s.i < s.n - 1) { s.i++; esLock(); } else esWin(); });
+  }
+  function esNorm(x) { return String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function esTry(v, el) {
+    var s = L.S(), Lk = s.Lk; if (s.open) return;
+    var ok;
+    if (s.mode === 'pick' || s.mode === 'pick3') ok = v === Lk.o[0];
+    else if (s.mode === 'num') { var t = String(v).trim().toLowerCase(); ok = (/^\d+$/.test(t) ? +t : ES_NUM[t]) === +Lk.a; }
+    else ok = esNorm(v) === Lk.a;
+    if (ok) {
+      L.clearAll(); s.open = true; s.right++; s.marks.push(1);
+      var raw = s.lv === 'k' ? (s.wrong ? 150 : 250) : Math.max(50, 250 - s.hints * 50 - s.wrong * (s.lv === 'c' ? 50 : 30));
+      s.gain = pts(s.lv, raw); s.pts += s.gain; L.topPts(); esFrame(); return;
+    }
+    s.wrong++; if (s.mode === 'pick' || s.mode === 'pick3') s.tried.push(v);
+    L.shake(el); esFrame(s.mode === 'num' || s.mode === 'word' ? 'The lock did not open. Read the clue again.' : 'Not that one. Try again.');
+    var f = document.querySelector('#play-app .es-form input'); if (f) f.value = '';
+  }
+  function esWin() {
+    var s = L.S(), secs = (Date.now() - s.t0) / 1000; s.score = s.right; s.n = s.R.locks.length;
+    var key = W.monday() + '|' + s.R.id, dn = ls('mfm-es-done') || {}; dn[key] = 1; ls('mfm-es-done', dn);
+    L.result({ id: 'escape', lb: s.replay ? null : 'escape', win: true, big: '<span class="gx-num">' + esTime(secs * 1000) + '</span><span class="gx-cap">to escape</span>',
+      rank: 'You escaped!', msg: s.R.out, extra: '<p class="st-fine">A new room opens every Monday at 9:00 AM Central.</p>',
+      k: 'Escape Room · ' + s.R.title, shareTitle: 'Escape Room: ' + s.R.title, shareLine: 'I escaped in ' + esTime(secs * 1000) + ' (' + LV[s.lv].name + ')', grid: '🔓🔓🔓🔓🚪',
+      againLabel: 'Play again', again: function () { esStart(s.lv); } });
+  }
+
+  X.games2 = { pickLevel: pickLevel, intro: intro, pts: pts, LV_ORDER: LV_ORDER, kidsCls: kidsCls, lvRadios: lvRadios, lvRead: lvRead, tiles: tiles };
+})();

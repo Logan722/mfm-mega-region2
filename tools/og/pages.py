@@ -85,8 +85,8 @@ PAGES = {
         'Sermons, prayer points, testimonies and upcoming crusade updates, twice a month in your inbox.',
         {'img': 'subscribe', 'icon': 'mail', 'k': 'Newsletter', 'h': 'Get the <em>newsletter</em>', 'sub': 'Sermons, prayer points, testimonies and crusade updates, twice a month.'}),
     'play.html': ('/play', 'Play & Grow: free Bible games',
-        '11 free games from the Bible and the ministry, animated Bible Stories and a live room to play with friends anywhere. Play solo or as a team and lift your branch on the weekly board.',
-        {'img': 'play', 'icon': 'trophy', 'k': 'Free Bible games', 'h': 'Play &amp; Grow', 'h1': 104, 'sub': '11 games, animated Bible Stories and a live room for friends anywhere.', 'chips': ['Solo', 'Team', 'Live room', 'Weekly branch board']}),
+        'Free games from the Bible and the ministry, animated Bible Stories and a live room to play with friends anywhere. A new Game of the Week every Monday; lift your branch on the weekly board.',
+        {'img': 'play', 'icon': 'trophy', 'k': 'Free Bible games', 'h': 'Play &amp; Grow', 'h1': 104, 'sub': 'Bible games, animated Bible Stories and a live room for friends anywhere.', 'chips': ['Solo', 'Team', 'Live room', 'Weekly branch board']}),
 }
 
 # Play & Grow: every game gets its own address /play/<id> (a small page with that game's preview that opens the game)
@@ -102,6 +102,10 @@ GAMES = {
     'charades': ('Charades', 'Phone on your forehead. Your team acts it out. Guess as many as you can in 60 seconds.'),
     'pairs': ('Noah’s Pairs', 'Find the animals two by two. Made for children, fun for everyone.'),
     'story': ('Bible Stories', 'Play a Bible story as an animated storybook. Answer as it unfolds, and the story keeps going.'),
+    'emoji': ('Emoji Bible', 'Guess the Bible story, person or verse from the emojis, then read it in the KJV.'),
+    'tline': ('Timeline', 'Put the events of a Bible story in the right order. Every card shows its scripture.'),
+    'cross': ('Mini Crossword', 'A small Bible crossword every day. Every clue comes with its verse.'),
+    'escape': ('Escape Room', 'A new Bible escape room every Monday. Solve the locks from the scripture to get out.'),
 }
 LIVE = ('Join my live room', 'Play Play & Grow live with me: open the link, type your name and we play the same questions at the same time, wherever you are.')
 

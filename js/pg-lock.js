@@ -62,7 +62,7 @@
     '<path class="fl" d="M48 94c-8-1-12-7-10-14 2-5 7-8 6-15 6 3 12 9 13 16 1 8-3 13-9 13z" fill="url(#pglF)"/></svg>';
 
   var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Play & Grow opens — MFM Mega Region 2 USA') +
-    '&dates=20261130T150000Z/20261130T160000Z&details=' + encodeURIComponent('11 games, animated Bible Stories, a live room and the weekly branch leaderboard. https://mfmmegaregion2usa.org/play') +
+    '&dates=20261130T150000Z/20261130T160000Z&details=' + encodeURIComponent('Bible games, animated Bible Stories, a live room and the weekly branch leaderboard. https://mfmmegaregion2usa.org/play') +
     '&location=' + encodeURIComponent('https://mfmmegaregion2usa.org/play');
   var wa = 'https://wa.me/?text=' + encodeURIComponent('Something big is coming from MFM Mega Region 2: Play & Grow opens Monday, November 30 at 9:00 AM Central. 11 Bible games, animated Bible Stories and a live room to play with friends anywhere. https://mfmmegaregion2usa.org/play');
   var story = /\/stories\//.test(location.pathname);
@@ -77,7 +77,7 @@
       '<div class="pgl-lock">' + LOCK + '</div>' +
       '<p class="pgl-k">Play &amp; Grow &middot; ' + (story ? 'Bible Stories' : 'coming Monday') + '</p>' +
       '<h2 id="pgl-h">Something big is coming</h2>' +
-      '<p class="pgl-sub">Eleven Bible games, animated Bible Stories, a live room to play with friends anywhere, and a weekly branch leaderboard. Everything unlocks on Monday.</p>' +
+      '<p class="pgl-sub">Bible games, animated Bible Stories, a live room to play with friends anywhere, and a weekly branch leaderboard. Everything unlocks on Monday.</p>' +
       '<div class="pgl-cd" aria-hidden="true"><div><b data-u="d">00</b><small>Days</small></div><div><b data-u="h">00</b><small>Hours</small></div><div><b data-u="m">00</b><small>Minutes</small></div><div><b data-u="s">00</b><small>Seconds</small></div></div>' +
       '<p class="pgl-when">Opens Monday, November 30 at 9:00 AM Central</p>' +
       '<p class="pgl-sr" aria-live="polite" data-sr></p>' +

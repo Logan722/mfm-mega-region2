@@ -1,0 +1,202 @@
+# Timeline (Dawn, Nov 28 2026). Put the events of a Bible story in order.
+# A set:   @id|Title|levels the set is used at (k e n c)
+# An event (listed IN ORDER):  emoji|card text|ref|words that must be in that verse (;)|lowest level it appears at (k/e/n/c)
+# tools/bank/gen/gen_tline.py checks every verse against the 3 KJV texts AND that each set's events are in scripture order
+# (book, chapter, verse). Sets that cross books only use events whose book order is their time order.
+
+@begin|In the beginning|kenc
+🌍|God creates the heaven and the earth|Genesis 1:1|created the heaven|k
+🧔|God forms man of the dust of the ground|Genesis 2:7|dust of the ground|e
+🌳|Adam is put in the garden of Eden|Genesis 2:15|garden of eden|n
+🐍|The serpent deceives Eve|Genesis 3:13|serpent beguiled me|k
+🌾|Cain and Abel bring their offerings|Genesis 4:3|offering|c
+🔨|God tells Noah to make an ark|Genesis 6:14|make thee an ark|e
+🌧️|Rain falls forty days and forty nights|Genesis 7:12|forty days and forty nights|k
+🕊️|The dove brings back an olive leaf|Genesis 8:11|olive leaf|n
+🌈|God sets His bow in the cloud|Genesis 9:13|bow in the cloud|k
+🗼|The tower of Babel|Genesis 11:9|babel|e
+⛺|God calls Abram to leave his country|Genesis 12:1|get thee out of thy country|n
+
+@abraham|Abraham, Isaac and Jacob|kenc
+⛺|Abram goes into the land of Canaan|Genesis 12:5|land of canaan|e
+⭐|God tells Abram to count the stars|Genesis 15:5|tell the stars|n
+😂|Sarah laughs at the promise|Genesis 18:12|sarah laughed|e
+👶|Isaac is born to Abraham and Sarah|Genesis 21:2|bare abraham a son|k
+🐏|God provides a ram instead of Isaac|Genesis 22:13|ram|k
+🏺|Rebekah gives water at the well|Genesis 24:18|drink, my lord|n
+👶|Esau and Jacob are born, twins|Genesis 25:24|twins|c
+🍲|Esau sells his birthright|Genesis 25:33|sold his birthright|k
+🪜|Jacob dreams of a ladder to heaven|Genesis 28:12|ladder|k
+🤼|Jacob wrestles until the break of day|Genesis 32:24|wrestled|n
+
+@joseph|The life of Joseph|kenc
+🧥|Jacob gives Joseph a coat of many colours|Genesis 37:3|coat of many colours|k
+🌾|Joseph dreams of the sheaves|Genesis 37:7|sheaves|e
+🕳️|His brothers cast him into a pit|Genesis 37:24|cast him into a pit|k
+💰|Joseph is sold for twenty pieces of silver|Genesis 37:28|twenty pieces of silver|n
+🏛️|Joseph is overseer in Potiphar's house|Genesis 39:4|overseer over his house|c
+⛓️|Joseph is put into prison|Genesis 39:20|put him into the prison|e
+🍷|Joseph explains the butler's dream|Genesis 40:13|restore thee unto thy place|c
+🐄|Pharaoh dreams of seven cows|Genesis 41:2|seven well favoured kine|n
+👑|Joseph is set over all Egypt|Genesis 41:41|over all the land of egypt|k
+🌾|The brothers come to buy corn|Genesis 42:3|buy corn in egypt|e
+😭|Joseph tells his brothers who he is|Genesis 45:3|i am joseph|k
+🐪|Jacob and his family come into Egypt|Genesis 46:6|came into egypt|n
+
+@moses|Moses and the Exodus|kenc
+🧺|Baby Moses is hidden in an ark of bulrushes|Exodus 2:3|ark of bulrushes|k
+🔥|God speaks from the burning bush|Exodus 3:2|bush burned with fire|k
+🪄|Aaron's rod becomes a serpent|Exodus 7:10|became a serpent|n
+🐸|Frogs cover the land of Egypt|Exodus 8:6|frogs came up|e
+🌑|Thick darkness for three days|Exodus 10:22|thick darkness|c
+🩸|The first Passover|Exodus 12:13|pass over you|e
+🌊|Israel crosses the Red Sea|Exodus 14:22|dry ground|k
+🍞|Manna from heaven|Exodus 16:15|manna|e
+🪨|Water from the rock at Horeb|Exodus 17:6|smite the rock|n
+📜|God gives the Ten Commandments|Exodus 20:3|no other gods before me|k
+🐄|The people make a golden calf|Exodus 32:4|molten calf|e
+
+@promised|Into the Promised Land|enc
+🍇|The spies carry a cluster of grapes|Numbers 13:23|cluster of grapes|e
+🐍|The serpent of brass on a pole|Numbers 21:9|serpent of brass|c
+🐴|Balaam's donkey speaks|Numbers 22:28|opened the mouth of the ass|n
+🧕|Rahab hides the two spies|Joshua 2:4|hid them|e
+🌊|Israel crosses the Jordan on dry ground|Joshua 3:17|dry ground|e
+🎺|The walls of Jericho fall|Joshua 6:20|wall fell down flat|e
+☀️|The sun stands still|Joshua 10:13|sun stood still|n
+🌴|Deborah judges Israel under a palm tree|Judges 4:5|palm tree of deborah|c
+🐑|Gideon's fleece|Judges 6:37|fleece of wool|n
+🎺|Gideon's three hundred blow their trumpets|Judges 7:20|blew the trumpets|n
+🦁|Samson tears a lion|Judges 14:6|rent him|c
+🏛️|Samson pulls down the pillars|Judges 16:30|bowed himself with all his might|e
+
+@ruthsam|Ruth, Samuel and Saul|enc
+🧕|Ruth says to Naomi, thy God my God|Ruth 1:16|thy god my god|e
+🌾|Ruth gleans in the field of Boaz|Ruth 2:3|gleaned in the field|n
+🙏|Hannah prays for a son|1 Samuel 1:10|prayed unto the lord|e
+👂|God calls young Samuel|1 Samuel 3:10|thy servant heareth|e
+👑|Samuel anoints Saul|1 Samuel 10:1|vial of oil|n
+🫒|Samuel anoints David|1 Samuel 16:13|horn of oil|e
+🎵|David plays the harp for Saul|1 Samuel 16:23|harp|n
+🪨|David defeats Goliath|1 Samuel 17:49|stone|e
+🤝|Jonathan and David make a covenant|1 Samuel 18:3|made a covenant|c
+🏹|Jonathan's arrows warn David|1 Samuel 20:36|arrows|c
+✂️|David cuts Saul's robe in the cave|1 Samuel 24:4|skirt of saul's robe|n
+
+@david|David, shepherd and king|kenc
+🐑|David keeps his father's sheep|1 Samuel 16:11|keepeth the sheep|k
+🫒|Samuel anoints David with oil|1 Samuel 16:13|horn of oil|k
+🎵|David plays the harp for Saul|1 Samuel 16:23|harp|e
+🪨|David defeats Goliath|1 Samuel 17:49|stone|k
+🤝|David and Jonathan make a covenant|1 Samuel 18:3|made a covenant|n
+✂️|David spares Saul in the cave|1 Samuel 24:4|skirt of saul's robe|e
+👑|David is anointed king over Israel|2 Samuel 5:3|anointed david king over israel|k
+📦|David brings up the ark of the LORD|2 Samuel 6:15|brought up the ark|n
+🏛️|Solomon builds the house of the LORD|1 Kings 6:14|built the house|c
+
+@kings|Kings and prophets|enc
+🧠|Solomon asks for an understanding heart|1 Kings 3:9|understanding heart|e
+🏛️|Solomon builds the temple|1 Kings 6:14|built the house|e
+👸|The queen of Sheba visits Solomon|1 Kings 10:1|queen of sheba|n
+🐦|Ravens feed Elijah|1 Kings 17:6|ravens brought him bread|e
+🔥|Fire falls on Mount Carmel|1 Kings 18:38|fire of the lord fell|e
+🤫|Elijah hears a still small voice|1 Kings 19:12|still small voice|n
+🌪️|Elijah goes up by a whirlwind|2 Kings 2:11|whirlwind|e
+🏺|The widow's oil keeps flowing|2 Kings 4:6|oil stayed|c
+🌊|Naaman dips seven times in Jordan|2 Kings 5:14|seven times in jordan|n
+🪓|The axe head floats|2 Kings 6:6|iron did swim|c
+☀️|Hezekiah's shadow goes back ten degrees|2 Kings 20:11|ten degrees backward|c
+
+@daniel|Daniel in Babylon|kenc
+🥕|Daniel and his friends eat pulse|Daniel 1:12|pulse|n
+💭|Daniel tells the king his dream|Daniel 2:28|god in heaven that revealeth secrets|c
+🗿|The king sets up an image of gold|Daniel 3:1|image of gold|e
+🔥|Four men are seen walking in the fire|Daniel 3:25|four men|k
+🐂|Nebuchadnezzar eats grass as oxen|Daniel 4:33|eat grass as oxen|n
+✋|Fingers write on the palace wall|Daniel 5:5|fingers of a man's hand|k
+🙏|Daniel prays three times a day|Daniel 6:10|three times a day|e
+🦁|Daniel is cast into the den of lions|Daniel 6:16|den of lions|k
+😇|God shuts the lions' mouths|Daniel 6:22|shut the lions' mouths|k
+
+@esther|Queen Esther|enc
+👑|Esther is made queen|Esther 2:17|made her queen|e
+🙇|Mordecai will not bow to Haman|Esther 3:2|bowed not|n
+⏳|Mordecai: for such a time as this|Esther 4:14|such a time as this|e
+🙏|Esther asks the Jews to fast for her|Esther 4:16|fast ye for me|e
+🪄|The king holds out the golden sceptre|Esther 5:2|golden sceptre|n
+🍷|Esther invites the king to a banquet|Esther 5:4|banquet|e
+📜|The king reads the book of records at night|Esther 6:1|book of records|c
+🎉|The Jews have light and gladness|Esther 8:16|light, and gladness|e
+
+@jonah|Jonah|kenc
+🏃|Jonah runs from the LORD to Tarshish|Jonah 1:3|tarshish|k
+🌊|A mighty tempest hits the ship|Jonah 1:4|mighty tempest|e
+🎲|The lot falls on Jonah|Jonah 1:7|lot fell upon jonah|n
+🐟|A great fish swallows Jonah|Jonah 1:17|great fish|k
+🙏|Jonah prays inside the fish|Jonah 2:1|prayed unto the lord|e
+🏖️|The fish puts Jonah out on dry land|Jonah 2:10|dry land|k
+🏙️|Jonah preaches in Nineveh|Jonah 3:4|forty days|k
+👑|The king of Nineveh sits in sackcloth|Jonah 3:6|sackcloth|n
+🌿|God prepares a gourd|Jonah 4:6|gourd|c
+🐛|A worm smites the gourd|Jonah 4:7|worm|c
+
+@luke|The life of Jesus|kenc
+👼|The angel Gabriel is sent to Mary|Luke 1:26|angel gabriel|e
+👶|Jesus is born and laid in a manger|Luke 2:7|manger|k
+🐑|Shepherds hear the angels|Luke 2:8|shepherds|k
+🏛️|The boy Jesus in the temple|Luke 2:46|temple|n
+🕊️|Jesus is baptized|Luke 3:22|like a dove|e
+🏜️|Jesus is tempted in the wilderness|Luke 4:2|forty days tempted of the devil|n
+🐟|The great catch of fish|Luke 5:6|great multitude of fishes|e
+🌊|Jesus calms the wind and the water|Luke 8:24|rebuked the wind|k
+🍞|Jesus feeds five thousand|Luke 9:16|five loaves and the two fishes|e
+⛰️|Jesus is transfigured on the mountain|Luke 9:29|fashion of his countenance was altered|c
+🌳|Zacchaeus climbs a tree to see Jesus|Luke 19:4|sycomore tree|k
+🌿|Jesus rides into Jerusalem|Luke 19:37|rejoice and praise god|n
+🍞|The Last Supper|Luke 22:19|took bread|e
+🐓|Peter denies Jesus, and the cock crows|Luke 22:61|cock crow|n
+✝️|Jesus is crucified|Luke 23:33|crucified him|e
+🪨|He is risen|Luke 24:6|is risen|k
+☁️|Jesus is carried up into heaven|Luke 24:51|carried up into heaven|n
+
+@john|Signs in John's Gospel|enc
+🍷|Water is made wine at Cana|John 2:9|water that was made wine|e
+🌙|Nicodemus comes to Jesus by night|John 3:2|by night|n
+🏺|The woman of Samaria at the well|John 4:7|draw water|e
+🍞|Jesus feeds the multitude|John 6:11|loaves|e
+🌊|Jesus walks on the sea|John 6:19|walking on the sea|e
+👁️|The blind man washes in Siloam|John 9:7|pool of siloam|n
+🪦|Lazarus comes forth|John 11:43|lazarus, come forth|e
+🌿|Mary anoints Jesus' feet|John 12:3|spikenard|c
+🦶|Jesus washes the disciples' feet|John 13:5|wash the disciples' feet|n
+🗡️|Peter cuts off Malchus' ear|John 18:10|malchus|c
+✋|Thomas is shown the print of the nails|John 20:27|reach hither thy finger|n
+🔥|Breakfast by the sea|John 21:9|fire of coals|c
+
+@acts|The early church|kenc
+☁️|Jesus is taken up in a cloud|Acts 1:9|cloud received him|k
+🔥|The Holy Ghost comes at Pentecost|Acts 2:4|filled with the holy ghost|k
+🚶|The lame man walks and leaps|Acts 3:8|walking, and leaping|e
+🪨|Stephen is stoned|Acts 7:59|stoned stephen|n
+📜|Philip preaches Jesus to the man from Ethiopia|Acts 8:35|preached unto him jesus|c
+💡|Saul sees a light from heaven|Acts 9:3|light from heaven|k
+🧺|Saul is let down the wall in a basket|Acts 9:25|basket|c
+⛓️|An angel frees Peter from prison|Acts 12:7|chains fell off|e
+🎶|Paul and Silas sing, and the prison shakes|Acts 16:26|great earthquake|k
+🪟|Eutychus falls from the window|Acts 20:9|window|n
+🚢|Paul's ship runs aground|Acts 27:41|ran the ship aground|n
+🐍|A viper fastens on Paul's hand|Acts 28:3|viper|e
+
+@bible|The whole Bible story|nc
+🌍|God creates the world|Genesis 1:1|created|n
+🌧️|The flood|Genesis 7:17|flood|n
+⛺|God calls Abram|Genesis 12:1|get thee out|n
+🧥|Joseph is sold into Egypt|Genesis 37:28|twenty pieces of silver|n
+🌊|The Red Sea is divided|Exodus 14:21|divided|n
+🎺|Jericho falls|Joshua 6:20|wall fell down flat|n
+👑|David becomes king over Israel|2 Samuel 5:3|anointed david king|n
+🏛️|Solomon builds the temple|1 Kings 6:14|built the house|c
+⛓️|Judah is carried away to Babylon|2 Kings 25:11|carry away|c
+🧱|Cyrus lets the Jews go back to build the house of the LORD|Ezra 1:3|build the house of the lord|c
+👶|Jesus is born|Luke 2:7|manger|n
+🔥|The Holy Ghost comes at Pentecost|Acts 2:4|holy ghost|n
