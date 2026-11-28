@@ -191,3 +191,27 @@ c|P|lydia|🧕🟣👂❤️|Lydia|Acts 16:14|lydia;purple|The Lord opened her h
 c|P|methuselah|👴9️⃣6️⃣9️⃣|Methuselah|Genesis 5:27|nine hundred sixty and nine years|He is the oldest man recorded in the Bible.
 c|P|hezekiah|👑🤒🙏☀️⬅️|Hezekiah|2 Kings 20:11|shadow ten degrees backward|God added fifteen years to his life.
 
+
+# Ministry books (Dawn, Nov 28 2026): kind B = a book by the G.O. (Dr. D.K. Olukoya) or Pastor Olumide Oni.
+# The ref is @<bank id>: the title must appear in that bank item, which carries its source. No Kids level (Kids know Bible stories, not book titles).
+e|B|prayerrain|🙏🌧️|Prayer Rain|@g1||One of the G.O.’s best-known prayer books. Prayer Rain is also MFM’s Friday prayer meeting.
+e|B|peacestorm|🕊️⛈️|Peace In The Midst Of Storms|@O-of130||The God who calmed the sea is still the same today.
+n|B|cmdmorning|📣🌅|Command The Morning|@go48||
+n|B|starsky|⭐🌌|The Star in Your Sky|@go10||
+n|B|borngreat|👶👑⛓️|Born Great But Tied Down|@go3||
+n|B|prayerbattle|🙏⚔️|Prayer is the Battle|@go8||
+n|B|immunity|🛡️😴|Divine Immunity During Sleep|@go31||
+n|B|delayover|⏳✅|Your Delay Is Over|@O-of370||
+n|B|rejoice|😭➡️😊|You Will Rejoice Again|@O-of359||
+n|B|gracespeak|✨🗣️|Let Your Grace Speak|@O-of94||
+n|B|prayerheaven|🙏➡️☁️|The Prayer That Moves Heaven|@O-of287||
+c|B|dangeroushw|⚠️🛣️|The Dangerous Highway|@go12||
+c|B|weapons|💯⚔️🛡️|101 Weapons of Spiritual Warfare|@go65||
+c|B|medicine|💊🏆|Medicine for Winners|@go27||
+c|B|godelijah|🔥🧔🌪️|The God of Elijah|@go64||
+c|B|minmax|📉➡️📈|Prayers To Move From Minimum To Maximum|@go59||
+c|B|lifting|📅⬆️🙌|Your Season of Lifting Is Here|@O-of443||
+c|B|unstoppable|🎯🚫🛑|Your Destiny Is Unstoppable|@O-of417||
+c|B|positioned|📍🙏|Positioned by God|@O-of192||
+c|B|restoration|🧱🔨✨|Restoration Is Possible|@O-of237||
+c|B|peaceattack|🕊️🏹|When Your Peace Is Under Attack|@O-of322||

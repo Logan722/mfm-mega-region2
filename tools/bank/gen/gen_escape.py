@@ -8,6 +8,7 @@ import datetime, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import VALL, A, B, C, parse, ref, src, _n
 from gen_emoji import has, AVOID
+import ministry
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(os.path.dirname(__file__), 'data', 'escape.json')
@@ -25,6 +26,15 @@ def main():
         locks = []
         for i, L in enumerate(room['locks'], 1):
             tag = f'{rid} lock {i}'
+            if L.get('src'):   # a ministry lock: the answer must be in its bank item (which carries the source)
+                q, pb = ministry.check(L['src'], [L['a'].lower()], tag)
+                bad += pb
+                if not q: continue
+                if L['o'][0].lower() != L['a'].lower(): bad.append(f'{tag}: first choice must be the answer')
+                if len(set(x.lower() for x in L['o'])) != len(L['o']) or len(L['o']) < 3: bad.append(f'{tag}: choices')
+                v = ministry.show(q)
+                locks.append({k2: v2 for k2, v2 in L.items() if k2 != 'src'} | {'ref': ministry.src(q)['label'], 'v': v, 'u': ministry.src(q)['url'], 'm': 1})
+                continue
             try: k = parse(L['ref'])
             except Exception: bad.append(f'{tag}: bad reference'); continue
             if k not in VALL: bad.append(f'{tag}: {L["ref"]} missing or the 3 texts disagree'); continue

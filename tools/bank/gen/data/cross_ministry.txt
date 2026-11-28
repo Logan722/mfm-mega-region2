@@ -1,0 +1,37 @@
+# Mini Crossword: ministry clues (Dawn, Nov 28 2026). Every Normal and Challenge puzzle has exactly one of these.
+# ANSWER|clue|@bank id. The answer must appear in that bank item (gen_cross.py checks it); the item carries the source.
+# Not for Kids or Easy (those stay Bible-only). No answer that is also a Bible answer in cross.txt.
+YABA|MFM began in the G.O.’s sitting room in ___, Lagos|@m2
+LONDON|City where MFM’s first branches outside Nigeria began|@mf7
+ONDO|The state of Akure, where the G.O. was born|@mf8
+FRIDAY|Prayer Rain holds every week on this day|@mf41
+ACIDIC|Prayer Rain: a time to rain ___ prayers upon every stubborn problem|@mf44
+HOUSTON|City of the MFM International Youth Convention (IYC) in 2025 and 2026|@mf60
+AGENDA|The G.O.’s book: “The Wealth Transfer ___”|@go4
+HOME|The G.O.’s book: “Safeguarding Your ___”|@go5
+BATTLE|The G.O.’s book: “Prayer is the ___”|@go8
+CURSES|The G.O.’s book: “The Mystery of Mobile ___”|@go9
+HIGHWAY|The G.O.’s book: “The Dangerous ___”|@go12
+TITHES|The G.O.’s book: “Paying Evil ___”|@go19
+ENEMIES|The G.O.’s book: “How to Pray When Surrounded by ___”|@go21
+WASTERS|The G.O.’s book: “Wasting the ___”|@go24
+SUCCESS|The G.O.’s book: “Power For Explosive ___”|@go25
+WINNERS|The G.O.’s book: “Medicine for ___”|@go27
+SLEEP|The G.O.’s book: “Divine Immunity During ___”|@go31
+DREAMS|The G.O.’s book: “Dreaming Divine ___”|@go34
+VIPER|The G.O.’s book: “The Hidden ___”|@go41
+SLAVES|The G.O.’s book: “The Fat ___”|@go45
+MORNING|The G.O.’s book: “Command The ___”|@go48
+ATTACK|The G.O.’s book: “How to Pray When You are under ___”|@go49
+BRAIN|The G.O.’s book: “Deliverance of the ___”|@go50
+FAVOUR|The G.O.’s book: “Receiving the oil Divine ___”|@go51
+WARFARE|The G.O.’s book: “101 Weapons of Spiritual ___”|@go65
+OVER|Pastor Oni’s book: “Your Delay Is ___”|@O-of370
+SPEAK|Pastor Oni’s book: “Let Your Grace ___”|@O-of94
+STORMS|Pastor Oni’s book: “Peace In The Midst Of ___”|@O-of130
+REJOICE|Pastor Oni’s book: “You Will ___ Again”|@O-of359
+LIFTING|Pastor Oni’s book: “Your Season of ___ Is Here”|@O-of443
+MIRACLE|Pastor Oni’s book: “Connecting To Your Next ___”|@O-of58
+MOTHER|Pastor Oni’s book: “Life And Impact Of My Spiritual ___”|@O-of123
+TRUST|Pastor Oni, Peace In The Midst Of Storms: “keep your ___ anchored in Him while the storm is there”|@O-of161
+BONDAGE|Pastor Oni: “God can set you free from the ___ of the enemy”|@O-of158

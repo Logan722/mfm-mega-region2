@@ -10,6 +10,7 @@ Run: python3 tools/bank/gen/gen_emoji.py   (exits 1 on any problem)
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import VALL, A, B, C, parse, ref, src, _n
+import ministry
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(os.path.dirname(__file__), 'data', 'emoji.txt')
@@ -39,13 +40,23 @@ def main():
             bad.append(f'{ln}: {len(p)} fields'); continue
         lv, kind, grp, emo, ans, r, keys = p[:7]
         note = p[7] if len(p) > 7 else ''
-        if lv not in LEVELS or kind not in 'SVP':
+        if lv not in LEVELS or kind not in 'SVPB':
             bad.append(f'{ln}: level/kind'); continue
         if ans.lower() in seen_a:
             bad.append(f'{ln}: answer repeated: {ans}')
         seen_a.add(ans.lower())
         if any(ord(ch) in NEW for ch in emo) or any(z in emo for z in NEWZWJ):
             bad.append(f'{ln}: emoji too new for older phones: {emo}')
+        if r.startswith('@'):   # a ministry book: the title must be in its bank item (which carries the source)
+            q, pb = ministry.check(r, [ans] + [k for k in keys.split(';') if k], f'{ln}')
+            bad += pb
+            if not q: continue
+            title, author = ministry.book_of(q)
+            if q['pack'] == 'go-books' and not title: title, author = ans, 'Dr. D.K. Olukoya'
+            if kind != 'B' or lv == 'k': bad.append(f'{ln}: a ministry book is kind B and never Kids level')
+            pid = lv + '-' + grp
+            out.append({'id': pid, 'l': lv, 'k': 'B', 'g': grp, 'e': emo, 'a': ans, 'r': ministry.src(q)['label'], 'v': f'“{ans}” is a book by {author}.', 'x': note, 'u': ministry.src(q)['url'], 'm': 1})
+            seen_id.add(pid); continue
         try:
             k = parse(r)
         except Exception:

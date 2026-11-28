@@ -10,10 +10,10 @@
   var NEW = ['emoji', 'tline', 'cross', 'escape'];
 
   /* ---------------------------------------------------------------- how to play */
-  X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person or a verse.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read the verse it comes from (KJV). Kids mode has bigger buttons, no timer and a free hint.'];
-  X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows its scripture.'];
-  X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. Every clue has its verse.', 'Finish fast for more points. One new puzzle a day for each level.'];
-  X.HOW.escape = ['You are locked in a room from a Bible story. Each lock opens with an answer from the scripture.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
+  X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book. Kids mode has bigger buttons, no timer and a free hint.'];
+  X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows where it comes from.'];
+  X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Finish fast for more points. One new puzzle a day for each level.'];
+  X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
 
   /* ---------------------------------------------------------------- levels (same four in every new game) */
   var LV = {
@@ -107,7 +107,7 @@
   }
   function emOpts(d, p, lv) {
     var near = lv === 'k' || lv === 'e' ? { k: 1, e: 1 } : { e: 1, n: 1, c: 1 };
-    var same = d.filter(function (x) { return x.k === p.k && x.a !== p.a && near[x.l] && x.g !== p.g; });
+    var same = d.filter(function (x) { return x.k === p.k && x.a !== p.a && (near[x.l] || p.k === 'B') && x.g !== p.g; });   /* books: any other book title */
     return L.shuffle(L.shuffle(same).slice(0, EM_OPT[lv] - 1).map(function (x) { return x.a; }).concat([p.a]));
   }
   function emStart(lv, team) {
@@ -138,7 +138,7 @@
     var s = L.S(), p = s.p, kids = s.lv === 'k';
     L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng em ' + kidsCls(s.lv) + '">' + L.helpBtn('emoji') +
       '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Emoji Bible') + ' &middot; ' + LV[s.lv].name + '</p>' +
-      '<p class="em-q">' + ({ S: 'Which Bible story is this?', V: 'Which verse is this?', P: 'Who is this?' })[p.k] + '</p>' +
+      '<p class="em-q">' + ({ S: 'Which Bible story is this?', V: 'Which verse is this?', P: 'Who is this?', B: 'Which ministry book is this?' })[p.k] + '</p>' +
       '<div class="em-clue" aria-label="Emoji clue">' + esc(p.e) + '</div>' +
       (EM_T[s.lv] && !s.over ? '<div class="em-time" aria-hidden="true"><span><i></i></span><b>' + EM_T[s.lv] + '</b></div>' : '') +
       (s.over ? emReveal(s) : '') +
@@ -157,7 +157,8 @@
   function emReveal(s) {
     var p = s.p;
     return '<div class="wa-ans ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : 'It was: ') + esc(p.a) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' +
-      '<blockquote class="wd-verse gx-v em-v">&ldquo;' + esc(p.v) + '&rdquo;<cite><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.r) + ' (KJV)</a></cite></blockquote>' +
+      (p.m ? '<blockquote class="wd-verse gx-v em-v em-book">' + esc(p.v) + '<cite><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.r) + '</a></cite></blockquote>'
+        : '<blockquote class="wd-verse gx-v em-v">&ldquo;' + esc(p.v) + '&rdquo;<cite><a href="' + esc(p.u) + '" target="_blank" rel="noopener">' + esc(p.r) + ' (KJV)</a></cite></blockquote>') +
       (p.x ? '<p class="em-x"><b>Did you know?</b> ' + esc(p.x) + '</p>' : '');
   }
   function emGuess(o, b) {
@@ -224,7 +225,7 @@
       '<p class="tl-sub">' + (s.over ? (s.got ? 'In order!' : 'Here is the right order') + ' &middot; tap a card to read its verse' : 'First at the top, last at the bottom. Tap two cards to swap them.' + (max < 99 ? ' ' + (max - s.tries) + (max - s.tries === 1 ? ' check' : ' checks') + ' left.' : '')) + '</p>' +
       '<ol class="tl-list">' + cards.map(function (c, i) {
         var lk = s.lock[i], sel = s.sel === i;
-        if (s.over) return '<li class="tl-c done' + (s.wrongAt && s.wrongAt[c.pos] ? ' was' : '') + '"><details><summary><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '<small>' + esc(c.r) + '</small></span></summary><blockquote class="tl-v">&ldquo;' + esc(c.v) + '&rdquo; <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a></blockquote></details></li>';
+        if (s.over) return '<li class="tl-c done' + (s.wrongAt && s.wrongAt[c.pos] ? ' was' : '') + '"><details><summary><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '<small>' + esc(c.r) + '</small></span></summary><blockquote class="tl-v">' + (c.m ? esc(c.v) + ' <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.s) + '</a>' : '&ldquo;' + esc(c.v) + '&rdquo; <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a>') + '</blockquote></details></li>';
         return '<li><button type="button" class="tl-c' + (lk ? ' ok' : '') + (sel ? ' sel' : '') + '" data-i="' + i + '"' + (lk ? ' disabled aria-disabled="true"' : '') + ' aria-pressed="' + sel + '"><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '</span>' + (lk ? '<span class="tl-ok" aria-label="in the right place">&#10003;</span>' : '') + '</button></li>';
       }).join('') + '</ol>' +
       '<p class="gx-msg" aria-live="polite"></p>' +
@@ -263,7 +264,7 @@
   function tlEnd() {
     var s = L.S(); s.score = s.right; s.n = s.list.length;
     L.result({ id: 'tline', lb: 'tline', win: s.right === s.n, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">timelines in order</span>',
-      rank: s.right === s.n ? 'Master of the story!' : s.right ? 'Well done!' : 'Read the story again!', msg: 'Every card has its verse. Knowing the order helps you understand the whole story.',
+      rank: s.right === s.n ? 'Master of the story!' : s.right ? 'Well done!' : 'Read the story again!', msg: 'Every card shows where it comes from. Knowing the order helps you understand the whole story.',
       k: 'Timeline · ' + LV[s.lv].name, shareTitle: 'Timeline (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' in order (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
       againLabel: 'Play again', again: function () { tlStart(s.lv, null); } });
   }
@@ -361,9 +362,9 @@
   }
   function cwEnd(again) {
     var s = L.S(), P = s.P; s.score = P.e.length; s.n = P.e.length;
-    var list = '<div class="cw-ans">' + P.e.map(function (e) { var c = s.d.clues[e.id]; return '<details><summary><b>' + e.n + ' ' + (e.d === 'a' ? 'Across' : 'Down') + ': ' + esc(e.a) + '</b><span>' + esc(cwClue(s, e)) + '</span></summary><blockquote>&ldquo;' + esc(c[3]) + '&rdquo; <a href="' + esc(c[4]) + '" target="_blank" rel="noopener">' + esc(c[2]) + ' (KJV)</a></blockquote></details>'; }).join('') + '</div>';
+    var list = '<div class="cw-ans">' + P.e.map(function (e) { var c = s.d.clues[e.id]; return '<details><summary><b>' + e.n + ' ' + (e.d === 'a' ? 'Across' : 'Down') + ': ' + esc(e.a) + '</b><span>' + esc(cwClue(s, e)) + '</span></summary><blockquote>' + (c[5] === 'm' ? esc(c[3]) + ' <a href="' + esc(c[4]) + '" target="_blank" rel="noopener">' + esc(c[2]) + '</a>' : '&ldquo;' + esc(c[3]) + '&rdquo; <a href="' + esc(c[4]) + '" target="_blank" rel="noopener">' + esc(c[2]) + ' (KJV)</a>') + '</blockquote></details>'; }).join('') + '</div>';
     L.result({ id: 'cross', lb: again || s.practice ? null : 'cross', daily: !s.practice, win: true, big: '<span class="gx-num">' + (s.secs ? cwTime(s.secs * 1000) : '&#10003;') + '</span><span class="gx-cap">' + (s.secs ? 'to finish' : 'done today') + '</span>',
-      rank: s.hints ? 'Solved!' : 'Solved with no help!', msg: again ? 'You have finished today’s puzzle. Tap any answer to read its verse.' : 'Tap any answer to read the verse it comes from.', extra: list,
+      rank: s.hints ? 'Solved!' : 'Solved with no help!', msg: again ? 'You have finished today’s puzzle. Tap any answer to read where it comes from.' : 'Tap any answer to read the verse or book it comes from.', extra: list,
       k: 'Mini Crossword · ' + LV[s.lv].name, shareTitle: 'Mini Crossword (' + LV[s.lv].name + ')', shareLine: (s.secs ? 'solved in ' + cwTime(s.secs * 1000) : 'solved') + (s.hints ? '' : ' with no help'),
       againLabel: 'Practice another', again: function () { cwStart(s.lv, true); } });
   }
@@ -417,8 +418,9 @@
   function esMasked(Lk) { var v = esc(Lk.v); if (Lk.t === 'word') v = v.replace(new RegExp('\\b' + Lk.a + '\\b', 'i'), '<mark>' + Lk.a.replace(/./g, '_ ') + '</mark>'); return v; }
   function esFrame(note) {
     var s = L.S(), Lk = s.Lk, kids = s.lv === 'k';
-    var verse = s.open ? '<blockquote class="wd-verse gx-v es-v">&ldquo;' + esc(Lk.v) + '&rdquo;<cite><a href="' + esc(Lk.u) + '" target="_blank" rel="noopener">' + esc(Lk.ref) + ' (KJV)</a></cite></blockquote>'
-      : (kids || s.hints >= 2) ? '<blockquote class="wd-verse gx-v es-v">&ldquo;' + esMasked(Lk) + '&rdquo;<cite>' + esc(Lk.ref) + ' (KJV)</cite></blockquote>'
+    var kjv = Lk.m ? '' : ' (KJV)', qo = Lk.m ? '' : '&ldquo;', qc = Lk.m ? '' : '&rdquo;';   /* ministry locks quote a book or an MFM source, not the KJV */
+    var verse = s.open ? '<blockquote class="wd-verse gx-v es-v">' + qo + esc(Lk.v) + qc + '<cite><a href="' + esc(Lk.u) + '" target="_blank" rel="noopener">' + esc(Lk.ref) + kjv + '</a></cite></blockquote>'
+      : (kids || s.hints >= 2) ? '<blockquote class="wd-verse gx-v es-v">' + qo + esMasked(Lk) + qc + '<cite>' + esc(Lk.ref) + kjv + '</cite></blockquote>'
       : s.hints === 1 ? '<p class="es-look">Look it up: <b>' + esc(Lk.ref) + '</b></p>' : '';
     var input = s.open ? '' : s.mode === 'pick3' || s.mode === 'pick' ? '<div class="wa-opts es-opts n' + s.opts.length + '">' + s.opts.map(function (o) { var bad = s.tried.indexOf(o) >= 0; return '<button type="button" class="wa-o es-o' + (bad ? ' bad' : '') + '" data-o="' + esc(o) + '"' + (bad ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>'
       : '<form class="es-form" autocomplete="off"><label class="es-in"><span>' + (s.mode === 'num' ? 'Enter the number' : 'Enter the word (' + Lk.a.length + ' letters)') + '</span><input name="a" ' + (s.mode === 'num' ? 'inputmode="numeric" maxlength="4"' : 'maxlength="' + (Lk.a.length + 4) + '" autocapitalize="characters" spellcheck="false"') + ' required></label><button class="pg-btn gold" type="submit">Unlock</button></form>';

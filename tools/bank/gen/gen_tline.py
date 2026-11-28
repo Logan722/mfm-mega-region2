@@ -8,6 +8,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import VALL, A, B, C, parse, ref, src, _n
 from gen_emoji import has, NEW, NEWZWJ, AVOID
+import ministry
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(os.path.dirname(__file__), 'data', 'tline.txt')
@@ -31,6 +32,15 @@ def main():
         emo, text, r, keys, lv = p
         if any(ord(ch) in NEW for ch in emo) or any(z in emo for z in NEWZWJ):
             bad.append(f'{ln}: emoji too new: {emo}')
+        if r.startswith('@'):   # a ministry event: bank item + date; the date and key words must be in the item
+            rid, iso, shown = r.split(';')
+            q, pb = ministry.check(rid, [shown] + [k for k in keys.split(';') if k], f'{ln}')
+            bad += pb
+            if not q: continue
+            if cur['_k'] and iso <= cur['_k'][-1]: bad.append(f'{ln}: {iso} is not after {cur["_k"][-1]} (set {cur["id"]})')
+            cur['_k'].append(iso)
+            cur['ev'].append({'e': emo, 't': text, 'r': shown, 'v': ministry.show(q), 'u': ministry.src(q)['url'], 's': ministry.src(q)['label'], 'l': lv, 'm': 1})
+            continue
         try:
             k = parse(r)
         except Exception:

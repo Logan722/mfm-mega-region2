@@ -30,10 +30,10 @@
     pairs: { name: 'Noah’s Pairs', line: 'Find the animals two by two. Made for children, fun for everyone.', badges: ['Kids', 'Solo', 'Team'], lb: 1, team: 1 },
     story: { name: 'Bible Stories', line: 'Play through a Bible story as an animated storybook. Choose your character, answer as the story unfolds, and it keeps going.', badges: ['Story', 'Solo', 'Kids'], lb: 1 },
     /* new games (Dawn, Nov 28): one a Monday, each starting as Game of the Week (Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28); every game for all ages, with Kids / Easy / Normal / Challenge */
-    emoji: { name: 'Emoji Bible', line: 'Guess the Bible story, person or verse from the emojis, then read it in the KJV.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-21' },
-    tline: { name: 'Timeline', line: 'Put the events of a Bible story in the right order. Every card shows its scripture.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-14' },
-    cross: { name: 'Mini Crossword', line: 'A small Bible crossword every day. Every clue comes with its verse.', badges: ['Daily', 'Solo', 'Kids'], lb: 1, from: '2026-12-07' },
-    escape: { name: 'Escape Room', line: 'A new Bible escape room every Monday. Solve the locks from the scripture to get out.', badges: ['Weekly', 'Solo', 'Kids'], lb: 1, from: '2026-12-28' }
+    emoji: { name: 'Emoji Bible', line: 'Guess the Bible story, person, verse or ministry book from the emojis, then read where it comes from.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-21' },
+    tline: { name: 'Timeline', line: 'Put the events of a Bible story, or the story of MFM, in the right order. Every card shows where it comes from.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-14' },
+    cross: { name: 'Mini Crossword', line: 'A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.', badges: ['Daily', 'Solo', 'Kids'], lb: 1, from: '2026-12-07' },
+    escape: { name: 'Escape Room', line: 'A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.', badges: ['Weekly', 'Solo', 'Kids'], lb: 1, from: '2026-12-28' }
   };
   var COL = { bquiz: ['#2c63d6', '#1d46a6'], word: ['#1f9d63', '#127046'], connect: ['#8a5cc7', '#5c3797'], wheel: ['#e2511f', '#a3330e'], dverse: ['#c48a1f', '#86590f'], whoami: ['#11908f', '#0a5e5d'], build: ['#d6336c', '#9a1d4a'], imposter: ['#44557a', '#232d46'], charades: ['#ff8a3d', '#c9501a'], pairs: ['#3fa34d', '#246f30'], story: ['#7a3fa0', '#4f2470'], emoji: ['#f0a31a', '#b36a00'], tline: ['#2f8fd0', '#1b5f91'], cross: ['#5a6fd8', '#3445a0'], escape: ['#b8442f', '#7d2817'] };
   /* weeks 1-8: each scorable game gets one turn; after that the server picks from play stats (netlify/functions/leaderboard.mjs uses the same ORDER and ROT_START) */

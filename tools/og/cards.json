@@ -753,7 +753,7 @@
   "k": "Play & Grow",
   "h": "Emoji Bible",
   "h1": 96,
-  "sub": "Guess the Bible story, person or verse from the emojis, then read it in the KJV.",
+  "sub": "Guess the Bible story, person, verse or ministry book from the emojis, then read where it comes from.",
   "chips": [
    "Can you beat me?"
   ]
@@ -764,7 +764,7 @@
   "k": "Play & Grow",
   "h": "Timeline",
   "h1": 96,
-  "sub": "Put the events of a Bible story in the right order. Every card shows its scripture.",
+  "sub": "Put the events of a Bible story, or the story of MFM, in the right order. Every card shows where it comes from.",
   "chips": [
    "Can you beat me?"
   ]
@@ -775,7 +775,7 @@
   "k": "Play & Grow",
   "h": "Mini Crossword",
   "h1": 96,
-  "sub": "A small Bible crossword every day. Every clue comes with its verse.",
+  "sub": "A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.",
   "chips": [
    "Can you beat me?"
   ]
@@ -786,7 +786,7 @@
   "k": "Play & Grow",
   "h": "Escape Room",
   "h1": 96,
-  "sub": "A new Bible escape room every Monday. Solve the locks from the scripture to get out.",
+  "sub": "A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.",
   "chips": [
    "Can you beat me?"
   ]

@@ -11,6 +11,8 @@ import json, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import VALL, A, B, C, parse, ref, src, _n
 from gen_emoji import AVOID
+import ministry
+MSRC = os.path.join(os.path.dirname(__file__), 'data', 'cross_ministry.txt')
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(os.path.dirname(__file__), 'data', 'cross.txt')
@@ -53,11 +55,11 @@ def load_words():
     return words, bad
 
 
-def build(pool, size, nwords, maxlen, rng):
+def build(pool, size, nwords, maxlen, rng, must=None):
     pool = [w for w in pool if len(w['a']) <= maxlen]
     longs = [w for w in pool if len(w['a']) >= min(5, maxlen)]
     if not longs or len(pool) < 12: return None
-    first = rng.choice(longs)
+    first = must or rng.choice(longs)   # a ministry word goes in first, so every Normal/Challenge puzzle has one
     grid = {}
     dirs = {}   # cell -> directions of the words through it
     placed = []
@@ -137,12 +139,33 @@ def check_grid(p):
     return want == got
 
 
+def load_ministry(bible):
+    out, bad = [], []
+    for ln, line in enumerate(open(MSRC, encoding='utf-8'), 1):
+        line = line.rstrip('\n')
+        if not line.strip() or line.startswith('#'): continue
+        a, clue, r = line.split('|')
+        if not re.fullmatch(r'[A-Z]{3,7}', a): bad.append(f'ministry {ln}: {a}'); continue
+        if a in bible: bad.append(f'ministry {ln}: {a} is also a Bible answer')
+        q, pb = ministry.check(r, [a.lower()], f'ministry {ln}')
+        bad += pb
+        if not q: continue
+        if a.lower() in re.findall(r'[a-z]+', clue.lower()): bad.append(f'ministry {ln}: the clue gives the answer away')
+        t = ministry.show(q)
+        out.append({'a': a, 'ce': clue, 'ch': clue, 'r': ministry.src(q)['label'], 'v': t, 'u': ministry.src(q)['url'], 'l': 'n', 'm': 1})
+    return out, bad
+
+
 def main():
     words, bad = load_words()
+    mwords, mbad = load_ministry({w['a'] for w in words})
+    bad += mbad
     if bad:
         print('\n'.join(bad)); print(len(bad), 'problems'); sys.exit(1)
     by = {w['a']: w for w in words}
     out = {'clues': {}, 'p': {}}
+    MW = {w['a'] for w in mwords}
+    globals()['MW'] = MW
     for lv, (size, nw, ml) in SPEC.items():
         pool = [w for w in words if w['l'] in POOL[lv]]
         rng = random.Random('mfm-cross-' + lv)
@@ -153,8 +176,14 @@ def main():
             # spread the words: leave out the most used ones now and then
             busy = {a for a, n in use.items() if n >= 2 + len(puzzles) * nw // max(1, len(pool))}
             free = [w for w in pool if w['a'] not in busy]
-            p = build(free if len(free) >= 25 else pool, size, nw, ml, rng)
+            must = None
+            if lv in 'nc':   # one ministry clue in every Normal and Challenge puzzle, spread evenly
+                fit = [w for w in mwords if len(w['a']) <= ml]
+                low = min(use.get(w['a'], 0) for w in fit)
+                must = rng.choice([w for w in fit if use.get(w['a'], 0) == low])
+            p = build(free if len(free) >= 25 else pool, size, nw, ml, rng, must)
             if not p: continue
+            if must and sum(1 for e in p['e'] if e['a'] in MW) != 1: continue
             key = tuple(sorted(e['a'] for e in p['e']))
             if key in keys: continue
             if not check_grid(p):
@@ -167,6 +196,8 @@ def main():
         print(f'cross {lv}: {len(puzzles)} puzzles from {len(pool)} words; {len(use)} words used; most used {max(use.values())}x')
     for w in words:
         out['clues'][w['a']] = [w['ce'], w['ch'], w['r'], w['v'], w['u']]
+    for w in mwords:
+        out['clues'][w['a']] = [w['ce'], w['ch'], w['r'], w['v'], w['u'], 'm']   # 'm' = ministry: the source is not the KJV
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('->', os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024, 'KB')
 

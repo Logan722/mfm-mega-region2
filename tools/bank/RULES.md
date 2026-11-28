@@ -90,6 +90,13 @@ when Dawn says something new in chat, add it here in the same session.
   card, puzzle and lock comes with its KJV verse (the verse text is taken from the KJV files, never retyped).
   Builders: `tools/bank/gen/gen_emoji.py`, `gen_tline.py`, `gen_cross.py`, `gen_escape.py` (each checks its data against the 3 KJV texts and exits 1 on a problem).
   Checks: `site/games2_qc.js` (every level, computer + phone, release gate), `site/games2_team.js` (team play), `site/axe_games2.js` (accessibility).
+- **The ministry in every game, wherever it fits (Dawn, Nov 28 2026; standing, for every game from now on).** MFM, the G.O. (Dr. D.K. Olukoya),
+  Pastor (Mrs.) Shade Olukoya, the G.O.'s books and Pastor Olumide Oni's books belong in the games, not only in the Quiz (which rotates off the shelf):
+  Mini Crossword: one ministry clue in every Normal and Challenge puzzle (`data/cross_ministry.txt`); Emoji Bible: book-title puzzles (kind B);
+  Escape Room: about one room a month built on a book or MFM teaching (`"m":1`); Timeline: "The story of MFM" set; Quiz: all of it, plus sermon
+  teaching points. Kids levels stay Bible-only unless the item is simple. **Every ministry item points at a bank item (`@<id>`) that was checked against
+  the book or an official MFM source**, and the builders check (tools/bank/gen/ministry.py) that the answer, title or date really appears in it.
+  When designing any new game, say how the ministry fits in it.
 - **Escape Room:** a new room every Monday (`tools/bank/gen/data/escape.json`, one room per week, 4 locks, rooms come round again if none is added).
   The first escape of the week counts on the leaderboard. Add new rooms ahead of time.
 - **Game stage layout (queued):** "left boundary" = where the site logo sits; "right boundary" = where the "Request prayer" button ends.
