@@ -90,8 +90,34 @@
    ]
   },
   "daniel": {
-   "status": "waiting list",
-   "ref": "Daniel 1-6"
+   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
+   "ref": "Daniel 1, 2, 5, 6",
+   "plan": [
+    {
+     "id": "daniel-1",
+     "title": "The King's Food",
+     "ref": "Daniel 1",
+     "beats": "Taken to Babylon young; Daniel purposed in his heart not to defile himself (1:8); asks for pulse and water for ten days (1:12); at the end they look fairer and fatter (1:15); God gives them knowledge and skill (1:17); ten times better than all the wise men (1:20)."
+    },
+    {
+     "id": "daniel-2",
+     "title": "The King's Dream",
+     "ref": "Daniel 2",
+     "beats": "The king's dream troubles him; no wise man can tell it (2:10-11); Daniel asks for time and he and his friends pray (2:16-18); the secret is shown in a night vision (2:19); 'there is a God in heaven that revealeth secrets' (2:28); the great image of gold, silver, brass, iron and clay, and the stone cut out without hands that became a great mountain (2:31-35); the king honours Daniel (2:47-48)."
+    },
+    {
+     "id": "daniel-3",
+     "title": "The Writing on the Wall",
+     "ref": "Daniel 5",
+     "beats": "Belshazzar's feast drinks from the vessels of God's house (5:2-4); fingers of a man's hand write on the wall (5:5); the king is afraid (5:6); the queen remembers Daniel (5:11-12); Daniel refuses the gifts and reads it: MENE, MENE, TEKEL, UPHARSIN (5:17, 5:25); 'Thou art weighed in the balances, and art found wanting' (5:27); that night the kingdom passes to Darius the Median (5:30-31, told gently, nobody shown hurt)."
+    },
+    {
+     "id": "daniel-4",
+     "title": "The Lions' Den",
+     "ref": "Daniel 6",
+     "beats": "Darius sets Daniel over the land and the others are jealous (6:3-4); the thirty-day decree (6:7-9); Daniel prays three times a day, windows open toward Jerusalem (6:10); cast into the den: 'Thy God whom thou servest continually, he will deliver thee' (6:16); the king fasts all night (6:18); early morning at the den (6:19-20); 'My God hath sent his angel, and hath shut the lions' mouths' (6:22); no hurt was found on him, because he believed in his God (6:23); the decree to fear the God of Daniel (6:26). The accusers' end (6:24) is left out for children."
+    }
+   ]
   },
   "elijah": {
    "status": "waiting list",
@@ -119,9 +145,17 @@
    "ref": "Joshua 14"
   },
   "maid": {
-   "status": "waiting list",
+   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
    "ref": "2 Kings 5",
-   "name": "Naaman's servant girl"
+   "name": "Naaman's servant girl",
+   "plan": [
+    {
+     "id": "maid-1",
+     "title": "The Little Maid",
+     "ref": "2 Kings 5:1-15",
+     "beats": "Naaman, captain of the host of Syria, a great man but a leper (5:1); a little maid taken from Israel waits on his wife (5:2); 'Would God my lord were with the prophet that is in Samaria!' (5:3); Naaman goes to Elisha; the message: wash in Jordan seven times (5:9-10); Naaman is angry (5:11-12); his servants persuade him (5:13); he dips seven times and his flesh comes again like a little child (5:14); 'now I know that there is no God in all the earth, but in Israel' (5:15). Lesson: a young girl far from home spoke up for God, and a great man was healed."
+    }
+   ]
   },
   "hur": {
    "status": "waiting list",
@@ -161,8 +195,16 @@
    ]
   },
   "redsea": {
-   "status": "waiting list",
-   "ref": "Exodus 14"
+   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
+   "ref": "Exodus 14",
+   "plan": [
+    {
+     "id": "redsea-1",
+     "title": "Through the Sea",
+     "ref": "Exodus 14:5-31, 15:1, 15:20",
+     "beats": "Pharaoh's heart is turned and he pursues with his chariots (14:5-9); the people are sore afraid (14:10-12); 'Fear ye not, stand still, and see the salvation of the LORD' and 'The LORD shall fight for you' (14:13-14); the pillar of cloud moves behind them, light to Israel and darkness to Egypt (14:19-20); Moses stretches out his hand; a strong east wind all night; the waters divided (14:21); Israel walks on dry ground, the waters a wall on both sides (14:22); the waters return and cover the chariots (14:26-28, shown as water closing over chariots, no one shown drowning); the people feared the LORD and believed (14:31); Moses and Israel sing; Miriam takes a timbrel (15:1, 15:20, Miriam's hair covered). God is a pillar of cloud and fire and a voice, never drawn."
+    }
+   ]
   },
   "jericho": {
    "status": "waiting list",
@@ -187,6 +229,16 @@
    ],
    "events": [
     "noah"
+   ]
+  },
+  "2026-12-14": {
+   "status": "storylines drafted, waiting for Dawn's approval (then build, 3 checks each, date-gated to Mon Dec 14 9:00 AM CT)",
+   "characters": [
+    "daniel (ch 1-4, new, popular)",
+    "maid (Naaman's little maid, 1 chapter, lesser-known)"
+   ],
+   "events": [
+    "redsea (Through the Sea)"
    ]
   }
  }
