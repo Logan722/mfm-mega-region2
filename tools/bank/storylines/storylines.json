@@ -90,7 +90,7 @@
    ]
   },
   "daniel": {
-   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
+   "status": "chapters 1-4 built, live Mon 2026-12-14 9:00 AM CT (approved by Dawn Nov 28)",
    "ref": "Daniel 1, 2, 5, 6",
    "plan": [
     {
@@ -117,7 +117,35 @@
      "ref": "Daniel 6",
      "beats": "Darius sets Daniel over the land and the others are jealous (6:3-4); the thirty-day decree (6:7-9); Daniel prays three times a day, windows open toward Jerusalem (6:10); cast into the den: 'Thy God whom thou servest continually, he will deliver thee' (6:16); the king fasts all night (6:18); early morning at the den (6:19-20); 'My God hath sent his angel, and hath shut the lions' mouths' (6:22); no hurt was found on him, because he believed in his God (6:23); the decree to fear the God of Daniel (6:26). The accusers' end (6:24) is left out for children."
     }
-   ]
+   ],
+   "chapters_done": [
+    {
+     "id": "daniel-1",
+     "title": "The King's Food",
+     "ref": "Daniel 1",
+     "checked": "20 quotes, 0 mismatches"
+    },
+    {
+     "id": "daniel-2",
+     "title": "The King's Dream",
+     "ref": "Daniel 2",
+     "checked": "25 quotes, 0 mismatches"
+    },
+    {
+     "id": "daniel-3",
+     "title": "The Writing on the Wall",
+     "ref": "Daniel 5",
+     "checked": "23 quotes, 0 mismatches"
+    },
+    {
+     "id": "daniel-4",
+     "title": "The Lions' Den",
+     "ref": "Daniel 6",
+     "checked": "27 quotes, 0 mismatches"
+    }
+   ],
+   "later": "Daniel 3 (the fiery furnace) is its own Great Event on the waiting list; Daniel 7-12 (visions) could come back later",
+   "content_choices": "the hand that wrote on the wall is not drawn (writing appears in light, 5:24 it was sent from God); the angel in the den is light only; Daniel 6:24 (the accusers and their families) left out for children; verses naming eunuchs or concubines are quoted only in part"
   },
   "elijah": {
    "status": "waiting list",
@@ -145,7 +173,7 @@
    "ref": "Joshua 14"
   },
   "maid": {
-   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
+   "status": "built, live Mon 2026-12-14 9:00 AM CT (approved by Dawn Nov 28)",
    "ref": "2 Kings 5",
    "name": "Naaman's servant girl",
    "plan": [
@@ -154,6 +182,14 @@
      "title": "The Little Maid",
      "ref": "2 Kings 5:1-15",
      "beats": "Naaman, captain of the host of Syria, a great man but a leper (5:1); a little maid taken from Israel waits on his wife (5:2); 'Would God my lord were with the prophet that is in Samaria!' (5:3); Naaman goes to Elisha; the message: wash in Jordan seven times (5:9-10); Naaman is angry (5:11-12); his servants persuade him (5:13); he dips seven times and his flesh comes again like a little child (5:14); 'now I know that there is no God in all the earth, but in Israel' (5:15). Lesson: a young girl far from home spoke up for God, and a great man was healed."
+    }
+   ],
+   "chapters_done": [
+    {
+     "id": "maid-1",
+     "title": "The Little Maid",
+     "ref": "2 Kings 5:1-15",
+     "checked": "19 quotes, 0 mismatches"
     }
    ]
   },
@@ -195,7 +231,7 @@
    ]
   },
   "redsea": {
-   "status": "storyline drafted for Mon 2026-12-14, waiting for Dawn's approval",
+   "status": "built, live Mon 2026-12-14 9:00 AM CT (approved by Dawn Nov 28)",
    "ref": "Exodus 14",
    "plan": [
     {
@@ -204,7 +240,16 @@
      "ref": "Exodus 14:5-31, 15:1, 15:20",
      "beats": "Pharaoh's heart is turned and he pursues with his chariots (14:5-9); the people are sore afraid (14:10-12); 'Fear ye not, stand still, and see the salvation of the LORD' and 'The LORD shall fight for you' (14:13-14); the pillar of cloud moves behind them, light to Israel and darkness to Egypt (14:19-20); Moses stretches out his hand; a strong east wind all night; the waters divided (14:21); Israel walks on dry ground, the waters a wall on both sides (14:22); the waters return and cover the chariots (14:26-28, shown as water closing over chariots, no one shown drowning); the people feared the LORD and believed (14:31); Moses and Israel sing; Miriam takes a timbrel (15:1, 15:20, Miriam's hair covered). God is a pillar of cloud and fire and a voice, never drawn."
     }
-   ]
+   ],
+   "chapters_done": [
+    {
+     "id": "redsea-1",
+     "title": "Through the Sea",
+     "ref": "Exodus 14-15",
+     "checked": "26 quotes, 0 mismatches"
+    }
+   ],
+   "content_choices": "God is a voice, light and the pillar of cloud and fire, never drawn; the returning waters cover the chariots, no one is shown drowning (Exodus 14:30b left out); Miriam and the women veiled"
   },
   "jericho": {
    "status": "waiting list",
@@ -232,7 +277,7 @@
    ]
   },
   "2026-12-14": {
-   "status": "storylines drafted, waiting for Dawn's approval (then build, 3 checks each, date-gated to Mon Dec 14 9:00 AM CT)",
+   "status": "built and checked; on the shelf from Mon Dec 14 9:00 AM CT (added-date gate in js/stories.js)",
    "characters": [
     "daniel (ch 1-4, new, popular)",
     "maid (Naaman's little maid, 1 chapter, lesser-known)"

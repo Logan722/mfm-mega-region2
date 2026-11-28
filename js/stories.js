@@ -7,6 +7,9 @@
   var ICO = {
     coat: '<path d="M22 14h20l8 10-6 4v26H20V28l-6-4z" fill="#c8312b"/><path d="M26 14v40M32 14v40M38 14v40" stroke="#e9a826" stroke-width="5"/><path d="M22 14h20l8 10-6 4v26H20V28l-6-4z" fill="none" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/>',
     staff: '<path d="M30 56V18c0-8 12-8 12 0" fill="none" stroke="#2b1a10" stroke-width="9" stroke-linecap="round"/><path d="M30 56V18c0-8 12-8 12 0" fill="none" stroke="#a0703c" stroke-width="4" stroke-linecap="round"/><path d="M12 46c8-4 14 4 20 0s12-4 20 0" fill="none" stroke="#2f6fd0" stroke-width="4" stroke-linecap="round"/>',
+    lion: '<path d="M14 44c0-14 8-24 18-24s18 10 18 24" fill="#a0602a" stroke="#2b1a10" stroke-width="3"/><circle cx="32" cy="30" r="18" fill="#a0602a" stroke="#2b1a10" stroke-width="3"/><circle cx="32" cy="31" r="11" fill="#e3b25a" stroke="#2b1a10" stroke-width="3"/><circle cx="28" cy="29" r="2" fill="#2b1a10"/><circle cx="36" cy="29" r="2" fill="#2b1a10"/><path d="M28 36q4 3 8 0" stroke="#2b1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 56h44" stroke="#9a8f80" stroke-width="6" stroke-linecap="round"/>',
+    river: '<path d="M32 8c8 12 14 20 14 28a14 14 0 0 1-28 0c0-8 6-16 14-28z" fill="#4fb0e0" stroke="#2b1a10" stroke-width="3"/><path d="M26 38a7 7 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 56c6-4 10 4 16 0s10-4 16 0 10 4 16 0" stroke="#2f6fd0" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    sea: '<path d="M4 18h18v40H4z" fill="#4fb0e0" stroke="#2b1a10" stroke-width="3"/><path d="M42 18h18v40H42z" fill="#4fb0e0" stroke="#2b1a10" stroke-width="3"/><path d="M22 58h20" stroke="#c9a46e" stroke-width="6"/><path d="M8 26q4-3 8 0M46 26q4-3 8 0M8 38q4-3 8 0M46 38q4-3 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 52l-5-8h10z" fill="#e9a826" stroke="#2b1a10" stroke-width="2"/>',
     sling: '<circle cx="40" cy="40" r="9" fill="#9a8f80" stroke="#2b1a10" stroke-width="3"/><path d="M14 14c4 14 12 22 22 24M14 14c10 4 18 12 22 24" fill="none" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>',
     lion: '<circle cx="32" cy="32" r="18" fill="#e9a826" stroke="#2b1a10" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="#f6d08a" stroke="#2b1a10" stroke-width="2.5"/><circle cx="28" cy="32" r="1.8" fill="#2b1a10"/><circle cx="36" cy="32" r="1.8" fill="#2b1a10"/><path d="M29 38q3 3 6 0" fill="none" stroke="#2b1a10" stroke-width="2"/>',
     fire: '<path d="M32 8c4 10 14 14 14 28a14 14 0 0 1-28 0c0-8 6-12 8-20 2 6 6 8 6 8s0-8 0-16z" fill="#ff8a2a" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/><path d="M32 30c3 5 6 7 6 12a6 6 0 0 1-12 0c0-4 4-6 6-12z" fill="#ffd23f"/>',
@@ -34,12 +37,21 @@
         { id: 'david-1', title: 'The Shepherd Boy Is Chosen', ref: '1 Samuel 16', ready: 1, added: '2026-12-07' },
         { id: 'david-2', title: 'David and Goliath', ref: '1 Samuel 17', ready: 1, added: '2026-12-07' },
         { id: 'david-3', title: 'Jonathan, a True Friend', ref: '1 Samuel 18–20', ready: 1, added: '2026-12-07' },
-        { id: 'david-4', title: 'Mercy in the Cave', ref: '1 Samuel 24', ready: 1, added: '2026-12-07' }] }] },
+        { id: 'david-4', title: 'Mercy in the Cave', ref: '1 Samuel 24', ready: 1, added: '2026-12-07' }] },
+      { id: 'daniel', name: 'Daniel', ref: 'Daniel 1–6', tag: 'Faithful in Babylon', ico: 'lion', col: '#b8442f', chapters: [
+        { id: 'daniel-1', title: 'The King’s Food', ref: 'Daniel 1', ready: 1, added: '2026-12-14' },
+        { id: 'daniel-2', title: 'The King’s Dream', ref: 'Daniel 2', ready: 1, added: '2026-12-14' },
+        { id: 'daniel-3', title: 'The Writing on the Wall', ref: 'Daniel 5', ready: 1, added: '2026-12-14' },
+        { id: 'daniel-4', title: 'The Lions’ Den', ref: 'Daniel 6', ready: 1, added: '2026-12-14' }] },
+      { id: 'maid', name: 'The Little Maid', ref: '2 Kings 5', tag: 'She spoke up for God', ico: 'river', col: '#2f8fd0', chapters: [
+        { id: 'maid-1', title: 'The Little Maid', ref: '2 Kings 5:1–15', ready: 1, added: '2026-12-14' }] }] },
     { id: 'events', title: 'Great Events', line: 'The great moments of the Bible, each one a story you can play in one go.', items: [
       { id: 'christmas', name: 'The First Christmas', ref: 'Luke 1–2 · Matthew 1–2', tag: 'A Saviour is born', ico: 'star', col: '#2f4f8f', chapters: [
         { id: 'christmas-1', title: 'A Saviour Is Born', ref: 'Luke 1–2 · Matthew 1–2', ready: 1, added: '2026-11-30' }] },
       { id: 'noah', name: 'Noah and the Flood', ref: 'Genesis 6–9', tag: 'Two by two', ico: 'ark', col: '#11908f', chapters: [
-        { id: 'noah-1', title: 'Two by Two', ref: 'Genesis 6–9', ready: 1, added: '2026-12-07' }] }] }
+        { id: 'noah-1', title: 'Two by Two', ref: 'Genesis 6–9', ready: 1, added: '2026-12-07' }] },
+      { id: 'redsea', name: 'Through the Sea', ref: 'Exodus 14–15', tag: 'Stand still and see', ico: 'sea', col: '#1f4f86', chapters: [
+        { id: 'redsea-1', title: 'Through the Sea', ref: 'Exodus 14–15', ready: 1, added: '2026-12-14' }] }] }
   ];
   var MAX = 600;
   function prog() { return ls('mfm-story') || {}; }

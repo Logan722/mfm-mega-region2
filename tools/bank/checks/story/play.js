@@ -15,7 +15,13 @@ const RIGHT={
  'david-2':['Forty days, morning and evening','The paw of the lion and the paw of the bear','Five','In the name of the LORD of hosts','A sling and a stone'],
  'david-3':['His robe, his sword and his bow','“Saul hath slain his thousands, and David his ten thousands.”','David slipped away, and the javelin went into the wall','Go thy way: for the LORD hath sent thee away','“Go in peace.”'],
  'david-4':['In the wilderness of En-gedi','The skirt of Saul’s robe','Saul was the LORD’s anointed','“Thou art more righteous than I.”','With good: he spared his life'],
- 'noah-1':['An ark of gopher wood','Two and two, the male and the female','Forty days and forty nights','An olive leaf','God’s covenant: the waters shall no more become a flood']}[CH];
+ 'noah-1':['An ark of gopher wood','Two and two, the male and the female','Forty days and forty nights','An olive leaf','God’s covenant: the waters shall no more become a flood'],
+ 'daniel-1':['Not to defile himself with the king’s meat and wine','Ten days','Fairer and fatter than all the others','God','Ten times better than all the magicians and astrologers'],
+ 'daniel-2':['Tell him the dream and its interpretation','They desired mercies of the God of heaven','There is a God in heaven that revealeth secrets','A great mountain that filled the whole earth','“Your God is a God of gods, and a Lord of kings”'],
+ 'daniel-3':['The golden and silver vessels from the temple in Jerusalem','No, they could not read it','The queen','“Let thy gifts be to thyself.”','Thou art weighed in the balances, and art found wanting'],
+ 'daniel-4':['He was faithful','Three times a day','“Thy God whom thou servest continually, he will deliver thee.”','God sent his angel','Because he believed in his God'],
+ 'maid-1':['To the prophet that is in Samaria','Go and wash in Jordan seven times','His servants','Seven times','“Now I know that there is no God in all the earth, but in Israel.”'],
+ 'redsea-1':['“Fear ye not, stand still, and see the salvation of the LORD.”','Behind Israel, between them and the Egyptians','A strong east wind all that night','Upon the dry ground, with the waters a wall on each side','A timbrel']}[CH];
 (async()=>{const b=await chromium.launch();const c=await __ctx(b, {viewport:{width:W,height:H},isMobile:W<500,hasTouch:W<500});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(process.env.BASE ? `${process.env.BASE}/stories/${CH}.html` : `file://${process.env.MFM_REPO||require("path").resolve(__dirname,"../../../..")}/stories/${CH}.html`);await p.waitForTimeout(600);
 const box=p.locator('.box');let n=0;const shot=async(name)=>{await box.screenshot({path:OUTDIR+'/'+`${tag}-${String(++n).padStart(2,'0')}-${name}.png`})};
