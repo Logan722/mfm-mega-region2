@@ -296,7 +296,7 @@
     var on = {}; if (cur) cwCells(cur).forEach(function (x) { on[x[0] + ',' + x[1]] = 1; });
     var nums = {}; P.e.forEach(function (e) { nums[e.r + ',' + e.c] = e.n; });
     var cell = Math.min(52, Math.floor(Math.min(window.innerWidth - 48, 420) / P.w));
-    var grid = '<div class="cw-grid" style="--n:' + P.w + ';--cs:' + cell + 'px" role="grid" aria-label="Crossword">' + P.g.map(function (row, r) {
+    var grid = '<div class="cw-grid" style="--n:' + P.w + ';--cs:' + cell + 'px" role="group" aria-label="Crossword">' + P.g.map(function (row, r) {
       return row.split('').map(function (ch, c) {
         if (ch === '.') return '<span class="cw-b" aria-hidden="true"></span>';
         var k = r + ',' + c, v = s.fill[r][c] === ' ' ? '' : s.fill[r][c], isCur = s.cur.r === r && s.cur.c === c;
@@ -397,7 +397,7 @@
       esIntro();
     }, L.loadFail);
   }
-  function esLocks(s) { return '<div class="es-locks" aria-label="' + s.right + ' of ' + s.n + ' locks open">' + s.R.locks.map(function (x, k) { return '<span class="' + (k < s.right ? 'open' : k === s.i ? 'cur' : '') + '" aria-hidden="true">' + (k < s.right ? '🔓' : '🔒') + '</span>'; }).join('') + '</div>'; }
+  function esLocks(s) { return '<div class="es-locks" role="img" aria-label="' + s.right + ' of ' + s.n + ' locks open">' + s.R.locks.map(function (x, k) { return '<span class="' + (k < s.right ? 'open' : k === s.i ? 'cur' : '') + '" aria-hidden="true">' + (k < s.right ? '🔓' : '🔒') + '</span>'; }).join('') + '</div>'; }
   function esIntro() {
     var s = L.S(), R = s.R;
     L.frame('<div class="st-card ng es ' + kidsCls(s.lv) + '">' + L.helpBtn('escape') + '<p class="st-k">This week&rsquo;s room &middot; ' + LV[s.lv].name + '</p><div class="es-emo" aria-hidden="true">' + esc(R.e) + '</div><h2 class="st-h">' + esc(R.title) + '</h2><p class="es-ref">' + esc(R.ref) + '</p><p class="es-intro">' + esc(R.intro) + '</p>' + esLocks(s) +

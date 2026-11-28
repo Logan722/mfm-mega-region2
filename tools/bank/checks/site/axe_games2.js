@@ -1,0 +1,26 @@
+// Accessibility (WCAG 2 A/AA) on the newer games' screens: level picker, a puzzle, and the answer screen (Dawn, Nov 28 2026)
+const { chromium } = require('playwright'); const fs = require('fs');
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js', { paths: [__dirname, process.env.NODE_PATH || ''] }), 'utf8');
+const BASE = process.env.BASE || 'http://localhost:8095/play.html';
+(async () => {
+  const b = await chromium.launch(); let bad = 0;
+  for (const [w, h, mob] of [[1440, 900, false], [390, 844, true]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: mob }); await c.clock.install({ time: new Date('2026-12-29T16:00:00Z') });
+    const p = await c.newPage(); await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(800); await p.addScriptTag({ content: AXE });
+    const run = async (tag) => { const r = await p.evaluate(async () => (await axe.run(document.getElementById('play-app'), { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].target.join(' '))); if (r.length) bad++; console.log(w, tag, r.length ? r.join(' | ') : 'clean'); };
+    for (const id of ['cross', 'tline', 'emoji', 'escape']) {
+      await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400);
+      const hb = await p.$('#play-app .gx-howok'); if (hb) await hb.click();
+      await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300);
+      if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC'); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(400); }
+      await run(id + ' levels');
+      await p.click('#play-app [data-lv=n]'); await p.waitForTimeout(700);
+      const hb2 = await p.$('#play-app .gx-howok'); if (hb2) await hb2.click();
+      if (id === 'escape') { await run(id + ' room'); await p.click('#play-app .es-go'); await p.waitForTimeout(300); }
+      await run(id + ' play');
+      await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    }
+    await c.close();
+  }
+  await b.close(); console.log(bad ? bad + ' screens with issues' : 'ALL CLEAN'); process.exit(bad ? 1 : 0);
+})();

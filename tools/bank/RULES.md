@@ -77,6 +77,21 @@ when Dawn says something new in chat, add it here in the same session.
 - Every game, including each Bible Stories chapter, counts toward the main leaderboard, on a common 0–100 board-points scale per day.
   The Game of the Week counts double. Each game also keeps its own ranking in its real points.
 - Game screens fill the screen. Solo and Team sit on one line with enough space, on phones too.
+- **The shelf: 7 at a time (Dawn, Nov 28 2026).** /play shows the live room + 6 game tiles, never more ("too many options and people won't know what to choose").
+  **Fixed:** Bible Stories, Mini Crossword (from Dec 7) and the live room. Keep the fixed list as short as possible.
+  **Changing every Monday:** the Game of the Week + the games most played the week before (the leaderboard function picks them: `shelf()` in
+  `netlify/functions/leaderboard.mjs`, same rule in `js/games2.js`). Everything else rests (still playable from a link) and can come back later.
+  Quiz and Word of the Day are in the rotation like the rest (Dawn chose to keep Word of the Day, not scrap it). The number 7 can go up or down later.
+- **New games:** design as many as we like; each comes out on a Monday as the Game of the Week (`DEBUT` in `js/gotw.js` and the leaderboard function),
+  its tile appears only from that Monday (no "coming soon" cards), and a "New this week" tag shows for 7 days.
+  Schedule: Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28. After the new games, each older game gets one turn
+  (Connections Jan 4, then Quiz, Daily Verse, Word of the Day, Who Am I?, Verse Builder, Noah's Pairs, Bible Stories), then play stats decide.
+- **Every game is for all ages** with the same four levels (see 3b). Content for every level is written before a game ships, and every clue,
+  card, puzzle and lock comes with its KJV verse (the verse text is taken from the KJV files, never retyped).
+  Builders: `tools/bank/gen/gen_emoji.py`, `gen_tline.py`, `gen_cross.py`, `gen_escape.py` (each checks its data against the 3 KJV texts and exits 1 on a problem).
+  Checks: `site/games2_qc.js` (every level, computer + phone, release gate), `site/games2_team.js` (team play), `site/axe_games2.js` (accessibility).
+- **Escape Room:** a new room every Monday (`tools/bank/gen/data/escape.json`, one room per week, 4 locks, rooms come round again if none is added).
+  The first escape of the week counts on the leaderboard. Add new rooms ahead of time.
 - **Game stage layout (queued):** "left boundary" = where the site logo sits; "right boundary" = where the "Request prayer" button ends.
   The X (close) goes at the left boundary, points at the right boundary, and the card is widened between them.
   Desktop screens fit without scrolling; phones use as little space as possible. Applies to almost all games.

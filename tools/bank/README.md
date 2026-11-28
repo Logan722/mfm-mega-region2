@@ -53,6 +53,9 @@ node tools/bank/checks/site/lb2_g.mjs                            # leaderboard w
 node tools/bank/checks/site/live_server_test.mjs                 # live-room server (39)
 node tools/bank/server/server.mjs . 8095 &                       # local site + functions, then:
 node tools/bank/checks/site/games_qc.js                          #   every game, computer + phone
+node tools/bank/checks/site/games2_qc.js                         #   the newer games: every level, computer + phone, release dates
+node tools/bank/checks/site/games2_team.js                       #   their team play
+(cd tools/bank/checks && node site/axe_games2.js)               #   accessibility on the newer games
 node tools/bank/checks/site/live_room_e2e.js                     #   live room: host + phones
 node tools/bank/checks/site/axe_play.js                          #   accessibility on /play
 python3 tools/bank/checks/site/share_qc.py .                     #   link previews: every page + share button (Dawn, Nov 28)
@@ -75,6 +78,7 @@ The pipeline:
 - `assemble.py` and `build_bank.py` produce `js/quiz/*.json` and the core bank.
 - `gen_blitz_word.py` builds Blitz and Word of the Day.
 - `gen_games.py` builds `js/games/*.json`.
+- `gen_emoji.py`, `gen_tline.py`, `gen_cross.py` and `gen_escape.py` build the newer games (Emoji Bible, Timeline, Mini Crossword, Escape Room) from `data/emoji.txt`, `data/tline.txt`, `data/cross.txt` and `data/escape.json`. Each checks every verse against the 3 KJV texts. Mini Crossword builds 80-120 daily puzzles per level with a fixed seed, so rebuilding gives the same puzzles.
 - `gen_oni.py`, `go_books.py`, `mfm_facts.py`, `gen_msgs.py`, `gen_topics.py` and `add_current.py` build the ministry packs.
 - `levels.py` sets easy, medium or hard.
 

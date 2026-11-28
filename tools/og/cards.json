@@ -153,7 +153,7 @@
   "k": "Free Bible games",
   "h": "Play &amp; Grow",
   "h1": 104,
-  "sub": "11 games, animated Bible Stories and a live room for friends anywhere.",
+  "sub": "Bible games, animated Bible Stories and a live room for friends anywhere.",
   "chips": [
    "Solo",
    "Team",
@@ -743,6 +743,50 @@
   "h": "Bible Stories",
   "h1": 96,
   "sub": "Play a Bible story as an animated storybook. Answer as it unfolds, and the story keeps going.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
+  "img": "game-emoji",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "Emoji Bible",
+  "h1": 96,
+  "sub": "Guess the Bible story, person or verse from the emojis, then read it in the KJV.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
+  "img": "game-tline",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "Timeline",
+  "h1": 96,
+  "sub": "Put the events of a Bible story in the right order. Every card shows its scripture.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
+  "img": "game-cross",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "Mini Crossword",
+  "h1": 96,
+  "sub": "A small Bible crossword every day. Every clue comes with its verse.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
+  "img": "game-escape",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "Escape Room",
+  "h1": 96,
+  "sub": "A new Bible escape room every Monday. Solve the locks from the scripture to get out.",
   "chips": [
    "Can you beat me?"
   ]
