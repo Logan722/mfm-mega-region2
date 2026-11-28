@@ -71,6 +71,13 @@ def videos():
 
 
 def build():
+    """Switched off (Dawn, Nov 28 2026): "who preached / which programme" questions make no sense, so they were removed
+    and are no longer made. The "messages" pack now holds only teaching-point questions written from each sermon's
+    approved key points (see tools/bank/RULES.md)."""
+    print('quiz messages: off (teaching-point questions only, Dawn Nov 28)')
+    return
+
+def _old_build():
     bank = json.loads(BANK.read_text())
     skip = set(json.loads(SKIP.read_text())) if SKIP.exists() else set()
     qs = bank['questions']; have = {q['q'] for q in qs}; ids = {q['id'] for q in qs}

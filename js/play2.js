@@ -17,7 +17,7 @@
   var ROUND = 10, LAZY = { bible: 1, verse: 1, who: 1, kids: 1, 'oni-books': 1, blitz: 1 }, PREFIX = { B: 'bible', V: 'verse', W: 'who', K: 'kids', O: 'oni-books', Z: 'blitz' }, loaded = {}, WORDS = null, CH = null;
   var SITE = 'https://mfmmegaregion2usa.org/play';
   /* topics = question banks you can mix (Dawn, Nov 26: Who Said It? and Fill the Verse are mixed into the Bible) */
-  var TOPICS = [{ k: 'bible', label: 'The Bible', packs: ['bible', 'verse', 'who'] }, { k: 'godnames', label: 'Names of God', packs: ['godnames'] }, { k: 'jesus', label: 'Parables & miracles', packs: ['jesus'] }, { k: 'prayer', label: 'Prayer & fasting', packs: ['prayer'] }, { k: 'promises', label: 'Promises of God', packs: ['promises'] }, { k: 'oni', label: 'Pastor Oni\u2019s Books', packs: ['oni-books'] }, { k: 'go', label: 'The G.O.\u2019s Books', packs: ['go-books'] }, { k: 'mfm', label: 'MFM', packs: ['mfm'] }, { k: 'olukoya', label: 'Dr. D.K. Olukoya', packs: ['olukoya'] }, { k: 'shade', label: 'Pastor (Mrs.) Shade Olukoya', packs: ['shade'] }, { k: 'msg', label: 'Our Messages', packs: ['messages'] }];
+  var TOPICS = [{ k: 'bible', label: 'The Bible', packs: ['bible', 'verse', 'who'] }, { k: 'godnames', label: 'Names of God', packs: ['godnames'] }, { k: 'jesus', label: 'Parables & miracles', packs: ['jesus'] }, { k: 'prayer', label: 'Prayer & fasting', packs: ['prayer'] }, { k: 'promises', label: 'Promises of God', packs: ['promises'] }, { k: 'oni', label: 'Pastor Oni\u2019s Books', packs: ['oni-books'] }, { k: 'go', label: 'The G.O.\u2019s Books', packs: ['go-books'] }, { k: 'mfm', label: 'MFM', packs: ['mfm'] }, { k: 'olukoya', label: 'Dr. D.K. Olukoya', packs: ['olukoya'] }, { k: 'shade', label: 'Pastor (Mrs.) Shade Olukoya', packs: ['shade'] }];
   var ALLT = TOPICS.map(function (t) { return t.k; });
   function topicPacks(keys) { var o = []; TOPICS.forEach(function (t) { if (keys.indexOf(t.k) >= 0) o = o.concat(t.packs); }); return o; }
   function mixQs(keys, n, r) {
@@ -66,7 +66,7 @@
     return null;
   }
   function mixAll(n, r, diff) {
-    var BIB = ['bible', 'bible', 'verse', 'who', 'godnames', 'jesus', 'prayer', 'promises'], MIN = ['mfm', 'mfm', 'olukoya', 'shade', 'go-books', 'oni-books', 'messages'], plan = planFor(n, diff), qs = [], taken = {};
+    var BIB = ['bible', 'bible', 'verse', 'who', 'godnames', 'jesus', 'prayer', 'promises'], MIN = ['mfm', 'mfm', 'olukoya', 'shade', 'go-books', 'oni-books'], plan = planFor(n, diff), qs = [], taken = {};
     for (var i = 0; i < n; i++) { var q = pickLv(i % 2 === 0 ? BIB : MIN, plan[i], r, taken); if (q) { taken[q.id] = 1; qs.push(q); } }
     return byLevel(shuffle(qs, r));
   }
@@ -117,7 +117,7 @@
   function dailySet(today) {
     var r = rng('daily-' + today), taken = {}, out = [];
     var slots = [['bible', 'easy'], ['bible', 'easy'], ['verse', 'easy'], ['verse', 'easy'], ['who', 'easy'], [r() < .6 ? 'mfm' : 'olukoya', 'easy'],
-                 ['who', 'medium'], [r() < .65 ? 'oni-books' : 'go-books', 'medium'], ['messages', 'medium'], ['bible', 'hard']];
+                 ['who', 'medium'], [r() < .65 ? 'oni-books' : 'go-books', 'medium'], [r() < .5 ? 'go-books' : 'mfm', 'medium'], ['bible', 'hard']];
     slots.forEach(function (s) {
       for (var a = 0; a < 3; a++) { var c = BANK.questions.filter(function (q) { return q.pack === s[0] && lvOf(q) === ORD[s[1]][a] && !taken[q.id]; }); if (c.length) { var q = c[Math.floor(r() * c.length)]; taken[q.id] = 1; out.push(q); return; } }
     });

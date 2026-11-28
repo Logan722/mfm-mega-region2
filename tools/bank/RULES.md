@@ -58,6 +58,13 @@ when Dawn says something new in chat, add it here in the same session.
 - **Release day: Monday.** The story week runs Monday to Sunday (US Central), the same week as the Weekly Scheduler.
   New chapters go live on Monday in one push.
 
+## 3b. Sermon questions and age ranges (Dawn, Nov 28 2026)
+
+- **No "Who preached …?", "… was preached on which programme?" or "which event" questions.** They were removed from the bank and `tools/quiz_messages.py` no longer makes them.
+- Sermon questions test **what was taught**: the main teaching points of each week's Healing & Deliverance Hour and Open Heaven Encounter messages (and other sermons), in the minister's own wording. Source: the key points / lessons approved in that week's sermon review (claude/hd-wNN-production-status.md, claude/ohe-wNN-production-status.md) and the published sermon description. Never from a rough transcript alone. Pack `messages`.
+- **Every game is fun first and teaches every time.** Adults (20s–30s, 30s–50s) should want to share it ("let's play this, I'm learning a lot"); teens should want to compete ("beat me"); never long or boring.
+- **Games are designed for specific age ranges** (for example young children, older children, teens, 20s–30s, 30s–50s+), with a balanced mix across them. **Age ranges are never shown in the games.** The design targets the age; the label does not.
+
 ## 4. Games and the leaderboard
 
 - Game labels are **"Solo"** and **"Team"** only (Team = one shared phone or TV). Never "Group", "Party" or "Together".
