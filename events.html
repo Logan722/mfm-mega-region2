@@ -44,6 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap">
   <link rel="stylesheet" href="/css/rf-site.css?v=b19ca1c164">
+<link rel="stylesheet" href="/css/event-modal.css?v=f60534a387">
 
   <!-- Events Page Styles -->
   
@@ -54,7 +55,8 @@
 
 <script src="/js/overlay.js?v=ce4a99e90d" defer></script><script src="/js/newsletter-popup.js?v=e9fc0311b0" defer></script>
 <script src="/js/sw-register.js?v=9ac4c1b66b" defer></script>
-<script src="/js/mobile-nav.js?v=aefc6a63c6" defer></script><script src="/js/events-data.js?v=09ed9f293a" defer></script>
+<script src="/js/mobile-nav.js?v=aefc6a63c6" defer></script><script src="/js/event-modal.js?v=219e15fcea" defer></script>
+<script src="/js/events-data.js?v=09ed9f293a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -209,10 +211,11 @@ document.addEventListener('DOMContentLoaded', function(){
     var tk=document.getElementById('evtTickets'), cal=document.getElementById('evtCal'), past=U.isPast(e);
     if(U.ticketUrl(e)&&!past){tk.href=U.ticketUrl(e);tk.textContent=e.linkLabel||'Get Tickets';tk.target='_blank';tk.hidden=false;}else if(!past&&/youtube live/i.test(e.venue||'')){tk.href='/live';tk.textContent='Watch Live';tk.removeAttribute('target');tk.hidden=false;}else{tk.removeAttribute('href');tk.hidden=true;}var eb=document.querySelector('#evtModal .event-modal-copy .eyebrow');if(eb)eb.textContent=e.recurring?'Weekly programme':'Event';
     if(!past){cal.href=gcal(e);cal.hidden=false;}else{cal.removeAttribute('href');cal.hidden=true;}
+    if(window.MFMEvtLayout)window.MFMEvtLayout(e,mb);
     mb.hidden=false; mb.style.display='grid'; if(e.anchor) history.replaceState(null,'',location.pathname+'#'+e.anchor);
     if(window.MFMOverlay){ window.MFMOverlay.open(mb,{dialog:mb.querySelector('.event-modal'),initialFocus:'#evtClose',returnFocus:mb._opener,onRequestClose:closeModal}); }
     else { document.body.style.overflow='hidden'; document.getElementById('evtClose').focus(); }
-    mb._share=function(){ var url=location.origin+(e.page?e.page:'/events'+(e.anchor?'#'+e.anchor:'')); /* the event's own page = its own link preview (Dawn, Nov 28) */ if(navigator.share){navigator.share({title:e.title||'',url:url});} else { var b=document.getElementById('evtShare'); if(navigator.clipboard)navigator.clipboard.writeText(url); b.textContent='Link copied'; setTimeout(function(){b.textContent='Share Event';},1800); } };
+    mb._share=function(){ var url=location.origin+(e.page?e.page:'/events'+(e.anchor?'#'+e.anchor:'')); /* the event's own page = its own link preview (Dawn, Nov 28) */ if(navigator.share){navigator.share({title:e.title||'',url:url});} else { var b=document.getElementById('evtShare'); if(navigator.clipboard)navigator.clipboard.writeText(url); var old=b.innerHTML; b.textContent='Link copied'; setTimeout(function(){b.innerHTML=old;},1800); } };
   }
   function closeModal(){ if(mb.hidden) return; mb.hidden=true; mb.style.display='none'; var vf=document.getElementById('evtVideo'); if(vf) vf.src='';
     if(window.MFMOverlay){ window.MFMOverlay.close(mb); } else { document.body.style.overflow=''; var f=mb._opener; if(f&&f.focus){try{f.focus();}catch(_){}} }

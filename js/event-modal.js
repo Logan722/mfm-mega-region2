@@ -1,0 +1,104 @@
+/* Event pop-up layout (Dawn, Nov 29 2026): phones = "Bottom sheet" (design 2), desktop = "Split view" (design 1).
+   events.html fills the pop-up as before and then calls window.MFMEvtLayout(e, backdrop). This adds:
+   - date cards (navy): one per part / session; 3 or more become swipe cards with dots;
+   - "where" and "who" lines with icons, and a "View full flyer" link;
+   - the main button first (Register / Get Tickets / Watch Live, else Add to Calendar), then the others.
+   Nothing is invented: every card comes from the event's own schedule, dateLines, dateDisplay and time. */
+(function () {
+  var I = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+    tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 0 0 6v3.5h18V15a3 3 0 0 1 0-6V5.5H3z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>'
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var DAYS = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s*/;
+
+  /* [{k: small label, d: date, t: time, n: name}] */
+  function cards(e) {
+    var out = [];
+    if (e.schedule && e.schedule.length) {
+      e.schedule.forEach(function (s, i) {
+        var lab = String(s.label || ''), m = lab.split(/\s+[—–-]\s+/), when = String(s.when || s.shortDate || '');
+        var w = when.split(/\s+·\s+/);
+        var k = m.length > 1 ? m[0] : (e.schedule.length > 1 ? 'Part ' + (i + 1) : '');
+        var n = m.length > 1 ? m.slice(1).join(' — ') : lab;
+        out.push({ k: k, d: (w[0] || '').replace(/,\s*\d{4}$/, '').replace(/^(\w{3})\w*day,/, '$1,'), t: w.slice(1).join(' · '), n: n });
+      });
+      return out;
+    }
+    var dd = String(e.dateDisplay || e.date || ''), t = String(e.time || '');
+    if (e.recurring) return [{ k: 'Weekly', d: dd, t: t, n: '' }];
+    var m = dd.match(DAYS);
+    return [{ k: m ? m[1] : 'Date', d: m ? dd.replace(DAYS, '') : dd, t: t, n: '' }];
+  }
+
+  window.MFMEvtIcons = I;
+  window.MFMEvtLayout = function (e, mb) {
+    try {
+      mb.classList.add('evm2');
+      var modal = mb.querySelector('.event-modal'), copy = mb.querySelector('.event-modal-copy');
+      if (!modal || !copy) return;
+      if (!copy.querySelector('.evm2-scroll')) {
+        var scr = document.createElement('div'); scr.className = 'evm2-scroll'; scr.tabIndex = 0; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', 'Event details');
+        var acts0 = copy.querySelector('.event-modal-actions');
+        [].slice.call(copy.children).forEach(function (c) { if (c !== acts0) scr.appendChild(c); });
+        copy.insertBefore(scr, acts0);
+      }
+      copy.querySelector('.evm2-scroll').scrollTop = 0;
+      if (!modal.querySelector('.evm2-grab')) { var g = document.createElement('div'); g.className = 'evm2-grab'; g.setAttribute('aria-hidden', 'true'); modal.insertBefore(g, modal.firstChild); }
+      var flyer = mb.querySelector('.event-modal-flyer');
+      if (flyer && e.image) flyer.style.setProperty('--evm2-bg', 'url("' + String(e.image).replace(/"/g, '') + '")');
+      /* "View full flyer" opens the picture itself */
+      var vf = mb.querySelector('.evm2-view');
+      if (!vf && flyer) { vf = document.createElement('a'); vf.className = 'evm2-view'; vf.target = '_blank'; vf.rel = 'noopener'; flyer.appendChild(vf); }
+      if (vf) { if (e.image) { vf.href = e.image; vf.innerHTML = I.expand + '<span>View full flyer</span>'; vf.hidden = false; } else vf.hidden = true; }
+
+      /* date cards */
+      var when = document.getElementById('evm2When');
+      if (!when) { when = document.createElement('div'); when.id = 'evm2When'; var th = document.getElementById('evtTheme'); th.parentNode.insertBefore(when, th.nextSibling); }
+      var cs = cards(e), many = cs.length >= 3;
+      when.className = 'evm2-when' + (cs.length === 2 ? ' two' : '') + (many ? ' swipe' : '');
+      var html = '<div class="evm2-cards"' + (many ? ' tabindex="0" aria-label="Dates: swipe for more"' : '') + '>' + cs.map(function (c) {
+        return '<div class="evm2-card">' + (c.k ? '<b>' + esc(c.k) + '</b>' : '') + '<span class="d">' + esc(c.d) + '</span>' + (c.t ? '<span class="t">' + esc(c.t) + '</span>' : '') + (c.n ? '<span class="n">' + esc(c.n) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (many) html += '<div class="evm2-dots" aria-hidden="true">' + cs.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '<span>1 of ' + cs.length + ' · swipe</span></div>';
+      when.innerHTML = html;
+      if (many) {
+        var sc = when.querySelector('.evm2-cards'), dots = when.querySelectorAll('.evm2-dots i'), lab = when.querySelector('.evm2-dots span');
+        sc.addEventListener('scroll', function () {
+          var w = sc.firstChild ? sc.firstChild.getBoundingClientRect().width + 10 : 1, k = Math.min(cs.length - 1, Math.round(sc.scrollLeft / w));
+          for (var i = 0; i < dots.length; i++) dots[i].className = i === k ? 'on' : '';
+          lab.textContent = (k + 1) + ' of ' + cs.length + ' · swipe';
+        }, { passive: true });
+      }
+
+      /* where / who */
+      var meta = document.getElementById('evtMeta'); if (meta) meta.hidden = true;
+      var host = document.getElementById('evtHost'), mp = host && host.closest('.event-modal-minister'); if (mp) mp.hidden = true;
+      var sch = document.getElementById('evtSchedule'); if (sch) sch.hidden = true;
+      var who = document.getElementById('evm2Who');
+      if (!who) { who = document.createElement('div'); who.id = 'evm2Who'; who.className = 'evm2-who'; when.parentNode.insertBefore(who, when.nextSibling); }
+      var v = String(e.venue || ''), vp = v.split(/\s+[—–]\s+/);
+      var rows = '';
+      if (v) rows += '<div class="evm2-ln">' + I.pin + '<div><b>' + esc(vp[0]) + '</b>' + (vp.length > 1 ? '<span>' + esc(vp.slice(1).join(' — ')) + '</span>' : '') + '</div></div>';
+      var m = [e.ministering, e.host && e.host !== e.ministering ? e.host : ''].filter(Boolean);
+      if (m.length) rows += '<div class="evm2-ln">' + I.mic + '<div>' + m.map(function (x) { var p = String(x).split(/\s+[—–,]\s+|,\s+/); return '<b>' + esc(p[0]) + '</b>' + (p.length > 1 ? '<span>' + esc(p.slice(1).join(', ')) + '</span>' : ''); }).join('') + '</div></div>';
+      who.innerHTML = rows; who.hidden = !rows;
+
+      /* buttons: main one first */
+      var tk = document.getElementById('evtTickets'), cal = document.getElementById('evtCal'), sh = document.getElementById('evtShare');
+      var acts = mb.querySelector('.event-modal-actions');
+      function label(el, ic, txt) { if (el) el.innerHTML = ic + '<span>' + esc(txt) + '</span>'; }
+      var tkOn = tk && !tk.hidden;
+      if (tkOn) label(tk, /watch live/i.test(tk.textContent) ? I.play : I.tick, tk.textContent.replace(/\s+/g, ' ').trim() || 'Register');
+      label(cal, I.cal, 'Add to calendar');
+      if (sh) label(sh, I.share, 'Share');
+      acts.classList.toggle('evm2-cal-main', !tkOn);
+      if (tkOn) { acts.insertBefore(tk, acts.firstChild); } else if (cal) { acts.insertBefore(cal, acts.firstChild); }
+    } catch (err) {}
+  };
+})();

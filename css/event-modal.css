@@ -1,0 +1,89 @@
+#evtModal.evm2 [hidden]{display:none!important}
+/* Event pop-up (Dawn, Nov 29 2026): desktop "Split view", phones "Bottom sheet". Works with js/event-modal.js. */
+#evtModal.evm2{background:rgba(7,13,29,.74);padding:24px}
+#evtModal.evm2 .event-modal{width:min(1080px,100%);height:min(680px,calc(100vh - 48px));max-height:none;border-radius:24px;grid-template-columns:440px 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);background:#fff}
+#evtModal.evm2 .evm2-grab{display:none}
+#evtModal.evm2 .event-modal-close{position:absolute;right:20px;top:20px;margin:0;width:42px;height:42px;border-radius:50%;background:#f8f6f1;color:#142240;border:0;z-index:5;box-shadow:0 2px 10px rgba(20,34,64,.12)}
+#evtModal.evm2 .event-modal-close svg{width:20px;height:20px}
+#evtModal.evm2 .event-modal-flyer{position:relative;padding:0;background:#0b1530;overflow:hidden;display:grid;place-items:center;max-height:none;min-height:0}
+#evtModal.evm2 .event-modal-flyer:before{content:"";position:absolute;inset:-30px;background:var(--evm2-bg) center/cover;filter:blur(22px) brightness(.5)}
+#evtModal.evm2 .event-modal-frame{position:relative;width:auto;padding:0 28px}
+#evtModal.evm2 .event-modal-flyer img{position:relative;display:block;width:auto;max-width:100%;max-height:calc(min(680px,100vh - 48px) - 150px);margin:0 auto;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);object-fit:contain}
+#evtModal.evm2 .event-modal-frame>span{left:40px!important;top:12px!important;border-radius:999px;font-size:10px;letter-spacing:.14em;padding:6px 11px}
+#evtModal.evm2 .evm2-view{position:absolute;left:20px;bottom:20px;display:inline-flex;gap:8px;align-items:center;color:#fff;font:700 12.5px "Inter Tight",system-ui,sans-serif;background:rgba(11,21,48,.6);padding:8px 13px;border-radius:999px;text-decoration:none;z-index:2}
+#evtModal.evm2 .evm2-view svg{width:15px;height:15px}
+#evtModal.evm2 .evm2-view span{position:static!important;background:none!important;padding:0!important;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
+#evtModal.evm2 .evm2-view:hover,#evtModal.evm2 .evm2-view:focus-visible{background:rgba(11,21,48,.85)}
+#evtModal.evm2 .event-modal-copy{position:relative;display:flex;flex-direction:column;padding:44px 48px 0;height:100%;max-height:none;min-height:0;overflow:hidden}
+#evtModal.evm2 .evm2-scroll>*{flex:none}
+#evtModal.evm2 .event-modal-copy .eyebrow{color:#e85d26;padding-right:52px}
+#evtModal.evm2 #evtTitle{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.06;color:#142240;margin:8px 52px 6px 0}
+#evtModal.evm2 .event-modal-theme{font:italic 500 17px/1.4 Fraunces,Georgia,serif;color:#8a6215;margin:0}
+/* scrolling middle so the buttons always stay in view */
+#evtModal.evm2 .evm2-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -48px;padding:0 48px 18px;overscroll-behavior:contain}
+.evm2-when{margin:22px 0 20px}
+.evm2-cards{display:grid;grid-template-columns:1fr;gap:12px}
+.evm2-when.two .evm2-cards{grid-template-columns:1fr 1fr}
+.evm2-card{border-radius:16px;padding:15px 17px;background:#142240;color:#fff;display:flex;flex-direction:column;min-width:0}
+.evm2-card b{font:800 10.5px "Inter Tight",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f0c760}
+.evm2-card .d{font:600 20px/1.2 Fraunces,Georgia,serif;margin:5px 0 3px}
+.evm2-card .t{font:600 14px "Inter Tight",system-ui,sans-serif;color:#d9dfeb}
+.evm2-card .n{font:italic 500 14px/1.35 Fraunces,Georgia,serif;color:#f0c760;margin-top:auto;padding-top:8px}
+.evm2-when.swipe{margin-left:-48px;margin-right:-48px}
+.evm2-when.swipe .evm2-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 48px 4px;scroll-padding:0 48px;scrollbar-width:none}
+.evm2-when.swipe .evm2-cards::-webkit-scrollbar{display:none}
+.evm2-when.swipe .evm2-card{flex:0 0 min(260px,72%);scroll-snap-align:start;min-height:120px}
+.evm2-dots{display:flex;align-items:center;gap:6px;padding:10px 48px 0}
+.evm2-dots i{width:7px;height:7px;border-radius:50%;background:rgba(20,34,64,.2);transition:width .2s}
+.evm2-dots i.on{width:20px;border-radius:4px;background:#e85d26}
+.evm2-dots span{margin-left:auto;font:700 12px "Inter Tight",system-ui,sans-serif;color:#6a7385}
+.evm2-who{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.evm2-ln{display:flex;gap:12px;align-items:flex-start;font:500 14.5px/1.45 "Inter Tight",system-ui,sans-serif;color:#3b4660}
+.evm2-ln svg{width:20px;height:20px;color:#c9952c;flex:none;margin-top:1px}
+.evm2-ln b{display:block;color:#142240;font-weight:700}
+.evm2-ln span{display:block}
+#evtModal.evm2 .event-modal-description{font:500 15px/1.6 "Inter Tight",system-ui,sans-serif;color:#3b4660;margin:20px 0 0}
+#evtModal.evm2 .event-modal-actions{flex:none;display:flex;gap:12px;margin:0 -48px;padding:18px 48px 30px;background:#fff;border-top:1px solid rgba(20,34,64,.08)}
+#evtModal.evm2 .event-modal-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font:800 15px "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer}
+#evtModal.evm2 .event-modal-actions .button svg{width:19px;height:19px;flex:none}
+#evtModal.evm2 .event-modal-actions>:first-child{flex:1;background:#c2461a!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px rgba(194,70,26,.3)}
+#evtModal.evm2 .event-modal-actions>:first-child:hover{background:#a83b14!important}
+#evtModal.evm2 .event-modal-actions>:not(:first-child){background:#fff!important;color:#142240!important;border:1.5px solid rgba(20,34,64,.18)!important;box-shadow:none}
+#evtModal.evm2 .event-modal-actions>:not(:first-child):hover{border-color:#c9952c!important}
+
+/* Phones: bottom sheet */
+@media (max-width:760px){
+  #evtModal.evm2{padding:0;place-items:end stretch}
+  #evtModal.evm2 .event-modal{display:flex;flex-direction:column;width:100%;height:auto;max-height:calc(100% - 64px);max-height:calc(100dvh - 64px);border-radius:26px 26px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.4);animation:evm2up .28s ease-out}
+  #evtModal.evm2 .evm2-grab{display:block;flex:none;width:44px;height:5px;border-radius:3px;background:rgba(20,34,64,.2);margin:10px auto 0}
+  #evtModal.evm2 .event-modal-close{right:14px;top:10px;width:36px;height:36px}
+  #evtModal.evm2 .event-modal-flyer{flex:none;margin:40px 16px 0;height:170px;border-radius:18px;place-items:stretch}
+  #evtModal.evm2 .event-modal-flyer:before{display:none}
+  #evtModal.evm2 .event-modal-frame{position:absolute;inset:0;padding:0;height:auto;width:auto}
+  #evtModal.evm2 .event-modal-flyer img{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 12%}
+  #evtModal.evm2 .event-modal-frame>span{left:10px!important;top:10px!important}
+  #evtModal.evm2 .evm2-view{left:auto;right:10px;bottom:10px;padding:7px 11px;font-size:11.5px}
+  #evtModal.evm2 .evm2-view span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #evtModal.evm2 .event-modal-copy{flex:1 1 auto;height:auto;min-height:0;padding:16px 20px 0;overflow:hidden}
+  #evtModal.evm2 .event-modal-copy .eyebrow{padding-right:0}
+  #evtModal.evm2 #evtTitle{font-size:26px;margin:6px 0 4px}
+  #evtModal.evm2 .event-modal-theme{font-size:15px}
+  #evtModal.evm2 .evm2-scroll{margin:0 -20px;padding:0 20px 14px}
+  .evm2-when{margin:14px 0 14px}
+  .evm2-card{padding:12px}
+  .evm2-card .d{font-size:18px}
+  .evm2-card .t{font-size:13px}
+  .evm2-card .n{font-size:13px}
+  .evm2-when.swipe{margin-left:-20px;margin-right:-20px}
+  .evm2-when.swipe .evm2-cards{padding:0 20px 4px;scroll-padding:0 20px}
+  .evm2-when.swipe .evm2-card{flex-basis:232px;min-height:112px}
+  .evm2-dots{padding:10px 20px 0}
+  .evm2-who{grid-template-columns:1fr;gap:12px}
+  .evm2-ln{font-size:14px}
+  #evtModal.evm2 .event-modal-description{font-size:14.5px;margin-top:14px}
+  #evtModal.evm2 .event-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -20px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+  #evtModal.evm2 .event-modal-actions>:first-child{grid-column:1/-1}
+  #evtModal.evm2 .event-modal-actions .button{min-height:50px;padding:0 12px}
+}
+@keyframes evm2up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#evtModal.evm2 .event-modal{animation:none}}
