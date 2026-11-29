@@ -58,6 +58,8 @@ def href_of(e):
     return e.get('page') or '/events'
 
 def when_of(e):
+    if e.get('dateLines'):
+        return '; '.join(e['dateLines'])
     t = e.get('time') or ''
     d = e.get('dateDisplay') or e.get('date')
     return d + (' · ' + t if t and t not in d else '')
@@ -68,7 +70,7 @@ def card(e, badge):
     h = esc(href_of(e))
     return ('<article class="event-card"><a class="event-card-image" href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async"%s%s><span>%s</span></a>'
             '<div><small>%s</small><h3><a href="%s">%s</a></h3><p>%s</p><div class="event-card-actions"><a class="inline-link" href="%s">Event details %s</a></div></div></article>'
-            % (h, esc('/' + e['image'].lstrip('/')), esc(e.get('alt') or e['title']), dims, (' style="object-position:%s"' % esc(e['cardPos'])) if e.get('cardPos') else '', esc(badge), esc(e.get('dateDisplay') or e['date']),
+            % (h, esc('/' + e['image'].lstrip('/')), esc(e.get('alt') or e['title']), dims, (' style="object-position:%s"' % esc(e['cardPos'])) if e.get('cardPos') else '', esc(badge), ('<br>'.join(esc(l) for l in e['dateLines']) if e.get('dateLines') else esc(e.get('dateDisplay') or e['date'])),
                h, esc(e['title']), esc(e.get('venue')), h, ARROW))
 
 def dock_loc(e):
@@ -183,9 +185,6 @@ def build_detail(e, template):
         t = re.sub(r'<h1 class="ev-title">.*?</h1>', '<h1 class="ev-title">%s</h1>' % esc(e['title']), t, flags=re.S)
         theme = '<p class="ev-theme">%s</p>' % esc(e['theme']) if e.get('theme') else ''
         t = re.sub(r'(<p class="ev-date">.*?</p>)<p class="ev-theme">.*?</p>', lambda m: m.group(1) + theme, t, flags=re.S)
-        w_h = img_size(e['image']) or (1080, 1350)
-        flyer = '<div class="ev-flyer"><img width="%d" height="%d" src="/%s" alt="%s" loading="eager"></div>' % (w_h[0], w_h[1], esc(e['image'].lstrip('/')), esc(e.get('alt') or e['title']))
-        t = re.sub(r'<div class="ev-flyer">.*?</div>\s*(?=<div class="ev-card">)', flyer + '\n        ', t, flags=re.S)
         rows = '<div class="ev-row"><span class="ev-k">When</span><span class="ev-v">%s</span></div>' % esc(when)
         rows += '<div class="ev-row"><span class="ev-k">Where</span><span class="ev-v">%s</span></div>' % esc(e.get('venue'))
         if e.get('ministering'):
@@ -198,6 +197,14 @@ def build_detail(e, template):
             body += '<div class="ev-scripture">“%s”<cite>— %s</cite></div>\n          ' % (esc(q), esc(ref))
         t = re.sub(r'(<div class="ev-card">\s*).*?(?=<div class="ev-cta")', lambda m: m.group(1) + body, t, flags=re.S)
     # always refreshed (existing + new pages)
+    # the flyer follows the data on every build, so a new flyer reaches pages that already exist (Nov 28)
+    w_h = img_size(e['image']) or (1080, 1350)
+    flyer = '<img width="%d" height="%d" src="/%s" alt="%s" loading="eager">' % (w_h[0], w_h[1], esc(e['image'].lstrip('/')), esc(e.get('alt') or e['title']))
+    _wp = re.sub(r'\.(jpe?g|png)$', '.webp', e['image'].lstrip('/'))
+    if _wp != e['image'].lstrip('/') and (ROOT / _wp).exists():
+        flyer = '<picture><source type="image/webp" srcset="/%s">%s</picture>' % (esc(_wp), flyer)
+    flyer = '<div class="ev-flyer">' + flyer + '</div>'
+    t = re.sub(r'<div class="ev-flyer">.*?</div>\s*(?=<div class="ev-card">)', lambda m: flyer + '\n        ', t, flags=re.S)
     si = share_image(e)
     if si:
         simg = ORIGIN + '/img/share/' + si.name
