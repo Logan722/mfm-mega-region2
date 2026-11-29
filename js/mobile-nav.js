@@ -122,6 +122,30 @@
 /* Desktop dropdown aria-expanded sync (§8) */
 (function(){document.querySelectorAll('.nav-dropdown').forEach(function(dd){var t=dd.querySelector('.nav-dropdown-toggle');if(!t)return;t.setAttribute('aria-expanded',dd.classList.contains('open')?'true':'false');try{new MutationObserver(function(){t.setAttribute('aria-expanded',dd.classList.contains('open')?'true':'false');}).observe(dd,{attributes:true,attributeFilter:['class']});}catch(e){}});})();
 
+/* Desktop dropdowns: one click handler for every page (Dawn, Nov 28 2026: "once I click them and click them to go
+   back up, they don't respond"). Pages carried their own inline toggles, some of them twice, so a click after the
+   hover-open closed the menu, or opened and closed it in the same click. This runs first (capture on the wrapper),
+   stops those, and toggles once: click opens, click again closes; click elsewhere or Escape closes. Hover still opens. */
+(function(){try{
+ var dds=[].slice.call(document.querySelectorAll('.site-nav .nav-dropdown, .nav-links .nav-dropdown'));
+ if(!dds.length)return;
+ /* .dd-shut beats the stylesheet's hover / focus rules, so a click really closes the menu while the mouse is still on it */
+ var st=document.createElement('style');
+ st.textContent='.nav-dropdown.dd-shut.dd-shut>.nav-dropdown-menu{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateX(-50%) translateY(10px)!important}.nav-dropdown.dd-shut.dd-shut>.nav-dropdown-toggle svg.dd-chevron{transform:none!important}';
+ document.head.appendChild(st);
+ function close(d,stay){d.classList.remove('open');if(stay)d.classList.add('dd-shut');}
+ function shown(d){var m=d.querySelector('.nav-dropdown-menu');if(!m||d.classList.contains('dd-shut'))return false;if(d.classList.contains('open'))return true;var c=getComputedStyle(m);return c.visibility==='visible'&&c.display!=='none'&&parseFloat(c.opacity)>0.5;}
+ dds.forEach(function(dd){var t=dd.querySelector('.nav-dropdown-toggle');if(!t||dd.getAttribute('data-dd-one'))return;dd.setAttribute('data-dd-one','1');
+  var byMouse=false;
+  dd.addEventListener('click',function(e){if(!t.contains(e.target))return;e.stopPropagation();e.preventDefault();byMouse=e.detail>0;
+   if(shown(dd)){close(dd,true);}else{dds.forEach(function(o){if(o!==dd)close(o,false);});dd.classList.remove('dd-shut');dd.classList.add('open');}},true);
+  /* a mouse click leaves the button focused, and the stylesheet keeps a focused menu open: let go of it when the mouse leaves */
+  dd.addEventListener('mouseleave',function(){dd.classList.remove('open');if(byMouse&&dd.contains(document.activeElement)){try{document.activeElement.blur();}catch(_){}}byMouse=false;dd.classList.remove('dd-shut');});
+  dd.addEventListener('focusout',function(e){if(!dd.contains(e.relatedTarget))dd.classList.remove('dd-shut');});});
+ document.addEventListener('click',function(e){for(var i=0;i<dds.length;i++)if(dds[i].contains(e.target))return;dds.forEach(function(d){close(d,false);});});
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;dds.forEach(function(d){if(shown(d)){close(d,true);var t=d.querySelector('.nav-dropdown-toggle');if(t&&d.contains(document.activeElement))t.focus();}});});
+}catch(e){}})();
+
 /* Unify the Media & Events dropdown on every page (single source) */
 (function(){try{
  var items=[['/media','Media','Sermons, worship & teachings',false],
