@@ -26,6 +26,7 @@ t('Open Heaven rolls to next Thursday after it ends', ()=>assert.equal(w2.MFM_EV
 const w3=load('2026-10-10T21:30:00Z'); // Sat 4:30 PM CT
 t('Womens retreat past after 4 PM CT', ()=>assert.ok(w3.MFM_EVT.isPast(w3.MFM_EVENTS.find(e=>e.anchor==='womens-retreat'))));
 t('Gen218 (no end time) still current same evening', ()=>assert.ok(!w3.MFM_EVT.isPast(w3.MFM_EVENTS.find(e=>e.anchor==='gen218-regional-conference'))));
+t('Riverdale Grand Finale (8 AM ET, no end time) gone by 5 PM CT', ()=>{ const w=load('2026-11-29T23:00:00Z'); assert.ok(!w.MFM_EVT.upcoming(w.MFM_EVENTS,new Date('2026-11-29T23:00:00Z')).find(e=>e.anchor==='riverdale-grand-finale-deliverance')); });
 const w4=load('2026-12-03T15:00:00Z'); // winter
 t('Open Heaven schedule correct in CST (UK/Ghana 12:00 AM, Nigeria 1:00 AM)', ()=>{ const s=w4.MFM_EVENTS.find(e=>e.anchor==='open-heaven-encounter').schedule.map(x=>x.when).join('|'); assert.ok(s.includes('12:00 AM UK time')&&s.includes('12:00 AM GMT')&&s.includes('1:00 AM WAT'),s); });
 t('Weekend Deliverance not listed in December 2026', ()=>assert.ok(!w4.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance')));

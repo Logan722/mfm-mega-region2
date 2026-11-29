@@ -580,7 +580,13 @@ window.MFM_EVT = (function () {
   function tzOf(e) { return (e && e.tz) || DEF_TZ; }
   function start(e) { return e.start ? zoned(e.start, tzOf(e)) : zoned(e.date + 'T00:00', tzOf(e)); }
   /* Without an explicit end, a timed event is treated as ending at the end of its last day. */
-  function end(e) { return e.end ? zoned(e.end, tzOf(e)) : zoned((e.endDate || e.date) + 'T23:59:59', tzOf(e)); }
+  /* No end time: a one-day programme with a start time leaves the lists 8 hours after it starts (long enough for an all-day conference) (Dawn, Nov 29:
+     the 8 AM Grand Finale was still showing at 5 PM). Multi-day or no-start programmes keep the whole last day. */
+  function end(e) {
+    if (e.end) return zoned(e.end, tzOf(e));
+    if (e.start && (!e.endDate || e.endDate === e.date)) return new Date(zoned(e.start, tzOf(e)).getTime() + 8 * 3600e3);
+    return zoned((e.endDate || e.date) + 'T23:59:59', tzOf(e));
+  }
   function isPast(e, now) { return end(e).getTime() < (now || new Date()).getTime(); }
   function isLive(e, now) { var n = (now || new Date()).getTime(); return start(e).getTime() <= n && n <= end(e).getTime(); }
   function upcoming(list, now) {
@@ -646,6 +652,27 @@ window.MFM_EVT = (function () {
   }
   /* Real ticket/registration URL only (never "#" or empty). */
   function ticketUrl(e) { return (e && e.link && /^https?:\/\//i.test(e.link)) ? e.link : ''; }
+  /* Events page + homepage keep themselves current (Dawn, Nov 29: "the events page doesn't refresh, and doesn't update
+     the slideshow on the home page"). Once a minute (and when the visitor comes back to the tab) the list is worked out
+     again; if a programme has ended or a new one has started, the page reloads itself, but never while a pop-up is open. */
+  (function () { try {
+    var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    if (!(path === '/' || path === '/index' || path === '/events')) return;
+    function sig() { return upcoming(window.MFM_EVENTS, new Date()).map(function (e) { return (e.anchor || e.title) + '@' + e.date + (isLive(e, new Date()) ? '*' : ''); }).join('|'); }
+    var first = null;
+    function check() {
+      if (document.hidden || !window.MFM_EVENTS) return;
+      var now = sig(); if (first === null) { first = now; return; }
+      if (now === first) return;
+      var m = document.getElementById('evtModal');
+      if (m && !m.hidden && getComputedStyle(m).display !== 'none') return;
+      if (document.querySelector('dialog[open], .mfm-pop-backdrop.is-open')) return;
+      location.reload();
+    }
+    window.addEventListener('load', check);
+    setInterval(check, 60000);
+    document.addEventListener('visibilitychange', check);
+  } catch (e) {} })();
   return { zoned: zoned, start: start, end: end, isPast: isPast, isLive: isLive, upcoming: upcoming, todayIn: todayIn,
     abbr: abbr, clock: clock, gcal: gcal, schema: schema, isOnline: isOnline, ticketUrl: ticketUrl, isoOffset: isoOffset };
 })();
