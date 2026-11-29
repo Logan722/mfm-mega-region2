@@ -95,7 +95,7 @@
       '<div class="fftw-modal-body">',
       '<div class="scripture"><p id="fftwModalScripture">' + THEME.scripture + '</p><div class="ref" id="fftwModalRef">' + THEME.ref + '</div></div>',
       '<div class="fftw-modal-actions">',
-      '<a class="btn btn-primary" href="/files/fire-for-the-week.pdf" download>📄 Download PDF</a>',
+      '<a class="btn btn-primary" href="/files/fire-for-the-week.pdf" download><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:6px;"><path d="M8 1v8m0 0l-3.5-3.5M8 9l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Download PDF</a>',
       '<a class="btn btn-navy" href="#" id="fftwToggleSignup">📧 Get it weekly</a>',
       '</div>',
       '<form id="fftwModalForm" class="fftw-modal-form" action="/.netlify/functions/fftw-subscribe" method="POST">',
