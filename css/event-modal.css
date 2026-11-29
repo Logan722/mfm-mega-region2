@@ -87,3 +87,15 @@
 }
 @keyframes evm2up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#evtModal.evm2 .event-modal{animation:none}}
+
+/* Centre by default (Dawn's standing rule: never default to left alignment). Headings, date cards, where/who and
+   buttons are centred; only the long description paragraph stays left for easy reading. */
+#evtModal.evm2 .event-modal-copy .eyebrow{justify-content:center;padding-right:0;text-align:center}
+#evtModal.evm2 #evtTitle{margin-left:auto;margin-right:auto;text-align:center;max-width:16em}
+#evtModal.evm2 .event-modal-theme{text-align:center}
+#evtModal.evm2 .evm2-card{align-items:center;text-align:center}
+#evtModal.evm2 .evm2-who{justify-items:center}
+#evtModal.evm2 .evm2-ln{justify-content:center;text-align:left}
+#evtModal.evm2 .event-modal-actions{justify-content:center}
+#evtModal.evm2 .event-modal-actions .button{justify-content:center}
+@media (min-width:761px){#evtModal.evm2 #evtTitle{margin-top:8px}}
