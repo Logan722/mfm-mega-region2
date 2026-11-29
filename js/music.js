@@ -1,12 +1,17 @@
 /* Play & Grow background music (Dawn, Nov 28 2026): soft piano under every game and Bible Story,
    ON by default with a mute button in the game's top bar; each person's choice is remembered ("mfm-music").
    Browsers only allow sound after a tap, so it starts on the tap that opens a game or starts a story.
-   Original music: audio/play/soft-piano.mp3 (tools/music/make_tracks.py). */
+   Music (Dawn, Nov 28: real Christian recordings, rotated): audio/play/*.mp3, from Pixabay under the
+   Pixabay Content License (free on a website, no credit required). Sources: tools/music/SOURCES.md. */
 (function () {
-  var KEY = 'mfm-music', SRC = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/') + 'soft-piano.mp3';
+  var KEY = 'mfm-music', BASE = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/');
+  /* The tracks rotate, one after another; each visit starts at a random track. Order = Dawn's picks. */
+  var LIST = ['amazing-grace', 'soaking-prayer-piano', 'it-is-well', 'mornings-first-light', 'great-is-thy-faithfulness', 'gospel-prayer'];
+  var idx = Math.floor(Math.random() * LIST.length);
   var VOL = 0.3, a = null, fadeT = null, on = true, isStory = !!document.getElementById('title') && !!document.getElementById('start'), started = false;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
-  function audio() { if (!a) { a = new Audio(SRC); a.loop = true; a.preload = 'auto'; a.volume = 0; } return a; }
+  function audio() { if (!a) { a = new Audio(BASE + LIST[idx] + '.mp3'); a.preload = 'auto'; a.volume = 0; a.addEventListener('ended', next); } return a; }
+  function next() { idx = (idx + 1) % LIST.length; var v = a.volume; a.src = BASE + LIST[idx] + '.mp3'; a.volume = v; if (on && active()) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } }
   function fade(to, ms, done) {
     clearInterval(fadeT); var x = audio(), from = x.volume, t0 = Date.now();
     fadeT = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / ms); x.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 40);
