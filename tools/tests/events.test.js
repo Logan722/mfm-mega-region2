@@ -31,6 +31,9 @@ t('Open Heaven schedule correct in CST (UK/Ghana 12:00 AM, Nigeria 1:00 AM)', ()
 t('Weekend Deliverance not listed in December 2026', ()=>assert.ok(!w4.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance')));
 const w6=load('2027-01-02T15:00:00Z');
 t('Weekend Deliverance back from Jan 2027 (Jan 8-10, first weekend skipped)', ()=>assert.equal(w6.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance').date,'2027-01-08'));
+const w7=load('2027-01-11T15:00:00Z');
+t('No Weekend Deliverance on Jan 15-17 2027 (Speak to the Womb at Prayer City); next is Jan 22', ()=>assert.equal(w7.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance').date,'2027-01-22'));
+t('Speak to the Womb (Jan 15) and Burlington Thanksgiving (Dec 20) listed', ()=>{ const ww=load('2026-11-29T15:00:00Z').MFM_EVENTS; assert.ok(ww.find(e=>e.anchor==='speak-to-the-womb-2027')); assert.ok(ww.find(e=>e.anchor==='thanksgiving-sunday-burlington-2026')); });
 const w5=load('2026-11-18T07:00:00Z');
 t('No Weekend Deliverance listed Nov 20 - Dec 31 2026', ()=>{ const ds=w5.MFM_EVENTS.filter(e=>e.anchor==='weekend-deliverance').map(e=>e.date); assert.equal(ds.length,0,ds.join()); });
 console.log(n,'tests passed');

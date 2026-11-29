@@ -418,6 +418,31 @@ window.MFM_EVENTS = [
     "badgeStyle": "fire"
   },
   {
+    "date": "2026-12-20",
+    "start": "2026-12-20T09:30",
+    "end": "2026-12-20T12:00",
+    "tz": "America/New_York",
+    "page": "/events/thanksgiving-sunday-burlington-2026",
+    "title": "Thanksgiving Sunday 2026 — MFM Burlington, North Carolina",
+    "theme": "Let Everything That Hath Breath Praise the LORD (Psalm 150:6)",
+    "time": "9:30 AM – 12 noon ET",
+    "venue": "MFM Burlington — 511 James Street, Burlington, NC",
+    "ministering": "Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide · Pst. Olumide Oni, P.R.O, MFM Mega Region 2",
+    "host": "Pst. Ebenezer Afolabi, Area Overseer (Host Pastor) — Mountain of Fire and Miracles Ministries, Burlington, North Carolina",
+    "image": "img/announcements/thanksgiving-sunday-burlington-2026.jpg",
+    "cardPos": "50% 50%",
+    "alt": "Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Thanksgiving Sunday 2026. Theme: Let everything that hath breath praise the LORD, Psalm 150:6. Sunday 20th December 2026, 9:30 AM to 12 noon. Pastor Ebenezer Afolabi, Area Overseer (host pastor); Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide; Pastor Olumide Oni, P.R.O, MFM Mega Region 2. 511 James Street, Burlington, North Carolina.",
+    "anchor": "thanksgiving-sunday-burlington-2026",
+    "dateDisplay": "Sunday, December 20, 2026",
+    "description": "Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Thanksgiving Sunday 2026 — a Sunday of praise and thanksgiving to God. Theme: “Let every thing that hath breath praise the LORD” (Psalm 150:6). Ministering: Dr. D. K. Olukoya, General Overseer of MFM Ministries Worldwide, and Pastor Olumide Oni, P.R.O of MFM Mega Region 2, with the host pastor, Pastor Ebenezer Afolabi, Area Overseer. Sunday, December 20, from 9:30 AM to 12 noon (Eastern Time) at 511 James Street, Burlington, NC.",
+    "features": [
+      "Thanksgiving Sunday service",
+      "Dr. D. K. Olukoya & Pst. Olumide Oni",
+      "Host: Pst. Ebenezer Afolabi"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
     "date": "2027-01-06",
     "endDate": "2027-01-15",
     "tz": "America/Chicago",
@@ -438,6 +463,32 @@ window.MFM_EVENTS = [
       "School of Biblical Studies — Jan 7–15",
       "Mission & Evangelism · Prayer · Prophets · Deliverance — Jan 8–15",
       "School of Ministry, Session 1 — Jan 6–15"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
+    "date": "2027-01-15",
+    "start": "2027-01-15T18:00",
+    "end": "2027-01-15T21:00",
+    "tz": "America/Chicago",
+    "page": "/events/speak-to-the-womb-2027",
+    "title": "Breaking the Chains of Marital Delay — Speak to the Womb of the Year 2027",
+    "theme": "Breaking the Chains of Marital Delay",
+    "time": "6:00 PM – 9:00 PM CT",
+    "venue": "MFM USA Prayer City — 10000 Kleckley Drive, Houston, TX 77075",
+    "ministering": "Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide",
+    "host": "Mountain of Fire & Miracles Ministries USA",
+    "image": "img/announcements/speak-to-the-womb-2027.jpg",
+    "cardPos": "50% 0%",
+    "alt": "Mountain of Fire and Miracles Ministries USA presents the 2027 Speak to the Womb of the Year Program. Friday, January 15, 2027: Breaking the Chains of Marital Delay, 6:00 PM to 9:00 PM. Ministering: Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide. MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas 77075.",
+    "anchor": "speak-to-the-womb-2027",
+    "link": "https://www.eventbrite.com/e/speak-to-the-womb-2027-breaking-the-chains-of-marital-delay-tickets-2005583190311",
+    "linkLabel": "Register",
+    "dateDisplay": "Friday, January 15, 2027",
+    "description": "The 2027 Speak to the Womb of the Year Program opens on Friday, January 15 with “Breaking the Chains of Marital Delay” — a night of prayer with Dr. Daniel K. Olukoya, General Overseer of MFM Worldwide, for singles, intending couples and everyone believing God for marriage. 6:00 PM to 9:00 PM (Central Time) at MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas. Free; reserve your seat on Eventbrite.",
+    "features": [
+      "Fri, Jan 15 — Breaking the Chains of Marital Delay, 6–9 PM",
+      "Free — reserve your seat"
     ],
     "badgeStyle": "gold"
   },
@@ -473,17 +524,17 @@ window.MFM_EVENTS = [
     "venue": "MFM Prayer City America — 10000 Kleckley Drive, Houston, TX 77075",
     "ministering": "Dr. Daniel Olukoya, General Overseer, MFM Worldwide",
     "host": "Mountain of Fire and Miracles Ministries",
-    "image": "img/announcements/command-the-year-2027.jpg",
-    "cardPos": "50% 15%",
-    "alt": "Mountain of Fire and Miracles Ministries — Command the Year 2027: Speak to the Womb of the Year. Saturday, January 16: Command the Year, 6:00 PM – 9:00 PM. Sunday, January 17: Conclusion, 8:00 AM – 12 noon. M.F.M Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Dr. Daniel Olukoya, General Overseer, Mountain of Fire and Miracles Ministries Worldwide.",
+    "image": "img/announcements/command-the-year-2027-combined.jpg",
+    "cardPos": "50% 0%",
+    "alt": "Mountain of Fire and Miracles Ministries USA presents the 2027 Speak to the Womb of the Year Program. Saturday, January 16, 2027: Command the Year, 6:00 PM to 9:00 PM. Sunday, January 17, 2027: Command the Year – Marathon Prayers, 8:00 AM to 12:00 noon. Ministering: Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide. MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas 77075.",
     "anchor": "command-the-year-2027",
     "link": "https://www.eventbrite.com/e/command-the-year-2027-speak-to-the-womb-of-the-year-tickets-2005553924777",
     "linkLabel": "Register",
     "dateDisplay": "January 16–17, 2027",
-    "description": "Command the Year 2027 — Speak to the Womb of the Year — with Dr. Daniel Olukoya, General Overseer of Mountain of Fire and Miracles Ministries Worldwide, at MFM Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Saturday, January 16: Command the Year from 6:00 PM to 9:00 PM. Sunday, January 17: the Conclusion from 8:00 AM to 12 noon (all times Central). Register on Eventbrite.",
+    "description": "Command the Year 2027 — Speak to the Womb of the Year — with Dr. Daniel Olukoya, General Overseer of Mountain of Fire and Miracles Ministries Worldwide, at MFM Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Saturday, January 16: Command the Year from 6:00 PM to 9:00 PM. Sunday, January 17: Command the Year – Marathon Prayers from 8:00 AM to 12 noon (all times Central). Part of the 2027 Speak to the Womb of the Year Program, which opens on Friday, January 15 with “Breaking the Chains of Marital Delay”. Register on Eventbrite.",
     "features": [
       "Sat, Jan 16 — Command the Year, 6–9 PM",
-      "Sun, Jan 17 — Conclusion, 8 AM–12 noon"
+      "Sun, Jan 17 — Marathon Prayers, 8 AM–12 noon"
     ],
     "badgeStyle": "gold"
   }
@@ -704,6 +755,9 @@ window.MFM_EVT = (function () {
          from Nov 20 to Dec 31 2026, and no card shown at all until Jan 1 2027. */
       var pausedForYear = (ymdU(d) >= '2026-11-20' && ymdU(d) <= '2026-12-31') ||
                           (ymdU(today) >= '2026-11-18' && ymdU(today) <= '2026-12-31'); /* nothing listed again until Jan 1 2027 */
+      /* Jan 15–17 2027: Prayer City hosts the Speak to the Womb of the Year Program (Fri Jan 15,
+         Sat–Sun Jan 16–17 Command the Year), so no Weekend Deliverance card that weekend. */
+      if (ymdU(d) === '2027-01-15') pausedForYear = true;
       if (U.zoned(ymdU(sun) + 'T14:00', TZ).getTime() >= Date.now() && !isFirstWeekend && !pausedForYear) {
         A.push({
           date: ymdU(d), endDate: ymdU(sun), start: ymdU(d) + 'T19:00', end: ymdU(sun) + 'T14:00', tz: TZ,
