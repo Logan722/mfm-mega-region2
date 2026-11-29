@@ -151,8 +151,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .mu-wrap{display:inline-flex;align-items:center;gap:10px;justify-self:end}.mu-btn{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .mu-btn svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mu-btn svg path+path{fill:none}.mu-btn.off{opacity:.75}.mu-btn:focus-visible{outline:3px solid #c9952c;outline-offset:2px}
 @media(max-width:480px){.mu-wrap{gap:6px}.mu-btn{width:36px;height:36px}.mu-btn svg{width:19px;height:19px}}
+.srcline,.title .t p.srcline,.end .card p.srcline{margin:.7em auto 0;max-width:30em;font:italic 500 .86rem/1.5 "Inter Tight",system-ui,sans-serif;color:#6a5a48}.end-src{margin:.4em auto 1em}
 </style>
-<script src="/js/pg-lock.js?v=1ca94fa9b6"></script>
+<script src="/js/pg-lock.js"></script>
 </head>
 <body>
 <section class="band"><div class="wrap">
@@ -165,7 +166,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="q" id="q"></div>
 <button class="big" id="act"></button>
 <div class="prog" id="prog"><i id="progI"></i></div>
-<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>David</h2><div class="stripe"></div><p>Chapter 2: David and Goliath</p><div class="meta">1 Samuel 17 · about 8 minutes · tap the scene any time to go faster</div><button class="go" id="start">Start the story</button></div></div>
+<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>David</h2><div class="stripe"></div><p>Chapter 2: David and Goliath</p><div class="meta">1 Samuel 17 · about 8 minutes · tap the scene any time to go faster</div><p class="srcline">Told in everyday words from 1 Samuel 17:3–52. Everything in it comes from these verses; read them in your Bible (KJV).</p><button class="go" id="start">Start the story</button></div></div>
 <div class="end" id="end"></div>
 </div></div>
 <div class="ctl"><button class="ghost" id="restart">Start again</button></div>
@@ -354,14 +355,14 @@ S({id:'valley',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
  ${tent(150,400,.4)}${tent(260,386,.35)}${banner(330,350,'#2f6fd0')}${tent(1110,392,.4)}${tent(1010,380,.35)}${banner(950,350,'#c8312b')}
  ${put([['s1',{x:200,y:470,s:.62,f:1}],['s2',{x:280,y:460,s:.6,f:1}],['saul',{x:110,y:476,s:.66,f:1,expr:'sad'}],['goliath',{x:1080,y:470,s:1.05,f:-1}]])}${spear('spr',1130,470)}`,
  run:async()=>{
-  await narr('“And the Philistines stood on a mountain on the one side, and Israel stood on a mountain on the other side: and there was a valley between them.”','1 SAMUEL 17:3 · KJV',5600);
+  await narr('The Philistines stood on a mountain on one side, and Israel stood on a mountain on the other side, with a valley between them.','',5600);
   $('spr').style.opacity=0;cast.goliath.k=1.7;walkTo('goliath',860,660,3600);
-  await narr('“And there went out a champion out of the camp of the Philistines, named Goliath, of Gath, whose height was six cubits and a span.”','1 SAMUEL 17:4 · KJV',5400,860);
+  await narr('A champion came out of the Philistine camp. His name was Goliath, from Gath, and he was six cubits and a span tall: more than nine feet!','',5400,860);
   pose('goliath','point');
-  await say('goliath','I defy the armies of Israel this day; give me a man, that we may fight together.',{ref:'1 SAMUEL 17:10'});pose('goliath','stand');
+  await say('goliath','I defy the armies of Israel today! Give me a man, and we will fight each other.',{});pose('goliath','stand');
   ['s1','s2'].forEach(id=>expr(id,'surprised'));
-  await narr('“When Saul and all Israel heard those words of the Philistine, they were dismayed, and greatly afraid.”','1 SAMUEL 17:11 · KJV',4800,300);
-  await narr('“And the Philistine drew near morning and evening, and presented himself forty days.”','1 SAMUEL 17:16 · KJV',4200,700);
+  await narr('When Saul and all Israel heard what the Philistine said, they were dismayed and very afraid.','',4800,300);
+  await narr('Every morning and every evening, for forty days, the Philistine came near and stood there.','',4200,700);
   await ask({tag:'Bible question',q:'For how long did Goliath come out to defy Israel?',o:['Seven days','Forty days, morning and evening','One whole year'],a:1,
    yes:'Right! “…the Philistine drew near morning and evening, and presented himself forty days.”',ref:'1 Samuel 17:16'});
  }});
@@ -372,11 +373,11 @@ S({id:'errand',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
  ${loaf('lf1',300,690)}${loaf('lf2',380,700)}${loaf('lf3',460,692)}${loaf('lf4',540,702)}${loaf('lf5',780,694)}`,
  run:async()=>{
   pose('jesse','point');
-  await say('jesse','Take now for thy brethren an ephah of this parched corn, and these ten loaves, and run to the camp to thy brethren…',{ref:'1 SAMUEL 17:17'});pose('jesse','stand');
+  await say('jesse','Take this ephah of roasted grain and these ten loaves, and run to the camp to your brothers.',{});pose('jesse','stand');
   await tapGame({ids:['lf1','lf2','lf3','lf4','lf5'],hint:'Help David pack the loaves for his brothers: tap each loaf.',fx:540,
    onTap:(el)=>{el.style.transition='opacity .4s';el.style.opacity=0;burstAt(640,560)}});
   $('bag').style.opacity=1;flip('david',1);walkTo('david',1460,660,3800);
-  await narr('“And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him…”','1 SAMUEL 17:20 · KJV',5400);
+  await narr('David got up early in the morning, left the sheep with a keeper, took the food and went, just as Jesse had told him.','',5400);
  }});
 
 S({id:'camp',focus:620,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(1100,120)}${cloud(160,.7,-10)}${hills(DAY,650)}${tent(1120,600,.9)}${tent(980,580,.6)}${banner(860,640,'#2f6fd0')}
@@ -384,23 +385,23 @@ S({id:'camp',focus:620,draw:()=>`<rect width="1280" height="720" fill="url(#skyD
  ${helm('helmA',430,452)}`,
  run:async()=>{
   walkTo('david',400,660,3000);await wait(3000,true);
-  await say('david','…for who is this uncircumcised Philistine, that he should defy the armies of the living God?',{ref:'1 SAMUEL 17:26'});
+  await say('david','Who is this Philistine, that he should defy the armies of the living God?',{});
   ['eliab','s2','s1'].forEach(id=>walkTo(id,cast[id].x+(id==='eliab'?-260:40),656,1400));walkTo('david',700,660,1800);await wait(1800,true);
-  await say('david','Let no man’s heart fail because of him; thy servant will go and fight with this Philistine.',{name:'David, to Saul',ref:'1 SAMUEL 17:32'});
-  await say('saul','Thou art not able to go against this Philistine to fight with him: for thou art but a youth, and he a man of war from his youth.',{ref:'1 SAMUEL 17:33'});
+  await say('david','Don’t let anyone lose heart because of him. I will go and fight this Philistine.',{name:'David, to Saul'});
+  await say('saul','You can’t go and fight this Philistine. You are only a young man, and he has been a warrior since he was young.',{});
   pose('david','point');
-  await say('david','Thy servant kept his father’s sheep, and there came a lion, and a bear, and took a lamb out of the flock…',{ref:'1 SAMUEL 17:34'});
-  await say('david','The LORD that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine.',{ref:'1 SAMUEL 17:37'});
+  await say('david','I used to keep my father’s sheep. When a lion or a bear came and took a lamb from the flock, I went after it and saved the lamb.',{});
+  await say('david','The LORD who saved me from the lion and the bear will save me from this Philistine too.',{});
   pose('david','stand');
   await ask({tag:'Bible question',q:'What did David say the LORD had delivered him from?',o:['A storm on the sea','The paw of the lion and the paw of the bear','The hand of the Egyptians'],a:1,
    yes:'Right! “The LORD that delivered me out of the paw of the lion, and out of the paw of the bear…”',ref:'1 Samuel 17:37'});
   expr('saul','smile');
-  await say('saul','Go, and the LORD be with thee.',{ref:'1 SAMUEL 17:37'});
+  await say('saul','Go, and may the LORD be with you.',{});
   const h=$('helmA');h.style.transform='translate(730px,452px)';h.style.opacity=1;
-  await narr('“And Saul armed David with his armour, and he put an helmet of brass upon his head…”','1 SAMUEL 17:38 · KJV',4600,700);
-  await say('david','I cannot go with these; for I have not proved them.',{ref:'1 SAMUEL 17:39'});
+  await narr('Saul dressed David in his own armour and put a helmet of brass on his head.','',4600,700);
+  await say('david','I can’t go in these. I have never tested them.',{});
   h.style.opacity=0;
-  await narr('“And David put them off him.”','1 SAMUEL 17:39 · KJV',2800,700);
+  await narr('So David took them off.','',2800,700);
  }});
 
 S({id:'brook',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(160,120)}${cloud(1000,.7,-20)}${hills(DAY,600)}
@@ -410,7 +411,7 @@ S({id:'brook',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  run:async()=>{
   await tapGame({ids:['st1','st2','st3','st4','st5'],hint:'David “chose him five smooth stones out of the brook”: tap each stone.',fx:640,
    onTap:(el)=>{walkTo('david',(+el.querySelector('ellipse').getAttribute('cx'))-80,640,500);el.style.transition='opacity .4s';el.style.opacity=0;burstAt(+el.querySelector('ellipse').getAttribute('cx'),600)}});
-  await narr('“And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand…”','1 SAMUEL 17:40 · KJV',7400);
+  await narr('David took his staff, chose five smooth stones from the brook and put them in his shepherd’s bag. His sling was in his hand.','',7400);
   await ask({tag:'Bible question',q:'How many smooth stones did David choose out of the brook?',o:['One','Five','Twelve'],a:1,
    yes:'Right! He “chose him five smooth stones out of the brook…”',ref:'1 Samuel 17:40'});
  }});
@@ -421,11 +422,11 @@ S({id:'fight',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${put([['s1',{x:180,y:500,s:.62,f:1}],['s2',{x:260,y:490,s:.6,f:1}],['goliath',{x:980,y:664,s:1.05,f:-1,k:1.7}],['david',{x:300,y:664,s:1.04,f:1}]])}${shield(890,560,1.2)}${fly}`,
  run:async()=>{
   expr('goliath','angry');
-  await narr('“And when the Philistine looked about, and saw David, he disdained him: for he was but a youth, and ruddy, and of a fair countenance.”','1 SAMUEL 17:42 · KJV',5400);
-  await say('goliath','Am I a dog, that thou comest to me with staves?',{ref:'1 SAMUEL 17:43'});
+  await narr('When Goliath looked and saw David, he looked down on him, because David was only a young man, ruddy and good-looking.','',5400);
+  await say('goliath','Am I a dog, that you come at me with sticks?',{});
   pose('david','point');
-  await say('david','Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts, the God of the armies of Israel, whom thou hast defied.',{ref:'1 SAMUEL 17:45'});
-  await say('david','…for the battle is the LORD’s, and he will give you into our hands.',{ref:'1 SAMUEL 17:47'});pose('david','stand');
+  await say('david','You come against me with a sword, a spear and a shield. But I come against you in the name of the LORD of hosts, the God of the armies of Israel, whom you have defied.',{});
+  await say('david','The battle is the LORD’s, and he will give you into our hands.',{});pose('david','stand');
   await ask({tag:'Bible question',q:'In whose name did David come against Goliath?',o:['In the name of King Saul','In his own strength','In the name of the LORD of hosts'],a:2,
    yes:'Right! “…I come to thee in the name of the LORD of hosts, the God of the armies of Israel…”',ref:'1 Samuel 17:45'});
   walkTo('david',520,664,1400);walkTo('goliath',900,664,1600);await wait(1500,true);
@@ -433,13 +434,13 @@ S({id:'fight',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
   await tapOnce('Sling the stone!','40%',9000);
   const f=$('flyS'),hy=headTop('goliath')+70;f.style.opacity=1;f.style.transform='translate(560px,470px)';await wait(60,true);f.style.transform=`translate(890px,${hy}px)`;await wait(600,true);f.style.opacity=0;
   pose('david','stand');const gm=$('mv-goliath');gm.style.transition='transform 1.3s cubic-bezier(.5,0,.8,.6)';gm.style.transform=`translate(${cast.goliath.x}px,${cast.goliath.y}px) scale(${cast.goliath.k}) rotate(-80deg)`;
-  await narr('“And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead… and he fell upon his face to the earth.”','1 SAMUEL 17:49 · KJV',6000,760);
-  await narr('“So David prevailed over the Philistine with a sling and with a stone… but there was no sword in the hand of David.”','1 SAMUEL 17:50 · KJV',5400);
+  await narr('David put his hand in his bag, took out a stone and slung it. It struck the Philistine in the forehead, and he fell face down on the ground.','',6000,760);
+  await narr('So David beat the Philistine with a sling and a stone, and there was no sword in David’s hand.','',5400);
   await ask({tag:'Bible question',q:'What did David use to prevail over Goliath?',o:['A sword and a spear','A sling and a stone','King Saul’s armour'],a:1,
    yes:'Right! “So David prevailed over the Philistine with a sling and with a stone…”',ref:'1 Samuel 17:50'});
   ['s1','s2'].forEach(id=>{expr(id,'happy');pose(id,'joy')});expr('david','happy');pose('david','joy');burst();
-  await narr('“…And when the Philistines saw their champion was dead, they fled.”','1 SAMUEL 17:51 · KJV',4000);
-  await narr('“And the men of Israel and of Judah arose, and shouted, and pursued the Philistines…”','1 SAMUEL 17:52 · KJV',4400);
+  await narr('When the Philistines saw that their champion was dead, they ran away.','',4000);
+  await narr('The men of Israel and Judah rose up with a shout and chased the Philistines.','',4400);
   pose('david','stand');
  }});
 
@@ -530,6 +531,7 @@ function ending(){const e=$('end');saveProgress();const back=$('backl').getAttri
  const nextBtn=nx&&nx.ready?`<a class="go" href="${chHref(nx.ch)}" style="display:inline-flex;align-items:center;text-decoration:none">Play ${esc(nx.label)}</a>`:'';
  e.innerHTML=`<div class="card"><span class="score"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" fill="#fff" stroke="#2b1a10" stroke-width="2" stroke-linejoin="round"/></svg>${score} of ${MAXP} points · ${right} of ${NQ} questions</span><h2>${E.done||'Chapter '+E.num+' complete'}</h2>
  <blockquote>${E.verse}</blockquote><cite>${E.cite}</cite>
+ <p class="srcline end-src">Told in everyday words from 1 Samuel 17:3–52. Everything in it comes from these verses; read them in your Bible (KJV).</p>
  ${lbBlock()}
  <div class="sec"><h3>For your life today: ${E.q}</h3><div class="row"><button class="go" data-r="1">${E.a[0]}</button><button class="go alt" data-r="2">${E.a[1]}</button></div>
  <p class="pp" id="pp"></p></div><div class="next" id="nx"><div class="row"><button class="go" id="amen">Amen</button></div></div>
@@ -548,6 +550,6 @@ const h=location.hash.match(/^#scene-(\d)$/);if(h){$('title').style.display='non
 else{svg.innerHTML=defs+SCENES[0].draw();dots()}
 }
 </script>
-<script src="/js/music.js?v=714f4631c9"></script>
+<script src="/js/music.js"></script>
 </body>
 </html>
