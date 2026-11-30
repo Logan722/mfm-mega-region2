@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-5","name":"Joseph","num":5,"ctitle":"God Meant It unto Good","ref":"Genesis 46–50","min":8,"desc":"Play the end of Joseph’s story from Genesis 46 to 50 as an animated storybook: God speaks to Jacob at Beer-sheba, Joseph meets his father in Goshen, Jacob blesses Pharaoh and Joseph’s sons, and Joseph tells his brothers, God meant it unto good. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-5","name":"Joseph","num":5,"ctitle":"God Meant It unto Good","ref":"Genesis 46–50","verses":"Genesis 46:1 to 50:24","plain":true,"min":8,"desc":"Play the end of Joseph’s story from Genesis 46 to 50 as an animated storybook: God speaks to Jacob at Beer-sheba, Joseph meets his father in Goshen, Jacob blesses Pharaoh and Joseph’s sons, and Joseph tells his brothers, God meant it unto good. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -38,11 +38,11 @@ S({id:'beersheba',focus:620,draw:()=>`<rect width="1280" height="720" fill="url(
  <g id="voiceL" style="opacity:0;transition:opacity 1.4s"><ellipse cx="640" cy="220" rx="520" ry="320" fill="url(#godL)"/>${[...Array(9)].map((_,i)=>`<path d="M640 -40 L${360+i*70} 760" stroke="#fff1b8" stroke-width="10" opacity=".18"/>`).join('')}</g>
  ${put([['jacob',{x:600,y:656,s:1.26,f:1}],['judah',{x:330,y:650,s:1.02,f:1}],['benjamin',{x:430,y:652,s:1.0,f:1}]])}`,
  run:async()=>{
-  await narr('“And Israel took his journey with all that he had, and came to Beer-sheba, and offered sacrifices unto the God of his father Isaac.”','GENESIS 46:1 · KJV',5600);
+  await narr('Jacob, also called Israel, set out with everything he had. At Beer-sheba he offered sacrifices to the God of his father Isaac.','',5600);
   pose('jacob','pray');$('voiceL').style.opacity=1;['judah','benjamin'].forEach(id=>expr(id,'surprised'));
-  await narr('“And God spake unto Israel in the visions of the night, and said, Jacob, Jacob.”','GENESIS 46:2 · KJV',4400);
-  await say('jacob','Here am I.',{ref:'GENESIS 46:2'});
-  await narr('“…I am God, the God of thy father: fear not to go down into Egypt; for I will there make of thee a great nation: I will go down with thee into Egypt; and I will also surely bring thee up again…”','GENESIS 46:3–4 · KJV',7600);
+  await narr('That night God spoke to him in a vision: “Jacob, Jacob.”','',4400);
+  await say('jacob','Here I am.',{});
+  await narr('“I am God, the God of your father. Don’t be afraid to go down to Egypt. I will make you a great nation there. I will go down with you to Egypt, and I will surely bring you back again.”','',7600);
   await ask({tag:'Bible question',q:'What did God tell Jacob in the visions of the night?',o:['Stay in Canaan and send only Benjamin','Fear not to go down into Egypt','Go back to the land of Haran'],a:1,
    yes:'Right! “…fear not to go down into Egypt; for I will there make of thee a great nation.”',ref:'Genesis 46:3'});
   $('voiceL').style.opacity=.35;pose('jacob','stand');expr('jacob','smile');['judah','benjamin'].forEach(id=>expr(id,'smile'));
@@ -54,19 +54,19 @@ S({id:'goshen',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
  ${wagon('w1',1540,640,.9)}${wagon('w2',1800,646,.85,'#2f6f8f')}${wagon('w3',2060,652,.8,'#7a3fa0')}
  ${put([['jacob',{x:600,y:662,s:1.24,f:-1}],['judah',{x:730,y:658,s:1.04,f:-1}],['benjamin',{x:830,y:660,s:1.0,f:-1}]])}${chariot()}`,
  run:async()=>{
-  await narr('“And Jacob rose up from Beer-sheba: and the sons of Israel carried Jacob their father, and their little ones, and their wives, in the wagons which Pharaoh had sent to carry him.”','GENESIS 46:5 · KJV',6600);
+  await narr('Jacob left Beer-sheba. His sons carried their father, their children and their wives in the wagons Pharaoh had sent.','',6600);
   [['w1',990,.8],['w2',1110,.76],['w3',1230,.72]].forEach(([id,x,k],i)=>{$(id).style.transform=`translate(${x}px,${640+i*6}px) scale(${k})`});await wait(2500,true);
   await tapGame({ids:['w1','w2','w3'],hint:'The wagons which Pharaoh had sent: tap each wagon to bring Jacob’s family into Goshen.',fx:900,
    onTap:(el,n)=>{flick(el.id);burstAt([0,990,1110,1230][n]||1100,560)}});
   walkTo('chariot',230,600,4000);
-  await narr('“And Joseph made ready his chariot, and went up to meet Israel his father, to Goshen…”','GENESIS 46:29 · KJV',4600,500);
+  await narr('Joseph got his chariot ready and went to Goshen to meet his father.','',4600,500);
   $('mv-chariot').classList.add('still');cast.joseph={x:330,y:662,s:1.14,f:1,k:1};
   $('mv-chariot').insertAdjacentHTML('afterend',person('joseph',Object.assign({},cast.joseph,{chain:1,ring:1,expr:'happy'})));
   walkTo('joseph',490,662,2000);expr('jacob','happy');pose('jacob','reach');await wait(2000,true);
   pose('joseph','hold');pose('jacob','hold');expr('joseph','sad');
-  await narr('“…and presented himself unto him; and he fell on his neck, and wept on his neck a good while.”','GENESIS 46:29 · KJV',5000,560);
+  await narr('As soon as he saw his father, he threw his arms around him and wept on his shoulder for a long time.','',5000,560);
   expr('joseph','happy');pose('joseph','stand');pose('jacob','stand');
-  await say('jacob','Now let me die, since I have seen thy face, because thou art yet alive.',{name:'Israel (Jacob), to Joseph',ref:'GENESIS 46:30'});
+  await say('jacob','Now I can die in peace, because I have seen your face and you are still alive!',{name:'Israel (Jacob), to Joseph'});
  }});
 
 S({id:'pharaoh',focus:720,draw:()=>`<rect width="1280" height="720" fill="#efe2c4"/><rect width="1280" height="80" fill="url(#egW)"/><path d="M0 80 H1280" stroke="${OL}" stroke-width="5"/>
@@ -75,14 +75,14 @@ S({id:'pharaoh',focus:720,draw:()=>`<rect width="1280" height="720" fill="#efe2c
  ${put([['pharaoh',{x:990,y:574,s:1.2,f:-1}],['guard',{x:1180,y:574,s:1.04,f:-1}],['joseph',{x:-120,y:656,s:1.14,f:1,chain:1,ring:1}],['jacob',{x:-260,y:660,s:1.24,f:1}]])}`,
  run:async()=>{
   walkTo('joseph',620,656,3400);walkTo('jacob',760,660,3800);
-  await narr('“And Joseph brought in Jacob his father, and set him before Pharaoh: and Jacob blessed Pharaoh.”','GENESIS 47:7 · KJV',5200,760);
+  await narr('Joseph brought his father Jacob to meet Pharaoh, and Jacob blessed Pharaoh.','',5200,760);
   pose('jacob','give');expr('pharaoh','smile');await wait(1200,true);pose('jacob','stand');
-  await say('pharaoh','How old art thou?',{ref:'GENESIS 47:8'});
-  await say('jacob','The days of the years of my pilgrimage are an hundred and thirty years…',{ref:'GENESIS 47:9'});
+  await say('pharaoh','How old are you?',{});
+  await say('jacob','I have been travelling through life for a hundred and thirty years.',{});
   await ask({tag:'Bible question',q:'How old was Jacob when he stood before Pharaoh?',o:['One hundred years','One hundred and thirty years','Ninety years'],a:1,
    yes:'Right! “The days of the years of my pilgrimage are an hundred and thirty years…”',ref:'Genesis 47:9'});
-  await narr('“And Joseph placed his father and his brethren, and gave them a possession in the land of Egypt, in the best of the land, in the land of Rameses, as Pharaoh had commanded.”','GENESIS 47:11 · KJV',6600);
-  await narr('“And Joseph nourished his father, and his brethren, and all his father’s household, with bread…”','GENESIS 47:12 · KJV',4600);
+  await narr('Joseph settled his father and brothers in the best part of Egypt, the land of Rameses, just as Pharaoh had said.','',6600);
+  await narr('And Joseph gave food to his father, his brothers and all his father’s household.','',4600);
  }});
 
 S({id:'blessing',focus:620,draw:()=>`<rect width="1280" height="720" fill="url(#lampG)"/>
@@ -91,19 +91,19 @@ S({id:'blessing',focus:620,draw:()=>`<rect width="1280" height="720" fill="url(#
  ${put([['jacob',{x:190,y:656,s:1.22,f:1}],['ephraim',{x:560,y:656,s:1.04,f:-1}],['manasseh',{x:680,y:656,s:1.06,f:-1}],['joseph',{x:820,y:656,s:1.14,f:-1,chain:1,ring:1}]])}
  <g id="glow" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".18"/>${[[300,280],[520,200],[700,320]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
-  await narr('“And it came to pass after these things, that one told Joseph, Behold, thy father is sick: and he took with him his two sons, Manasseh and Ephraim.”','GENESIS 48:1 · KJV',5800);
-  await say('joseph','They are my sons, whom God hath given me in this place.',{ref:'GENESIS 48:9'});
-  await say('jacob','Bring them, I pray thee, unto me, and I will bless them.',{ref:'GENESIS 48:9'});
+  await narr('Some time later Joseph was told, “Your father is sick.” So he went to him with his two sons, Manasseh and Ephraim.','',5800);
+  await say('joseph','These are my sons, whom God has given me here.',{});
+  await say('jacob','Please bring them to me, and I will bless them.',{});
   walkTo('ephraim',330,656,1400);walkTo('manasseh',450,656,1400);await wait(1400,true);
   pose('jacob','reach');
-  await narr('“And Israel stretched out his right hand, and laid it upon Ephraim’s head, who was the younger, and his left hand upon Manasseh’s head, guiding his hands wittingly; for Manasseh was the firstborn.”','GENESIS 48:14 · KJV',7400,500);
+  await narr('Jacob reached out his right hand and put it on the head of Ephraim, the younger one, and his left hand on Manasseh, the firstborn. He crossed his hands on purpose.','',7400,500);
   expr('joseph','surprised');pose('joseph','point');
-  await say('joseph','Not so, my father: for this is the firstborn; put thy right hand upon his head.',{ref:'GENESIS 48:18'});pose('joseph','stand');expr('joseph','neutral');
-  await say('jacob','I know it, my son, I know it: he also shall become a people, and he also shall be great: but truly his younger brother shall be greater than he…',{ref:'GENESIS 48:19'});
+  await say('joseph','Not that way, father! This one is the firstborn. Put your right hand on his head.',{});pose('joseph','stand');expr('joseph','neutral');
+  await say('jacob','I know, my son, I know. He too will become a people, and he will be great. But his younger brother will be even greater.',{});
   await ask({tag:'Bible question',q:'Which of Joseph’s sons did Jacob set first?',o:['Manasseh, the firstborn','Ephraim, the younger','Benjamin'],a:1,
    yes:'Right! “…God make thee as Ephraim and as Manasseh: and he set Ephraim before Manasseh.”',ref:'Genesis 48:20'});
   $('glow').classList.add('on');expr('ephraim','happy');expr('manasseh','happy');pose('jacob','stand');
-  await narr('“And he blessed them that day, saying, In thee shall Israel bless, saying, God make thee as Ephraim and as Manasseh…”','GENESIS 48:20 · KJV',5400);
+  await narr('He blessed them that day and said, “Israel will bless people with your names: May God make you like Ephraim and Manasseh.”','',5400);
  }});
 
 S({id:'farewell',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#lampG)"/>
@@ -111,16 +111,16 @@ S({id:'farewell',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#
  ${lamp(90,560,1)}<rect y="560" width="1280" height="200" fill="#8a6a4a" ${sk(4)}/><g transform="translate(330 640)">${bed(0,0)}${cover('cv')}</g>
  ${put([['jacob',{x:190,y:656,s:1.22,f:1}],['joseph',{x:560,y:656,s:1.14,f:-1,chain:1,ring:1}],['judah',{x:690,y:654,s:1.06,f:-1}],['reuben',{x:810,y:652,s:1.08,f:-1}],['simeon',{x:930,y:652,s:1.02,f:-1}],['benjamin',{x:1050,y:654,s:1.0,f:-1}]])}`,
  run:async()=>{
-  await say('jacob','Gather yourselves together, that I may tell you that which shall befall you in the last days.',{ref:'GENESIS 49:1'});
-  await narr('“…this is it that their father spake unto them, and blessed them; every one according to his blessing he blessed them.”','GENESIS 49:28 · KJV',5200);
-  await say('jacob','I am to be gathered unto my people: bury me with my fathers in the cave that is in the field of Ephron the Hittite…',{ref:'GENESIS 49:29'});
+  await say('jacob','Gather round, so I can tell you what will happen to you in the days to come.',{});
+  await narr('So their father spoke to them and blessed each of his sons with the blessing that was right for him.','',5200);
+  await say('jacob','Soon I will die and join my people. Bury me with my fathers in the cave in the field of Ephron the Hittite.',{});
   await ask({tag:'Bible question',q:'Where did Jacob ask his sons to bury him?',o:['In Egypt, near the palace','With his fathers, in the cave of Machpelah in Canaan','Beside the river Nile'],a:1,
    yes:'Right! “…bury me with my fathers in the cave… in the field of Machpelah, which is before Mamre, in the land of Canaan…”',ref:'Genesis 49:29–30'});
   ['joseph','judah','reuben','simeon','benjamin'].forEach(id=>expr(id,'sad'));
   $('mv-jacob').style.transition='opacity 1.6s';$('mv-jacob').style.opacity=0;$('cv').style.opacity=1;
-  await narr('“And when Jacob had made an end of commanding his sons, he gathered up his feet into the bed… and was gathered unto his people.”','GENESIS 49:33 · KJV',5600);
+  await narr('When Jacob finished speaking to his sons, he lay back on the bed, breathed his last and was gathered to his people.','',5600);
   walkTo('joseph',470,656,1200);
-  await narr('“And Joseph fell upon his father’s face, and wept upon him, and kissed him.”','GENESIS 50:1 · KJV',4200);
+  await narr('Joseph bent over his father’s face, wept over him and kissed him.','',4200);
  }});
 
 S({id:'good',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(1080,120)}${cloud(120,.8,-20)}
@@ -129,20 +129,20 @@ S({id:'good',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyD
  ${put([['joseph',{x:860,y:656,s:1.16,f:-1,chain:1,ring:1}],['judah',{x:640,y:656,s:1.06,f:1,expr:'sad'}],['reuben',{x:520,y:658,s:1.08,f:1,expr:'sad'}],['simeon',{x:400,y:660,s:1.02,f:1,expr:'sad'}],['benjamin',{x:280,y:660,s:1.0,f:1,expr:'sad'}]])}
  <g id="glow" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".22"/>${[[300,300],[520,220],[760,330],[980,240],[640,470]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
-  await narr('“And when Joseph’s brethren saw that their father was dead, they said, Joseph will peradventure hate us, and will certainly requite us all the evil which we did unto him.”','GENESIS 50:15 · KJV',6400);
+  await narr('Now that their father was dead, Joseph’s brothers were afraid. They said, “What if Joseph hates us and pays us back for all the evil we did to him?”','',6400);
   const B=['judah','reuben','simeon','benjamin'];B.forEach((id,i)=>{place(id,640-i*120,656+i*2,.84);cls(id,'bowR',1);pose(id,'pray');});
-  await say('judah','Behold, we be thy servants.',{name:'The brothers',ref:'GENESIS 50:18'});
+  await say('judah','Look, we are your servants.',{name:'The brothers'});
   expr('joseph','sad');
-  await say('joseph','Fear not: for am I in the place of God?',{ref:'GENESIS 50:19'});
+  await say('joseph','Don’t be afraid. Am I in the place of God?',{});
   expr('joseph','smile');pose('joseph','reach');
-  await say('joseph','But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive.',{ref:'GENESIS 50:20'});
+  await say('joseph','You planned evil against me, but God meant it for good, to save many people’s lives, as He is doing today.',{});
   await ask({tag:'Bible question',q:'What did Joseph tell his brothers about the evil they had done to him?',o:['“God meant it unto good.”','“Now I will repay you.”','“Go back to Canaan and never return.”'],a:0,
    yes:'Right! “…ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive.”',ref:'Genesis 50:20'});
   B.forEach((id,i)=>{place(id,640-i*120,656+i*2,1);cls(id,'bowR',0);pose(id,'stand');expr(id,'happy');});
   $('glow').classList.add('on');pose('joseph','stand');burst();
-  await say('joseph','Now therefore fear ye not: I will nourish you, and your little ones.',{ref:'GENESIS 50:21'});
-  await narr('“And he comforted them, and spake kindly unto them.”','GENESIS 50:21 · KJV',3600);
-  await narr('“And Joseph said unto his brethren, I die: and God will surely visit you, and bring you out of this land unto the land which he sware to Abraham, to Isaac, and to Jacob.”','GENESIS 50:24 · KJV',6800);
+  await say('joseph','So don’t be afraid. I will take care of you and your children.',{});
+  await narr('He comforted them and spoke kindly to them.','',3600);
+  await narr('Many years later Joseph told his brothers, “I am about to die. But God will surely come to help you and bring you out of this land, to the land He promised to Abraham, Isaac and Jacob.”','',6800);
   await narr('From the coat to the pit, the prison and the palace: God was with Joseph, and He turned it all for good.','',4200);
  }});
 //@@moments

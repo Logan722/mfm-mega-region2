@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"noah-1","name":"Noah and the Flood","num":1,"ctitle":"Two by Two","ref":"Genesis 6–9","min":8,"event":1,"desc":"Play the story of Noah from Genesis 6 to 9 as an animated storybook: the ark of gopher wood, the animals two and two, forty days and forty nights of rain, the dove with the olive leaf, and God’s bow in the cloud. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"noah-1","name":"Noah and the Flood","num":1,"ctitle":"Two by Two","ref":"Genesis 6–9","verses":"Genesis 6:8 to 9:15","plain":true,"min":8,"event":1,"desc":"Play the story of Noah from Genesis 6 to 9 as an animated storybook: the ark of gopher wood, the animals two and two, forty days and forty nights of rain, the dove with the olive leaf, and God’s bow in the cloud. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -45,10 +45,10 @@ S({id:'build',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${put([['noah',{x:300,y:664,s:1.24,f:1}],['shem',{x:1080,y:660,s:1.04,f:-1}],['ham',{x:1180,y:662,s:1.02,f:-1}]])}`,
  run:async()=>{
   $('vc').style.opacity=1;
-  await narr('“…Noah found grace in the eyes of the LORD.”','GENESIS 6:8 · KJV',3600);
-  await narr('“…Noah was a just man and perfect in his generations, and Noah walked with God.”','GENESIS 6:9 · KJV',4600);
+  await narr('But the LORD was pleased with Noah.','',3600);
+  await narr('Noah was a good man who did what was right, the most faithful man of his time, and Noah walked with God.','',4600);
   pose('noah','pray');
-  await narr('“Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.”','GENESIS 6:14 · KJV',5600);
+  await narr('God told Noah, “Make yourself an ark of gopher wood. Build rooms in it, and cover it with pitch inside and out.”','',5600);
   $('vc').style.opacity=.25;pose('noah','stand');
   await ask({tag:'Bible question',q:'What did God tell Noah to make?',o:['A tower of brick','An ark of gopher wood','A city with high walls'],a:1,
    yes:'Right! “Make thee an ark of gopher wood…”',ref:'Genesis 6:14'});
@@ -56,8 +56,8 @@ S({id:'build',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
   await tapGame({ids:['p1','p2','p3','p4'],hint:'Help Noah build the ark: tap each plank.',fx:700,
    onTap:(el)=>{el.style.transform='translate(0,-160px)';setTimeout(()=>el.style.opacity=0,800);built+=.16;$('arkF').style.opacity=Math.min(1,built);burstAt(700,520)}});
   $('arkF').style.opacity=1;
-  await narr('“…The length of the ark shall be three hundred cubits, the breadth of it fifty cubits, and the height of it thirty cubits.”','GENESIS 6:15 · KJV',5400);
-  await narr('“Thus did Noah; according to all that God commanded him, so did he.”','GENESIS 6:22 · KJV',4000);
+  await narr('“Make the ark three hundred cubits long, fifty cubits wide and thirty cubits high.” That is longer than a football field!','',5400);
+  await narr('Noah did everything just as God told him.','',4000);
  }});
 
 S({id:'animals',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyE)"/>${sun(1080,150)}${cloud(120,.7,-20)}${hills(DAY,660)}
@@ -65,19 +65,19 @@ S({id:'animals',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#s
  ${pair('pE','elephant',150,600,1.1)}${pair('pG','giraffe',400,600,1.0)}${pair('pS','sheep',130,700,1.0)}${pair('pL','lion',420,700,1.05)}
  ${put([['noah',{x:640,y:670,s:1.18,f:-1}],['wife',{x:1180,y:664,s:1.0,f:-1}],['japheth',{x:1080,y:664,s:1.0,f:-1}]])}`,
  run:async()=>{
-  await narr('“And the LORD said unto Noah, Come thou and all thy house into the ark; for thee have I seen righteous before me in this generation.”','GENESIS 7:1 · KJV',5600);
+  await narr('Then the LORD said to Noah, “Go into the ark, you and all your family, because I have seen that you are righteous in this generation.”','',5600);
   pose('noah','point');
   await tapGame({ids:['pE','pG','pL','pS'],hint:'“There went in two and two unto Noah into the ark”: tap each pair to lead them in.',fx:500,
    onTap:(el)=>{el.style.transform='translate(800px,600px) scale(.3)';setTimeout(()=>el.style.opacity=0,1200)}});
   pose('noah','stand');
-  await narr('“There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah.”','GENESIS 7:9 · KJV',5000);
-  await narr('“Of every clean beast thou shalt take to thee by sevens, the male and his female: and of beasts that are not clean by two…”','GENESIS 7:2 · KJV',5400);
+  await narr('The animals came to Noah and went into the ark two by two, a male and a female, just as God had told Noah.','',5000);
+  await narr('God had also said, “Take seven of every clean animal, males and females, and two of the animals that are not clean.”','',5400);
   await ask({tag:'Bible question',q:'How did the animals go in unto Noah into the ark?',o:['One at a time, alone','Two and two, the male and the female','In one great crowd'],a:1,
    yes:'Right! “There went in two and two unto Noah into the ark, the male and the female…”',ref:'Genesis 7:9'});
   ['noah','wife','japheth'].forEach((id,i)=>walkTo(id,860,600,1800+i*300));await wait(2200,true);
   ['noah','wife','japheth'].forEach(id=>$('mv-'+id).style.opacity=0);
   $('a1-door').style.transform='scaleY(1.0)';
-  await narr('“…and the LORD shut him in.”','GENESIS 7:16 · KJV',3400,880);
+  await narr('And the LORD shut the door behind him.','',3400,880);
  }});
 
 S({id:'flood',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyR)"/>${cloud(80,1.1,-10)}${cloud(150,.9,-40)}${cloud(60,.8,-70)}${rain}
@@ -85,14 +85,14 @@ S({id:'flood',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${ark('a2',640,600,.8,1)}`,
  run:async()=>{
   $('rain').style.opacity=1;
-  await narr('“And the rain was upon the earth forty days and forty nights.”','GENESIS 7:12 · KJV',4400);
+  await narr('It rained on the earth for forty days and forty nights.','',4400);
   $('sea').style.transform='translateY(0)';$('a2').style.transform='translate(640px,450px) scale(.8)';
-  await narr('“…and the waters increased, and bare up the ark, and it was lift up above the earth.”','GENESIS 7:17 · KJV',5000);
-  await narr('“…and the ark went upon the face of the waters.”','GENESIS 7:18 · KJV',3400);
+  await narr('The water rose higher and higher and lifted the ark up above the earth.','',5000);
+  await narr('And the ark floated on top of the water.','',3400);
   await ask({tag:'Bible question',q:'How long was the rain upon the earth?',o:['Seven days','Forty days and forty nights','One whole year'],a:1,
    yes:'Right! “And the rain was upon the earth forty days and forty nights.”',ref:'Genesis 7:12'});
   $('rain').style.opacity=0;
-  await narr('“And God remembered Noah, and every living thing, and all the cattle that was with him in the ark: and God made a wind to pass over the earth, and the waters asswaged…”','GENESIS 8:1 · KJV',6800);
+  await narr('But God remembered Noah and all the animals with him in the ark. God sent a wind over the earth, and the water began to go down.','',6800);
  }});
 
 S({id:'dove',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyE)"/>${sun(1100,140)}${cloud(150,.7,-30)}
@@ -100,16 +100,16 @@ S({id:'dove',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyE
  <path d="M-40 560 Q160 540 320 560 T640 560 T960 560 T1320 560 V760 H-40Z" fill="url(#seaG)" ${ol}/>
  ${ark('a3',640,330,.45,1)}${bird('raven','#2b2b33',650,250)}${bird('dove','#f6f6f2',650,250)}`,
  run:async()=>{
-  await narr('“And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.”','GENESIS 8:4 · KJV',5400);
+  await narr('On the seventeenth day of the seventh month, the ark came to rest on the mountains of Ararat.','',5400);
   $('a3-win').setAttribute('fill','#ffe08a');
-  await narr('“And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made…”','GENESIS 8:6 · KJV',5000);
+  await narr('Forty days later, Noah opened the window he had made in the ark.','',5000);
   const r=$('raven');r.style.opacity=1;r.style.transform='translate(1400px,160px)';
-  await narr('“And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth.”','GENESIS 8:7 · KJV',5000);
+  await narr('He sent out a raven, and it flew back and forth until the water had dried up from the earth.','',5000);
   await tapOnce('Send forth the dove','40%',8000);
   const d=$('dove');d.style.opacity=1;d.style.transform='translate(1000px,160px)';await wait(2200,true);d.style.transform='translate(650px,250px)';await wait(2200,true);
-  await narr('“But the dove found no rest for the sole of her foot, and she returned unto him into the ark…”','GENESIS 8:9 · KJV',4600);
+  await narr('Then he sent out a dove, but she found nowhere to rest her feet, so she came back to him in the ark.','',4600);
   d.style.transform='translate(1000px,180px)';await wait(2300,true);d.querySelector('.leaf').style.opacity=1;d.style.transform='translate(650px,250px)';await wait(2300,true);
-  await narr('“And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.”','GENESIS 8:11 · KJV',6600);
+  await narr('When he sent her out again, the dove came back in the evening with a fresh olive leaf in her beak! Then Noah knew the water had gone down.','',6600);
   await ask({tag:'Bible question',q:'What did the dove bring back to Noah in her mouth?',o:['A fish from the waters','An olive leaf','A twig of gold'],a:1,
    yes:'Right! “…lo, in her mouth was an olive leaf pluckt off…”',ref:'Genesis 8:11'});
  }});
@@ -119,15 +119,15 @@ S({id:'rainbow',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#s
  ${voice('vc')}${put([['noah',{x:400,y:668,s:1.2,f:1}],['wife',{x:280,y:664,s:1.0,f:1}],['shem',{x:740,y:664,s:1.04,f:-1}],['ham',{x:850,y:664,s:1.02,f:-1}],['japheth',{x:950,y:666,s:1.0,f:-1}]])}
  ${pair('pE2','elephant',150,640,.85)}${pair('pS2','sheep',1160,650,.8)}`,
  run:async()=>{
-  await narr('“Go forth of the ark, thou, and thy wife, and thy sons, and thy sons’ wives with thee.”','GENESIS 8:16 · KJV',4600);
+  await narr('God said, “Come out of the ark, you and your wife, your sons and their wives.”','',4600);
   pose('noah','pray');['wife','shem','ham','japheth'].forEach(id=>pose(id,'pray'));
-  await narr('“And Noah builded an altar unto the LORD…”','GENESIS 8:20 · KJV',3400);
+  await narr('Noah built an altar to the LORD.','',3400);
   $('vc').style.opacity=1;$('bow').style.opacity=1;['noah','wife','shem','ham','japheth'].forEach(id=>{pose(id,'stand');expr(id,'happy')});
-  await narr('“I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.”','GENESIS 9:13 · KJV',5000);
-  await narr('“And I will remember my covenant, which is between me and you and every living creature of all flesh; and the waters shall no more become a flood to destroy all flesh.”','GENESIS 9:15 · KJV',6800);
+  await narr('God said, “I am putting My rainbow in the clouds. It is the sign of My covenant with the earth.”','',5000);
+  await narr('“I will remember My covenant with you and with every living creature. Never again will the waters become a flood to destroy all life.”','',6800);
   await ask({tag:'Bible question',q:'What is the bow in the cloud a token of?',o:['A storm that is coming','God’s covenant: the waters shall no more become a flood','The end of the harvest'],a:1,
    yes:'Right! “…it shall be for a token of a covenant… and the waters shall no more become a flood to destroy all flesh.”',ref:'Genesis 9:13–15'});
   burst();
-  await narr('“And God blessed Noah and his sons, and said unto them, Be fruitful, and multiply, and replenish the earth.”','GENESIS 9:1 · KJV',5000);
+  await narr('God blessed Noah and his sons and said to them, “Have many children, grow in number and fill the earth.”','',5000);
  }});
 //@@moments

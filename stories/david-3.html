@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="q" id="q"></div>
 <button class="big" id="act"></button>
 <div class="prog" id="prog"><i id="progI"></i></div>
-<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>David</h2><div class="stripe"></div><p>Chapter 3: Jonathan, a True Friend</p><div class="meta">1 Samuel 18–20 · about 7 minutes · tap the scene any time to go faster</div><p class="srcline">From 1 Samuel 18–20 (KJV).</p><button class="go" id="start">Start the story</button></div></div>
+<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>David</h2><div class="stripe"></div><p>Chapter 3: Jonathan, a True Friend</p><div class="meta">1 Samuel 18–20 · about 7 minutes · tap the scene any time to go faster</div><p class="srcline">Told in everyday words from 1 Samuel 18:1 to 20:42. Everything in it comes from these verses; read them in your Bible (KJV).</p><button class="go" id="start">Start the story</button></div></div>
 <div class="end" id="end"></div>
 </div></div>
 <div class="ctl"><button class="ghost" id="restart">Start again</button></div>
@@ -357,13 +357,13 @@ S({id:'covenant',focus:640,draw:()=>`<rect width="1280" height="720" fill="#e9d6
  ${gift('gRobe',360,500,'robe')}${gift('gSword',250,510,'sword')}${gift('gBow',150,500,'bow')}${gift('gBelt',260,640,'belt')}
  <g id="glow" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".2"/>${[[500,300],[640,220],[780,320]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
-  await narr('“…the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul.”','1 SAMUEL 18:1 · KJV',5000);
+  await narr('Jonathan, King Saul’s son, became one in spirit with David. He loved David as much as he loved himself.','',5000);
   $('glow').classList.add('on');expr('jonathan','smile');expr('david','smile');
-  await narr('“Then Jonathan and David made a covenant, because he loved him as his own soul.”','1 SAMUEL 18:3 · KJV',4400);
+  await narr('Then Jonathan and David made a covenant of friendship, because Jonathan loved him as himself.','',4400);
   await tapGame({ids:['gRobe','gSword','gBow','gBelt'],hint:'Jonathan gave David his own things: tap each gift to give it to David.',fx:520,
    onTap:(el)=>{el.style.transform='translate(760px,540px) scale(.6)';setTimeout(()=>el.style.opacity=0,900);pose('jonathan','give');setTimeout(()=>pose('jonathan','stand'),900)}});
   expr('david','happy');
-  await narr('“And Jonathan stripped himself of the robe that was upon him, and gave it to David, and his garments, even to his sword, and to his bow, and to his girdle.”','1 SAMUEL 18:4 · KJV',6200);
+  await narr('Jonathan took off the robe he was wearing and gave it to David, along with his clothes, his sword, his bow and his belt.','',6200);
   await ask({tag:'Bible question',q:'What did Jonathan give to David?',o:['A field and a house','His robe, his sword and his bow','Gold and silver'],a:1,
    yes:'Right! He “gave it to David, and his garments, even to his sword, and to his bow, and to his girdle.”',ref:'1 Samuel 18:4'});
  }});
@@ -372,15 +372,15 @@ S({id:'song',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyD
  ${put([['w1',{x:280,y:660,s:1.0,f:1}],['w2',{x:400,y:664,s:.98,f:1}],['w3',{x:160,y:662,s:.96,f:1}],['saul',{x:860,y:656,s:1.2,f:-1}],['david',{x:1000,y:660,s:1.04,f:-1}]])}${tabret(330,540)}${tabret(450,548)}`,
  run:async()=>{
   ['w1','w2','w3'].forEach(id=>{expr(id,'happy');pose(id,'joy')});
-  await narr('“…the women came out of all cities of Israel, singing and dancing, to meet king Saul, with tabrets, with joy, and with instruments of musick.”','1 SAMUEL 18:6 · KJV',6000);
+  await narr('Women came out of all the cities of Israel to meet King Saul, singing and dancing joyfully with tambourines and music.','',6000);
   ['w1','w2','w3'].forEach(id=>hop(id));
-  await say('w1','Saul hath slain his thousands, and David his ten thousands.',{ref:'1 SAMUEL 18:7'});
+  await say('w1','Saul has killed his thousands, and David his ten thousands!',{});
   await ask({tag:'Bible question',q:'What did the women sing?',o:['“Saul hath slain his thousands, and David his ten thousands.”','“David is king over Israel.”','“The Philistines have won.”'],a:0,
    yes:'Right! “Saul hath slain his thousands, and David his ten thousands.”',ref:'1 Samuel 18:7'});
   ['w1','w2','w3'].forEach(id=>pose(id,'stand'));expr('saul','angry');
-  await say('saul','They have ascribed unto David ten thousands, and to me they have ascribed but thousands: and what can he have more but the kingdom?',{ref:'1 SAMUEL 18:8'});
+  await say('saul','They give David ten thousands, and me only thousands. What else can he get but the kingdom?',{});
   expr('david','sad');
-  await narr('“And Saul eyed David from that day and forward.”','1 SAMUEL 18:9 · KJV',3600,900);
+  await narr('From that day on, Saul kept a jealous eye on David.','',3600,900);
  }});
 
 S({id:'javelin',focus:820,draw:()=>`<rect width="1280" height="720" fill="url(#lampG)"/>
@@ -389,13 +389,13 @@ S({id:'javelin',focus:820,draw:()=>`<rect width="1280" height="720" fill="url(#l
  ${put([['saul',{x:1040,y:584,s:1.18,f:-1,expr:'angry'}],['david',{x:620,y:660,s:1.04,f:1}]])}${harp2(700,600,.8)}${jav}`,
  run:async()=>{
   pose('david','hold');pose('saul','hold');
-  await narr('“And the evil spirit from the LORD was upon Saul, as he sat in his house with his javelin in his hand: and David played with his hand.”','1 SAMUEL 19:9 · KJV',6000);
+  await narr('One day the evil spirit came on Saul as he sat in his house with his spear in his hand, while David played the harp.','',6000);
   await tapOnce('Help David slip away!','40%',7000);
   const j=$('jav');j.style.opacity=1;pose('saul','point');walkTo('david',260,660,700);
   await wait(120,true);j.style.transform='translate(520px,420px) rotate(-90deg)';await wait(500,true);
-  await narr('“And Saul sought to smite David even to the wall with the javelin; but he slipped away out of Saul’s presence, and he smote the javelin into the wall…”','1 SAMUEL 19:10 · KJV',6000,640);
+  await narr('Saul tried to pin David to the wall with the spear, but David slipped away, and the spear stuck in the wall.','',6000,640);
   flip('david',-1);walkTo('david',-160,660,2200);
-  await narr('“…and David fled, and escaped that night.”','1 SAMUEL 19:10 · KJV',3200,640);
+  await narr('David ran and escaped that night.','',3200,640);
   await ask({tag:'Bible question',q:'What happened when Saul threw the javelin?',o:['David caught it in his hand','David slipped away, and the javelin went into the wall','Jonathan stood in front of David'],a:1,
    yes:'Right! “…he slipped away out of Saul’s presence, and he smote the javelin into the wall…”',ref:'1 Samuel 19:10'});
  }});
@@ -404,21 +404,21 @@ S({id:'field',focus:600,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${put([['jonathan',{x:420,y:660,s:1.12,f:1}],['david',{x:600,y:660,s:1.04,f:-1}],['lad',{x:300,y:664,s:1.0,f:1}]])}${arrow}`,
  run:async()=>{
   $('mv-lad').style.opacity=0;expr('david','sad');
-  await say('david','What have I done? what is mine iniquity? and what is my sin before thy father, that he seeketh my life?',{ref:'1 SAMUEL 20:1'});
-  await say('jonathan','Whatsoever thy soul desireth, I will even do it for thee.',{ref:'1 SAMUEL 20:4'});
-  await say('jonathan','And I will shoot three arrows on the side thereof, as though I shot at a mark.',{ref:'1 SAMUEL 20:20'});
-  await say('jonathan','But if I say thus unto the young man, Behold, the arrows are beyond thee; go thy way: for the LORD hath sent thee away.',{ref:'1 SAMUEL 20:22'});
+  await say('david','What have I done? What wrong have I done to your father, that he is trying to kill me?',{});
+  await say('jonathan','Whatever you want me to do, I will do it for you.',{});
+  await say('jonathan','I will shoot three arrows beside the stone, as if I were aiming at a target.',{});
+  await say('jonathan','If I tell the boy, “Look, the arrows are beyond you,” then go, because the LORD has sent you away.',{});
   await ask({tag:'Bible question',q:'If Jonathan called out “the arrows are beyond thee”, what did it mean for David?',o:['Come back, for there is peace','Go thy way: for the LORD hath sent thee away','Hide in the field one more day'],a:1,
    yes:'Right! “Behold, the arrows are beyond thee; go thy way: for the LORD hath sent thee away.”',ref:'1 Samuel 20:22'});
   walkTo('david',1120,660,2000);await wait(2000,true);$('mv-david').style.transition='opacity .8s';$('mv-david').style.opacity=0;
   $('mv-lad').style.transition='opacity .6s';$('mv-lad').style.opacity=1;
-  await narr('“And it came to pass in the morning, that Jonathan went out into the field at the time appointed with David, and a little lad with him.”','1 SAMUEL 20:35 · KJV',5800);
-  await say('jonathan','Run, find out now the arrows which I shoot.',{ref:'1 SAMUEL 20:36'});
+  await narr('In the morning Jonathan went out to the field at the time he had agreed with David, and a little boy went with him.','',5800);
+  await say('jonathan','Run and find the arrows I shoot.',{});
   walkTo('lad',760,664,2400);
   await tapOnce('Shoot the arrow!','40%',7000);
   pose('jonathan','point');const a=$('arw');a.style.opacity=1;await wait(60,true);a.style.transform='translate(960px,560px)';await wait(1100,true);
-  await say('jonathan','Is not the arrow beyond thee?',{ref:'1 SAMUEL 20:37'});
-  await say('jonathan','Make speed, haste, stay not.',{ref:'1 SAMUEL 20:38'});pose('jonathan','stand');
+  await say('jonathan','Isn’t the arrow beyond you?',{});
+  await say('jonathan','Hurry! Be quick! Don’t stop!',{});pose('jonathan','stand');
  }});
 
 S({id:'part',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyE)"/>${sun(140,170)}${hills(EVE,650)}${rocks(1120,650,1.1)}${tree(80,640,.9)}
@@ -426,15 +426,15 @@ S({id:'part',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyE
  <g id="glow" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".2"/>${[[520,300],[660,220],[800,320]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
   walkTo('david',720,660,2600);await wait(2600,true);cls('david','bowL',1);
-  await narr('“And as soon as the lad was gone, David arose out of a place toward the south, and fell on his face to the ground, and bowed himself three times…”','1 SAMUEL 20:41 · KJV',6000);
+  await narr('As soon as the boy had gone, David came out from his hiding place, fell with his face to the ground and bowed three times.','',6000);
   cls('david','bowL',0);pose('david','hold');pose('jonathan','hold');
-  await narr('“…and they kissed one another, and wept one with another, until David exceeded.”','1 SAMUEL 20:41 · KJV',4600);
+  await narr('They kissed each other and wept together, and David wept the most.','',4600);
   pose('david','stand');pose('jonathan','stand');
-  await say('jonathan','Go in peace, forasmuch as we have sworn both of us in the name of the LORD, saying, The LORD be between me and thee, and between my seed and thy seed for ever.',{ref:'1 SAMUEL 20:42'});
+  await say('jonathan','Go in peace. We have both made a promise in the name of the LORD: the LORD will be between you and me, and between our children, for ever.',{});
   await ask({tag:'Bible question',q:'What did Jonathan say to David as they parted?',o:['“Go in peace.”','“Never come back.”','“I will tell my father where you are.”'],a:0,
    yes:'Right! “Go in peace, forasmuch as we have sworn both of us in the name of the LORD…”',ref:'1 Samuel 20:42'});
   $('glow').classList.add('on');flip('david',1);walkTo('david',1460,660,3400);flip('jonathan',-1);walkTo('jonathan',-160,660,3600);
-  await narr('“And he arose and departed: and Jonathan went into the city.”','1 SAMUEL 20:42 · KJV',3800);
+  await narr('Then David left, and Jonathan went back into the city.','',3800);
  }});
 
 /* ---------- engine ---------- */
@@ -524,7 +524,7 @@ function ending(){const e=$('end');saveProgress();const back=$('backl').getAttri
  const nextBtn=nx&&nx.ready?`<a class="go" href="${chHref(nx.ch)}" style="display:inline-flex;align-items:center;text-decoration:none">Play ${esc(nx.label)}</a>`:'';
  e.innerHTML=`<div class="card"><span class="score"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" fill="#fff" stroke="#2b1a10" stroke-width="2" stroke-linejoin="round"/></svg>${score} of ${MAXP} points · ${right} of ${NQ} questions</span><h2>${E.done||'Chapter '+E.num+' complete'}</h2>
  <blockquote>${E.verse}</blockquote><cite>${E.cite}</cite>
- <p class="srcline end-src">From 1 Samuel 18–20 (KJV).</p>
+ <p class="srcline end-src">Told in everyday words from 1 Samuel 18:1 to 20:42. Everything in it comes from these verses; read them in your Bible (KJV).</p>
  ${lbBlock()}
  <div class="sec"><h3>For your life today: ${E.q}</h3><div class="row"><button class="go" data-r="1">${E.a[0]}</button><button class="go alt" data-r="2">${E.a[1]}</button></div>
  <p class="pp" id="pp"></p></div><div class="next" id="nx"><div class="row"><button class="go" id="amen">Amen</button></div></div>
