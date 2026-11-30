@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-2","name":"Daniel","num":2,"ctitle":"The King’s Dream","ref":"Daniel 2","min":7,"desc":"Play Daniel’s story from Daniel 2 as an animated storybook: King Nebuchadnezzar dreams a dream no wise man can tell, Daniel and his friends pray, God reveals the secret in a night vision, and Daniel tells the king of the great image and the stone cut out without hands. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-2","name":"Daniel","num":2,"ctitle":"The King’s Dream","ref":"Daniel 2","verses":"Daniel 2","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 2 as an animated storybook: King Nebuchadnezzar dreams a dream no wise man can tell, Daniel and his friends pray, God reveals the secret in a night vision, and Daniel tells the king of the great image and the stone cut out without hands. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -37,24 +37,24 @@ S({id:'dream',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${column(80,600,430,.9)}${column(1200,600,430,.9)}${bed(640,640)}
  ${put([['king',{x:560,y:640,s:1.1,f:1,k:.86,expr:'sleep'}]])}`,
  run:async()=>{
-  await narr('“…Nebuchadnezzar dreamed dreams, wherewith his spirit was troubled, and his sleep brake from him.”','DANIEL 2:1 · KJV',5000);
+  await narr('King Nebuchadnezzar had dreams that troubled him so much that he could not sleep.','',5000);
   expr('king','surprised');place('king',560,640,1);await wait(600,true);
-  await narr('“Then the king commanded to call the magicians, and the astrologers, and the sorcerers, and the Chaldeans, for to shew the king his dreams.”','DANIEL 2:2 · KJV',5600);
+  await narr('So the king called for the magicians, astrologers, sorcerers and Chaldeans to tell him what he had dreamed.','',5600);
  }});
 
 S({id:'wisemen',focus:700,draw:()=>`<rect width="1280" height="720" fill="url(#lampG)"/>
  ${column(60,600,430)}${column(1220,600,430)}${dais(960,574,320)}${throne(1030,580)}
  ${put([['king',{x:1030,y:560,s:1.16,f:-1}],['w1',{x:520,y:660,s:1.02,f:1}],['w2',{x:380,y:664,s:1.0,f:1}],['arioch',{x:150,y:660,s:1.04,f:1}]])}`,
  run:async()=>{
-  await say('king','I have dreamed a dream, and my spirit was troubled to know the dream.',{ref:'DANIEL 2:3'});
-  await say('w1','O king, live for ever: tell thy servants the dream, and we will shew the interpretation.',{name:'The Chaldeans',ref:'DANIEL 2:4'});
+  await say('king','I have had a dream, and it troubles me. I want to know what it was.',{});
+  await say('w1','O king, live for ever! Tell us the dream, and we will tell you what it means.',{name:'The Chaldeans'});
   expr('king','angry');
-  await say('king','…if ye will not make known unto me the dream, with the interpretation thereof…',{ref:'DANIEL 2:5'});
+  await say('king','No! If you do not tell me the dream and what it means, you will be punished.',{});
   expr('w1','sad');expr('w2','sad');
-  await say('w2','There is not a man upon the earth that can shew the king’s matter…',{name:'The Chaldeans',ref:'DANIEL 2:10'});
+  await say('w2','There is no one on earth who can do what the king asks!',{name:'The Chaldeans'});
   await ask({tag:'Bible question',q:'What did the king ask the wise men to do?',o:['Tell him the dream and its interpretation','Build him a new palace','Count the stars of heaven'],a:0,
    yes:'Right! The king said, “…if ye will not make known unto me the dream, with the interpretation thereof…”',ref:'Daniel 2:5'});
-  await narr('“For this cause the king was angry and very furious… And the decree went forth that the wise men should be slain; and they sought Daniel and his fellows…”','DANIEL 2:12–13 · KJV',6000);
+  await narr('The king became very angry and ordered that all the wise men be put to death. Soldiers went looking for Daniel and his friends too.','',6000);
  }});
 
 S({id:'pray',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyN)"/>${star(160,90,10)}${star(1080,120,9)}${room(640,640)}
@@ -62,14 +62,14 @@ S({id:'pray',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyN
  ${put([['daniel',{x:420,y:660,s:1.0,f:1}],['hananiah',{x:560,y:664,s:.98,f:-1}],['mishael',{x:720,y:660,s:.98,f:-1}],['azariah',{x:860,y:664,s:.96,f:-1}]])}
  <rect id="vis" width="1280" height="720" fill="url(#visG)" style="opacity:0;transition:opacity 1.4s"/>`,
  run:async()=>{
-  await narr('“Then Daniel went to his house, and made the thing known to Hananiah, Mishael, and Azariah, his companions…”','DANIEL 2:17 · KJV',5000);
+  await narr('Daniel went home and told his friends Hananiah, Mishael and Azariah what was happening.','',5000);
   ['daniel','hananiah','mishael','azariah'].forEach(id=>pose(id,'pray'));
-  await narr('“That they would desire mercies of the God of heaven concerning this secret…”','DANIEL 2:18 · KJV',4600);
+  await narr('He asked them to pray and ask the God of heaven for mercy about this secret.','',4600);
   $('vis').style.opacity=1;['daniel','hananiah','mishael','azariah'].forEach(id=>expr(id,'surprised'));
-  await narr('“Then was the secret revealed unto Daniel in a night vision. Then Daniel blessed the God of heaven.”','DANIEL 2:19 · KJV',5000);
+  await narr('That night God showed Daniel the secret in a vision. And Daniel praised the God of heaven.','',5000);
   ['daniel','hananiah','mishael','azariah'].forEach(id=>{pose(id,'joy');expr(id,'happy')});
-  await say('daniel','Blessed be the name of God for ever and ever: for wisdom and might are his…',{ref:'DANIEL 2:20'});
-  await say('daniel','He revealeth the deep and secret things: he knoweth what is in the darkness, and the light dwelleth with him.',{ref:'DANIEL 2:22'});
+  await say('daniel','Praise the name of God for ever and ever! Wisdom and power belong to Him.',{});
+  await say('daniel','He reveals deep and secret things. He knows what is hidden in the darkness, and light lives with Him.',{});
   await ask({tag:'Bible question',q:'What did Daniel and his friends do when the king’s decree went out?',o:['They ran away from Babylon','They desired mercies of the God of heaven','They hid in the palace'],a:1,
    yes:'Right! “That they would desire mercies of the God of heaven concerning this secret…”',ref:'Daniel 2:18'});
  }});
@@ -79,22 +79,22 @@ S({id:'image',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#lam
  <g id="dreamfx" style="opacity:0;transition:opacity 1.2s"><rect x="300" y="40" width="560" height="620" rx="40" fill="#1c2a4a" opacity=".88" ${ol}/>${mountain('mtn')}${image('img',580,600,1)}${stone('st',1040,140)}</g>
  ${put([['king',{x:1080,y:560,s:1.16,f:-1}],['daniel',{x:200,y:660,s:1.0,f:1}],['arioch',{x:90,y:660,s:1.0,f:1}]])}`,
  run:async()=>{
-  await say('king','Art thou able to make known unto me the dream which I have seen, and the interpretation thereof?',{ref:'DANIEL 2:26'});
+  await say('king','Can you tell me the dream I had, and what it means?',{});
   pose('daniel','point');
-  await say('daniel','But there is a God in heaven that revealeth secrets, and maketh known to the king Nebuchadnezzar what shall be in the latter days.',{ref:'DANIEL 2:28'});
+  await say('daniel','But there is a God in heaven who reveals secrets. He has shown King Nebuchadnezzar what will happen in the days to come.',{});
   pose('daniel','stand');
   await ask({tag:'Bible question',q:'Who did Daniel say revealeth secrets?',o:['The wise men of Babylon','Daniel himself','There is a God in heaven that revealeth secrets'],a:2,
    yes:'Right! “But there is a God in heaven that revealeth secrets…”',ref:'Daniel 2:28'});
   $('dreamfx').style.opacity=1;
-  await say('daniel','Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee…',{ref:'DANIEL 2:31'});
-  await say('daniel','This image’s head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass, his legs of iron, his feet part of iron and part of clay.',{ref:'DANIEL 2:32–33'});
+  await say('daniel','O king, you saw a huge statue standing in front of you, shining very brightly.',{});
+  await say('daniel','Its head was made of fine gold, its chest and arms of silver, its belly and thighs of brass, its legs of iron, and its feet part iron and part clay.',{});
   await tapGame({ids:['img-feet'],hint:'In the dream a stone was cut out without hands. Tap the feet of the image to see where it struck.',fx:580,
    onTap:()=>{$('st').style.transform='translate(600px,560px)'}});
   await wait(1400,true);$('img').style.opacity=0;$('mtn').style.opacity=1;$('mtn').style.transform='scale(1)';
-  await say('daniel','…and the stone that smote the image became a great mountain, and filled the whole earth.',{ref:'DANIEL 2:35'});
+  await say('daniel','Then a stone struck the statue, and the stone became a great mountain that filled the whole earth.',{});
   await ask({tag:'Bible question',q:'In the king’s dream, what did the stone that smote the image become?',o:['A great river','A great mountain that filled the whole earth','A tall tower'],a:1,
    yes:'Right! “…the stone that smote the image became a great mountain, and filled the whole earth.”',ref:'Daniel 2:35'});
-  await say('daniel','And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed…',{ref:'DANIEL 2:44'});
+  await say('daniel','In the days of those kings, the God of heaven will set up a kingdom that will never be destroyed.',{});
  }});
 
 S({id:'honour',focus:700,draw:()=>`<rect width="1280" height="720" fill="url(#lampG)"/>
@@ -103,9 +103,9 @@ S({id:'honour',focus:700,draw:()=>`<rect width="1280" height="720" fill="url(#la
  <g id="hon" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".16"/>${[[560,300],[700,260],[840,320]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
   expr('king','surprised');
-  await say('king','Of a truth it is, that your God is a God of gods, and a Lord of kings, and a revealer of secrets, seeing thou couldest reveal this secret.',{ref:'DANIEL 2:47'});
+  await say('king','Truly, your God is the God of gods, the Lord of kings and the One who reveals secrets, because you were able to tell me this secret.',{});
   $('hon').classList.add('on');expr('king','happy');expr('daniel','smile');
-  await narr('“Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon…”','DANIEL 2:48 · KJV',5800,560);
+  await narr('Then the king gave Daniel a high position and many great gifts, and made him ruler over the whole province of Babylon.','',5800,560);
   await ask({tag:'Bible question',q:'What did the king say about Daniel’s God?',o:['“Your God is a God of gods, and a Lord of kings”','“Your God is just like our gods”','“Your God cannot help you here”'],a:0,
    yes:'Right! “Of a truth it is, that your God is a God of gods, and a Lord of kings, and a revealer of secrets…”',ref:'Daniel 2:47'});
   ['daniel','hananiah','mishael','azariah'].forEach(id=>expr(id,'happy'));

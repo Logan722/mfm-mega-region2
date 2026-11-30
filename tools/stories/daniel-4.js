@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-4","name":"Daniel","num":4,"ctitle":"The Lions’ Den","ref":"Daniel 6","min":7,"desc":"Play Daniel’s story from Daniel 6 as an animated storybook: jealous princes trap Daniel with a thirty-day decree, Daniel keeps praying three times a day with his windows open toward Jerusalem, he is cast into the den of lions, and God sends his angel and shuts the lions’ mouths. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-4","name":"Daniel","num":4,"ctitle":"The Lions’ Den","ref":"Daniel 6","verses":"Daniel 6","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 6 as an animated storybook: jealous princes trap Daniel with a thirty-day decree, Daniel keeps praying three times a day with his windows open toward Jerusalem, he is cast into the den of lions, and God sends his angel and shuts the lions’ mouths. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -36,11 +36,11 @@ S({id:'court',focus:700,draw:()=>`<rect width="1280" height="720" fill="url(#lam
  ${column(60,600,430)}${column(1220,600,430)}${dais(960,574,320)}${throne(1030,580)}
  ${put([['darius',{x:1030,y:560,s:1.16,f:-1}],['daniel',{x:700,y:660,s:1.04,f:1}],['p1',{x:360,y:660,s:1.0,f:1}],['p2',{x:240,y:664,s:1.0,f:1}],['p3',{x:120,y:660,s:1.0,f:1}]])}`,
  run:async()=>{
-  await narr('“Then this Daniel was preferred above the presidents and princes, because an excellent spirit was in him; and the king thought to set him over the whole realm.”','DANIEL 6:3 · KJV',6000);
+  await narr('Daniel stood out above all the other leaders, because he had an excellent spirit. The king planned to put him in charge of the whole kingdom.','',6000);
   ['p1','p2','p3'].forEach(id=>expr(id,'jealous'));
-  await narr('“Then the presidents and princes sought to find occasion against Daniel concerning the kingdom; but they could find none occasion nor fault; forasmuch as he was faithful…”','DANIEL 6:4 · KJV',6200,300);
+  await narr('So the other leaders tried to find something wrong with the way Daniel did his work. But they could find nothing, because he was faithful.','',6200,300);
   flip('p1',-1);
-  await say('p1','We shall not find any occasion against this Daniel, except we find it against him concerning the law of his God.',{name:'The princes, whispering',ref:'DANIEL 6:5'});
+  await say('p1','We will never find anything against this Daniel, unless it has to do with the law of his God.',{name:'The princes, whispering'});
   flip('p1',1);
   await ask({tag:'Bible question',q:'Why could the princes find no fault in Daniel?',o:['He was faithful','He was always away from work','He was the king’s son'],a:0,
    yes:'Right! “…they could find none occasion nor fault; forasmuch as he was faithful…”',ref:'Daniel 6:4'});
@@ -50,10 +50,10 @@ S({id:'decree',focus:760,draw:()=>`<rect width="1280" height="720" fill="url(#la
  ${column(60,600,430)}${column(1220,600,430)}${dais(960,574,320)}${throne(1030,580)}${scroll('dec',860,470)}
  ${put([['darius',{x:1030,y:560,s:1.16,f:-1}],['p1',{x:700,y:660,s:1.0,f:1}],['p2',{x:570,y:664,s:1.0,f:1}],['p3',{x:440,y:660,s:1.0,f:1}]])}`,
  run:async()=>{
-  await say('p1','King Darius, live for ever.',{name:'The presidents and princes',ref:'DANIEL 6:6'});
-  await say('p1','…that whosoever shall ask a petition of any God or man for thirty days, save of thee, O king, he shall be cast into the den of lions.',{name:'The presidents and princes',ref:'DANIEL 6:7'});
+  await say('p1','King Darius, live for ever!',{name:'The presidents and princes'});
+  await say('p1','Make a law that for thirty days, anyone who prays to any god or man except you, O king, will be thrown into the den of lions.',{name:'The presidents and princes'});
   $('dec-seal').style.opacity=1;
-  await narr('“Wherefore king Darius signed the writing and the decree.”','DANIEL 6:9 · KJV',3800,860);
+  await narr('So King Darius signed the law.','',3800,860);
   ['p1','p2','p3'].forEach(id=>expr(id,'smile'));
  }});
 
@@ -61,29 +61,29 @@ S({id:'window',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
  ${sunAt('s1',430,150)}${sunAt('s2',640,90)}${sunAt('s3',850,150)}
  ${put([['daniel',{x:640,y:664,s:1.0,f:1,k:.9}],['p1',{x:1150,y:670,s:1.0,f:-1}],['p2',{x:1250,y:672,s:1.0,f:-1}]])}`,
  run:async()=>{
-  await narr('“Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem…”','DANIEL 6:10 · KJV',5800);
+  await narr('When Daniel heard that the law had been signed, he went home to his upstairs room, where the windows opened toward Jerusalem.','',5800);
   pose('daniel','pray');
   await tapGame({ids:['s1','s2','s3'],hint:'Daniel prayed three times a day. Tap three times to pray with him.',fx:640,
    onTap:(el)=>{el.style.opacity=.45;burstAt(640,420)}});
-  await narr('“…he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.”','DANIEL 6:10 · KJV',5600);
+  await narr('There he knelt down three times a day, prayed and gave thanks to his God, just as he always had.','',5600);
   await ask({tag:'Bible question',q:'How many times a day did Daniel pray?',o:['Once a day','Seven times a day','Three times a day'],a:2,
    yes:'Right! “…he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.”',ref:'Daniel 6:10'});
   ['p1','p2'].forEach(id=>expr(id,'jealous'));
-  await narr('“Then these men assembled, and found Daniel praying and making supplication before his God.”','DANIEL 6:11 · KJV',4600,1100);
+  await narr('Then those men came together and found Daniel praying and asking his God for help.','',4600,1100);
  }});
 
 S({id:'den',focus:640,draw:()=>`${den(1)}${lion('L1',360,640,.9,1)}${lion('L2',920,640,.95,-1)}${lion('L3',1140,650,.8,-1)}
  ${put([['daniel',{x:640,y:-200,s:1.0,f:1}],['darius',{x:640,y:120,s:.7,f:1,k:1}]])}`,
  run:async()=>{
   expr('darius','sad');
-  await narr('“Then the king, when he heard these words, was sore displeased with himself, and set his heart on Daniel to deliver him…”','DANIEL 6:14 · KJV',5400);
+  await narr('When the king heard this, he was very upset with himself, and he tried with all his heart to find a way to save Daniel.','',5400);
   place('daniel',640,640);
-  await narr('“Then the king commanded, and they brought Daniel, and cast him into the den of lions.”','DANIEL 6:16 · KJV',4600);
-  await say('darius','Thy God whom thou servest continually, he will deliver thee.',{ref:'DANIEL 6:16'});
+  await narr('But the law could not be changed. So the king gave the order, and they threw Daniel into the den of lions.','',4600);
+  await say('darius','Your God, whom you always serve, will save you.',{});
   await ask({tag:'Bible question',q:'What did King Darius say to Daniel at the den?',o:['“I will change the law tomorrow.”','“Thy God whom thou servest continually, he will deliver thee.”','“Run as fast as you can.”'],a:1,
    yes:'Right! “Thy God whom thou servest continually, he will deliver thee.”',ref:'Daniel 6:16'});
   pose('daniel','pray');
-  await narr('“And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet…”','DANIEL 6:17 · KJV',5000);
+  await narr('A stone was rolled over the mouth of the den, and the king sealed it with his own ring.','',5000);
  }});
 
 S({id:'morning',focus:640,draw:()=>`${den(0)}<rect id="ang" width="1280" height="720" fill="url(#angelL)" style="opacity:0;transition:opacity 1.6s"/>
@@ -92,18 +92,18 @@ S({id:'morning',focus:640,draw:()=>`${den(0)}<rect id="ang" width="1280" height=
  ${put([['daniel',{x:640,y:640,s:1.0,f:1}],['darius',{x:640,y:-120,s:.7,f:1}]])}`,
  run:async()=>{
   $('ang').style.opacity=1;pose('daniel','pray');expr('daniel','smile');
-  await narr('“Then the king went to his palace, and passed the night fasting… and his sleep went from him.” In the den, all was still.','DANIEL 6:18 · KJV',5200);
-  await narr('“Then the king arose very early in the morning, and went in haste unto the den of lions.”','DANIEL 6:19 · KJV',4600);
+  await narr('The king went back to his palace and spent the night without eating, and he could not sleep. In the den, all was still.','',5200);
+  await narr('Very early in the morning, the king got up and hurried to the den of lions.','',4600);
   await tapGame({ids:['stoneTop'],hint:'The king has come! Tap the stone to open the mouth of the den.',fx:640,
    onTap:(el)=>{el.style.transform='translate(520px,-40px)';el.style.opacity=.3;place('darius',640,120)}});
-  await say('darius','O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions?',{ref:'DANIEL 6:20'});
+  await say('darius','Daniel, servant of the living God! Has your God, whom you always serve, been able to save you from the lions?',{});
   pose('daniel','stand');
-  await say('daniel','O king, live for ever.',{ref:'DANIEL 6:21'});
-  await say('daniel','My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me…',{ref:'DANIEL 6:22'});
+  await say('daniel','O king, live for ever!',{});
+  await say('daniel','My God sent His angel and shut the lions’ mouths, and they have not hurt me.',{});
   await ask({tag:'Bible question',q:'Who shut the lions’ mouths?',o:['Daniel fought them off','The king fed the lions','God sent his angel'],a:2,
    yes:'Right! “My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me.”',ref:'Daniel 6:22'});
   expr('darius','happy');walkTo('daniel',640,300,2600);
-  await narr('“So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God.”','DANIEL 6:23 · KJV',5400);
+  await narr('So Daniel was lifted out of the den, and there was not a scratch on him, because he trusted in his God.','',5400);
   await ask({tag:'Bible question',q:'Why was no hurt found on Daniel?',o:['Because he believed in his God','Because the lions were asleep','Because the den was empty'],a:0,
    yes:'Right! “…no manner of hurt was found upon him, because he believed in his God.”',ref:'Daniel 6:23'});
  }});
@@ -114,8 +114,8 @@ S({id:'decree2',focus:760,draw:()=>`<rect width="1280" height="720" fill="url(#l
  <g id="glory" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".16"/>${[[560,300],[700,250],[840,320]].map(([x,y])=>glint(x,y)).join('')}</g>`,
  run:async()=>{
   $('dec2-seal').style.opacity=1;$('glory').classList.add('on');expr('darius','happy');expr('daniel','smile');
-  await say('darius','I make a decree, That in every dominion of my kingdom men tremble and fear before the God of Daniel: for he is the living God, and stedfast for ever…',{ref:'DANIEL 6:26'});
-  await say('darius','He delivereth and rescueth, and he worketh signs and wonders in heaven and in earth, who hath delivered Daniel from the power of the lions.',{ref:'DANIEL 6:27'});
-  await narr('“So this Daniel prospered in the reign of Darius, and in the reign of Cyrus the Persian.”','DANIEL 6:28 · KJV',4800);
+  await say('darius','I make a law that in every part of my kingdom, people must fear and respect the God of Daniel. He is the living God, and He lasts for ever.',{});
+  await say('darius','He saves and rescues, and He does signs and wonders in heaven and on earth. He has saved Daniel from the power of the lions.',{});
+  await narr('So Daniel did well while Darius was king, and when Cyrus the Persian was king.','',4800);
  }});
 //@@moments

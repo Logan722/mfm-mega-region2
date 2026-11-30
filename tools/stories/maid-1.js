@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"maid-1","name":"The Little Maid","num":1,"ctitle":"The Little Maid","ref":"2 Kings 5:1–15","min":6,"desc":"Play the story of Naaman’s little maid from 2 Kings 5 as an animated storybook: a young girl taken from Israel tells her mistress about the prophet in Samaria, Naaman goes to Elisha, and after dipping seven times in Jordan he is made clean and knows there is no God in all the earth but in Israel. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"maid-1","name":"The Little Maid","num":1,"ctitle":"The Little Maid","ref":"2 Kings 5:1–15","verses":"2 Kings 5:1–15","plain":true,"min":6,"desc":"Play the story of Naaman’s little maid from 2 Kings 5 as an animated storybook: a young girl taken from Israel tells her mistress about the prophet in Samaria, Naaman goes to Elisha, and after dipping seven times in Jordan he is made clean and knows there is no God in all the earth but in Israel. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -31,11 +31,11 @@ S({id:'syria',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  ${put([['naaman',{x:760,y:660,s:1.1,f:-1}],['wife',{x:560,y:660,s:1.02,f:1}],['maid',{x:-120,y:664,s:.74,f:1}]])}`,
  run:async()=>{
   expr('naaman','sad');
-  await narr('“Now Naaman, captain of the host of the king of Syria, was a great man with his master, and honourable… he was also a mighty man in valour, but he was a leper.”','2 KINGS 5:1 · KJV',6600);
+  await narr('Naaman was the commander of the army of the king of Syria. He was a great and honoured man and a brave soldier, but he had leprosy.','',6600);
   walkTo('maid',430,664,2800);
-  await narr('“And the Syrians had gone out by companies, and had brought away captive out of the land of Israel a little maid; and she waited on Naaman’s wife.”','2 KINGS 5:2 · KJV',6000,430);
+  await narr('Syrian raiders had taken a little girl captive from the land of Israel, and she became a servant to Naaman’s wife.','',6000,430);
   expr('maid','smile');
-  await say('maid','Would God my lord were with the prophet that is in Samaria! for he would recover him of his leprosy.',{name:'The little maid, to her mistress',ref:'2 KINGS 5:3'});
+  await say('maid','I wish my master would go to the prophet in Samaria! He would heal him of his leprosy.',{name:'The little maid, to her mistress'});
   expr('wife','surprised');
   await ask({tag:'Bible question',q:'Where did the little maid say Naaman should go?',o:['To the king of Egypt','To the prophet that is in Samaria','To the temple of his gods'],a:1,
    yes:'Right! “Would God my lord were with the prophet that is in Samaria! for he would recover him of his leprosy.”',ref:'2 Kings 5:3'});
@@ -45,26 +45,26 @@ S({id:'journey',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#s
  ${put([['servant',{x:-300,y:672,s:1.0,f:1}]])}`,
  run:async()=>{
   $('lt').style.opacity=1;
-  await narr('“And one went in, and told his lord, saying, Thus and thus said the maid that is of the land of Israel.”','2 KINGS 5:4 · KJV',5200);
-  await narr('“And the king of Syria said, Go to, go, and I will send a letter unto the king of Israel.”','2 KINGS 5:5 · KJV',4800);
+  await narr('Naaman went and told the king what the girl from Israel had said.','',5200);
+  await narr('The king of Syria said, “Go now, and I will send a letter to the king of Israel.”','',4800);
   $('lt').style.opacity=0;$('mv-chariot').style.transition='transform 5s linear';$('mv-chariot').style.transform='translate(1500px,640px)';walkTo('servant',1600,672,5400);
-  await narr('When the king of Israel read the letter, he rent his clothes. But Elisha sent word to him: “…let him come now to me, and he shall know that there is a prophet in Israel.”','2 KINGS 5:7–8 · KJV',6400);
+  await narr('When the king of Israel read the letter, he tore his clothes. But Elisha sent him a message: “Let Naaman come to me, and he will know that there is a prophet in Israel.”','',6400);
  }});
 
 S({id:'door',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(1100,120)}${cloud(220,.7,-20)}${hills(DAY,650)}${house(980,650,1,'#e2c48e')}${chariot()}
  ${put([['naaman',{x:-200,y:664,s:1.1,f:1}],['servant',{x:-360,y:668,s:1.0,f:1}],['messenger',{x:980,y:666,s:1.0,f:-1}]])}`,
  run:async()=>{
   $('mv-chariot').style.transition='transform 3s ease-out';$('mv-chariot').style.transform='translate(160px,640px)';walkTo('naaman',600,664,3200);walkTo('servant',460,668,3200);
-  await narr('“So Naaman came with his horses and with his chariot, and stood at the door of the house of Elisha.”','2 KINGS 5:9 · KJV',5000);
+  await narr('So Naaman came with his horses and chariot and stopped at the door of Elisha’s house.','',5000);
   walkTo('messenger',820,666,1600);await wait(1600,true);
-  await say('messenger','Go and wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be clean.',{name:'Elisha’s messenger',ref:'2 KINGS 5:10'});
+  await say('messenger','Go and wash in the Jordan River seven times. Your skin will be healed, and you will be clean.',{name:'Elisha’s messenger'});
   await ask({tag:'Bible question',q:'What did Elisha send word for Naaman to do?',o:['Go and wash in Jordan seven times','Bring ten talents of silver','Go home to Syria'],a:0,
    yes:'Right! “Go and wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be clean.”',ref:'2 Kings 5:10'});
   expr('naaman','angry');walkTo('messenger',1060,666,1400);
-  await say('naaman','Behold, I thought, He will surely come out to me, and stand, and call on the name of the LORD his God, and strike his hand over the place, and recover the leper.',{ref:'2 KINGS 5:11'});
-  await say('naaman','Are not Abana and Pharpar, rivers of Damascus, better than all the waters of Israel? may I not wash in them, and be clean?',{ref:'2 KINGS 5:12'});
+  await say('naaman','I thought he would surely come out to me, call on the name of the LORD his God, wave his hand over the spot and heal me!',{});
+  await say('naaman','Aren’t the rivers of Damascus, the Abana and the Pharpar, better than all the waters of Israel? Couldn’t I wash in them and be clean?',{});
   flip('naaman',-1);walkTo('naaman',380,664,1800);await wait(1800,true);
-  await say('servant','My father, if the prophet had bid thee do some great thing, wouldest thou not have done it? how much rather then, when he saith to thee, Wash, and be clean?',{name:'Naaman’s servants',ref:'2 KINGS 5:13'});
+  await say('servant','Sir, if the prophet had told you to do some great thing, wouldn’t you have done it? So why not do this, when he only says, “Wash, and be clean”?',{name:'Naaman’s servants'});
   expr('naaman','neutral');
   await ask({tag:'Bible question',q:'Who talked Naaman into obeying the prophet?',o:['His servants','The king of Israel','His horses'],a:0,
    yes:'Right! “And his servants came near, and spake unto him, and said, My father, if the prophet had bid thee do some great thing, wouldest thou not have done it?”',ref:'2 Kings 5:13'});
@@ -78,7 +78,7 @@ S({id:'jordan',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
   expr('naaman','neutral');$('cnt').style.opacity=1;
   await tapGame({ids:['rp1','rp2','rp3','rp4','rp5','rp6','rp7'],hint:'Naaman dips himself in Jordan. Tap the water seven times!',fx:640,
    onTap:(el,n)=>{$('cnt-n').textContent=n;hop('naaman');el.style.opacity=.25;if(n===7){$('clean').classList.add('on');expr('naaman','happy')}}});
-  await narr('“Then went he down, and dipped himself seven times in Jordan, according to the saying of the man of God: and his flesh came again like unto the flesh of a little child, and he was clean.”','2 KINGS 5:14 · KJV',7000);
+  await narr('So Naaman went down and dipped himself in the Jordan seven times, just as the man of God had said. His skin became like a little child’s, and he was clean!','',7000);
   pose('naaman','joy');
   await ask({tag:'Bible question',q:'How many times did Naaman dip himself in Jordan?',o:['Once','Three times','Seven times'],a:2,
    yes:'Right! “Then went he down, and dipped himself seven times in Jordan, according to the saying of the man of God.”',ref:'2 Kings 5:14'});
@@ -90,11 +90,11 @@ S({id:'thanks',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sk
  <g id="joyb" class="beam"><rect width="1280" height="720" fill="#ffe08a" opacity=".14"/></g>`,
  run:async()=>{
   expr('naaman','happy');$('joyb').classList.add('on');
-  await narr('“And he returned to the man of God, he and all his company, and came, and stood before him…”','2 KINGS 5:15 · KJV',4800);
-  await say('naaman','Behold, now I know that there is no God in all the earth, but in Israel…',{ref:'2 KINGS 5:15'});
+  await narr('Naaman and all his men went back to the man of God and stood before him.','',4800);
+  await say('naaman','Now I know that there is no God in all the earth except in Israel.',{});
   await ask({tag:'Bible question',q:'What did Naaman say after he was made clean?',o:['“Now I know that there is no God in all the earth, but in Israel.”','“The rivers of Damascus are better.”','“I will never come back here.”'],a:0,
    yes:'Right! “Behold, now I know that there is no God in all the earth, but in Israel.”',ref:'2 Kings 5:15'});
   expr('elisha','smile');
-  await narr('A great captain was healed and came to know the true God, and it began with a little maid, far from home, who spoke up for the LORD.','2 KINGS 5:2–3',5600);
+  await narr('A great captain was healed and came to know the true God, and it began with a little maid, far from home, who spoke up for the LORD.','',5600);
  }});
 //@@moments
