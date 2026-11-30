@@ -6,5 +6,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /img/uploads/
 Disallow: /_template.html
+# Newsletter drafting files (template with placeholders, design samples): not pages for visitors
+Disallow: /newsletter/template.html
+Disallow: /newsletter/sample-issue-A.html
+Disallow: /newsletter/sample-issue-B.html
 
 Sitemap: https://mfmmegaregion2usa.org/sitemap.xml
