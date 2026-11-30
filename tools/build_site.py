@@ -345,7 +345,7 @@ def ensure_sw_registration():
 
 LEGACY_START = '# --- build_site.py: legacy .html -> clean URLs (do not edit by hand) ---'
 LEGACY_END = '# --- end legacy ---'
-RENAMED = [('/watch', '/live')]
+RENAMED = [('/watch', '/live'), ('/branches/mfm-revival-and-solution-center', '/branches/mfm-breakthrough-and-solution-center')]  # Nov 29 2026: NC branch renamed
 NO_LEGACY = {'thanks.html', '404.html', 'give.html', '_template.html', 'present.html', 'subscribe.html'}
 
 def build_legacy_redirects(ended):

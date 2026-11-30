@@ -202,6 +202,20 @@
   ]
  },
  {
+  "img": "branch-mfm-breakthrough-and-solution-center",
+  "photo": "../../img/photos/building.jpg",
+  "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\" stroke-linejoin=\"round\"><path d=\"M32 57s17-17.5 17-31a17 17 0 0 0-34 0c0 13.5 17 31 17 31Z\"/><circle cx=\"32\" cy=\"26\" r=\"6.5\"/></svg>",
+  "k": "Burlington, NC",
+  "h": "MFM Breakthrough and Solution Center",
+  "h1": 84,
+  "maxH": 190,
+  "sub": "Pastor Ebenezer Afolabi",
+  "chips": [
+   "Sun 9:30 AM–12:00 PM",
+   "Wed 7:00–8:45 PM"
+  ]
+ },
+ {
   "img": "branch-mfm-broward",
   "photo": "../../img/photos/building.jpg",
   "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\" stroke-linejoin=\"round\"><path d=\"M32 57s17-17.5 17-31a17 17 0 0 0-34 0c0 13.5 17 31 17 31Z\"/><circle cx=\"32\" cy=\"26\" r=\"6.5\"/></svg>",
@@ -469,20 +483,6 @@
   "chips": [
    "Sun 8:30 AM",
    "Mon &amp; Wed 7:00 PM"
-  ]
- },
- {
-  "img": "branch-mfm-revival-and-solution-center",
-  "photo": "../../img/photos/building.jpg",
-  "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\" stroke-linejoin=\"round\"><path d=\"M32 57s17-17.5 17-31a17 17 0 0 0-34 0c0 13.5 17 31 17 31Z\"/><circle cx=\"32\" cy=\"26\" r=\"6.5\"/></svg>",
-  "k": "Burlington, NC",
-  "h": "MFM Revival &amp; Solution Center",
-  "h1": 84,
-  "maxH": 190,
-  "sub": "Pastor Ebenezer Afolabi",
-  "chips": [
-   "Sun 9:30 AM–12:00 PM",
-   "Wed 7:00–8:45 PM"
   ]
  },
  {
@@ -1108,6 +1108,83 @@
    "Psalm 100:2"
   ],
   "sub": "I serve the Lord with gladness today, and my worship is accepted."
+ },
+ {
+  "img": "decl/2026-11-30",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Declaration of the week",
+  "verse": [
+   "The LORD will perfect that which concerneth me: thy mercy, O LORD, endureth for ever: forsake not the works of thine own hands",
+   "Psalm 138:8"
+  ],
+  "sub": "This December, God perfects everything that concerns you."
+ },
+ {
+  "img": "decl/2026-12-01",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Tuesday declaration",
+  "verse": [
+   "Thou shalt also decree a thing, and it shall be established unto thee: and the light shall shine upon thy ways",
+   "Job 22:28"
+  ],
+  "sub": "On this first day of December, I decree that my month is established in the favour of God."
+ },
+ {
+  "img": "decl/2026-12-02",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Wednesday declaration",
+  "verse": [
+   "But my God shall supply all your need according to his riches in glory by Christ Jesus",
+   "Philippians 4:19"
+  ],
+  "sub": "My God supplies every need in my home this December according to His riches in glory."
+ },
+ {
+  "img": "decl/2026-12-03",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Thursday declaration",
+  "verse": [
+   "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee",
+   "Isaiah 60:1"
+  ],
+  "sub": "I arise from every place of delay and I shine this December."
+ },
+ {
+  "img": "decl/2026-12-04",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Friday declaration",
+  "verse": [
+   "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore",
+   "Psalm 121:8"
+  ],
+  "sub": "The Lord preserves my going out and my coming in through this weekend."
+ },
+ {
+  "img": "decl/2026-12-05",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Saturday declaration",
+  "verse": [
+   "The blessing of the LORD, it maketh rich, and he addeth no sorrow with it",
+   "Proverbs 10:22"
+  ],
+  "sub": "The blessing of the Lord makes me rich in every good thing this month."
+ },
+ {
+  "img": "decl/2026-12-06",
+  "big": 1,
+  "icon": "<svg viewBox=\"0 0 64 64\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e85d26\"/><stop offset=\"1\" stop-color=\"#ffc061\"/></linearGradient></defs><path d=\"M32 5c10 9 15 17 15 26a15 15 0 0 1-30 0c0-7 3.8-12.6 7.4-16.4.3 5 2.6 8.2 5.4 8.9C27.9 16.6 29.3 10.7 32 5Z\" fill=\"url(#f)\"/><path d=\"M32 30c3.6 3.4 5.4 6.2 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-3 1.8-5.6 5.4-9.4Z\" fill=\"#fff3d6\"/></svg>",
+  "k": "Sunday declaration",
+  "verse": [
+   "O come, let us worship and bow down: let us kneel before the LORD our maker",
+   "Psalm 95:6"
+  ],
+  "sub": "I come before the Lord my Maker with worship today, and He receives me."
  },
  {
   "img": "declaration",

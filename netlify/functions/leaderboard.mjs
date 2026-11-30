@@ -26,7 +26,10 @@
 //     ("Other / visiting" counts as "Visitors & friends"), 40 scores per hour per connection.
 import { getStore } from '@netlify/blobs';
 
-export const BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Revival & Solution Center","MFM Tulsa","MFM Nashville","MFM Mega Region 2 Youth Church"];
+// Dawn (Nov 29 2026): the NC branch is now "MFM Breakthrough and Solution Center"; old saved names still count for it.
+export const RENAMED = { "MFM Revival & Solution Center": "MFM Breakthrough and Solution Center" };
+const RN = (x) => RENAMED[x] || x;
+export const BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Breakthrough and Solution Center","MFM Tulsa","MFM Nashville","MFM Mega Region 2 Youth Church"];
 export const VISITORS = 'Visitors & friends';
 const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000 };
 // full marks: a score this high is 100 board points (Blitz has no ceiling, so a very strong run counts as full marks)
@@ -126,7 +129,7 @@ export function tally(p, gw) {
 }
 const byPts = (x, y) => y.pts - x.pts || String(x.name).localeCompare(String(y.name));
 function ranked(agg) {
-  const ps = Object.values(agg.players).map((p) => Object.assign({ h: p.h, nick: p.nick, branch: p.branch, place: p.place }, tally(p, agg.gotw)));
+  const ps = Object.values(agg.players).map((p) => Object.assign({ h: p.h, nick: p.nick, branch: RN(p.branch), place: RN(p.place) }, tally(p, agg.gotw)));
   const all = ps.filter((p) => p.lp > 0).map((p) => ({ name: p.nick, sub: p.place, pts: p.lp, h: p.h, branch: p.branch })).sort(byPts);
   const br = {}; ps.forEach((p) => { if (!p.lp) return; const b = br[p.branch] || (br[p.branch] = { name: p.branch, pts: 0, players: 0 }); b.pts += p.lp; b.players += 1; });
   const games = {};
@@ -205,6 +208,7 @@ export async function handle(req, store, ip = '') {
   let b; try { b = await req.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400, origin); }
   let mode = clean(b.mode, 10), day = ct().day; const dev = clean(b.dev, 40), nick = clean(b.nick, 20), ch = clean(b.ch, 30);
   let branch = clean(b.branch, 60), place = clean(b.place, 40);
+  if (RENAMED[branch]) branch = RENAMED[branch];
   const pts = Math.round(Number(b.pts)), score = Math.round(Number(b.score)), n = Math.round(Number(b.n));
   const q = typeof b.q === 'string' && /^[A-Za-z0-9_-]{1,30}[01](,[A-Za-z0-9_-]{1,30}[01]){0,99}$/.test(b.q) ? b.q : '';   // per-question right (1) / wrong (0), for difficulty stats
   if (!(mode in CAP)) return json({ ok: false, error: 'mode' }, 400, origin);

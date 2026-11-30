@@ -333,6 +333,28 @@ window.MFM_EVENTS = [
     "badgeStyle": "fire"
   },
   {
+    "date": "2026-12-06",
+    "start": "2026-12-06T08:30",
+    "tz": "America/Chicago",
+    "page": "/events/thanksgiving-rehoboth-2026",
+    "title": "Thanksgiving Service — MFM Rehoboth, Houston",
+    "theme": "The last thanksgiving of 2026 — bring your dancing shoes",
+    "time": "8:30 AM CT",
+    "venue": "MFM Rehoboth — 12142 Bissonnet Street, Houston, TX 77099",
+    "host": "MFM Rehoboth, Houston",
+    "image": "img/announcements/thanksgiving-rehoboth-2026.jpg",
+    "alt": "MFM Rehoboth, Houston: Thanksgiving Service, the last thanksgiving of 2026. Come with a song, bring your dancing shoes. Sunday, December 6, 8:30 AM Central, 12142 Bissonnet Street, Houston, Texas 77099. Psalm 100:4.",
+    "anchor": "thanksgiving-rehoboth-2026",
+    "dateDisplay": "Sunday, December 6, 2026",
+    "description": "MFM Rehoboth's thanksgiving service, the final one for the year 2026. Come with a song of praise and bring your dancing shoes as we give God thanks for all He has done this year. “Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name” (Psalm 100:4). Sunday, December 6, at 8:30 AM (Central Time), 12142 Bissonnet Street, Houston, TX.",
+    "features": [
+      "Thanksgiving service",
+      "The last one of 2026",
+      "Bring your dancing shoes"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
     "date": "2026-12-11",
     "start": "2026-12-11T19:00",
     "tz": "America/Chicago",

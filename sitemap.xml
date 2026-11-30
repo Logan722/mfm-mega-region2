@@ -152,6 +152,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mfmmegaregion2usa.org/branches/mfm-breakthrough-and-solution-center</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mfmmegaregion2usa.org/branches/mfm-broward</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -267,12 +273,6 @@
   </url>
   <url>
     <loc>https://mfmmegaregion2usa.org/branches/mfm-rehoboth</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mfmmegaregion2usa.org/branches/mfm-revival-and-solution-center</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -879,6 +879,12 @@
   </url>
   <url>
     <loc>https://mfmmegaregion2usa.org/events/speak-to-the-womb-2027</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mfmmegaregion2usa.org/events/thanksgiving-rehoboth-2026</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
