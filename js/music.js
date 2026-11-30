@@ -5,10 +5,15 @@
    Pixabay Content License (free on a website, no credit required). Sources: tools/music/SOURCES.md. */
 (function () {
   var KEY = 'mfm-music', BASE = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/');
-  /* The tracks rotate, one after another; each visit starts at a random track. Order = Dawn's picks. */
-  var LIST = ['amazing-grace', 'soaking-prayer-piano', 'it-is-well', 'mornings-first-light', 'great-is-thy-faithfulness', 'gospel-prayer'];
+  /* Dawn (Nov 29): no hymns. Beats (Afro-gospel + gospel/church grooves) under the games,
+     soft worship instrumentals under the Bible Stories. Each list rotates; a visit starts at a random track. */
+  var isStory = !!document.getElementById('title') && !!document.getElementById('start');
+  var BEATS = ['ebenezer-afro', 'gospel-celebration', 'dance-from-your-throne', 'gospel-church-groove', 'afrobeat-instrumental', 'worship-gospel-groove',
+               'gospel-band-praise', 'hope-praise-dance', 'from-who-to-me', 'praise-revival-dance', 'firelight-praise'];
+  var SOFT = ['soaking-prayer-piano', 'mornings-first-light', 'gospel-prayer'];
+  var LIST = isStory ? SOFT : BEATS;
   var idx = Math.floor(Math.random() * LIST.length);
-  var VOL = 0.3, a = null, fadeT = null, on = true, isStory = !!document.getElementById('title') && !!document.getElementById('start'), started = false;
+  var VOL = isStory ? 0.3 : 0.26, a = null, fadeT = null, on = true, started = false;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
   function audio() { if (!a) { a = new Audio(BASE + LIST[idx] + '.mp3'); a.preload = 'auto'; a.volume = 0; a.addEventListener('ended', next); } return a; }
   function next() { idx = (idx + 1) % LIST.length; var v = a.volume; a.src = BASE + LIST[idx] + '.mp3'; a.volume = v; if (on && active()) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } }

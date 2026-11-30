@@ -4,17 +4,34 @@ Dawn (Nov 28 2026): the made-up tracks were not good enough, so use real, free-t
 
 All tracks come from Pixabay under the **Pixabay Content License**: free to use on a website, commercial or not, no credit required. It does not allow selling or redistributing the files on their own; playing them in the background of the site is fine. Files are re-encoded to 128 kbps and loudness-matched (ffmpeg loudnorm I=-20) for the web.
 
-On the site now (`audio/play/`, playlist in `js/music.js`):
+On the site now (`audio/play/`, playlists in `js/music.js`). Dawn (Nov 29 2026): no hymns; beats under the games, soft worship under the Bible Stories.
+
+Games (beats):
 
 | File | Track | By | Pixabay page |
 |---|---|---|---|
-| amazing-grace.mp3 | Amazing Grace (piano) | Music_For_Videos | https://pixabay.com/music/solo-piano-amazing-grace-146071/ |
+| ebenezer-afro.mp3 | EBENEZER | The-Mark-of-God | https://pixabay.com/music/gospel-ebenezer-327288/ |
+| dance-from-your-throne.mp3 | Dance From Your Throne (wordless chants) | The-Mark-of-God | https://pixabay.com/music/afrobeat-dance-from-your-throne-230811/ |
+| afrobeat-instrumental.mp3 | Afrobeat Instrumental | Sub_Clair | https://pixabay.com/music/afrobeat-afrobeat-instrumental-622493/ |
+| gospel-celebration.mp3 | Gospel - Gospel Music | AtlasAudio | https://pixabay.com/music/gospel-gospel-gospel-music-589983/ |
+| gospel-band-praise.mp3 | Gospel - Gospel Music | ikoliks_aj | https://pixabay.com/music/gospel-gospel-gospel-music-617389/ |
+| gospel-church-groove.mp3 | Gospel Worship Christian Church Music | MondaMusic | https://pixabay.com/music/religious-theme-gospel-worship-christian-church-music-589128/ |
+| worship-gospel-groove.mp3 | Worship Gospel Christian Church Music | STAROSTIN | https://pixabay.com/music/religious-theme-worship-gospel-christian-church-music-585716/ |
+| from-who-to-me.mp3 | From Who To Me (gospel hip-hop beat) | (Pixabay) | https://pixabay.com/music/beats-from-who-to-me-gospel-hip-hop-beat-404533/ |
+| hope-praise-dance.mp3 | Hope (gospel praise dance instrumental) | melodyayresgriffiths | https://pixabay.com/music/video-games-hope-gospel-faith-church-prayer-praise-dance-instrumental-141581/ |
+| praise-revival-dance.mp3 | Praise (revival church instrumental dance) | melodyayresgriffiths | https://pixabay.com/music/upbeat-praise-hope-worship-faith-religion-revival-church-instrumental-dance-150792/ |
+| firelight-praise.mp3 | Firelight (praise dance instrumental) | melodyayresgriffiths | https://pixabay.com/music/upbeat-firelight-dance-instrumental-electronic-melody-praise-139387/ |
+
+Bible Stories (soft):
+
+| File | Track | By | Pixabay page |
+|---|---|---|---|
 | soaking-prayer-piano.mp3 | Christian Instrumental Piano Worship (soaking prayer) | JesseQuinnMedia | https://pixabay.com/music/ambient-christian-instrumental-piano-worship-calm-emotional-soaking-prayer-249459/ |
-| it-is-well.mp3 | It Is Well with My Soul (piano) | Music_For_Videos | https://pixabay.com/music/modern-classical-it-is-well-with-my-soul-146074/ |
 | mornings-first-light.mp3 | Morning's First Light (worship) | JesusChristIsGod | https://pixabay.com/music/modern-classical-morningx27s-first-light-worship-music-to-jesus-christ-our-god-312717/ |
-| great-is-thy-faithfulness.mp3 | Great Is Thy Faithfulness (piano) | 31691980 | https://pixabay.com/music/modern-classical-great-is-thy-faithfulness-405328/ |
 | gospel-prayer.mp3 | Gospel Worship Church Prayer Music | HitsLab | https://pixabay.com/music/gospel-gospel-worship-church-prayer-music-343269/ |
+
+Checked Nov 29 with a speech model for sung or spoken words: none found. Dropped "Gospel Beat" 629100 (chopped vocal samples that sound like words).
 
 Other candidates Dawn can choose from (preview music page): I Surrender All 146073, Be Still My Soul 247207, All Creatures of Our God and King 247210, Be Thou My Vision 255035, Crown Him with Many Crowns 252157, Jesus Paid It All 314836, Praise to the Lord 247399, Peaceful Joy 395073, Peaceful Prayer Piano 223373, Beautiful Worship Piano 240319, Guitar Worship to Jesus 301253, Worship (uplifting) 164266, Gospel Worship Keys 391977, Gospel Worship Band 400470 (numbers = the end of the Pixabay page address). Originals are kept in Dawn's `Documents\MFM-web-incoming\music` folder.
 
-Rules: instrumental only (no vocals, so no lyrics to check); no covers of copyrighted modern worship songs; Christmas music only in December, if ever.
+Hymns removed Nov 29 (Dawn). Rules: no hymns; instrumental only (no vocals, so no lyrics to check); no covers of copyrighted modern worship songs; Christmas music only in December, if ever.
