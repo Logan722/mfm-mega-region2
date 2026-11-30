@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-1","name":"Daniel","num":1,"ctitle":"The King’s Food","ref":"Daniel 1","verses":"Daniel 1","plain":true,"min":6,"desc":"Play Daniel’s story from Daniel 1 as an animated storybook: Daniel and his friends are taken to Babylon, Daniel purposes in his heart not to defile himself with the king’s meat, and after ten days of pulse and water God makes them ten times better. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-1","name":"Daniel","num":1,"ctitle":"The King’s Food","ref":"Daniel 1","verses":"Daniel 1","plain":true,"min":6,"desc":"Play Daniel’s story from Daniel 1 as an animated storybook: Daniel and his friends are taken to Babylon, Daniel purposes in his heart not to defile himself with the king’s meat, and after ten days of pulse and water God makes them ten times better. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Daniel and the King’s Food: Animated Bible Story (Daniel 1)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

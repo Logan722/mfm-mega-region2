@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-3","name":"Joseph","num":3,"ctitle":"The Prison and the Palace","ref":"Genesis 40–41","verses":"Genesis 40:1 to 41:57","plain":true,"min":8,"desc":"Play Joseph’s story from Genesis 40 and 41 as an animated storybook: the butler’s and the baker’s dreams, Pharaoh’s dreams, and Joseph lifted from the prison to the palace. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-3","name":"Joseph","num":3,"ctitle":"The Prison and the Palace","ref":"Genesis 40–41","verses":"Genesis 40:1 to 41:57","plain":true,"min":8,"desc":"Play Joseph’s story from Genesis 40 and 41 as an animated storybook: the butler’s and the baker’s dreams, Pharaoh’s dreams, and Joseph lifted from the prison to the palace. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Joseph in Prison and Pharaoh’s Dreams: Bible Story (Genesis 40–41)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

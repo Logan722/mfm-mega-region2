@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"david-2","name":"David","num":2,"ctitle":"David and Goliath","ref":"1 Samuel 17","verses":"1 Samuel 17:3–52","plain":true,"min":8,"desc":"Play David’s story from 1 Samuel 17 as an animated storybook: Goliath defies the armies of Israel for forty days, David remembers the lion and the bear, chooses five smooth stones, and comes in the name of the LORD of hosts. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"david-2","name":"David","num":2,"ctitle":"David and Goliath","ref":"1 Samuel 17","verses":"1 Samuel 17:3–52","plain":true,"min":8,"desc":"Play David’s story from 1 Samuel 17 as an animated storybook: Goliath defies the armies of Israel for forty days, David remembers the lion and the bear, chooses five smooth stones, and comes in the name of the LORD of hosts. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"David and Goliath: Animated Bible Story for Kids (1 Samuel 17)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

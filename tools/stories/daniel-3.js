@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-3","name":"Daniel","num":3,"ctitle":"The Writing on the Wall","ref":"Daniel 5","verses":"Daniel 5","plain":true,"min":6,"desc":"Play Daniel’s story from Daniel 5 as an animated storybook: King Belshazzar drinks from the vessels of God’s house, writing appears on the palace wall, no wise man can read it, and Daniel reads MENE, MENE, TEKEL, UPHARSIN. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-3","name":"Daniel","num":3,"ctitle":"The Writing on the Wall","ref":"Daniel 5","verses":"Daniel 5","plain":true,"min":6,"desc":"Play Daniel’s story from Daniel 5 as an animated storybook: King Belshazzar drinks from the vessels of God’s house, writing appears on the palace wall, no wise man can read it, and Daniel reads MENE, MENE, TEKEL, UPHARSIN. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"The Writing on the Wall: Animated Bible Story (Daniel 5)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

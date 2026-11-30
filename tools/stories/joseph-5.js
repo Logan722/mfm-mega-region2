@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-5","name":"Joseph","num":5,"ctitle":"God Meant It unto Good","ref":"Genesis 46–50","verses":"Genesis 46:1 to 50:24","plain":true,"min":8,"desc":"Play the end of Joseph’s story from Genesis 46 to 50 as an animated storybook: God speaks to Jacob at Beer-sheba, Joseph meets his father in Goshen, Jacob blesses Pharaoh and Joseph’s sons, and Joseph tells his brothers, God meant it unto good. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-5","name":"Joseph","num":5,"ctitle":"God Meant It unto Good","ref":"Genesis 46–50","verses":"Genesis 46:1 to 50:24","plain":true,"min":8,"desc":"Play the end of Joseph’s story from Genesis 46 to 50 as an animated storybook: God speaks to Jacob at Beer-sheba, Joseph meets his father in Goshen, Jacob blesses Pharaoh and Joseph’s sons, and Joseph tells his brothers, God meant it unto good. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Joseph and Jacob in Egypt: Animated Bible Story (Genesis 46–50)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

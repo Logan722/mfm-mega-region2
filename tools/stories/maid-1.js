@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"maid-1","name":"The Little Maid","num":1,"ctitle":"The Little Maid","ref":"2 Kings 5:1–15","verses":"2 Kings 5:1–15","plain":true,"min":6,"desc":"Play the story of Naaman’s little maid from 2 Kings 5 as an animated storybook: a young girl taken from Israel tells her mistress about the prophet in Samaria, Naaman goes to Elisha, and after dipping seven times in Jordan he is made clean and knows there is no God in all the earth but in Israel. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"maid-1","name":"The Little Maid","num":1,"ctitle":"The Little Maid","ref":"2 Kings 5:1–15","verses":"2 Kings 5:1–15","plain":true,"min":6,"desc":"Play the story of Naaman’s little maid from 2 Kings 5 as an animated storybook: a young girl taken from Israel tells her mistress about the prophet in Samaria, Naaman goes to Elisha, and after dipping seven times in Jordan he is made clean and knows there is no God in all the earth but in Israel. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Naaman and the Little Maid: Animated Bible Story (2 Kings 5)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

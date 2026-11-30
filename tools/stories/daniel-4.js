@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-4","name":"Daniel","num":4,"ctitle":"The Lions’ Den","ref":"Daniel 6","verses":"Daniel 6","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 6 as an animated storybook: jealous princes trap Daniel with a thirty-day decree, Daniel keeps praying three times a day with his windows open toward Jerusalem, he is cast into the den of lions, and God sends his angel and shuts the lions’ mouths. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-4","name":"Daniel","num":4,"ctitle":"The Lions’ Den","ref":"Daniel 6","verses":"Daniel 6","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 6 as an animated storybook: jealous princes trap Daniel with a thirty-day decree, Daniel keeps praying three times a day with his windows open toward Jerusalem, he is cast into the den of lions, and God sends his angel and shuts the lions’ mouths. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Daniel in the Lions’ Den: Animated Bible Story for Kids (Daniel 6)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

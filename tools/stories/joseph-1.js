@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-1","name":"Joseph","num":1,"ctitle":"The Coat and the Pit","ref":"Genesis 37","verses":"Genesis 37:3–36, 39:2 and 42:21; Psalm 145:18","plain":true,"min":6,"desc":"Play Joseph’s story from Genesis 37 as an animated storybook: the coat of many colours, the dreams, the pit and the caravan. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-1","name":"Joseph","num":1,"ctitle":"The Coat and the Pit","ref":"Genesis 37","verses":"Genesis 37:3–36, 39:2 and 42:21; Psalm 145:18","plain":true,"min":6,"desc":"Play Joseph’s story from Genesis 37 as an animated storybook: the coat of many colours, the dreams, the pit and the caravan. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Joseph’s Coat of Many Colours: Animated Bible Story (Genesis 37)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

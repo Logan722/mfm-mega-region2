@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"david-1","name":"David","num":1,"ctitle":"The Shepherd Boy Is Chosen","ref":"1 Samuel 16","verses":"1 Samuel 16","plain":true,"min":7,"desc":"Play David’s story from 1 Samuel 16 as an animated storybook: Samuel goes to Jesse’s house in Beth-lehem, the LORD looks on the heart, the shepherd boy is anointed, and David plays the harp for King Saul. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"david-1","name":"David","num":1,"ctitle":"The Shepherd Boy Is Chosen","ref":"1 Samuel 16","verses":"1 Samuel 16","plain":true,"min":7,"desc":"Play David’s story from 1 Samuel 16 as an animated storybook: Samuel goes to Jesse’s house in Beth-lehem, the LORD looks on the heart, the shepherd boy is anointed, and David plays the harp for King Saul. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Samuel Anoints David: Animated Bible Story (1 Samuel 16)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

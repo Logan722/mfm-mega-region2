@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"daniel-2","name":"Daniel","num":2,"ctitle":"The King’s Dream","ref":"Daniel 2","verses":"Daniel 2","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 2 as an animated storybook: King Nebuchadnezzar dreams a dream no wise man can tell, Daniel and his friends pray, God reveals the secret in a night vision, and Daniel tells the king of the great image and the stone cut out without hands. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"daniel-2","name":"Daniel","num":2,"ctitle":"The King’s Dream","ref":"Daniel 2","verses":"Daniel 2","plain":true,"min":7,"desc":"Play Daniel’s story from Daniel 2 as an animated storybook: King Nebuchadnezzar dreams a dream no wise man can tell, Daniel and his friends pray, God reveals the secret in a night vision, and Daniel tells the king of the great image and the stone cut out without hands. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Daniel and Nebuchadnezzar’s Dream: Bible Story (Daniel 2)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

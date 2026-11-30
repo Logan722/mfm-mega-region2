@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"noah-1","name":"Noah and the Flood","num":1,"ctitle":"Two by Two","ref":"Genesis 6–9","verses":"Genesis 6:8 to 9:15","plain":true,"min":8,"event":1,"desc":"Play the story of Noah from Genesis 6 to 9 as an animated storybook: the ark of gopher wood, the animals two and two, forty days and forty nights of rain, the dove with the olive leaf, and God’s bow in the cloud. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"noah-1","name":"Noah and the Flood","num":1,"ctitle":"Two by Two","ref":"Genesis 6–9","verses":"Genesis 6:8 to 9:15","plain":true,"min":8,"event":1,"desc":"Play the story of Noah from Genesis 6 to 9 as an animated storybook: the ark of gopher wood, the animals two and two, forty days and forty nights of rain, the dove with the olive leaf, and God’s bow in the cloud. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Noah’s Ark and the Flood: Animated Bible Story for Kids (Genesis 6–9)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

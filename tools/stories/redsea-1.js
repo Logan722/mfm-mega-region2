@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"redsea-1","name":"Through the Sea","num":1,"ctitle":"Through the Sea","ref":"Exodus 14–15","verses":"Exodus 14:5 to 15:21","plain":true,"min":7,"event":1,"desc":"Play the crossing of the Red Sea from Exodus 14 and 15 as an animated storybook: Pharaoh’s chariots chase Israel to the sea, Moses says stand still and see the salvation of the LORD, the pillar of cloud stands between them, the waters divide, and Israel walks through on dry ground and sings. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"redsea-1","name":"Through the Sea","num":1,"ctitle":"Through the Sea","ref":"Exodus 14–15","verses":"Exodus 14:5 to 15:21","plain":true,"min":7,"event":1,"desc":"Play the crossing of the Red Sea from Exodus 14 and 15 as an animated storybook: Pharaoh’s chariots chase Israel to the sea, Moses says stand still and see the salvation of the LORD, the pillar of cloud stands between them, the waters divide, and Israel walks through on dry ground and sings. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Moses and the Red Sea Crossing: Animated Bible Story (Exodus 14)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

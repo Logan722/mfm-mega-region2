@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-2","name":"Joseph","num":2,"ctitle":"Potiphar’s House","ref":"Genesis 39","verses":"Genesis 39","plain":true,"min":6,"desc":"Play Joseph’s story from Genesis 39 as an animated storybook: sold in Egypt, blessed in Potiphar’s house, faithful when tempted, and favoured even in prison. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-2","name":"Joseph","num":2,"ctitle":"Potiphar’s House","ref":"Genesis 39","verses":"Genesis 39","plain":true,"min":6,"desc":"Play Joseph’s story from Genesis 39 as an animated storybook: sold in Egypt, blessed in Potiphar’s house, faithful when tempted, and favoured even in prison. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Joseph in Potiphar’s House: Animated Bible Story (Genesis 39)"}
 //@@look
 const COAT=['#2f6f8f','#2f6f8f','#28607d','#2f6f8f','#28607d','#2f6f8f'];
 const LOOK={

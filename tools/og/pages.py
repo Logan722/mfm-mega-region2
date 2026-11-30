@@ -165,8 +165,8 @@ def cards():
         if c.get('icon'): c['icon'] = IC[c['icon']]
         out.append(c)
     for gid, (name, line) in GAMES.items():
-        out.append({'img': 'game-' + gid, 'icon': 'trophy', 'k': 'Play & Grow', 'h': H.escape(name), 'h1': 96, 'sub': H.escape(line), 'chips': ['Can you beat me?']})
-    out.append({'img': 'game-live', 'icon': IC['room'], 'k': 'Play & Grow live room', 'h': 'Join my <em>live room</em>', 'sub': 'Same questions, same time, on your own phone, wherever you are.'})
+        out.append({'img': 'game-' + gid, 'game': gid, 'icon': 'trophy', 'k': 'Play & Grow', 'h': H.escape(name), 'h1': 96, 'sub': H.escape(line), 'chips': ['Can you beat me?']})
+    out.append({'img': 'game-live', 'game': 'live', 'icon': IC['room'], 'k': 'Play & Grow live room', 'h': 'Join my <em>live room</em>', 'sub': 'Same questions, same time, on your own phone, wherever you are.'})
     for slug, cat, head, text, name, src in testimonies():
         out.append({'img': 't/' + slug, 'icon': IC['quote'], 'k': cat or 'Testimony', 'h': head, 'h1': 80, 'maxH': 250,
                     'sub': ' · '.join(x for x in (name, src) if x), 'verse': ['The LORD hath done great things for us; whereof we are glad.', 'Psalm 126:3']})

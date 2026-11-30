@@ -25,8 +25,8 @@
 
   var CONFIG = {
     endpoint: '/.netlify/functions/subscribe',
-    minDelayMs: 4000,         // owner (Oct 11): appears 4 s after the page opens
-    dwellMs: 4000,            // ...at 4 s even without scrolling
+    minDelayMs: 7000,         // owner: 4 s (Oct 11), now 7 s (Dawn, Nov 30) after the page opens
+    dwellMs: 7000,            // ...at 7 s even without scrolling
     scrollRatio: 0.5,         // ...or once half the page has been scrolled
     routes: /^\/(index(\.html)?|events(\.html)?|gallery(\.html)?)?$/,   // Home, Events + Gallery (owner, Oct 11)
     dismissSuppressDays: 14,

@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"christmas-1","name":"The First Christmas","num":1,"ctitle":"A Saviour Is Born","ref":"Luke 1–2 · Matthew 1–2","verses":"Luke 1:26–38 and 2:1–20; Matthew 1:18–25 and 2:1–12","plain":true,"min":10,"event":1,"desc":"Play the first Christmas as an animated storybook, straight from Luke 1–2 and Matthew 1–2: the angel and Mary, Joseph’s dream, the manger in Bethlehem, the shepherds and the wise men. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"christmas-1","name":"The First Christmas","num":1,"ctitle":"A Saviour Is Born","ref":"Luke 1–2 · Matthew 1–2","verses":"Luke 1:26–38 and 2:1–20; Matthew 1:18–25 and 2:1–12","plain":true,"min":10,"event":1,"desc":"Play the first Christmas as an animated storybook, straight from Luke 1–2 and Matthew 1–2: the angel and Mary, Joseph’s dream, the manger in Bethlehem, the shepherds and the wise men. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"The Birth of Jesus, the First Christmas: Animated Bible Story"}
 //@@look
 const COAT=['#2f4f8f','#e9a826','#fbfaf3','#c8312b','#2e9b57','#7a3fa0'];
 const LOOK={

@@ -1,0 +1,39 @@
+# Tell Bing and the other IndexNow search engines about new or changed pages after each publish (Dawn, Nov 30 2026).
+# Runs after a push to main that changes the sitemap (our batched pushes), and once a day for pages the YouTube sync
+# added (its own commits do not start push workflows). Waits for Netlify to finish deploying, then sends the pages
+# changed in the last two days. Kept small on purpose: about 2 runs a day of GitHub Actions time.
+# It does not deploy anything, so it costs no Netlify credits.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['sitemap.xml']
+  schedule:
+    - cron: '23 9 * * *'        # daily, 3:23 AM Central
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every page in the sitemap'
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the Netlify deploy
+        run: sleep 180
+      - name: Send changed pages
+        run: python tools/indexnow.py ${{ inputs.all && '--all' || '' }}

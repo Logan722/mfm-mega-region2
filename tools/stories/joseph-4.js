@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-4","name":"Joseph","num":4,"ctitle":"I Am Joseph","ref":"Genesis 42–45","verses":"Genesis 42:1 to 45:15","plain":true,"min":8,"desc":"Play Joseph’s story from Genesis 42 to 45 as an animated storybook: the famine, the brothers bowing before the governor of Egypt, Simeon bound, Benjamin and the silver cup, Judah’s offer, and Joseph making himself known. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-4","name":"Joseph","num":4,"ctitle":"I Am Joseph","ref":"Genesis 42–45","verses":"Genesis 42:1 to 45:15","plain":true,"min":8,"desc":"Play Joseph’s story from Genesis 42 to 45 as an animated storybook: the famine, the brothers bowing before the governor of Egypt, Simeon bound, Benjamin and the silver cup, Judah’s offer, and Joseph making himself known. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"Joseph Forgives His Brothers: Animated Bible Story (Genesis 42–45)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

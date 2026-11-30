@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"david-3","name":"David","num":3,"ctitle":"Jonathan, a True Friend","ref":"1 Samuel 18–20","verses":"1 Samuel 18:1 to 20:42","plain":true,"min":7,"desc":"Play David’s story from 1 Samuel 18 to 20 as an animated storybook: Jonathan makes a covenant with David, the women sing of David’s ten thousands, Saul’s javelin, and the arrows in the field. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"david-3","name":"David","num":3,"ctitle":"Jonathan, a True Friend","ref":"1 Samuel 18–20","verses":"1 Samuel 18:1 to 20:42","plain":true,"min":7,"desc":"Play David’s story from 1 Samuel 18 to 20 as an animated storybook: Jonathan makes a covenant with David, the women sing of David’s ten thousands, Saul’s javelin, and the arrows in the field. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"David and Jonathan, True Friends: Bible Story (1 Samuel 18–20)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={

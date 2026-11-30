@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"david-4","name":"David","num":4,"ctitle":"Mercy in the Cave","ref":"1 Samuel 24","verses":"1 Samuel 24","plain":true,"min":6,"desc":"Play David’s story from 1 Samuel 24 as an animated storybook: Saul hunts David in the wilderness of En-gedi, comes into the very cave where David is hiding, and David spares the LORD’s anointed. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"david-4","name":"David","num":4,"ctitle":"Mercy in the Cave","ref":"1 Samuel 24","verses":"1 Samuel 24","plain":true,"min":6,"desc":"Play David’s story from 1 Samuel 24 as an animated storybook: Saul hunts David in the wilderness of En-gedi, comes into the very cave where David is hiding, and David spares the LORD’s anointed. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"David Spares Saul in the Cave: Bible Story (1 Samuel 24)"}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
