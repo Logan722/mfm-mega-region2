@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="q" id="q"></div>
 <button class="big" id="act"></button>
 <div class="prog" id="prog"><i id="progI"></i></div>
-<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>Joseph</h2><div class="stripe"></div><p>Chapter 1: The Coat and the Pit</p><div class="meta">Genesis 37 · about 6 minutes · tap the scene any time to go faster</div><p class="srcline">From Genesis 37 (KJV).</p><button class="go" id="start">Start the story</button></div></div>
+<div class="title" id="title"><div class="t"><small>Play &amp; Grow Stories</small><h2>Joseph</h2><div class="stripe"></div><p>Chapter 1: The Coat and the Pit</p><div class="meta">Genesis 37 · about 6 minutes · tap the scene any time to go faster</div><p class="srcline">Told in everyday words from Genesis 37:3–36, 39:2 and 42:21; Psalm 145:18. Everything in it comes from these verses; read them in your Bible (KJV).</p><button class="go" id="start">Start the story</button></div></div>
 <div class="end" id="end"></div>
 </div></div>
 <div class="ctl"><button class="ghost" id="restart">Start again</button></div>
@@ -346,12 +346,12 @@ S({id:'coat',focus:540,draw:()=>`<rect width="1280" height="720" fill="url(#skyD
  ${put([['simeon',{x:1150,y:640,s:1.0,f:-1}],['judah',{x:1045,y:634,s:1.05,f:-1}],['reuben',{x:935,y:628,s:1.08,f:-1}],['jacob',{x:410,y:656,s:1.28,f:1,expr:'smile'}],['joseph',{x:665,y:656,s:1.17,f:-1,expr:'smile'}]])}
  <g id="fly" style="opacity:0;transform:translate(548px,420px) scale(.7);transition:transform 1.2s cubic-bezier(.45,.05,.25,1),opacity .4s"><g transform="translate(-34 -24)"><rect width="68" height="48" rx="9" fill="url(#cp)" ${ol}/><path d="M6 24 H62" stroke="rgba(0,0,0,.25)" stroke-width="3"/></g></g>${sparks(655,490)}`,
  run:async()=>{
-  await narr('“Now Israel loved Joseph more than all his children… and he made him a coat of many colours.”','GENESIS 37:3 · KJV',3800);
+  await narr('Jacob, also called Israel, loved Joseph more than all his other sons, and he made him a coat of many colours.','',3800);
   pose('jacob','give');setTimeout(()=>$('fly').style.opacity=1,450);await wait(1500,true);
   $('fly').style.transform='translate(652px,470px) scale(1)';await wait(1150,true);$('fly').style.opacity=0;cls('joseph','coat',1);burst();pose('jacob','stand');await wait(700,true);
   expr('joseph','happy');pose('joseph','joy');hop('joseph');await wait(1800,true);pose('joseph','stand');
   ['reuben','judah','simeon'].forEach(b=>{expr(b,'jealous');pose(b,'cross')});place('judah',cast.judah.x-38,cast.judah.y);place('simeon',cast.simeon.x-52,cast.simeon.y);await wait(1400,true);
-  await narr('“…they hated him, and could not speak peaceably unto him.”','GENESIS 37:4 · KJV',3800,1010);
+  await narr('His brothers saw that their father loved Joseph most. So they hated him and could not say a kind word to him.','',3800,1010);
  }});
 S({id:'dream',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyN)"/>${[...Array(46)].map((_,i)=>star((i*137)%1280,(i*61)%330+20,3+(i%3)*2,'tw',(i%7)*.3)).join('')}<circle cx="1120" cy="110" r="44" fill="#fff4c9" ${ol}/><circle cx="1140" cy="98" r="40" fill="#0d1838"/>
  ${hills(['#2d4a6e','#264262','#3b4f6a','#2c3b52'],650)}${tent(170,640)}
@@ -364,19 +364,19 @@ S({id:'dream',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
  <g id="dream1">${[...Array(11)].map((_,i)=>{const a=(i*360/11+90)*Math.PI/180;return [640+Math.cos(a)*230,350+Math.sin(a)*58]}).sort((p,q)=>p[1]-q[1]).map(([x,y])=>sheaf(x.toFixed(0),y.toFixed(0),.6,'sh')).join('')}${sheaf(640,345,.82,'me')}</g>
  <g id="dream2" style="display:none"><circle cx="440" cy="330" r="38" fill="#ffd23f" ${ol}/><g transform="translate(842 330)"><circle r="34" fill="#fff4c9" ${ol}/><circle cx="15" cy="-10" r="30" fill="#16224f"/></g>${[...Array(11)].map((_,i)=>{const a=(205+i*13)*Math.PI/180;return `<g transform="translate(${(640+Math.cos(a)*200).toFixed(0)} ${(410+Math.sin(a)*180).toFixed(0)})"><g class="bow st">${star(0,0,13,'')}</g></g>`}).join('')}<g transform="translate(640 432) scale(.36)">${person('joseph',{x:0,y:0,s:1,f:1,expr:'smile',coat:1}).replace('id="mv-joseph"','id="mv-mini"').replace('id="p-joseph"','id="p-mini"')}</g></g></g>`,
  run:async()=>{
-  await narr('“And Joseph dreamed a dream…”','GENESIS 37:5 · KJV',2600);
+  await narr('One night Joseph had a dream.','',2600);
   $('dreamB').style.opacity=1;await wait(1100,true);
   document.querySelectorAll('#dream1 .sh').forEach((e,i)=>{const x=+e.parentNode.dataset.x;e.style.transform=`rotate(${x<640?22:-22}deg)`});
-  await narr('“…my sheaf arose, and also stood upright; and, behold, your sheaves stood round about, and made obeisance to my sheaf.”','GENESIS 37:7 · KJV',4800);
+  await narr('“We were tying bundles of grain in the field,” Joseph said. “My bundle stood up straight, and your bundles gathered round and bowed down to mine.”','',4800);
   await ask({tag:'Bible question',q:'What did Joseph do with his dream?',o:['He told his brothers','He kept it a secret','He wrote it on a scroll'],a:0,
    yes:'Right! “Joseph dreamed a dream, and he told it his brethren: and they hated him yet the more.”',ref:'Genesis 37:5'});
   $('dream1').style.display='none';$('dream2').style.display='';await wait(500,true);
   document.querySelectorAll('#dream2 .st').forEach(e=>e.style.transform='translateY(22px) scale(.9)');['#dream2 > circle','#dream2 > g:nth-child(2)'].forEach(s=>{const el=document.querySelector(s);if(el){el.style.transition='transform 1.2s';el.style.transform='translateY(26px)'}});
-  await narr('“And he dreamed yet another dream…”','GENESIS 37:9 · KJV',2600);
+  await narr('Then Joseph had another dream.','',2600);
   await ask({tag:'Bible question',q:'In Joseph’s second dream, what bowed down to him?',o:['Twelve sheaves of wheat','The sun, the moon and eleven stars','Seven fat cows'],a:1,
    yes:'Yes! “…the sun and the moon and the eleven stars made obeisance to me.”',ref:'Genesis 37:9'});
   $('dreamB').style.opacity=0;
-  await narr('“And his brethren envied him; but his father observed the saying.”','GENESIS 37:11 · KJV',3800);
+  await narr('His brothers were jealous of him, but his father kept thinking about what Joseph said.','',3800);
  }});
 S({id:'walk',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(1080,130)}${cloud(110,.9,-10)}${cloud(200,.7,-40)}
  <defs><linearGradient id="fadeM" gradientUnits="userSpaceOnUse" x1="2300" x2="2900" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="greenM"><rect x="-40" y="0" width="5300" height="760" fill="url(#fadeM)"/></mask></defs>
@@ -389,9 +389,9 @@ S({id:'walk',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#skyD
  <g id="manG">${person('man',{x:1700,y:652,s:1.1,f:-1,expr:'smile'})}</g>${put([['jacob',{x:330,y:652,s:1.2,f:1,expr:'smile'}]])}</g>
  ${person('joseph',{x:560,y:656,s:1.15,f:1,expr:'smile',coat:1})}`,
  run:async()=>{cast.joseph={x:560,y:656,s:1.15,f:1};cast.man={x:1700,y:652,s:1.1,f:-1};
-  await say('jacob','Do not thy brethren feed the flock in Shechem? come, and I will send thee unto them.',{ref:'GENESIS 37:13'});
-  await say('joseph','Here am I.',{ref:'GENESIS 37:13'});
-  pose('jacob','point');await say('jacob','Go, I pray thee, see whether it be well with thy brethren, and well with the flocks; and bring me word again.',{ref:'GENESIS 37:14'});pose('jacob','stand');
+  await say('jacob','Your brothers are looking after the flock in Shechem. Come, I am going to send you to them.',{});
+  await say('joseph','Here I am.',{});
+  pose('jacob','point');await say('jacob','Please go and see if all is well with your brothers and the flocks, then come back and tell me.',{});pose('jacob','stand');
   await walkGame();
  }});
 S({id:'plot',focus:640,draw:()=>`<rect width="1280" height="720" fill="#8fd0f2"/><rect y="300" width="1280" height="200" fill="#f6e2b0" opacity=".55"/>${sun(1100,120)}${cloud(100,.8,-20)}${hills(DRY,470)}${rocks(180,468,.9)}${acacia(1180,470,.9)}${bush(300,470,.8,'#9aa24f')}${rocks(960,462,.5,'#b3a48c')}${flock([[1060,452,.7],[1105,460,.65],[1020,462,.6]])}${pit(640,470)}
@@ -399,18 +399,18 @@ S({id:'plot',focus:640,draw:()=>`<rect width="1280" height="720" fill="#8fd0f2"/
  <g id="coatHeld" style="opacity:0;transition:opacity .4s,transform 1s;transform:translate(560px,330px)"><g transform="translate(-36 -26)"><rect width="72" height="52" rx="9" fill="url(#cp)" ${ol}/></g></g>
  <g id="beam" class="beam"><polygon points="590,-10 690,-10 740,720 540,720" fill="url(#beamG)"/></g>`,
  run:async()=>{
-  await narr('“And Joseph went after his brethren, and found them in Dothan.”','GENESIS 37:17 · KJV',3200);
+  await narr('Joseph went after his brothers and found them in Dothan.','',3200);
   ['simeon','judah','levi'].forEach(b=>expr(b,'angry'));
-  await narr('“And when they saw him afar off, even before he came near unto them, they conspired against him…”','GENESIS 37:18 · KJV',3800,940);
-  await say('simeon','Behold, this dreamer cometh.',{name:'His brothers',ref:'GENESIS 37:19'});
+  await narr('They saw him coming from far away, and before he even reached them, they made a plan against him.','',3800,940);
+  await say('simeon','Look, here comes the dreamer!',{name:'His brothers'});
   await ask({tag:'Bible question',q:'Which brother said, “Let us not kill him”?',o:['Judah','Reuben','Simeon'],a:1,
    yes:'Right! Reuben said, “Shed no blood, but cast him into this pit…” He planned to rescue Joseph and bring him back to their father.',ref:'Genesis 37:21–22'});
-  expr('reuben','sad');await say('reuben','Shed no blood, but cast him into this pit that is in the wilderness, and lay no hand upon him.',{ref:'GENESIS 37:22'});
+  expr('reuben','sad');await say('reuben','Don’t shed any blood. Throw him into this pit out here in the wilderness, but don’t lay a hand on him.',{});
   walkTo('joseph',560,476,2200);await wait(2300,true);expr('joseph','surprised');
   cls('joseph','coat',0);const ch=$('coatHeld');ch.style.opacity=1;ch.style.transform='translate(880px,380px)';await wait(900,true);
-  await narr('“…they stript Joseph out of his coat, his coat of many colours that was on him.”','GENESIS 37:23 · KJV',3400);
+  await narr('They pulled off Joseph’s coat, the coat of many colours he was wearing.','',3400);
   expr('joseph','sad');place('joseph',640,712,.72);await wait(1200,true);
-  await narr('“…and they took him, and cast him into a pit…”','GENESIS 37:24 · KJV',3000);
+  await narr('Then they took him and threw him into a pit.','',3000);
   await ask({tag:'Bible question',q:'What was in the pit?',o:['Deep water','Nothing. It was empty','Hungry lions'],a:1,
    yes:'Yes! “…the pit was empty, there was no water in it.”',ref:'Genesis 37:24'});
   await prayMoment();
@@ -421,9 +421,9 @@ S({id:'sold',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#skyE
  <g id="coins">${[...Array(20)].map((_,i)=>`<g class="coin" style="opacity:0;transform:translate(560px,330px)"><circle r="8" fill="#e3e7ec" ${sk(2.5)}/><circle r="3.5" fill="none" stroke="#9aa3ad" stroke-width="1.8"/></g>`).join('')}</g>`,
  run:async()=>{
   ['camel1','camel2','trader1','trader2'].forEach((id,i)=>{const t=[{x:330,y:450},{x:80,y:450},{x:520,y:470},{x:245,y:470}][i];walkTo(id,t.x,t.y,3600)});
-  await narr('“…behold, a company of Ishmeelites came from Gilead with their camels bearing spicery and balm and myrrh, going to carry it down to Egypt.”','GENESIS 37:25 · KJV',4600,360);
+  await narr('Then they saw a group of Ishmeelites coming from Gilead, with camels carrying spices, balm and myrrh down to Egypt.','',4600,360);
   ['camel1','camel2'].forEach(id=>$('c-'+id).parentNode.classList.add('still'));
-  pose('judah','point');await say('judah','What profit is it if we slay our brother, and conceal his blood? Come, and let us sell him to the Ishmeelites, and let not our hand be upon him; for he is our brother and our flesh.',{ref:'GENESIS 37:26–27'});pose('judah','stand');
+  pose('judah','point');await say('judah','What do we gain if we kill our brother and hide it? Come, let’s sell him to the Ishmeelites and not hurt him ourselves. After all, he is our brother, our own flesh.',{});pose('judah','stand');
   await ask({tag:'Bible question',q:'How many pieces of silver did they sell Joseph for?',o:['Thirty pieces','Twenty pieces','Fifty pieces'],a:1,
    yes:'Right! “…and sold Joseph to the Ishmeelites for twenty pieces of silver…”',ref:'Genesis 37:28'});
   place('joseph',600,470,1);expr('joseph','sad');await wait(1100,true);
@@ -431,10 +431,10 @@ S({id:'sold',focus:560,draw:()=>`<rect width="1280" height="720" fill="url(#skyE
   pose('trader1','stand');
   ['camel1','camel2','trader1','trader2'].forEach(id=>{const el=$('c-'+id);if(el)el.parentNode.classList.remove('still')});
   ['camel1','camel2','trader1','trader2','joseph'].forEach((id,i)=>{flip(id,-1);walkTo(id,-400-i*120,id.startsWith('camel')?450:470,5200)});
-  await narr('“…and they brought Joseph into Egypt.”','GENESIS 37:28 · KJV',4200,300);
+  await narr('And the traders took Joseph down to Egypt.','',4200,300);
   walkTo('reuben',760,470,2600);await wait(2700,true);expr('reuben','sad');
-  await narr('“And Reuben returned unto the pit; and, behold, Joseph was not in the pit; and he rent his clothes.”','GENESIS 37:29 · KJV',4200,760);
-  await say('reuben','The child is not; and I, whither shall I go?',{ref:'GENESIS 37:30'});
+  await narr('When Reuben came back to the pit, Joseph was not there! Reuben tore his clothes in sorrow.','',4200,760);
+  await say('reuben','The boy is gone! What am I going to do now?',{});
  }});
 S({id:'mourn',focus:560,draw:()=>`<defs><pattern id="tentP" patternUnits="userSpaceOnUse" width="120" height="720"><rect width="120" height="720" fill="#8a4630"/><rect width="60" height="720" fill="#9c5638"/><rect x="58" width="4" height="720" fill="#6e3524"/></pattern><pattern id="rugP" patternUnits="userSpaceOnUse" width="80" height="40"><rect width="80" height="40" fill="#b83a2e"/><path d="M0 20 L20 6 L40 20 L60 6 L80 20 L60 34 L40 20 L20 34Z" fill="#e9a826"/><circle cx="40" cy="20" r="5" fill="#2f4f8f"/></pattern></defs>
  <rect width="1280" height="720" fill="url(#tentP)"/><path d="M-40 -10 Q320 90 640 40 Q960 90 1320 -10 V0 H-40Z" fill="#6e3524"/><path d="M-40 30 Q320 120 640 70 Q960 120 1320 30" fill="none" stroke="${OL}" stroke-width="5"/><path d="M-40 30 Q320 120 640 70 Q960 120 1320 30 L1320 -10 L-40 -10Z" fill="#7a3b27" opacity=".85"/>
@@ -445,12 +445,12 @@ S({id:'mourn',focus:560,draw:()=>`<defs><pattern id="tentP" patternUnits="userSp
  ${put([['reuben',{x:900,y:648,s:1.12,f:-1,expr:'sad'}],['judah',{x:1030,y:640,s:1.06,f:-1,expr:'sad'}],['jacob',{x:560,y:656,s:1.28,f:1,expr:'sad',pose:'hold'}]])}
  <g id="torn" style="transform:translate(668px,470px)"><rect x="-40" y="-30" width="80" height="58" rx="9" fill="url(#cp)" ${ol}/><path d="M-34 0 H34" stroke="rgba(0,0,0,.25)" stroke-width="3"/></g>`,
  run:async()=>{
-  await narr('“And they sent the coat of many colours, and they brought it to their father…”','GENESIS 37:32 · KJV',3800);
-  await say('jacob','It is my son’s coat; an evil beast hath devoured him; Joseph is without doubt rent in pieces.',{ref:'GENESIS 37:33'});
-  await narr('“And Jacob rent his clothes… and mourned for his son many days.”','GENESIS 37:34 · KJV',3800);
-  await narr('“And the Midianites sold him into Egypt unto Potiphar, an officer of Pharaoh’s, and captain of the guard.”','GENESIS 37:36 · KJV',4400);
+  await narr('They sent the coat of many colours back to their father.','',3800);
+  await say('jacob','It is my son’s coat! A wild animal has eaten him. Joseph must have been torn to pieces.',{});
+  await narr('Jacob tore his clothes and mourned for his son for many days.','',3800);
+  await narr('Meanwhile, in Egypt, Joseph was sold to Potiphar, an officer of Pharaoh and captain of the guard.','',4400);
   await narr('But Joseph was not forgotten.','',2400);
-  await narr('“And the LORD was with Joseph…”','GENESIS 39:2 · KJV',3400);
+  await narr('And the LORD was with Joseph.','',3400);
  }});
 
 /* ---------- engine ---------- */
@@ -510,19 +510,19 @@ async function walkGame(){
    if(v>0){off+=v*dt;P('joseph').classList.add('walk')}else P('joseph').classList.remove('walk');
    off=Math.min(off,END);W.style.transform=`translateX(${-off}px)`;pi.style.width=(off/END*100)+'%';
    if(!said1&&off>900){said1=true;held=false;P('joseph').classList.remove('walk');act.classList.remove('on');cast.man.x=1700-off;
-     (async()=>{const ox=off;cast.man.x=1700-ox;await say('man','What seekest thou?',{ref:'GENESIS 37:15'});await say('joseph','I seek my brethren: tell me, I pray thee, where they feed their flocks.',{ref:'GENESIS 37:16'});await say('man','They are departed hence; for I heard them say, Let us go to Dothan.',{ref:'GENESIS 37:17'});act.classList.add('on');idle=0;requestAnimationFrame(tick)})();return}
+     (async()=>{const ox=off;cast.man.x=1700-ox;await say('man','What are you looking for?',{});await say('joseph','I’m looking for my brothers. Please tell me where they are feeding their flocks.',{});await say('man','They have left here. I heard them say, “Let’s go to Dothan.”',{});act.classList.add('on');idle=0;requestAnimationFrame(tick)})();return}
    if(off>=END){done=true;P('joseph').classList.remove('walk');res();return}
    requestAnimationFrame(tick)}requestAnimationFrame(tick)});
  act.classList.remove('on');prog.classList.remove('on');act.removeEventListener('pointerdown',down);window.removeEventListener('pointerup',up);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);
  addPts(50);pop('+50',50,30);await narr('Joseph reached Dothan.','',1800);
 }
 async function prayMoment(){
- await narr('Years later his brothers remembered “the anguish of his soul, when he besought us, and we would not hear…”','GENESIS 42:21 · KJV',4400);
+ await narr('Years later his brothers remembered how distressed Joseph was when he begged them, and they would not listen.','',4400);
  await narr('Before the story goes on, take a moment to pray.','',2200);
  act.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-4 3-6 4-9z" fill="#ff8a2a" stroke="#2b1a10" stroke-width="2" stroke-linejoin="round"/></svg> Pray';act.style.bottom='46%';act.classList.add('on');cap.innerHTML='';
  await new Promise(res=>{let t=setTimeout(go,9000);function go(){clearTimeout(t);act.removeEventListener('click',go);res()}act.addEventListener('click',e=>{e.stopPropagation();go()},{once:true})});
  act.classList.remove('on');$('beam').classList.add('on');addPts(50);pop('+50',50,26);
- await narr('“The LORD is nigh unto all them that call upon him, to all that call upon him in truth.”','PSALM 145:18 · KJV',4400);
+ await narr('The LORD is near to everyone who calls on Him, to all who call on Him in truth.','',4400);
 }
 
 /* camera: phone portrait follows the speaker */
@@ -564,7 +564,7 @@ function ending(){const e=$('end');saveProgress();const back=$('backl').getAttri
  const nextBtn=nx&&nx.ready?`<a class="go" href="${chHref(nx.ch)}" style="display:inline-flex;align-items:center;text-decoration:none">Play ${esc(nx.label)}</a>`:'';
  e.innerHTML=`<div class="card"><span class="score"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" fill="#fff" stroke="#2b1a10" stroke-width="2" stroke-linejoin="round"/></svg>${score} of ${MAXP} points · ${right} of ${NQ} questions</span><h2>${E.done||'Chapter '+E.num+' complete'}</h2>
  <blockquote>${E.verse}</blockquote><cite>${E.cite}</cite>
- <p class="srcline end-src">From Genesis 37 (KJV).</p>
+ <p class="srcline end-src">Told in everyday words from Genesis 37:3–36, 39:2 and 42:21; Psalm 145:18. Everything in it comes from these verses; read them in your Bible (KJV).</p>
  ${lbBlock()}
  <div class="sec"><h3>For your life today: ${E.q}</h3><div class="row"><button class="go" data-r="1">${E.a[0]}</button><button class="go alt" data-r="2">${E.a[1]}</button></div>
  <p class="pp" id="pp"></p></div><div class="next" id="nx"><div class="row"><button class="go" id="amen">Amen</button></div></div>

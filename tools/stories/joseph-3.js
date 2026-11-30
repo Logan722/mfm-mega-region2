@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"joseph-3","name":"Joseph","num":3,"ctitle":"The Prison and the Palace","ref":"Genesis 40–41","min":8,"desc":"Play Joseph’s story from Genesis 40 and 41 as an animated storybook: the butler’s and the baker’s dreams, Pharaoh’s dreams, and Joseph lifted from the prison to the palace. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
+{"ch":"joseph-3","name":"Joseph","num":3,"ctitle":"The Prison and the Palace","ref":"Genesis 40–41","verses":"Genesis 40:1 to 41:57","plain":true,"min":8,"desc":"Play Joseph’s story from Genesis 40 and 41 as an animated storybook: the butler’s and the baker’s dreams, Pharaoh’s dreams, and Joseph lifted from the prison to the palace. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard."}
 //@@look
 const COAT=['#c8312b','#e9a826','#2f6fd0','#2e9b57','#7a3fa0','#e8662a'];
 const LOOK={
@@ -57,36 +57,36 @@ S({id:'ward',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#brk)
  ${put([['butler',{x:420,y:650,s:1.1,f:1,expr:'sad'}],['baker',{x:870,y:652,s:1.1,f:-1,expr:'sad'}],['joseph',{x:-160,y:656,s:1.12,f:1}]])}
  <g id="dreamV" class="fade" style="opacity:0"><rect width="1280" height="720" fill="url(#dreamG)"/>${[...Array(40)].map((_,i)=>star((i*137)%1280,(i*71)%640+20,3+(i%3)*2,'tw',(i%7)*.3)).join('')}<g transform="translate(640 330) scale(1.75) translate(-620 -235)">${vine}</g><g transform="translate(640 360) scale(1.7) translate(-640 -255)">${baskets}</g></g>`,
  run:async()=>{
-  await narr('“…the captain of the guard charged Joseph with them, and he served them…”','GENESIS 40:4 · KJV',4000);
-  await narr('“And they dreamed a dream both of them, each man his dream in one night…”','GENESIS 40:5 · KJV',4200);
+  await narr('The captain of the guard put Joseph in charge of them, and Joseph looked after them.','',4000);
+  await narr('One night both of them had a dream, each man his own dream.','',4200);
   walkTo('joseph',640,656,2800);await wait(2900,true);
-  await narr('“And Joseph came in unto them in the morning, and looked upon them, and, behold, they were sad.”','GENESIS 40:6 · KJV',4400);
-  await say('joseph','Wherefore look ye so sadly to day?',{ref:'GENESIS 40:7'});
-  await say('butler','We have dreamed a dream, and there is no interpreter of it.',{name:'The butler and the baker',ref:'GENESIS 40:8'});
-  pose('joseph','point');await say('joseph','Do not interpretations belong to God? tell me them, I pray you.',{ref:'GENESIS 40:8'});pose('joseph','stand');
+  await narr('When Joseph came to them in the morning, he saw that they were sad.','',4400);
+  await say('joseph','Why do you both look so sad today?',{});
+  await say('butler','We each had a dream, and there is no one to tell us what it means.',{name:'The butler and the baker'});
+  pose('joseph','point');await say('joseph','Don’t the meanings of dreams belong to God? Please tell me your dreams.',{});pose('joseph','stand');
   await ask({tag:'Bible question',q:'What did Joseph say about dreams and their meaning?',o:['“Do not interpretations belong to God?”','“Only Pharaoh’s magicians can tell you.”','“Dreams do not mean anything.”'],a:0,
    yes:'Right! Joseph said, “Do not interpretations belong to God? tell me them, I pray you.”',ref:'Genesis 40:8'});
   $('dreamV').style.opacity=1;
-  await narr('The chief butler told his dream: “In my dream, behold, a vine was before me…”','GENESIS 40:9 · KJV',4200);
+  await narr('The chief butler told his dream: “In my dream I saw a vine in front of me.”','',4200);
   ['br1','br2','br3'].forEach((id,i)=>setTimeout(()=>$(id).style.opacity=1,i*700));['gr1','gr2','gr3'].forEach((id,i)=>setTimeout(()=>$(id).style.opacity=1,2600+i*500));
-  await narr('“And in the vine were three branches: and it was as though it budded, and her blossoms shot forth; and the clusters thereof brought forth ripe grapes…”','GENESIS 40:10 · KJV',6000);
+  await narr('“It had three branches. It budded, burst into blossom, and its clusters grew ripe grapes.”','',6000);
   $('cup').style.opacity=1;
-  await narr('“And Pharaoh’s cup was in my hand: and I took the grapes, and pressed them into Pharaoh’s cup, and I gave the cup into Pharaoh’s hand.”','GENESIS 40:11 · KJV',5600);
+  await narr('“Pharaoh’s cup was in my hand. I took the grapes, squeezed them into the cup and put it in Pharaoh’s hand.”','',5600);
   $('dreamV').style.opacity=0;await wait(900,true);
-  await say('joseph','This is the interpretation of it: The three branches are three days…',{ref:'GENESIS 40:12'});
-  await say('joseph','Yet within three days shall Pharaoh lift up thine head, and restore thee unto thy place…',{ref:'GENESIS 40:13'});
+  await say('joseph','This is what it means: the three branches are three days.',{});
+  await say('joseph','Within three days Pharaoh will lift you up and give you back your old job.',{});
   expr('butler','happy');hop('butler');
-  await say('joseph','But think on me when it shall be well with thee… and make mention of me unto Pharaoh, and bring me out of this house…',{ref:'GENESIS 40:14'});
+  await say('joseph','But remember me when all is well with you. Please mention me to Pharaoh and get me out of this place.',{});
   $('vine').style.display='none';$('baskets').style.display='';flip('joseph',-1);
-  await say('baker','I also was in my dream…',{ref:'GENESIS 40:16'});
+  await say('baker','I had a dream too.',{});
   $('dreamV').style.opacity=1;
-  await narr('The chief baker said, “…behold, I had three white baskets on my head…”','GENESIS 40:16 · KJV',4400);
-  await narr('“And in the uppermost basket there was of all manner of bakemeats for Pharaoh…”','GENESIS 40:17 · KJV',4000);
+  await narr('The chief baker said, “I had three white baskets on my head.”','',4400);
+  await narr('“In the top basket were all kinds of baked food for Pharaoh.”','',4000);
   [['bd1','600px,214px'],['bd2','660px,206px'],['bd3','628px,196px']].forEach(([id,t],i)=>{const b=$(id);setTimeout(()=>{b.style.opacity=1;b.style.transform=`translate(${t})`},i*300)});
   await ask({tag:'Bible question',q:'In the baker’s dream, what ate from the basket on his head?',o:['Mice','The birds','A goat'],a:1,
    yes:'Yes. “…the birds did eat them out of the basket upon my head.”',ref:'Genesis 40:17'});
   $('dreamV').style.opacity=0;await wait(900,true);
-  await say('joseph','This is the interpretation thereof: The three baskets are three days…',{ref:'GENESIS 40:18'});
+  await say('joseph','This is what it means: the three baskets are three days.',{});
   expr('baker','sad');
   await narr('Then Joseph told the baker the hard news: within three days Pharaoh would put him to death.','',4400);
  }});
@@ -98,13 +98,13 @@ S({id:'feast',focus:640,draw:()=>`<rect width="1280" height="720" fill="#e9d6ae"
  ${put([['e1',{x:180,y:652,s:1,f:1,expr:'smile'}],['e3',{x:430,y:654,s:.98,f:1,expr:'smile'}],['e4',{x:240,y:650,s:.98,f:1,expr:'smile'}],['pharaoh',{x:960,y:574,s:1.2,f:-1,ring:1}],['butler',{x:-160,y:652,s:1.1,f:1,expr:'happy'}]])}
  <g id="cupF" style="opacity:0;transform:translate(700px,480px);transition:transform 1s,opacity .3s"><path d="M-20 -24 L20 -24 Q18 10 0 14 Q-18 10 -20 -24Z" fill="#e9a826" ${sk(3)}/><rect x="-6" y="14" width="12" height="14" fill="#e9a826" ${sk(2.5)}/><rect x="-16" y="26" width="32" height="8" rx="3" fill="#e9a826" ${sk(2.5)}/></g>`,
  run:async()=>{
-  await narr('“And it came to pass the third day, which was Pharaoh’s birthday, that he made a feast unto all his servants…”','GENESIS 40:20 · KJV',4800);
+  await narr('On the third day it was Pharaoh’s birthday, and he made a feast for all his servants.','',4800);
   walkTo('butler',760,652,3000);await wait(3100,true);
   const c=$('cupF');c.style.opacity=1;pose('butler','give');await wait(400,true);c.style.transform='translate(880px,400px)';await wait(1100,true);pose('pharaoh','receive');pose('butler','stand');
-  await narr('“And he restored the chief butler unto his butlership again; and he gave the cup into Pharaoh’s hand…”','GENESIS 40:21 · KJV',4800);
-  await narr('But the chief baker was put to death, “as Joseph had interpreted to them.”','GENESIS 40:22 · KJV',4200);
+  await narr('He gave the chief butler his job back, and once again the butler handed Pharaoh his cup.','',4800);
+  await narr('But the chief baker was put to death, just as Joseph had said.','',4200);
   pose('pharaoh','stand');c.style.opacity=0;
-  await narr('“Yet did not the chief butler remember Joseph, but forgat him.”','GENESIS 40:23 · KJV',4200);
+  await narr('But the chief butler did not remember Joseph. He forgot all about him.','',4200);
   await ask({tag:'Bible question',q:'Did the chief butler remember Joseph?',o:['Yes, the very next day','No. He forgot him for two full years','Yes, he sent food to the prison'],a:1,
    yes:'That’s right. “Yet did not the chief butler remember Joseph, but forgat him.” Two full years went by.',ref:'Genesis 40:23; 41:1'});
  }});
@@ -118,22 +118,22 @@ S({id:'river',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#sky
 <g transform="translate(700 590) scale(1.3) translate(-700 -660)">${stalk()}</g>
  ${put([['pharaoh',{x:200,y:650,s:1.15,f:1,ring:1}]])}`,
  run:async()=>{
-  await narr('“And it came to pass at the end of two full years, that Pharaoh dreamed: and, behold, he stood by the river.”','GENESIS 41:1 · KJV',4800);
+  await narr('Two whole years later, Pharaoh had a dream. He was standing by the river.','',4800);
   const rows=[470,520,480,530,474,524,486];
   await tapGame({ids:[0,1,2,3,4,5,6].map(i=>'rip'+i),hint:'Pharaoh’s dream: tap the river to see what came up out of it.',fx:640,
    onTap:(el)=>{const i=+el.id.slice(3);const cw=$('fat'+i);cw.style.opacity=1;setTimeout(()=>cw.style.transform=`translate(${330+i*108}px,${rows[i]}px)`,60);el.style.opacity=.35}});
-  await narr('“…there came up out of the river seven well favoured kine and fatfleshed; and they fed in a meadow.”','GENESIS 41:2 · KJV',4600);
+  await narr('Seven healthy, fat cows came up out of the river and grazed in the meadow.','',4600);
   [0,1,2,3,4,5,6].forEach(i=>{const cw=$('lean'+i);setTimeout(()=>{cw.style.opacity=1;cw.style.transform=`translate(${384+i*108}px,${rows[(i+3)%7]-40}px)`},i*260)});
-  await narr('“And, behold, seven other kine came up after them out of the river, ill favoured and leanfleshed…”','GENESIS 41:3 · KJV',4600);
+  await narr('Then seven other cows came up out of the river after them, ugly and thin.','',4600);
   [0,1,2,3,4,5,6].forEach(i=>{$('lean'+i).style.transform=`translate(${330+i*108}px,${rows[i]}px)`;setTimeout(()=>$('fat'+i).style.opacity=0,700)});
-  await narr('“And the ill favoured and leanfleshed kine did eat up the seven well favoured and fat kine. So Pharaoh awoke.”','GENESIS 41:4 · KJV',5000);
+  await narr('The ugly, thin cows ate up the seven healthy, fat cows. Then Pharaoh woke up.','',5000);
   expr('pharaoh','surprised');await wait(900,true);
   [0,1,2,3,4,5,6].forEach(i=>$('lean'+i).style.opacity=0);$('stalk').style.opacity=1;expr('pharaoh','neutral');
-  await narr('“And he slept and dreamed the second time: and, behold, seven ears of corn came up upon one stalk, rank and good.”','GENESIS 41:5 · KJV',5000);
+  await narr('He fell asleep and dreamed again. Seven ears of grain, full and good, grew on one stalk.','',5000);
   $('thin').style.opacity=1;
-  await narr('“And, behold, seven thin ears and blasted with the east wind sprung up after them.”','GENESIS 41:6 · KJV',4400);
+  await narr('Then seven thin ears, dried out by the east wind, sprang up after them.','',4400);
   [0,1,2,3,4,5,6].forEach(i=>setTimeout(()=>$('fe'+i).style.opacity=0,i*200));
-  await narr('“And the seven thin ears devoured the seven rank and full ears. And Pharaoh awoke, and, behold, it was a dream.”','GENESIS 41:7 · KJV',5000);
+  await narr('The seven thin ears swallowed up the seven full ears. Pharaoh woke up, and it was a dream.','',5000);
   expr('pharaoh','surprised');await wait(800,true);
  }});
 
@@ -144,29 +144,29 @@ S({id:'court',focus:700,draw:()=>`<rect width="1280" height="720" fill="#efe2c4"
  ${put([['wise1',{x:1180,y:574,s:1.05,f:-1,expr:'sad'}],['wise2',{x:1260,y:572,s:1.02,f:-1,expr:'sad'}],['pharaoh',{x:980,y:574,s:1.2,f:-1,expr:'sad'}],['butler',{x:760,y:652,s:1.1,f:1}],['guard',{x:300,y:652,s:1.08,f:1}],['joseph',{x:-180,y:656,s:1.12,f:1,ringable:1,chainable:1}]])}
  <g id="ringF" style="opacity:0;transform:translate(1010px,470px);transition:transform 1s,opacity .3s"><circle r="11" fill="none" stroke="${OL}" stroke-width="9"/><circle r="11" fill="none" stroke="#ffd23f" stroke-width="5"/></g>${sparks(760,430)}`,
  run:async()=>{
-  await narr('“…and Pharaoh told them his dream; but there was none that could interpret them unto Pharaoh.”','GENESIS 41:8 · KJV',4600);
-  await say('butler','I do remember my faults this day…',{ref:'GENESIS 41:9'});
-  await say('butler','…there was there with us a young man, an Hebrew… and we told him, and he interpreted to us our dreams…',{ref:'GENESIS 41:12'});
+  await narr('Pharaoh told his wise men his dreams, but no one could tell him what they meant.','',4600);
+  await say('butler','Today I remember my mistakes.',{});
+  await say('butler','In the prison there was a young Hebrew man with us. We told him our dreams, and he told us what they meant.',{});
   flip('butler',-1);walkTo('butler',520,652,1800);expr('pharaoh','neutral');
   walkTo('joseph',700,656,4200);
-  await narr('“Then Pharaoh sent and called Joseph, and they brought him hastily out of the dungeon: and he shaved himself, and changed his raiment, and came in unto Pharaoh.”','GENESIS 41:14 · KJV',6000,700);
+  await narr('So Pharaoh sent for Joseph, and they quickly brought him out of the dungeon. He shaved, changed his clothes and came before Pharaoh.','',6000,700);
   flip('butler',1);
-  await say('pharaoh','I have dreamed a dream, and there is none that can interpret it: and I have heard say of thee, that thou canst understand a dream to interpret it.',{ref:'GENESIS 41:15'});
+  await say('pharaoh','I have had a dream, and no one can explain it. I have heard that when you hear a dream, you can tell what it means.',{});
   await ask({tag:'Bible question',q:'What did Joseph say to Pharaoh?',o:['“I am the wisest man in Egypt.”','“Set me free, and then I will tell you.”','“It is not in me: God shall give Pharaoh an answer of peace.”'],a:2,
    yes:'Right! Joseph gave the glory to God: “It is not in me: God shall give Pharaoh an answer of peace.”',ref:'Genesis 41:16'});
-  await say('joseph','It is not in me: God shall give Pharaoh an answer of peace.',{ref:'GENESIS 41:16'});
-  pose('joseph','point');await say('joseph','The dream of Pharaoh is one: God hath shewed Pharaoh what he is about to do.',{ref:'GENESIS 41:25'});pose('joseph','stand');
-  await say('joseph','Behold, there come seven years of great plenty throughout all the land of Egypt: And there shall arise after them seven years of famine…',{ref:'GENESIS 41:29–30'});
+  await say('joseph','It is not in me. God will give Pharaoh an answer of peace.',{});
+  pose('joseph','point');await say('joseph','Both of Pharaoh’s dreams mean the same thing. God has shown Pharaoh what He is about to do.',{});pose('joseph','stand');
+  await say('joseph','Seven years of great plenty are coming to all the land of Egypt. After them will come seven years of famine.',{});
   await ask({tag:'Bible question',q:'What did the seven thin cows and the seven empty ears mean?',o:['Seven years of famine','Seven enemy kings','Seven years of rain'],a:0,
    yes:'Yes. “…the seven thin and ill favoured kine… and the seven empty ears blasted with the east wind shall be seven years of famine.”',ref:'Genesis 41:27'});
-  await say('joseph','…let Pharaoh look out a man discreet and wise, and set him over the land of Egypt.',{ref:'GENESIS 41:33'});
+  await say('joseph','So let Pharaoh find a wise man with good sense and put him in charge of the land of Egypt.',{});
   expr('pharaoh','smile');flip('pharaoh',1);
-  await say('pharaoh','Can we find such a one as this is, a man in whom the Spirit of God is?',{name:'Pharaoh, to his servants',ref:'GENESIS 41:38'});
+  await say('pharaoh','Can we find anyone like this man, a man who has the Spirit of God in him?',{name:'Pharaoh, to his servants'});
   flip('pharaoh',-1);walkTo('joseph',820,656,1200);await wait(1200,true);
-  pose('pharaoh','point');await say('pharaoh','See, I have set thee over all the land of Egypt.',{ref:'GENESIS 41:41'});pose('pharaoh','give');
+  pose('pharaoh','point');await say('pharaoh','Look, I have put you in charge of all the land of Egypt.',{});pose('pharaoh','give');
   cls('pharaoh','ring',0);const r=$('ringF');r.style.opacity=1;await wait(250,true);r.style.transform='translate(870px,500px)';await wait(1000,true);r.style.opacity=0;
   cls('joseph','ring',1);cls('joseph','chain',1);pose('pharaoh','stand');burst();expr('joseph','happy');expr('butler','happy');
-  await narr('“And Pharaoh took off his ring from his hand, and put it upon Joseph’s hand, and arrayed him in vestures of fine linen, and put a gold chain about his neck…”','GENESIS 41:42 · KJV',5600,760);
+  await narr('Pharaoh took his own ring off his hand and put it on Joseph’s hand. He dressed him in fine linen and put a gold chain around his neck.','',5600,760);
  }});
 
 S({id:'chariot',focus:860,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)"/>${sun(1100,120)}${cloud(120,.8,-20)}
@@ -179,16 +179,16 @@ S({id:'chariot',focus:860,draw:()=>`<rect width="1280" height="720" fill="url(#s
  ${[0,1,2,3,4,5,6].map(i=>sheafT('sh'+i,250+i*68,500)).join('')}${chariot()}`,
  run:async()=>{cast.joseph={x:0,y:0,s:.8,f:1,k:1};
   walkTo('chariot',820,590,4600);
-  await narr('“And he made him to ride in the second chariot which he had; and they cried before him, Bow the knee…”','GENESIS 41:43 · KJV',5000);
+  await narr('He had Joseph ride in his second chariot, and people shouted ahead of him, “Bow the knee!”','',5000);
   $('mv-chariot').classList.add('still');['e1','e2'].forEach(id=>cls(id,'bowR',1));['e3','e4','guard'].forEach(id=>cls(id,'bowL',1));
-  await narr('“And Joseph was thirty years old when he stood before Pharaoh king of Egypt.”','GENESIS 41:46 · KJV',4400);
+  await narr('Joseph was thirty years old when he stood before Pharaoh, king of Egypt.','',4400);
   ['e1','e2','e3','e4','guard'].forEach(id=>{cls(id,'bowR',0);cls(id,'bowL',0)});
-  await narr('“And in the seven plenteous years the earth brought forth by handfuls.”','GENESIS 41:47 · KJV',4200);
+  await narr('In the seven years of plenty, the land produced huge harvests.','',4200);
   await tapGame({ids:[0,1,2,3,4,5,6].map(i=>'sh'+i),hint:'The seven years of plenty: tap the corn to store it up.',fx:450,
    onTap:(el)=>{el.style.transform='translate(1150px,392px)';setTimeout(()=>el.style.opacity=0,900)}});
-  await narr('“And Joseph gathered corn as the sand of the sea, very much, until he left numbering; for it was without number.”','GENESIS 41:49 · KJV',5200);
-  await narr('“…and the dearth was in all lands; but in all the land of Egypt there was bread.”','GENESIS 41:54 · KJV',4400);
-  await narr('“And all countries came into Egypt to Joseph for to buy corn…”','GENESIS 41:57 · KJV',4000);
+  await narr('Joseph stored up grain like the sand of the sea, so much that they stopped counting. There was too much to count!','',5200);
+  await narr('Then the famine came to every land, but in all the land of Egypt there was bread.','',4400);
+  await narr('People from every country came to Egypt to buy grain from Joseph.','',4000);
   await narr('From the pit, to the prison, to the palace: God was with Joseph all the way.','',3800);
  }});
 //@@moments
