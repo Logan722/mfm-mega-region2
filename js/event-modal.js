@@ -99,6 +99,9 @@
       if (sh) label(sh, I.share, 'Share');
       acts.classList.toggle('evm2-cal-main', !tkOn);
       if (tkOn) { acts.insertBefore(tk, acts.firstChild); } else if (cal) { acts.insertBefore(cal, acts.firstChild); }
+      if (tk && !tkOn) acts.appendChild(tk);
+      var shown = [].filter.call(acts.children, function (c) { return !c.hidden; }).length;
+      acts.classList.toggle('evm2-one-sec', shown === 2);
     } catch (err) {}
   };
 })();

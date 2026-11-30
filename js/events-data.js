@@ -426,7 +426,7 @@ window.MFM_EVENTS = [
     "title": "Thanksgiving Sunday 2026 — MFM Burlington, North Carolina",
     "theme": "Let Everything That Hath Breath Praise the LORD (Psalm 150:6)",
     "time": "9:30 AM – 12 noon ET",
-    "venue": "MFM Burlington — 511 James Street, Burlington, NC",
+    "venue": "MFM Burlington — 511 James Street, Burlington, NC 27217",
     "ministering": "Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide · Pst. Olumide Oni, P.R.O, MFM Mega Region 2",
     "host": "Pst. Ebenezer Afolabi, Area Overseer (Host Pastor) — Mountain of Fire and Miracles Ministries, Burlington, North Carolina",
     "image": "img/announcements/thanksgiving-sunday-burlington-2026.jpg",

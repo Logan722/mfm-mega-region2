@@ -2811,7 +2811,7 @@ html body .mfm-pop-btn:hover{background:#22355f!important;color:#fff!important}
 
 /* --- titles: one voice (Fraunces 500), one scale --- */
 h1:not(.pg-word):not(.home-hero-content h1):not(#play-app h1):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(44px,6vw,88px)!important;line-height:1.04!important;letter-spacing:-.01em!important}
-h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(.sub-h2):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
+h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(#evtTitle):not(.sub-h2):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
 #rf-latest-title{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
 .legal-body h2{font-family:Fraunces,Georgia,serif!important;font-weight:500!important}
 
