@@ -13,29 +13,73 @@
   var SOFT = ['soaking-prayer-piano', 'mornings-first-light', 'gospel-prayer'];
   var LIST = isStory ? SOFT : BEATS;
   var idx = Math.floor(Math.random() * LIST.length);
-  var VOL = isStory ? 0.3 : 0.26, a = null, fadeT = null, on = true, started = false;
+  var VOL = isStory ? 0.3 : 0.26, on = true, started = false;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
-  function audio() { if (!a) { a = new Audio(BASE + LIST[idx] + '.mp3'); a.preload = 'auto'; a.volume = 0; a.addEventListener('ended', next); } return a; }
-  function next() { idx = (idx + 1) % LIST.length; var v = a.volume; a.src = BASE + LIST[idx] + '.mp3'; a.volume = v; if (on && active()) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } }
-  function fade(to, ms, done) {
-    clearInterval(fadeT); var x = audio(), from = x.volume, t0 = Date.now();
-    fadeT = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / ms); x.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 40);
+  /* Dawn (Nov 29): smooth changes between tracks. Two players take turns: XF seconds before a track ends the
+     next one fades in while the current one fades out (equal-power crossfade), so the music never stops dead.
+     Volume runs through Web Audio when the browser allows it (iPhones ignore audio.volume), otherwise audio.volume. */
+  var XF = 5, els = [], k = [0, 0], ci = 0, master = 0, mTo = 0, mT = null, xT = null, xing = false, ctx = null, gn = [null, null];
+  function src(i) { return BASE + LIST[i] + '.mp3'; }
+  function mk(n) {
+    var x = new Audio(); x.preload = 'auto'; x.volume = 0;
+    x.addEventListener('timeupdate', function () { if (n === ci && !xing && x.duration && isFinite(x.duration) && x.duration - x.currentTime <= XF) cross(XF); });
+    x.addEventListener('ended', function () { if (n === ci && !xing) cross(0.4); });
+    return x;
   }
+  function audio() { if (!els.length) { els = [mk(0), mk(1)]; els[0].src = src(idx); k = [1, 0]; } return els[ci]; }
+  function apply() {
+    for (var i = 0; i < 2; i++) { var v = Math.max(0, Math.min(1, master * k[i])); if (gn[i]) { gn[i].gain.value = v; if (els[i]) els[i].volume = 1; } else if (els[i]) els[i].volume = v; }
+  }
+  function graph() { /* route both players through gain nodes once the audio context is running */
+    if (!ctx || ctx.state !== 'running' || gn[0] || !els.length) return;
+    try { for (var i = 0; i < 2; i++) { var g = ctx.createGain(); ctx.createMediaElementSource(els[i]).connect(g); g.connect(ctx.destination); gn[i] = g; } } catch (e) { gn = [null, null]; }
+    apply();
+  }
+  var unlocked = false;
+  function unlock() { /* inside a tap: wake the audio context and let the waiting player play later without a tap */
+    audio();
+    try { if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ctx = new AC(); ctx.onstatechange = graph; } } if (ctx && ctx.state !== 'running') { var r = ctx.resume(); if (r && r.then) r.then(graph, function () {}); } graph(); } catch (e) {}
+    if (unlocked || xing) return;
+    var w = els[1 - ci]; if (!w.getAttribute('src')) w.src = src((idx + 1) % LIST.length);
+    w.muted = true; try { var p = w.play(); if (p && p.then) p.then(function () { unlocked = true; if (!xing) w.pause(); w.muted = false; }, function () { w.muted = false; }); else { unlocked = true; w.muted = false; } } catch (e) { w.muted = false; }
+  }
+  function cross(sec) {
+    var o = ci, n = 1 - ci, x = els[n]; xing = true;
+    idx = (idx + 1) % LIST.length;
+    if (x.getAttribute('src') !== src(idx)) x.src = src(idx);
+    try { x.currentTime = 0; } catch (e) {}
+    x.muted = false; k[n] = 0; apply();
+    if (on && active()) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+    var t0 = Date.now(), ms = Math.max(1, sec * 1000); clearInterval(xT);
+    xT = setInterval(function () {
+      var t = Math.min(1, (Date.now() - t0) / ms); k[n] = Math.sin(t * Math.PI / 2); k[o] = Math.cos(t * Math.PI / 2); apply();
+      if (t >= 1) { clearInterval(xT); els[o].pause(); k[o] = 0; ci = n; xing = false; var nx = els[o]; nx.src = src((idx + 1) % LIST.length); nx.preload = 'auto'; }
+    }, 50);
+  }
+  function fade(to, ms, done) {
+    audio(); clearInterval(mT); var from = master, t0 = Date.now(); mTo = to;
+    mT = setInterval(function () { var t = Math.min(1, (Date.now() - t0) / ms); master = from + (to - from) * t; apply(); if (t >= 1) { clearInterval(mT); if (done) done(); } }, 40);
+  }
+  function playing() { return els.some(function (x) { return !x.paused; }); }
+  function pauseAll() { els.forEach(function (x) { x.pause(); }); }
   function active() {
     if (document.hidden || window.PG_LOCKED) return false;
     if (isStory) return started;
     var st = document.getElementById('play-app'); return !!(st && st.classList.contains('on'));
   }
   function sync() {
-    if (on && active()) { var x = audio(); if (x.paused) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } fade(VOL, 1400); }
-    else if (a && !a.paused) fade(0, 450, function () { if (!(on && active())) a.pause(); });
+    if (on && active()) {
+      var x = audio(); if (x.paused) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+      if (xing && els[1 - ci].paused) { var q = els[1 - ci].play(); if (q && q.catch) q.catch(function () {}); }
+      fade(VOL, 1400);
+    } else if (els.length && playing()) fade(0, 450, function () { if (!(on && active())) pauseAll(); });
     paint();
   }
   var IC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>',
       IC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6" fill="none"/></svg>';
   function btn() {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mu-btn';
-    b.addEventListener('click', function (e) { e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (er) {} sync(); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); unlock(); on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (er) {} sync(); });
     return b;
   }
   function paint() {
@@ -57,13 +101,14 @@
   var st = document.getElementById('play-app');
   if (st && window.MutationObserver) new MutationObserver(function () { place(); sync(); }).observe(st, { childList: true, attributes: true, attributeFilter: ['class'] });
   if (isStory) {
-    var s = document.getElementById('start'); if (s) s.addEventListener('click', function () { started = true; sync(); });
-    var r = document.getElementById('restart'); if (r) r.addEventListener('click', function () { started = true; sync(); });
+    var s = document.getElementById('start'); if (s) s.addEventListener('click', function () { started = true; unlock(); sync(); });
+    var r = document.getElementById('restart'); if (r) r.addEventListener('click', function () { started = true; unlock(); sync(); });
   }
   // a game opened from a link (no tap yet): start on the first tap anywhere
-  document.addEventListener('pointerdown', function () { if (on && active() && a && a.paused) sync(); else if (on && active() && !a) sync(); }, true);
+  function tap() { if (!on) return; unlock(); if (active() && !playing()) sync(); }
+  ['pointerdown', 'touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, tap, true); });
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', function () { if (a) a.pause(); });
+  window.addEventListener('pagehide', pauseAll);
   function boot() { place(); sync(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

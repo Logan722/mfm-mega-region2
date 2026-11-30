@@ -30,7 +30,7 @@ Bible Stories (soft):
 | mornings-first-light.mp3 | Morning's First Light (worship) | JesusChristIsGod | https://pixabay.com/music/modern-classical-morningx27s-first-light-worship-music-to-jesus-christ-our-god-312717/ |
 | gospel-prayer.mp3 | Gospel Worship Church Prayer Music | HitsLab | https://pixabay.com/music/gospel-gospel-worship-church-prayer-music-343269/ |
 
-Checked Nov 29 with a speech model for sung or spoken words: none found. Dropped "Gospel Beat" 629100 (chopped vocal samples that sound like words).
+Silence trimmed from the start and end of every file, and the player crossfades over 5 seconds between tracks (Dawn, Nov 29). Checked Nov 29 with a speech model for sung or spoken words: none found. Dropped "Gospel Beat" 629100 (chopped vocal samples that sound like words).
 
 Other candidates Dawn can choose from (preview music page): I Surrender All 146073, Be Still My Soul 247207, All Creatures of Our God and King 247210, Be Thou My Vision 255035, Crown Him with Many Crowns 252157, Jesus Paid It All 314836, Praise to the Lord 247399, Peaceful Joy 395073, Peaceful Prayer Piano 223373, Beautiful Worship Piano 240319, Guitar Worship to Jesus 301253, Worship (uplifting) 164266, Gospel Worship Keys 391977, Gospel Worship Band 400470 (numbers = the end of the Pixabay page address). Originals are kept in Dawn's `Documents\MFM-web-incoming\music` folder.
 
