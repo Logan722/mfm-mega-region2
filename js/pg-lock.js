@@ -4,7 +4,7 @@
    so shared links (?play=, ?room=, challenges, #scene-N) cannot open a game behind the lock.
    After launch this file does nothing and can be removed in a later batch. */
 (function () {
-  var LAUNCH = Date.parse('2026-11-30T15:00:00Z'); // Monday Nov 30 2026, 9:00 AM US Central
+  var LAUNCH = Date.parse('2026-12-02T15:00:00Z'); // Wednesday Dec 2 2026, 9:00 AM US Central (Dawn, Nov 29: moved from Mon Nov 30 so the Bible Stories open in the new everyday-words style)
   window.PG_LAUNCH = LAUNCH;
   var off = 0, now = function () { return Date.now() + off; };
   if (now() >= LAUNCH) return;
@@ -64,7 +64,7 @@
   var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Play & Grow opens — MFM Mega Region 2 USA') +
     '&dates=20261130T150000Z/20261130T160000Z&details=' + encodeURIComponent('Bible games, animated Bible Stories, a live room and the weekly branch leaderboard. https://mfmmegaregion2usa.org/play') +
     '&location=' + encodeURIComponent('https://mfmmegaregion2usa.org/play');
-  var wa = 'https://wa.me/?text=' + encodeURIComponent('Something big is coming from MFM Mega Region 2: Play & Grow opens Monday, November 30 at 9:00 AM Central. 11 Bible games, animated Bible Stories and a live room to play with friends anywhere. https://mfmmegaregion2usa.org/play');
+  var wa = 'https://wa.me/?text=' + encodeURIComponent('Something big is coming from MFM Mega Region 2: Play & Grow opens Wednesday, December 2 at 9:00 AM Central. 11 Bible games, animated Bible Stories and a live room to play with friends anywhere. https://mfmmegaregion2usa.org/play');
   var story = /\/stories\//.test(location.pathname);
 
   function build() {
@@ -75,11 +75,11 @@
     var emb = ''; for (var i = 0; i < 18; i++) emb += '<i style="left:' + ((i * 53) % 100) + '%;animation-delay:' + (i * 0.37).toFixed(2) + 's;animation-duration:' + (5 + (i % 5)).toFixed(1) + 's"></i>';
     box.innerHTML = '<div class="pgl-emb" aria-hidden="true">' + emb + '</div><div class="pgl-in">' +
       '<div class="pgl-lock">' + LOCK + '</div>' +
-      '<p class="pgl-k">Play &amp; Grow &middot; ' + (story ? 'Bible Stories' : 'coming Monday') + '</p>' +
+      '<p class="pgl-k">Play &amp; Grow &middot; ' + (story ? 'Bible Stories' : 'coming Wednesday') + '</p>' +
       '<h2 id="pgl-h">Something big is coming</h2>' +
-      '<p class="pgl-sub">Bible games, animated Bible Stories, a live room to play with friends anywhere, and a weekly branch leaderboard. Everything unlocks on Monday.</p>' +
+      '<p class="pgl-sub">Bible games, animated Bible Stories, a live room to play with friends anywhere, and a weekly branch leaderboard. Everything unlocks on Wednesday.</p>' +
       '<div class="pgl-cd" aria-hidden="true"><div><b data-u="d">00</b><small>Days</small></div><div><b data-u="h">00</b><small>Hours</small></div><div><b data-u="m">00</b><small>Minutes</small></div><div><b data-u="s">00</b><small>Seconds</small></div></div>' +
-      '<p class="pgl-when">Opens Monday, November 30 at 9:00 AM Central</p>' +
+      '<p class="pgl-when">Opens Wednesday, December 2 at 9:00 AM Central</p>' +
       '<p class="pgl-sr" aria-live="polite" data-sr></p>' +
       '<div class="pgl-acts"><a class="a1" target="_blank" rel="noopener" href="' + gcal + '"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to my calendar</a>' +
       '<a class="a2" target="_blank" rel="noopener" href="' + wa + '"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>Tell a friend</a>' +
