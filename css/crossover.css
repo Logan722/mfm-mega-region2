@@ -1,0 +1,232 @@
+/* The Crossover hero + doors (Dawn, Dec 1 2026). December: "Midnight Crossover". January 1-7: "We have crossed over".
+   Which look shows is set by the inline script after the hero (data-mode on .xo, data-xo on <html>). */
+.xo{position:relative;overflow:hidden;color:#fff;text-align:center;isolation:isolate;background:#070b18}
+.xo[hidden]{display:none}
+.xo *{box-sizing:border-box}
+.xo svg{stroke:none;height:auto}
+.xo .xo-crowd{height:230px}
+.xo-v{position:relative;min-height:max(100vh,820px);display:flex;align-items:center;justify-content:center;padding:130px 22px 250px;isolation:isolate;overflow:hidden}
+.xo[data-mode=ny] .xo-dec,.xo[data-mode=post] .xo-dec,.xo[data-mode=dec] .xo-ny,.xo[data-mode=pre] .xo-ny,.xo:not([data-mode]) .xo-ny{display:none}
+.xo-in{position:relative;z-index:10;max-width:940px;margin:0 auto}
+.xo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xo-k{margin:0;font:800 12.5px 'Inter Tight',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ffd27a;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.xo-h{margin:0;padding:0;font-weight:inherit;line-height:1}
+.xo-xo{display:block;font:italic 600 clamp(26px,3.6vw,44px)/1.1 'Fraunces',Georgia,serif;color:#fff;margin-top:14px;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.xo-sh{display:block;font:700 clamp(30px,4.6vw,58px)/1.05 'Fraunces',Georgia,serif;letter-spacing:-.01em;margin:12px auto 0;max-width:820px;text-shadow:0 6px 30px rgba(0,0,0,.75)}
+.xo-ld{max-width:600px;margin:18px auto 0;font-size:clamp(15.5px,1.8vw,18.5px);line-height:1.6;color:#eef0f6;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+/* shiny 3D gold lettering: the back layer is the depth and shadow, the front layer the polished face */
+.xo-g3{position:relative;display:inline-block;margin-top:-4px;font:900 clamp(110px,19vw,250px)/.92 'Fraunces',Georgia,serif;letter-spacing:-.03em}
+.xo-g3:before{content:attr(data-t);position:absolute;left:0;top:0;color:#6b440a;
+ text-shadow:0 1px 0 #8a5a12,0 2px 0 #8a5a12,0 3px 0 #7c5010,0 4px 0 #7c5010,0 5px 0 #6b440a,0 6px 0 #6b440a,0 7px 0 #5c3a08,0 8px 0 #5c3a08,0 9px 0 #4e3106,0 10px 0 #4e3106,0 11px 0 #422905,0 12px 0 #422905,0 22px 30px rgba(0,0,0,.55),0 0 60px rgba(255,190,90,.35)}
+.xo-g3>span{position:relative;display:block;background:linear-gradient(176deg,#fffbe8 0%,#ffe9a8 18%,#f3c45a 36%,#b37a1c 49%,#7a4e0c 52%,#d9a23e 60%,#ffe39a 76%,#fff6d6 86%,#c48a26 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,246,214,.55)}
+/* countdown */
+.xo-cd{margin:24px auto 0}.xo-cd[hidden]{display:none}
+.xo-cdk{margin:0 0 10px;font:700 12.5px 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd27a;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.xo-cdr{display:flex;gap:10px;justify-content:center}
+.xo-cdr>div{min-width:84px;padding:12px 6px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.65),0 14px 30px rgba(0,0,0,.4);backdrop-filter:blur(10px)}
+.xo-cdr>div[hidden]{display:none}
+.xo-cdr b{display:block;font:700 40px/1 'Fraunces',Georgia,serif;font-variant-numeric:tabular-nums;color:#fff}
+.xo-cdr span{display:block;margin-top:6px;font:700 10.5px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe3a3}
+/* buttons */
+.xo-ac{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.xo-b1,.xo-b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 30px;border:0;border-radius:100px;font:800 16px 'Inter Tight',sans-serif;cursor:pointer;text-decoration:none!important}
+.xo-b1{background:linear-gradient(135deg,#fff0c2,#f3c45a 35%,#c9952c 70%,#e2ad4a);color:#142240!important;box-shadow:0 0 0 2px rgba(255,240,194,.35),0 14px 34px rgba(201,149,44,.5)}
+.xo-b2{color:#fff!important;background:rgba(11,19,40,.35);box-shadow:inset 0 0 0 2px rgba(255,231,166,.85);backdrop-filter:blur(8px)}
+.xo-b1[hidden]{display:none}
+.xo-b1 svg,.xo-b2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.xo-b1:hover,.xo-b2:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.xo-b1:focus-visible,.xo-b2:focus-visible,.xo-more a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.xo-more{margin:16px 0 0;font:700 14.5px 'Inter Tight',sans-serif;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.xo-more a{color:#ffe3a3!important;text-decoration:none;border-bottom:1.5px solid rgba(255,227,163,.5);padding-bottom:2px}.xo-more span{color:rgba(255,255,255,.5)}
+/* December: night sky, gold clock, fireworks, the congregation in silhouette */
+.xo-sky{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 38%,rgba(201,149,44,.28),transparent 70%),radial-gradient(ellipse 90% 60% at 50% 100%,#3a1430,transparent 70%),linear-gradient(180deg,#070b18,#101b3a 60%,#1d1535)}
+.xo-bk i{position:absolute;z-index:1;border-radius:50%;filter:blur(8px);mix-blend-mode:screen;pointer-events:none}
+.xo-em{position:absolute;inset:0;z-index:3;pointer-events:none}.xo-em i{position:absolute;border-radius:50%;box-shadow:0 0 8px currentColor;opacity:.7}
+@media (prefers-reduced-motion:no-preference){.xo-em i{opacity:0;animation:xoEm linear infinite}}@keyframes xoEm{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}80%{opacity:.5}100%{transform:translate3d(24px,-480px,0);opacity:0}}
+.xo-clk{display:block;width:100%;margin:0 auto;filter:drop-shadow(0 0 50px rgba(255,190,90,.45)) drop-shadow(0 20px 40px rgba(0,0,0,.5));pointer-events:none}
+.xo-clk .tk{stroke:#e9b75a;stroke-width:3}.xo-clk .rn{font:700 30px 'Fraunces',Georgia,serif;fill:#e9b75a;text-anchor:middle}
+.xo-clk .hd{fill:#f3c45a}.xo-clk .sc{fill:#ff7a3a}
+.xo-crowd{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:230px;z-index:6;pointer-events:none;filter:drop-shadow(0 -1.5px 0 rgba(255,200,110,.5)) drop-shadow(0 -12px 26px rgba(255,170,80,.3))}
+/* December layout. Computers: the words on the left (left-aligned, lined up with each other), the clock on the right
+   with the countdown under it. Phones and tablets: one centred column, clock first, then the countdown, then the words. */
+.xo-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,4vw,64px);max-width:1220px;width:100%;text-align:left}
+.xo-split .xo-g3{font-size:clamp(110px,13.5vw,214px)}
+.xo-split .xo-ld{margin-left:0;max-width:540px}
+.xo-split .xo-ac,.xo-split .xo-more{justify-content:flex-start}
+.xo-time{position:relative;width:min(470px,100%);margin:0 auto;text-align:center}
+.xo-tz{margin:12px 0 0;font:800 11px 'Inter Tight',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e9b75a}
+.xo-time .xo-cd{margin-top:14px}
+.xo-time .xo-cdr>div{min-width:78px}
+@media(max-width:960px){
+ .xo-split{grid-template-columns:1fr;gap:6px;text-align:center;max-width:640px}
+ .xo-time{order:-1;width:min(250px,62vw)}
+ .xo-split .xo-ld{margin-left:auto;margin-right:auto}
+ .xo-split .xo-ac,.xo-split .xo-more{justify-content:center}
+ .xo-split .xo-g3{font-size:clamp(96px,27vw,190px)}
+ .xo-time .xo-cdr>div{min-width:66px;padding:9px 4px 8px}
+ .xo-time .xo-cdr b{font-size:28px}
+ .xo-time .xo-cd{margin-top:10px}
+ .xo-split .xo-xo{margin-top:22px}
+ .xo-dec{padding-top:100px}
+}
+/* January: our people praising God, confetti, a row of photos */
+.xo-ny{padding-bottom:210px;min-height:max(100vh,880px)}
+.xo-ph{position:absolute;inset:0;background:#142240 url(/img/crossover/crowd-1600.jpg) center 35%/cover;background-image:image-set(url(/img/crossover/crowd-1600.webp) type("image/webp"),url(/img/crossover/crowd-1600.jpg) type("image/jpeg"));transform:scale(1.06)}
+.xo-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,40,.9) 0%,rgba(20,34,64,.55) 35%,rgba(60,20,40,.55) 65%,rgba(11,19,40,.95) 100%),radial-gradient(ellipse 60% 50% at 50% 45%,rgba(232,93,38,.25),transparent 70%)}
+.xo-leak{position:absolute;inset:-20%;background:radial-gradient(circle at 15% 20%,rgba(255,180,90,.45),transparent 30%),radial-gradient(circle at 88% 75%,rgba(232,93,38,.4),transparent 30%);mix-blend-mode:screen}
+.xo-cf{z-index:6}
+.xo-strip{position:absolute;z-index:9;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:14px}
+.xo-strip i{display:block;width:150px;height:104px;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 0 0 3px #f3c45a,0 16px 34px rgba(0,0,0,.5)}
+.xo-strip i:nth-child(1){transform:rotate(-6deg) translateY(8px)}.xo-strip i:nth-child(2){transform:rotate(-2deg)}.xo-strip i:nth-child(3){transform:rotate(1deg) translateY(-6px)}.xo-strip i:nth-child(4){transform:rotate(4deg)}.xo-strip i:nth-child(5){transform:rotate(7deg) translateY(10px)}
+@media (prefers-reduced-motion:no-preference){
+ .xo-bk i{animation:xoBk 9s ease-in-out infinite alternate}
+ .xo-ph{animation:xoKb 18s ease-in-out infinite alternate}
+ .xo-leak{animation:xoLk 10s ease-in-out infinite alternate}}
+@keyframes xoBk{to{transform:translateY(-30px) scale(1.15)}}@keyframes xoKb{to{transform:scale(1.16) translateY(-12px)}}@keyframes xoLk{to{transform:translate(4%,-3%) rotate(6deg)}}
+/* Home page: the site header sits on top of the hero */
+html.xo-on .home-hero{display:none}
+@media(max-width:700px){
+ .xo-v{padding:110px 16px 180px;min-height:max(100vh,760px)}
+ .xo-g3{font-size:31vw}.xo-cdr>div{min-width:70px}.xo-cdr b{font-size:33px}.xo-b1,.xo-b2{min-height:50px;padding:0 22px;font-size:15px}
+ .xo .xo-crowd{height:150px}
+ .xo-ny{padding-bottom:170px}.xo-strip{gap:8px;bottom:26px}.xo-strip i{width:62px;height:52px;border-radius:9px;box-shadow:0 0 0 2px #f3c45a,0 10px 20px rgba(0,0,0,.5)}
+}
+
+
+/* ===== Dawn's picks (Dec 1, 12:43 PM) ===== */
+.xo-dt{display:block;margin-bottom:6px;font:italic 600 clamp(19px,1.9vw,23px)/1.3 'Fraunces',Georgia,serif;color:#ffe3a3}
+.xo-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* December, computers: clock + countdown on the left, the glass plaque (A3) on the right */
+.xo-dd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(30px,4.5vw,72px);max-width:1220px;width:100%}
+.xo-dd .xo-time{width:min(460px,100%)}
+.xo-plq{position:relative;text-align:center;padding:52px clamp(28px,3.4vw,48px) 40px;border-radius:30px;background:rgba(11,19,40,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.5),inset 0 0 0 8px rgba(11,19,40,.4),inset 0 0 0 9px rgba(255,214,140,.18),0 30px 70px rgba(0,0,0,.45)}
+.xo-tab{position:absolute;left:50%;top:-17px;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:100px;background:linear-gradient(135deg,#fff0c2,#f3c45a 50%,#c9952c);color:#142240!important;text-shadow:none!important}
+.xo-plq .xo-xo{margin-top:0}.xo-plq .xo-g3{font-size:clamp(100px,11vw,176px)}.xo-plq .xo-ld{margin-left:auto;margin-right:auto}
+.xo-plq .xo-ac{justify-content:center}
+.xo-mm{display:none}
+/* the small links: one split pill (D5) */
+.xo-pill{display:inline-flex;justify-content:center;margin-top:18px}
+.xo-pill a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;font:700 14.5px 'Inter Tight',sans-serif;color:#fff!important;text-decoration:none!important;background:rgba(11,19,40,.55);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.2px rgba(255,214,140,.6)}
+.xo-pill a:first-child{border-radius:100px 0 0 100px}.xo-pill a:last-child{border-radius:0 100px 100px 0;margin-left:-1px}
+.xo-pill a:hover{background:rgba(255,214,140,.16)}.xo-pill a:focus-visible{outline:3px solid #fff;outline-offset:2px;position:relative;z-index:1}
+.xo-pill svg{width:16px;height:16px;fill:none;stroke:#ffd27a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#ffd27a}
+/* December, phones: the clock is the 0 in 2027 (C5), centred in the screen with room to breathe */
+@media(max-width:960px){
+ .xo-dd{display:none}
+ .xo-mm{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:440px}
+ .xo-dec{min-height:max(100svh,700px);padding:96px 20px 150px}
+ .xo-mm .xo-k{font-size:11.5px;letter-spacing:.2em}
+ .xo-mm .xo-xo{font-size:26px;margin-top:16px}
+ .xo-y20{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:8px}
+ .xo-y20 .xo-g3{font-size:min(29vw,124px);margin-top:0}
+ .xo-zero{width:min(23vw,98px);margin:0 2px;transform:translateY(-1px)}
+ .xo-zero .xo-clk{filter:drop-shadow(0 0 24px rgba(255,190,90,.5)) drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+ .xo-mm .xo-tz{margin-top:10px}
+ .xo-mm .xo-cd{margin-top:18px}.xo-mm .xo-cdr>div{min-width:72px;padding:10px 4px 8px}.xo-mm .xo-cdr b{font-size:30px}
+ .xo-mm .xo-ld{font-size:15.5px;margin-top:18px;max-width:330px}
+ .xo-col{flex-direction:column;align-items:stretch;width:100%;max-width:330px;gap:12px;margin-top:24px}.xo-col a,.xo-col button{width:100%}
+ .xo-mm .xo-pill{margin-top:18px}
+}
+@media(min-width:600px) and (max-width:960px){
+ .xo-mm{max-width:560px}.xo-mm .xo-k{font-size:13px}.xo-mm .xo-xo{font-size:34px}
+ .xo-y20 .xo-g3{font-size:156px}.xo-zero{width:124px}
+ .xo-mm .xo-cdr>div{min-width:86px;padding:12px 6px 10px}.xo-mm .xo-cdr b{font-size:36px}
+ .xo-mm .xo-ld{font-size:17px;max-width:420px}.xo-col{max-width:380px}
+}
+/* January: the wide banner (B3) */
+.xo-ban{max-width:1180px;width:100%;text-align:center}
+.xo-wide{display:block;font:900 clamp(40px,7vw,104px)/1 'Inter Tight',sans-serif;letter-spacing:.12em;margin-right:-.12em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #ffd27a;text-shadow:0 0 40px rgba(255,190,90,.35)}
+.xo-ban .xo-xo{margin-top:12px}
+.xo-info{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:30px;margin:26px auto 0;padding:24px 30px;border-radius:24px;text-align:left;background:rgba(11,19,40,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.5)}
+.xo-pq{margin:0;font:italic 600 clamp(17px,1.7vw,20px)/1.45 'Fraunces',serif;color:#fff3d6}.xo-pq cite{display:block;margin-top:6px;font:800 11.5px 'Inter Tight',sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#ffd27a}
+.xo-info .xo-cd{margin:0;text-align:center}.xo-info .xo-cdk{text-align:center;font-size:11px}
+.xo-info .xo-cdr{gap:8px}.xo-info .xo-cdr>div{min-width:74px;padding:11px 6px 9px}.xo-info .xo-cdr b{font-size:30px}.xo-info .xo-cdr span{font-size:9.5px;letter-spacing:.1em}
+.xo-info .xo-ac{flex-direction:column;margin:0;gap:10px}.xo-info .xo-ac a{min-height:48px;padding:0 22px;font-size:15px}
+.xo-ban .xo-pill{margin-top:20px}
+@media(max-width:960px){
+ .xo-ny{padding:104px 18px 160px}
+ .xo-wide{font-size:min(10.4vw,64px);letter-spacing:.06em;margin-right:-.06em;-webkit-text-stroke:1.5px #ffd27a}
+ .xo-ban .xo-xo{font-size:24px}
+ .xo-info{grid-template-columns:1fr;gap:18px;padding:20px 18px;text-align:center;max-width:440px}
+ .xo-info .xo-cdr>div{min-width:66px;padding:9px 4px 8px}.xo-info .xo-cdr b{font-size:27px}
+ .xo-info .xo-ac a{width:100%}
+}
+
+/* ===== the doors, restyled for each look ===== */
+html[data-xo] .xm-doors{position:relative;overflow:hidden;isolation:isolate;padding:96px 22px 110px}
+html[data-xo] .xm-doors>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+html[data-xo] .xm-doors-in{position:relative;z-index:2}
+html[data-xo] .xm-doors h2{font-weight:700;font-size:clamp(34px,4.6vw,56px)}
+html[data-xo] .xm-grid{gap:18px}
+/* December: gold coins */
+html[data-xo=dec] .xm-doors,html[data-xo=pre] .xm-doors{background:radial-gradient(ellipse 70% 50% at 50% 0%,#24396a,transparent 70%),linear-gradient(180deg,#0b1328,#142240 60%,#101b36)}
+html[data-xo=dec] .xm-door,html[data-xo=pre] .xm-door{aspect-ratio:1;border-radius:50%;gap:4px;
+ background:radial-gradient(circle at 35% 30%,#2a3f78,#142240 55%,#0b1328);box-shadow:inset 0 0 0 3px #c9952c,inset 0 0 0 7px #0b1328,inset 0 0 0 8.5px rgba(255,214,140,.45),0 14px 26px rgba(0,0,0,.45)}
+html[data-xo=dec] .xm-door .st,html[data-xo=pre] .xm-door .st{display:none}
+html[data-xo=dec] .xm-door[disabled],html[data-xo=pre] .xm-door[disabled]{background:radial-gradient(circle at 35% 30%,#22335f,#142240 55%,#0b1328);box-shadow:inset 0 0 0 2.5px rgba(201,149,44,.7),inset 0 0 0 7px #0b1328,inset 0 0 0 8.5px rgba(255,214,140,.25),0 10px 22px rgba(0,0,0,.35)}
+html[data-xo=dec] .xm-door[disabled] .n{color:#8e9bb8}
+html[data-xo=dec] .xm-door:not([disabled]):not(.xm-today):not(.open){box-shadow:inset 0 0 0 3px #ffd27a,inset 0 0 0 7px #0b1328,inset 0 0 0 8.5px rgba(255,214,140,.7),0 0 28px rgba(255,210,122,.4)}
+html[data-xo=dec] .xm-door.open{background:radial-gradient(circle at 32% 28%,#fffbe8,#ffe39a 18%,#f3c45a 40%,#b37a1c 75%,#7a4e0c);color:#4a2e06;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,255,255,.6),0 0 0 2px #ffe7a6,0 14px 30px rgba(201,149,44,.45)}
+html[data-xo=dec] .xm-door.open .d{color:#5a3a10}
+html[data-xo=dec] .xm-door .ok{top:6%;right:6%}
+html[data-xo=dec] .xm-door.xm-today{background:radial-gradient(circle at 50% 40%,#fff3d6,#ffb35c 32%,#e85d26 64%,#8e1f22);box-shadow:0 0 0 4px rgba(255,214,140,.9),0 0 0 10px rgba(255,140,60,.25),0 0 70px rgba(255,140,60,.9);animation:none}
+html[data-xo=dec] .xm-door.xm-today .n,html[data-xo=dec] .xm-door.xm-today .d{color:#fff;text-shadow:0 2px 10px rgba(120,20,10,.6)}
+@media (prefers-reduced-motion:no-preference){html[data-xo=dec] .xm-door.xm-today{animation:xoPulse 1.8s ease-in-out infinite}}
+@keyframes xoPulse{50%{box-shadow:0 0 0 4px rgba(255,214,140,.9),0 0 0 18px rgba(255,140,60,.12),0 0 100px rgba(255,140,60,1)}}
+html[data-xo=dec] .xm-door.xm-big{aspect-ratio:auto;min-height:130px;border-radius:90px;background:linear-gradient(90deg,#142240,#3a1430 50%,#142240);box-shadow:inset 0 0 0 3px #c9952c,inset 0 0 0 8px #0b1328,inset 0 0 0 9.5px rgba(255,214,140,.5)}
+html[data-xo=dec] .xm-door.xm-big .n{color:#ffd27a}
+html[data-xo=dec] .xm-door.xm-big.xm-today{background:radial-gradient(ellipse at 50% 50%,#ffb35c,#e85d26 50%,#8e1f22)}
+/* January: photo doors of our people rejoicing */
+html[data-xo=ny] .xm-doors,html[data-xo=post] .xm-doors{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(232,93,38,.25),transparent 70%),linear-gradient(180deg,#0b1328,#142240)}
+html[data-xo=ny] .xm-door,html[data-xo=post] .xm-door{aspect-ratio:1;border-radius:20px;overflow:hidden;justify-content:flex-end;align-items:flex-start;padding:0 0 10px 12px;
+ background:#142240 var(--ph) center/cover;box-shadow:0 0 0 3px #f3c45a,0 14px 30px rgba(201,149,44,.3);animation:none}
+html[data-xo=ny] .xm-door:before,html[data-xo=post] .xm-door:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,19,40,.88))}
+html[data-xo=ny] .xm-door>*,html[data-xo=post] .xm-door>*{position:relative;z-index:1}
+html[data-xo=ny] .xm-door .n,html[data-xo=post] .xm-door .n{color:#fff;font-size:clamp(26px,3vw,36px);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+html[data-xo=ny] .xm-door .d,html[data-xo=post] .xm-door .d{color:#ffe3a3}
+html[data-xo=ny] .xm-door .st,html[data-xo=post] .xm-door .st,html[data-xo=ny] .xm-door .tag,html[data-xo=post] .xm-door .tag{display:none}
+html[data-xo=ny] .xm-door .ok,html[data-xo=post] .xm-door .ok{position:absolute;top:8px;right:8px}
+html[data-xo=ny] .xm-door.xm-big,html[data-xo=post] .xm-door.xm-big{aspect-ratio:auto;min-height:150px;align-items:center;justify-content:center;padding:0;flex-direction:row}
+html[data-xo=ny] .xm-door.xm-big .n,html[data-xo=post] .xm-door.xm-big .n{color:#ffd27a;font-size:clamp(44px,6vw,64px)}
+html[data-xo=ny] .xm-door.xm-big .bx b,html[data-xo=post] .xm-door.xm-big .bx b{color:#fff}
+/* the doors are folded away until asked for: December shows today's door, January shows none */
+.xo-fold{display:inline-flex;align-items:center;gap:10px;margin:26px auto 0;min-height:54px;padding:0 30px;border:0;border-radius:100px;cursor:pointer;
+ font:800 16px 'Inter Tight',sans-serif;color:#142240;background:linear-gradient(135deg,#fff0c2,#f3c45a 35%,#c9952c 70%,#e2ad4a);box-shadow:0 0 0 2px rgba(255,240,194,.35),0 14px 34px rgba(201,149,44,.45)}
+.xo-fold svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.xo-fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.xo-fold:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html[data-xo] .xm-doors:not(.xo-open) .xm-grid li{display:none}
+html[data-xo=dec] .xm-doors:not(.xo-open) .xm-grid{display:flex;justify-content:center;margin-top:30px}
+html[data-xo=dec] .xm-doors:not(.xo-open) .xm-grid li:has(.xm-today){display:block;width:min(200px,46vw)}
+html[data-xo=dec] .xm-doors:not(.xo-open) .xm-grid li:has(.xm-today.xm-big){width:min(560px,92vw)}
+html[data-xo=dec] .xm-doors:not(.xo-open) .xm-today .n{font-size:72px}html[data-xo=dec] .xm-doors:not(.xo-open) .xm-today .d{font-size:13px}html[data-xo=dec] .xm-doors:not(.xo-open) .xm-today .tag{font-size:11px;padding:5px 12px;top:-14px}
+.xm-doors .xo-fold{display:flex;width:max-content;max-width:100%}
+html[data-xo=ny] .xm-doors:not(.xo-open) .xm-grid,html[data-xo=post] .xm-doors:not(.xo-open) .xm-grid{display:none}
+html[data-xo] .xm-doors.xo-open .xm-grid{animation:xoOpen .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes xoOpen{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.xo-peek{display:flex;justify-content:center;margin:28px auto 0}
+.xo-peek i{display:block;width:120px;height:90px;margin:0 -10px;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 0 0 3px #f3c45a,0 14px 30px rgba(0,0,0,.45)}
+.xo-peek i:nth-child(odd){transform:rotate(-5deg)}.xo-peek i:nth-child(even){transform:rotate(4deg) translateY(-6px)}
+.xm-doors.xo-open .xo-peek{display:none}
+@media(max-width:760px){.xo-peek i{width:70px;height:56px;margin:0 -6px;border-radius:9px}}
+/* the photos, in turn */
+html[data-xo=ny] .xm-grid li:nth-child(9n+1) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+1) .xm-door{--ph:url(/img/crossover/purple-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+2) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+2) .xm-door{--ph:url(/img/crossover/banner-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+3) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+3) .xm-door{--ph:url(/img/crossover/joy-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+4) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+4) .xm-door{--ph:url(/img/crossover/victory-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+5) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+5) .xm-door{--ph:url(/img/crossover/arms-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+6) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+6) .xm-door{--ph:url(/img/crossover/praise-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+7) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+7) .xm-door{--ph:url(/img/crossover/clap-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+8) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+8) .xm-door{--ph:url(/img/crossover/dance-480.webp)}
+html[data-xo=ny] .xm-grid li:nth-child(9n+9) .xm-door,html[data-xo=post] .xm-grid li:nth-child(9n+9) .xm-door{--ph:url(/img/crossover/crowd-480.webp)}
+html[data-xo=ny] .xm-grid li:last-child .xm-door,html[data-xo=post] .xm-grid li:last-child .xm-door{--ph:url(/img/crossover/crowd-900.webp)}
+@media(max-width:760px){
+ html[data-xo] .xm-doors{padding:70px 14px 84px}
+ html[data-xo] .xm-grid{gap:10px 8px}
+ html[data-xo=ny] .xm-door,html[data-xo=post] .xm-door{border-radius:12px;padding:0 0 4px 6px;box-shadow:0 0 0 2px #f3c45a}
+ html[data-xo=ny] .xm-door .n,html[data-xo=post] .xm-door .n{font-size:18px}
+ html[data-xo=ny] .xm-door .d,html[data-xo=post] .xm-door .d{display:none}
+ html[data-xo=ny] .xm-door .ok,html[data-xo=post] .xm-door .ok{width:16px;height:16px;top:3px;right:3px}
+ html[data-xo=dec] .xm-door.xm-big{min-height:100px}
+}

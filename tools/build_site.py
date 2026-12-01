@@ -476,6 +476,8 @@ def main():
     sys.path.insert(0, str(ROOT / 'tools' / 'yearend'))
     import page as ye_page                         # /31-days: 31 Days to 2027 (Dec 1; replaces the Christmas countdown, since MFM does not celebrate Christmas)
     games.append(ye_page.build(ROOT, write, share_meta.set_share))
+    import crossover as xo_hero                    # Home page: the Crossover hero replaces the usual hero Dec 1-Jan 7 (Dawn, Dec 1 2026)
+    xo_hero.inject_home(ROOT, write)
     gone = build_redirects(live, ev)
     ended = {g.replace('.html', '') for g in gone}
     build_legacy_redirects(ended)

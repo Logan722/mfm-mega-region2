@@ -16,6 +16,7 @@
 
   var hero = document.querySelector('[data-home-hero]');
   if (!hero) return;
+  if (root.classList.contains('xo-on')) return;   /* Dec 1-Jan 7: the Crossover hero is showing, so the video is never loaded */
   var v = hero.querySelector('video.home-hero-video');
   var btn = hero.querySelector('[data-hero-toggle]');
   if (!v) return; /* the Pause/Play button was removed at the owner's request (Oct 11); kept optional here */

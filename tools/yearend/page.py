@@ -4,6 +4,7 @@ The doors are drawn by js/yearend.js from js/yearend-data.json (built by build_d
 import json
 import random
 import game_pages as G
+import crossover as XO   # the Crossover hero (Dawn's picks, Dec 1 2026): the same top section as the Home page
 
 TITLE = '31 Days to 2027: Open a Door Each Day'
 DESC = ('Walk through December with God and cross over into 2027. From December 1 to 31, open a door each day for a '
@@ -35,13 +36,7 @@ def build(root, write, set_share):
     cd = ('<div class="xm-cd" id="xm-cd" aria-live="off"><p class="xm-cd-k" id="xm-cd-k">The first door opens in</p>'
           '<div class="xm-cd-row">' + ''.join('<div class="u"><b data-u="%s">00</b><span>%s</span></div>' % (u, l) for u, l in
                                               (('d', 'Days'), ('h', 'Hours'), ('m', 'Minutes'), ('s', 'Seconds'))) + '</div></div>')
-    body = ('<section class="xm-hero ye"><div class="ye-shaft" aria-hidden="true"></div><div class="ye-year" aria-hidden="true">2027</div>' + embers() +
-            '<div class="xm-hero-in">' + FLAME + '<span class="ye-rib">December 1 to 31</span>'
-            '<h1>31 Days to <em>2027</em></h1>'
-            '<p class="lead">Walk through December with God. Each day a new door opens with a verse, a short question, a prayer point and a surprise, until we cross over into the new year.</p>'
-            + cd +
-            '<div class="acts"><button type="button" class="xm-btn" id="xm-go" hidden>Open today’s door</button>'
-            '<a class="xm-btn glass" href="#xm-doors">See all 31 doors</a></div></div><div class="ye-line" aria-hidden="true"></div></section>'
+    body = (XO.hero('days') +
             '<section class="xm-doors" id="xm-doors"><div class="xm-doors-in"><span class="xm-k">The doors</span><h2>A new door every day</h2>'
             '<p class="sub">Each door opens at midnight, Central time. Missed one? Earlier doors stay open, so you can catch up.</p>'
             '<p class="xm-prog" id="xm-prog" aria-live="polite"></p><ol class="xm-grid" id="xm-grid" aria-label="The 31 doors of December"></ol></div></section>'
@@ -57,7 +52,7 @@ def build(root, write, set_share):
            G._crumbs(('Home', '/'), ('31 Days to 2027', PATH))]
     h = set_share(head, PATH, TITLE, DESC, '/img/og/31-days.jpg', '31 Days to 2027', doc=True)
     ld = ''.join('\n<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False).replace('</', '<\\/') for o in lds)
-    h = h.replace('</head>', '<link rel="stylesheet" href="/css/yearend.css">' + ld + '\n</head>', 1)
-    tail = tail.replace('</body>', '<script src="/js/yearend.js" defer></script>\n</body>', 1)
+    h = h.replace('</head>', XO.FONT + '<link rel="stylesheet" href="/css/yearend.css"><link rel="stylesheet" href="/css/crossover.css">' + ld + '\n</head>', 1)
+    tail = tail.replace('</body>', '<script src="/js/yearend.js" defer></script><script src="/js/crossover.js" defer></script>\n</body>', 1)
     write('31-days.html', h + '<main id="content" class="dz">' + body + '</main>' + tail)
     return PATH
