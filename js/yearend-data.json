@@ -1,0 +1,563 @@
+{
+ "year": 2026,
+ "days": [
+  {
+   "day": 1,
+   "title": "Enter with thanksgiving",
+   "ref": "Psalm 100:4",
+   "verse": "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+   "q": "How does this verse tell us to enter His gates?",
+   "opts": [
+    "With thanksgiving",
+    "With fear",
+    "In silence"
+   ],
+   "ans": 0,
+   "hit": "Enter into his gates with thanksgiving",
+   "pray": "Father, thank You for carrying me through this year. I enter this last month with thanksgiving, in Jesus’ name.",
+   "sk": "share",
+   "sl": "Send today’s verse to someone",
+   "sh": "SHARE"
+  },
+  {
+   "day": 2,
+   "title": "Forget not His benefits",
+   "ref": "Psalm 103:2",
+   "verse": "Bless the LORD , O my soul, and forget not all his benefits:",
+   "q": "What does the psalmist tell his soul not to forget?",
+   "opts": [
+    "His enemies",
+    "All His benefits",
+    "His troubles"
+   ],
+   "ans": 1,
+   "hit": "forget not all his benefits",
+   "pray": "Lord, open my eyes to every good thing You did for me this year, and let me never forget them.",
+   "sk": "testi",
+   "sl": "Share what God did for you this year",
+   "sh": "/reach-out/testimony"
+  },
+  {
+   "day": 3,
+   "title": "Hitherto",
+   "ref": "1 Samuel 7:12",
+   "verse": "Then Samuel took a stone, and set it between Mizpeh and Shen, and called the name of it Eben-ezer, saying, Hitherto hath the LORD helped us.",
+   "q": "What did Samuel name the stone he set up?",
+   "opts": [
+    "Bethel",
+    "Gilgal",
+    "Eben-ezer"
+   ],
+   "ans": 2,
+   "hit": "called the name of it Eben-ezer",
+   "pray": "Hitherto You have helped me, Lord. Help me to the end of this year and beyond, in Jesus’ name.",
+   "sk": "word",
+   "sl": "Play today’s Bible Word",
+   "sh": "/play?play=word"
+  },
+  {
+   "day": 4,
+   "title": "In every thing",
+   "ref": "1 Thessalonians 5:18",
+   "verse": "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.",
+   "q": "In what are we told to give thanks?",
+   "opts": [
+    "In every thing",
+    "Only in good times",
+    "Only on Sundays"
+   ],
+   "ans": 0,
+   "hit": "In every thing give thanks",
+   "pray": "Father, teach me to thank You in every season, the easy days and the hard ones.",
+   "sk": "news",
+   "sl": "Get each door in your email",
+   "sh": "/subscribe?source=31days"
+  },
+  {
+   "day": 5,
+   "title": "New every morning",
+   "ref": "Lamentations 3:23",
+   "verse": "They are new every morning: great is thy faithfulness.",
+   "q": "How often does this verse say God’s mercies are new?",
+   "opts": [
+    "Every year",
+    "Every morning",
+    "Every Sabbath"
+   ],
+   "ans": 1,
+   "hit": "new every morning",
+   "pray": "Lord, let Your mercy meet me fresh every morning of this month.",
+   "sk": "connect",
+   "sl": "Find the four groups in Bible Connections",
+   "sh": "/play?play=connect"
+  },
+  {
+   "day": 6,
+   "title": "Where are the nine?",
+   "ref": "Luke 17:17",
+   "verse": "And Jesus answering said, Were there not ten cleansed? but where are the nine?",
+   "q": "How many lepers were cleansed?",
+   "opts": [
+    "Ten",
+    "Seven",
+    "Twelve"
+   ],
+   "ans": 0,
+   "hit": "Were there not ten cleansed",
+   "pray": "Lord, make me the one who comes back to say thank You. Let me never take Your goodness for granted.",
+   "sk": "pray",
+   "sl": "Send us your prayer request",
+   "sh": "/reach-out/prayer"
+  },
+  {
+   "day": 7,
+   "title": "A crowned year",
+   "ref": "Psalm 65:11",
+   "verse": "Thou crownest the year with thy goodness; and thy paths drop fatness.",
+   "q": "What does God crown the year with?",
+   "opts": [
+    "Silver",
+    "His goodness",
+    "Thunder"
+   ],
+   "ans": 1,
+   "hit": "crownest the year with thy goodness",
+   "pray": "Father, crown the end of this year with Your goodness in my life, my family and my church.",
+   "sk": "cross",
+   "sl": "Try the new Bible Mini Crossword",
+   "sh": "/play?play=cross"
+  },
+  {
+   "day": 8,
+   "title": "Great things",
+   "ref": "Psalm 126:3",
+   "verse": "The LORD hath done great things for us; whereof we are glad.",
+   "q": "What has the LORD done for us?",
+   "opts": [
+    "Great things",
+    "Small things",
+    "Nothing yet"
+   ],
+   "ans": 0,
+   "hit": "The LORD hath done great things for us",
+   "pray": "Lord, the great things You have done for me this year, let me tell them to others.",
+   "sk": "testi",
+   "sl": "Share what God did for you this year",
+   "sh": "/reach-out/testimony"
+  },
+  {
+   "day": 9,
+   "title": "Not one thing failed",
+   "ref": "Joshua 23:14",
+   "verse": "And, behold, this day I am going the way of all the earth: and ye know in all your hearts and in all your souls, that not one thing hath failed of all the good things which the LORD your God spake concerning you; all are come to pass unto you, and not one thing hath failed thereof.",
+   "q": "How many of God’s good promises failed?",
+   "opts": [
+    "A few",
+    "Half of them",
+    "Not one"
+   ],
+   "ans": 2,
+   "hit": "not one thing hath failed",
+   "pray": "Father, every good word You have spoken over my life will come to pass. Not one will fail, in Jesus’ name.",
+   "sk": "quiz",
+   "sl": "Take today’s Bible Quiz",
+   "sh": "/play?play=bquiz"
+  },
+  {
+   "day": 10,
+   "title": "Goodness and mercy",
+   "ref": "Psalm 23:6",
+   "verse": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.",
+   "q": "What two things shall follow me all my days?",
+   "opts": [
+    "Fear and doubt",
+    "Goodness and mercy",
+    "Gold and silver"
+   ],
+   "ans": 1,
+   "hit": "goodness and mercy shall follow me",
+   "pray": "Let goodness and mercy follow me into the new year, and let every evil pursuer turn back, in Jesus’ name.",
+   "sk": "story",
+   "sl": "Walk through a Bible Story",
+   "sh": "/play?play=story"
+  },
+  {
+   "day": 11,
+   "title": "The word of their testimony",
+   "ref": "Revelation 12:11",
+   "verse": "And they overcame him by the blood of the Lamb, and by the word of their testimony; and they loved not their lives unto the death.",
+   "q": "They overcame by the blood of the Lamb and by …",
+   "opts": [
+    "The word of their testimony",
+    "Their swords",
+    "Their riches"
+   ],
+   "ans": 0,
+   "hit": "by the word of their testimony",
+   "pray": "By the blood of the Lamb and by my testimony, I overcome every battle of this year, in Jesus’ name.",
+   "sk": "watch",
+   "sl": "Join a live service with us",
+   "sh": "/live"
+  },
+  {
+   "day": 12,
+   "title": "God is faithful",
+   "ref": "1 Corinthians 1:9",
+   "verse": "God is faithful, by whom ye were called unto the fellowship of his Son Jesus Christ our Lord.",
+   "q": "What does Paul say God is?",
+   "opts": [
+    "Far away",
+    "Faithful",
+    "Angry"
+   ],
+   "ans": 1,
+   "hit": "God is faithful",
+   "pray": "Faithful God, I trust You with every promise I am still waiting for.",
+   "sk": "share",
+   "sl": "Send today’s verse to someone",
+   "sh": "SHARE"
+  },
+  {
+   "day": 13,
+   "title": "Like as a fire",
+   "ref": "Jeremiah 23:29",
+   "verse": "Is not my word like as a fire? saith the LORD ; and like a hammer that breaketh the rock in pieces?",
+   "q": "What does the LORD compare His word to?",
+   "opts": [
+    "A fire and a hammer",
+    "Bread and water",
+    "A lamp and a sword"
+   ],
+   "ans": 0,
+   "hit": "like as a fire",
+   "pray": "Let the fire of Your word burn away every wrong thing in my life, and break every rock in my way.",
+   "sk": "whoami",
+   "sl": "Play Who Am I?",
+   "sh": "/play?play=whoami"
+  },
+  {
+   "day": 14,
+   "title": "Possess your possessions",
+   "ref": "Obadiah 1:17",
+   "verse": "But upon mount Zion shall be deliverance, and there shall be holiness; and the house of Jacob shall possess their possessions.",
+   "q": "What shall the house of Jacob possess?",
+   "opts": [
+    "The sea",
+    "Their possessions",
+    "The stars"
+   ],
+   "ans": 1,
+   "hit": "shall possess their possessions",
+   "pray": "On mount Zion there is deliverance. I possess every blessing that belongs to me before this year ends, in Jesus’ name.",
+   "sk": "tline",
+   "sl": "Try the new Bible Timeline",
+   "sh": "/play?play=tline"
+  },
+  {
+   "day": 15,
+   "title": "Press toward the mark",
+   "ref": "Philippians 3:14",
+   "verse": "I press toward the mark for the prize of the high calling of God in Christ Jesus.",
+   "q": "What does Paul press toward?",
+   "opts": [
+    "The mark",
+    "The city",
+    "The shore"
+   ],
+   "ans": 0,
+   "hit": "I press toward the mark",
+   "pray": "Lord, give me strength to press on and finish this year well.",
+   "sk": "build",
+   "sl": "Build a verse in Verse Builder",
+   "sh": "/play?play=build"
+  },
+  {
+   "day": 16,
+   "title": "I have kept the faith",
+   "ref": "2 Timothy 4:7",
+   "verse": "I have fought a good fight, I have finished my course, I have kept the faith:",
+   "q": "What did Paul say he had kept?",
+   "opts": [
+    "The law",
+    "The gold",
+    "The faith"
+   ],
+   "ans": 2,
+   "hit": "I have kept the faith",
+   "pray": "Father, help me to keep the faith to the very end. I will not give up.",
+   "sk": "pray",
+   "sl": "Send us your prayer request",
+   "sh": "/reach-out/prayer"
+  },
+  {
+   "day": 17,
+   "title": "In due season",
+   "ref": "Galatians 6:9",
+   "verse": "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+   "q": "When does this verse say we shall reap?",
+   "opts": [
+    "In due season",
+    "Tomorrow",
+    "Never"
+   ],
+   "ans": 0,
+   "hit": "in due season we shall reap",
+   "pray": "Every good seed I have sown this year, let it bring a harvest in its season, in Jesus’ name.",
+   "sk": "room",
+   "sl": "Play together: open a live room for your family",
+   "sh": "/play#pg-live"
+  },
+  {
+   "day": 18,
+   "title": "Better is the end",
+   "ref": "Ecclesiastes 7:8",
+   "verse": "Better is the end of a thing than the beginning thereof: and the patient in spirit is better than the proud in spirit.",
+   "q": "What is better than the beginning of a thing?",
+   "opts": [
+    "The middle",
+    "The end of it",
+    "Nothing"
+   ],
+   "ans": 1,
+   "hit": "Better is the end of a thing",
+   "pray": "Lord, let the end of my year be better than its beginning.",
+   "sk": "share",
+   "sl": "Send today’s verse to someone",
+   "sh": "SHARE"
+  },
+  {
+   "day": 19,
+   "title": "Wings as eagles",
+   "ref": "Isaiah 40:31",
+   "verse": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+   "q": "They shall mount up with wings as …",
+   "opts": [
+    "Eagles",
+    "Doves",
+    "Sparrows"
+   ],
+   "ans": 0,
+   "hit": "wings as eagles",
+   "pray": "As I wait on You, Lord, renew my strength. I will run and not be weary.",
+   "sk": "story",
+   "sl": "Walk through a Bible Story",
+   "sh": "/play?play=story"
+  },
+  {
+   "day": 20,
+   "title": "He will finish it",
+   "ref": "Philippians 1:6",
+   "verse": "Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ:",
+   "q": "He who began a good work in you will …",
+   "opts": [
+    "Forget it",
+    "Perform it",
+    "Pause it"
+   ],
+   "ans": 1,
+   "hit": "will perform it",
+   "pray": "Father, every good work You started in me this year, finish it, in Jesus’ name.",
+   "sk": "pairs",
+   "sl": "Play Noah’s Pairs with a child",
+   "sh": "/play?play=pairs"
+  },
+  {
+   "day": 21,
+   "title": "The mountain burned with fire",
+   "ref": "Deuteronomy 4:11",
+   "verse": "And ye came near and stood under the mountain; and the mountain burned with fire unto the midst of heaven, with darkness, clouds, and thick darkness.",
+   "q": "What did the mountain burn with?",
+   "opts": [
+    "Fire",
+    "Smoke only",
+    "Light"
+   ],
+   "ans": 0,
+   "hit": "the mountain burned with fire",
+   "pray": "Let the fire of God fall on my prayer altar again. Let me never be cold, in Jesus’ name.",
+   "sk": "emoji",
+   "sl": "Try the new Emoji Bible",
+   "sh": "/play?play=emoji"
+  },
+  {
+   "day": 22,
+   "title": "Fire in my bones",
+   "ref": "Jeremiah 20:9",
+   "verse": "Then I said, I will not make mention of him, nor speak any more in his name. But his word was in mine heart as a burning fire shut up in my bones, and I was weary with forbearing, and I could not stay .",
+   "q": "Where was the word like a burning fire?",
+   "opts": [
+    "In the temple",
+    "Shut up in his bones",
+    "In a lamp"
+   ],
+   "ans": 1,
+   "hit": "a burning fire shut up in my bones",
+   "pray": "Lord, put Your word in me like fire in my bones. Let me not be silent about You.",
+   "sk": "watch",
+   "sl": "Join a live service with us",
+   "sh": "/live"
+  },
+  {
+   "day": 23,
+   "title": "An expected end",
+   "ref": "Jeremiah 29:11",
+   "verse": "For I know the thoughts that I think toward you, saith the LORD , thoughts of peace, and not of evil, to give you an expected end.",
+   "q": "What does God promise to give in this verse?",
+   "opts": [
+    "An expected end",
+    "A long road",
+    "A heavy load"
+   ],
+   "ans": 0,
+   "hit": "to give you an expected end",
+   "pray": "Father, Your thoughts for me are good. Give me the expected end You planned for me.",
+   "sk": "news",
+   "sl": "Get each door in your email",
+   "sh": "/subscribe?source=31days"
+  },
+  {
+   "day": 24,
+   "title": "Ask, seek, knock",
+   "ref": "Matthew 7:7",
+   "verse": "Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you:",
+   "q": "Knock, and it shall be …",
+   "opts": [
+    "Closed",
+    "Taken away",
+    "Opened unto you"
+   ],
+   "ans": 2,
+   "hit": "knock, and it shall be opened unto you",
+   "pray": "Lord, every door I am knocking on in prayer, open it in Your time, in Jesus’ name.",
+   "sk": "pray",
+   "sl": "Send us your prayer request",
+   "sh": "/reach-out/prayer"
+  },
+  {
+   "day": 25,
+   "title": "Arise, shine",
+   "ref": "Isaiah 60:1",
+   "verse": "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee.",
+   "q": "Why are we told to arise and shine?",
+   "opts": [
+    "The sun is up",
+    "Thy light is come",
+    "The year is over"
+   ],
+   "ans": 1,
+   "hit": "Arise, shine; for thy light is come",
+   "pray": "I arise and shine. Let the glory of the LORD be seen in my life in 2027.",
+   "sk": "room",
+   "sl": "Play together: open a live room for your family",
+   "sh": "/play#pg-live"
+  },
+  {
+   "day": 26,
+   "title": "Going out and coming in",
+   "ref": "Psalm 121:8",
+   "verse": "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.",
+   "q": "What shall the LORD preserve?",
+   "opts": [
+    "Your going out and coming in",
+    "Only your house",
+    "Only your money"
+   ],
+   "ans": 0,
+   "hit": "preserve thy going out and thy coming in",
+   "pray": "Lord, preserve my going out and my coming in, this year and in the year ahead.",
+   "sk": "share",
+   "sl": "Send today’s verse to someone",
+   "sh": "SHARE"
+  },
+  {
+   "day": 27,
+   "title": "Write the vision",
+   "ref": "Habakkuk 2:2",
+   "verse": "And the LORD answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it.",
+   "q": "What does the LORD tell Habakkuk to write and make plain?",
+   "opts": [
+    "A letter",
+    "The vision",
+    "A song"
+   ],
+   "ans": 1,
+   "hit": "Write the vision",
+   "pray": "Father, show me Your vision for my life in 2027 and help me write it down and run with it.",
+   "sk": "cty",
+   "sl": "Register for Command the Year 2027 (Jan 16–17)",
+   "sh": "/events/command-the-year-2027"
+  },
+  {
+   "day": 28,
+   "title": "A new thing",
+   "ref": "Isaiah 43:19",
+   "verse": "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.",
+   "q": "What will God make in the wilderness?",
+   "opts": [
+    "A way",
+    "A wall",
+    "A storm"
+   ],
+   "ans": 0,
+   "hit": "make a way in the wilderness",
+   "pray": "Lord, do a new thing in my life. Make a way where there seems to be no way.",
+   "sk": "escape",
+   "sl": "Try the new Weekly Escape Room",
+   "sh": "/play?play=escape"
+  },
+  {
+   "day": 29,
+   "title": "Sanctify yourselves",
+   "ref": "Joshua 3:5",
+   "verse": "And Joshua said unto the people, Sanctify yourselves: for to morrow the LORD will do wonders among you.",
+   "q": "What did Joshua say the LORD would do the next day?",
+   "opts": [
+    "Wonders",
+    "Nothing",
+    "Rest"
+   ],
+   "ans": 0,
+   "hit": "the LORD will do wonders among you",
+   "pray": "Father, cleanse me and make me ready. Do wonders among us as we cross into the new year.",
+   "sk": "testi",
+   "sl": "Share what God did for you this year",
+   "sh": "/reach-out/testimony"
+  },
+  {
+   "day": 30,
+   "title": "Be strong and of a good courage",
+   "ref": "Joshua 1:9",
+   "verse": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",
+   "q": "Who is with you wherever you go?",
+   "opts": [
+    "Your friends",
+    "No one",
+    "The LORD thy God"
+   ],
+   "ans": 2,
+   "hit": "the LORD thy God is with thee",
+   "pray": "I will not be afraid of the new year. The LORD my God goes with me wherever I go.",
+   "sk": "share",
+   "sl": "Send today’s verse to someone",
+   "sh": "SHARE"
+  },
+  {
+   "day": 31,
+   "title": "From the beginning of the year",
+   "ref": "Deuteronomy 11:12",
+   "verse": "A land which the LORD thy God careth for: the eyes of the LORD thy God are always upon it, from the beginning of the year even unto the end of the year.",
+   "q": "For how long are the eyes of the LORD upon the land?",
+   "opts": [
+    "For one week",
+    "Only in the harvest",
+    "From the beginning of the year to the end"
+   ],
+   "ans": 2,
+   "hit": "from the beginning of the year even unto the end of the year",
+   "pray": "Lord, let Your eyes be upon me from the beginning of 2027 to its end. I cross over with You, in Jesus’ name.",
+   "sk": "cty",
+   "sl": "Register for Command the Year 2027 (Jan 16–17)",
+   "sh": "/events/command-the-year-2027"
+  }
+ ]
+}

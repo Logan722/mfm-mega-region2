@@ -11,6 +11,7 @@
     tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 0 0 6v3.5h18V15a3 3 0 0 1 0-6V5.5H3z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
     expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>'
   };
@@ -39,7 +40,7 @@
   window.MFMEvtIcons = I;
   window.MFMEvtLayout = function (e, mb) {
     try {
-      mb.classList.add('evm2');
+      mb.classList.add('evm2'); mb.classList.remove('evm2-more');
       var modal = mb.querySelector('.event-modal'), copy = mb.querySelector('.event-modal-copy');
       if (!modal || !copy) return;
       if (!copy.querySelector('.evm2-scroll')) {
@@ -85,8 +86,10 @@
       var v = String(e.venue || ''), vp = v.split(/\s+[—–]\s+/);
       var rows = '';
       if (v) rows += '<div class="evm2-ln">' + I.pin + '<div><b>' + esc(vp[0]) + '</b>' + (vp.length > 1 ? '<span>' + esc(vp.slice(1).join(' — ')) + '</span>' : '') + '</div></div>';
-      var m = [e.ministering, e.host && e.host !== e.ministering ? e.host : ''].filter(Boolean);
-      if (m.length) rows += '<div class="evm2-ln">' + I.mic + '<div>' + m.map(function (x) { var p = String(x).split(/\s+[—–,]\s+|,\s+/); return '<b>' + esc(p[0]) + '</b>' + (p.length > 1 ? '<span>' + esc(p.slice(1).join(', ')) + '</span>' : ''); }).join('') + '</div></div>';
+      /* Dawn (Nov 30): the minister and the host were run together and read as one person; the host now has its own line */
+      var split = function (x) { var p = String(x).split(/\s+[—–,·]\s+|,\s+/); return '<b>' + esc(p[0]) + '</b>' + (p.length > 1 ? '<span>' + esc(p.slice(1).join(', ')) + '</span>' : ''); };
+      if (e.ministering) rows += '<div class="evm2-ln">' + I.mic + '<div><span class="evm2-lb">Ministering</span>' + String(e.ministering).split(/\s+·\s+/).map(split).join('') + '</div></div>';
+      if (e.host && e.host !== e.ministering) rows += '<div class="evm2-ln evm2-host">' + I.home + '<div><span class="evm2-lb">Hosted by</span>' + split(String(e.host).replace(/\s*\((Host|Host Pastor)\)/g, '')) + '</div></div>';
       who.innerHTML = rows; who.hidden = !rows;
 
       /* buttons: main one first */
@@ -102,6 +105,40 @@
       if (tk && !tkOn) acts.appendChild(tk);
       var shown = [].filter.call(acts.children, function (c) { return !c.hidden; }).length;
       acts.classList.toggle('evm2-one-sec', shown === 2);
+      fit(mb);
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { fit(mb); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(mb); });
+      /* the sheet slides in and the date cards settle a moment later: check again once they have */
+      setTimeout(function () { fit(mb); }, 380); setTimeout(function () { fit(mb); }, 900);
     } catch (err) {}
   };
+  /* Dawn (Nov 30): the details window should never need scrolling. Step by step, make it more compact until
+     everything fits: tighter verse and title, a slimmer flyer strip, then the description shortened behind
+     "Read more" and, on the shortest phones, the flyer strip tucked away too ("Read more" brings it all back;
+     that is the only time the window scrolls). */
+  var FITS = ['evm2-fit1', 'evm2-fit2', 'evm2-fit3', 'evm2-fit4', 'evm2-fit5', 'evm2-fit6'];
+  function over(mb) { var s = mb.querySelector('.evm2-scroll'); return s ? s.scrollHeight - s.clientHeight > 2 : false; }
+  function fit(mb) {
+    try {
+      if (!mb || mb.hidden || mb.classList.contains('evm2-more')) return;
+      FITS.forEach(function (c) { mb.classList.remove(c); });
+      var d = document.getElementById('evtDesc'), more = mb.querySelector('.evm2-more-btn');
+      if (more) more.hidden = true;
+      function btn() {
+        if (!mb.classList.contains('evm2-fit4') || !d) return;
+        if (!more) {
+          more = document.createElement('button'); more.type = 'button'; more.className = 'evm2-more-btn';
+          more.addEventListener('click', function () { FITS.forEach(function (c) { mb.classList.remove(c); }); mb.classList.add('evm2-more'); more.hidden = true; });
+          d.parentNode.insertBefore(more, d.nextSibling);
+        }
+        more.textContent = mb.classList.contains('evm2-fit5') ? 'Read more & see the flyer' : 'Read more';
+        more.hidden = false;
+      }
+      for (var i = 0; i < FITS.length && over(mb); i++) { mb.classList.add(FITS[i]); btn(); }
+    } catch (err) {}
+  }
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var mb = document.getElementById('evtModal'); if (mb && mb.classList.contains('evm2')) fit(mb); }, 150); });
+  /* a new event opened: start fresh */
+  window.MFMEvtFitReset = function () { var mb = document.getElementById('evtModal'); if (mb) mb.classList.remove('evm2-more'); };
 })();

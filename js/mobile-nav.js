@@ -6,6 +6,73 @@
 
   if (!header || !toggle || !menu) return;
 
+  /* Phone menu, option 2B "navy glass side panel" (Dawn, Dec 1 2026): the menu button stays at the top right; the panel
+     slides in from the right; the page behind stays in view, blurred. Four big tiles for what people do most, then
+     "Everything else", then Request Prayer. Built here once so every page gets the same menu. */
+  (function navyPanel() {
+    try {
+      const I = {
+        pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+        play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
+        cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+        game: '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15.5 12h.01M18 14h.01"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+        lib: '<path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3.5 1-3 12-3.5-1z"/>',
+        img: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+        people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/>',
+        book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+        heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+      };
+      const ic = n => '<svg class="mn2-ic" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>';
+      const ext = ' target="_blank" rel="noopener"';
+      const a = (href, icon, label, cls, external) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '"' + (external ? ext : '') + ' data-mfm-menu-link>' + ic(icon) + '<span>' + label + (external ? ' <i aria-hidden="true">&#8599;</i>' : '') + '</span></a>';
+      menu.classList.add('mn2');
+      menu.innerHTML = '<p class="mn2-h">Menu</p>' +
+        '<div class="mn2-qt">' + a('/branches', 'pin', 'Find a Church', 'hot') + a('/live', 'play', 'Watch Live') + a('/events', 'cal', 'Events') + a('/play', 'game', 'Play &amp; Grow') + '</div>' +
+        '<p class="mn2-lbl">Everything else</p>' +
+        '<div class="mn2-ls">' + a('/about', 'info', 'About') + a('/media', 'lib', 'Media Library') + a('/gallery', 'img', 'Gallery') + a('/ministries', 'people', 'Ministries') +
+        a('/women', 'people', 'Women Foundation') + a('/gen218', 'people', 'Gen218 Singles') + a('https://www.mfmmegaregion2yc.org/', 'people', 'Youth Ministry', '', true) +
+        a('https://www.mountainoffire.org/resources/prayer-points', 'book', 'Prayer Points', '', true) + '</div>' +
+        '<a class="mn2-pr" href="/reach-out/prayer" data-mfm-menu-link>' + ic('heart') + '<span>Request Prayer</span></a>';
+      const veil = document.createElement('div');
+      veil.className = 'mn2-veil'; veil.setAttribute('aria-hidden', 'true');
+      veil.addEventListener('click', () => { if (toggle.getAttribute('aria-expanded') === 'true') toggle.click(); });
+      document.body.appendChild(veil);
+      const st = document.createElement('style');
+      st.textContent =
+        '@media (max-width:53.125rem){' +
+        '.mfm-mobile-drawer.mn2{left:auto!important;right:0!important;width:min(84vw,400px)!important;inset:calc(var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top)) 0 0 auto!important;' +
+        'display:flex;flex-direction:column;padding:18px 16px max(16px,env(safe-area-inset-bottom))!important;border-radius:26px 0 0 0;border-left:1px solid rgba(233,183,90,.28);' +
+        'background:linear-gradient(200deg,rgba(255,214,140,.14),transparent 32%),linear-gradient(180deg,#182a52,#0b1328)!important;box-shadow:-18px 0 50px rgba(0,0,0,.4)!important;overflow-y:auto}' +
+        '.mfm-mobile-drawer.mn2:not([hidden]){animation:mn2In .32s cubic-bezier(.2,.8,.2,1)}' +
+        '@keyframes mn2In{from{transform:translateX(104%)}to{transform:none}}' +
+        '.mn2-h{margin:2px 0 12px 4px;font:600 20px/1.2 Fraunces,Georgia,serif;color:#fff;text-align:left}' +
+        '.mn2-qt{display:grid;grid-template-columns:1fr 1fr;gap:9px}' +
+        '.mn2-qt a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:84px;padding:12px 13px;border-radius:16px;text-decoration:none;' +
+        'font:700 14.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(233,183,90,.28)}' +
+        '.mn2-qt a.hot{background:linear-gradient(135deg,#f07a3a,#e85d26 55%,#c9452a);border-color:transparent}' +
+        '.mn2-lbl{margin:18px 0 9px 4px;font:800 10.5px "Inter Tight",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9b75a;text-align:left}' +
+        '.mn2-ls{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+        '.mn2-ls a{display:flex;align-items:center;gap:9px;min-height:52px;padding:9px 11px;border-radius:13px;text-decoration:none;font:700 13.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08)}' +
+        '.mn2-ls a i{font-style:normal;color:#e9b75a}' +
+        '.mn2-ic{width:22px;height:22px;flex:none;fill:none;stroke:#e9b75a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
+        '.mn2-qt a.hot .mn2-ic,.mn2-pr .mn2-ic{stroke:#fff}' +
+        '.mn2-pr{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;margin-top:auto;padding:0 18px;border-radius:15px;text-decoration:none;' +
+        'font:700 15.5px "Inter Tight",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#f07a3a,#e85d26 55%,#c9452a);box-shadow:0 10px 26px rgba(232,93,38,.35)}' +
+        '.mn2-ls+.mn2-pr{margin-top:max(18px,auto)}' +
+        '.mn2 a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}' +
+        '.mn2 a[aria-current="page"]{box-shadow:inset 0 0 0 2px #e9b75a}' +
+        '.mn2-veil{position:fixed;inset:0;z-index:998;background:rgba(8,14,30,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}' +
+        'body.mfm-menu-open .mn2-veil{opacity:1;pointer-events:auto}' +
+        'body.mfm-menu-open [data-mfm-header]{z-index:1000!important}' +
+        'body.mfm-menu-open .fftw-float,body.mfm-menu-open .mfm-live{display:none!important}' +
+        '}' +
+        '@media (min-width:53.126rem){.mn2-veil{display:none}}' +
+        '@media (prefers-reduced-motion:reduce){.mfm-mobile-drawer.mn2:not([hidden]){animation:none}.mn2-veil{transition:none}}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  })();
+
   const focusableSelector = [
     'a[href]',
     'button:not([disabled])',

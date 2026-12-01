@@ -166,6 +166,7 @@ def cards():
         out.append(c)
     for gid, (name, line) in GAMES.items():
         out.append({'img': 'game-' + gid, 'game': gid, 'icon': 'trophy', 'k': 'Play & Grow', 'h': H.escape(name), 'h1': 96, 'sub': H.escape(line), 'chips': ['Can you beat me?']})
+    out.append({'img': '31-days', 'icon': IC['cal'], 'k': 'December 1 to 31', 'h': '31 Days to <em>2027</em>', 'sub': 'Open a door each day: a verse, a question, a prayer point and a surprise.'})
     out.append({'img': 'game-live', 'game': 'live', 'icon': IC['room'], 'k': 'Play & Grow live room', 'h': 'Join my <em>live room</em>', 'sub': 'Same questions, same time, on your own phone, wherever you are.'})
     for slug, cat, head, text, name, src in testimonies():
         out.append({'img': 't/' + slug, 'icon': IC['quote'], 'k': cat or 'Testimony', 'h': head, 'h1': 80, 'maxH': 250,

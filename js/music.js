@@ -5,15 +5,33 @@
    Pixabay Content License (free on a website, no credit required). Sources: tools/music/SOURCES.md. */
 (function () {
   var KEY = 'mfm-music', BASE = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/');
-  /* Dawn (Nov 29): no hymns. Beats (Afro-gospel + gospel/church grooves) under the games,
-     soft worship instrumentals under the Bible Stories. Each list rotates; a visit starts at a random track. */
+  /* Dawn (Nov 29): no hymns. Beats under the games, soft worship under the Bible Stories.
+     Dawn (Nov 30): no random order; the music should suit the game and flow. Each track was measured for energy
+     (how busy, loud and bright it is: tools/music/energy.json). Three game moods, each a fixed playlist arranged as a
+     gentle wave so the energy never jumps from the fastest to the slowest:
+       focus  - puzzles and word games, so players can think;
+       steady - quizzes;
+       lively - party and team games.
+     The playlist carries on where it left off when the player moves to another game (this visit), never plays the
+     same track twice in a row, and only comes round again after every track in it has played. Each day starts at a
+     different place in the list. */
   var isStory = !!document.getElementById('title') && !!document.getElementById('start');
-  var BEATS = ['ebenezer-afro', 'gospel-celebration', 'dance-from-your-throne', 'gospel-church-groove', 'afrobeat-instrumental', 'worship-gospel-groove',
-               'gospel-band-praise', 'hope-praise-dance', 'from-who-to-me', 'praise-revival-dance', 'firelight-praise'];
-  var SOFT = ['soaking-prayer-piano', 'mornings-first-light', 'gospel-prayer'];
-  var LIST = isStory ? SOFT : BEATS;
-  var idx = Math.floor(Math.random() * LIST.length);
-  var VOL = isStory ? 0.3 : 0.26, on = true, started = false;
+  var POOLS = {
+    focus:  ['worship-gospel-groove', 'gospel-church-groove', 'gospel-band-praise', 'gospel-celebration'],
+    steady: ['gospel-band-praise', 'ebenezer-afro', 'hope-praise-dance', 'from-who-to-me', 'dance-from-your-throne', 'praise-revival-dance'],
+    lively: ['ebenezer-afro', 'praise-revival-dance', 'firelight-praise', 'afrobeat-instrumental', 'dance-from-your-throne', 'from-who-to-me'],
+    story:  ['soaking-prayer-piano', 'gospel-prayer', 'mornings-first-light']
+  };
+  var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady',
+               blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', live: 'lively' };   /* every other game: focus */
+  var VOLS = { focus: 0.2, steady: 0.24, lively: 0.28, story: 0.3 };
+  var DAY = Math.floor((Date.now() - 6 * 3600e3) / 864e5), POS = {};
+  try { POS = JSON.parse(sessionStorage.getItem('mfm-music-pos')) || {}; } catch (e) {}
+  function moodNow() { if (isStory) return 'story'; var a = document.getElementById('play-app'), g = a && a.getAttribute('data-g'); return MOOD[g] || 'focus'; }
+  var pool = moodNow(), LIST = POOLS[pool];
+  var idx = POS[pool] != null ? POS[pool] % LIST.length : DAY % LIST.length;
+  function keep() { POS[pool] = idx; try { sessionStorage.setItem('mfm-music-pos', JSON.stringify(POS)); } catch (e) {} }
+  var VOL = VOLS[pool], on = true, started = false;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
   /* Dawn (Nov 29): smooth changes between tracks. Two players take turns: XF seconds before a track ends the
      next one fades in while the current one fades out (equal-power crossfade), so the music never stops dead.
@@ -43,9 +61,10 @@
     var w = els[1 - ci]; if (!w.getAttribute('src')) w.src = src((idx + 1) % LIST.length);
     w.muted = true; try { var p = w.play(); if (p && p.then) p.then(function () { unlocked = true; if (!xing) w.pause(); w.muted = false; }, function () { w.muted = false; }); else { unlocked = true; w.muted = false; } } catch (e) { w.muted = false; }
   }
-  function cross(sec) {
+  function cross(sec, stay) {
     var o = ci, n = 1 - ci, x = els[n]; xing = true;
-    idx = (idx + 1) % LIST.length;
+    if (!stay) idx = (idx + 1) % LIST.length;
+    keep();
     if (x.getAttribute('src') !== src(idx)) x.src = src(idx);
     try { x.currentTime = 0; } catch (e) {}
     x.muted = false; k[n] = 0; apply();
@@ -67,7 +86,16 @@
     if (isStory) return started;
     var st = document.getElementById('play-app'); return !!(st && st.classList.contains('on'));
   }
+  function mood() {   /* the player opened a game with another mood: fade over to that playlist's next track */
+    var m = moodNow(); if (m === pool) return;
+    keep(); pool = m; LIST = POOLS[m]; VOL = VOLS[m];
+    idx = POS[m] != null ? POS[m] % LIST.length : DAY % LIST.length;
+    if (!els.length) return;
+    if (playing() && !xing) cross(2.5, true);
+    else if (!playing()) { els[ci].src = src(idx); els[1 - ci].removeAttribute('src'); unlocked = false; }
+  }
   function sync() {
+    mood();
     if (on && active()) {
       var x = audio(); if (x.paused) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
       if (xing && els[1 - ci].paused) { var q = els[1 - ci].play(); if (q && q.catch) q.catch(function () {}); }
@@ -99,7 +127,7 @@
     if (t && !t.querySelector('.mu-btn')) { var p = t.querySelector('.st-pts'); if (p) { t.insertBefore(btn(), p); paint(); } }
   }
   var st = document.getElementById('play-app');
-  if (st && window.MutationObserver) new MutationObserver(function () { place(); sync(); }).observe(st, { childList: true, attributes: true, attributeFilter: ['class'] });
+  if (st && window.MutationObserver) new MutationObserver(function () { place(); sync(); }).observe(st, { childList: true, attributes: true, attributeFilter: ['class', 'data-g'] });
   if (isStory) {
     var s = document.getElementById('start'); if (s) s.addEventListener('click', function () { started = true; unlock(); sync(); });
     var r = document.getElementById('restart'); if (r) r.addEventListener('click', function () { started = true; unlock(); sync(); });

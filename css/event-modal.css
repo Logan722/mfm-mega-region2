@@ -104,3 +104,66 @@
 #evtModal.evm2 .event-modal-actions{justify-content:center}
 #evtModal.evm2 .event-modal-actions .button{justify-content:center}
 @media (min-width:761px){#evtModal.evm2 #evtTitle{margin-top:8px}}
+/* Nov 30: labelled minister / host lines */
+.evm2-ln .evm2-lb{display:block;font:800 10.5px/1.4 "Inter Tight",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a86f12;margin-bottom:2px}
+.evm2-ln b+span{margin-bottom:6px}
+.evm2-host b{font-weight:600}
+/* Dawn (Nov 30): the whole event should fit without scrolling. Tighter spacing; where / ministering / host side by
+   side; a shorter flyer strip on phones; the host as one small line. */
+#evtModal.evm2 .event-modal-copy{padding-top:34px}
+#evtModal.evm2 .evm2-scroll{padding-bottom:12px}
+.evm2-when{margin:16px 0 16px}
+.evm2-card{padding:12px 14px}
+.evm2-card .d{font-size:19px;margin:3px 0 2px}
+.evm2-card .n{padding-top:5px}
+#evtModal.evm2 .evm2-who{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.evm2-ln{font-size:14px;line-height:1.4}
+#evtModal.evm2 .evm2-ln>svg{margin-bottom:4px;width:18px;height:18px}
+.evm2-ln b+span{margin-bottom:0}
+#evtModal.evm2 .event-modal-description{margin-top:14px;font-size:14.5px;line-height:1.55}
+#evtModal.evm2 .event-modal-actions{padding-top:14px;padding-bottom:24px}
+@media (max-width:760px){
+  #evtModal.evm2 .event-modal-flyer{margin-top:34px;height:112px;border-radius:14px}
+  #evtModal.evm2 .event-modal-copy{padding-top:12px}
+  #evtModal.evm2 .event-modal-copy .eyebrow{display:none}
+  #evtModal.evm2 #evtTitle{margin:2px 0 2px}
+  #evtModal.evm2 .event-modal-theme{font-size:14px}
+  .evm2-when{margin:10px 0 10px}
+  .evm2-card{padding:10px 10px}
+  .evm2-card .d{font-size:17px}
+  #evtModal.evm2 .evm2-who{grid-template-columns:1fr 1fr;gap:10px 12px}
+  #evtModal.evm2 .evm2-who>.evm2-ln:only-child{grid-column:1/-1}
+  .evm2-ln{font-size:13px}
+  .evm2-ln .evm2-lb{font-size:9.5px}
+  #evtModal.evm2 .evm2-host{grid-column:1/-1;display:flex;justify-content:center;align-items:baseline;gap:6px}
+  #evtModal.evm2 .evm2-host>svg{display:none}
+  #evtModal.evm2 .evm2-host>div{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;justify-content:center}
+  #evtModal.evm2 .evm2-host .evm2-lb{margin:0}
+  #evtModal.evm2 .evm2-host span:not(.evm2-lb){display:none}
+  #evtModal.evm2 .event-modal-description{font-size:13.5px;margin-top:10px;line-height:1.5}
+  #evtModal.evm2 .event-modal-actions{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  #evtModal.evm2 .event-modal-actions .button{min-height:46px}
+}
+/* Auto-fit steps (js/event-modal.js fit()): each one only applies when the event still does not fit. */
+#evtModal.evm2-fit1 #evtScripture{margin:12px 0!important;padding:4px 0 4px 14px!important;font-size:.92rem!important;line-height:1.45!important}
+#evtModal.evm2-fit1 #evtScripture cite{margin-top:4px!important}
+#evtModal.evm2-fit1 #evtTitle{font-size:clamp(22px,5.6vw,34px);line-height:1.12}
+#evtModal.evm2-fit1 .evm2-when{margin:8px 0}
+@media(max-width:760px){#evtModal.evm2-fit2 .event-modal-flyer{height:72px!important;margin-top:30px}}
+#evtModal.evm2-fit2 .event-modal-theme{display:none}
+#evtModal.evm2-fit2 .evm2-card{padding:8px 10px}
+#evtModal.evm2-fit2 .event-modal-description{margin-top:8px}
+@media(max-width:760px){#evtModal.evm2-fit3 .event-modal-flyer{height:52px!important}}
+#evtModal.evm2-fit3 #evtScripture{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#evtModal.evm2-fit3 #evtScripture cite{display:none!important}
+#evtModal.evm2-fit3 .evm2-ln{font-size:12.5px;line-height:1.35}
+#evtModal.evm2-fit4 .event-modal-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#evtModal.evm2-more .event-modal-description{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media(max-width:760px){#evtModal.evm2-fit5 .event-modal-flyer{display:none!important}}
+#evtModal.evm2-fit5 .event-modal-copy{padding-top:46px}
+#evtModal#evtModal#evtModal.evm2-fit5 .event-modal-copy .eyebrow{display:none!important}
+#evtModal.evm2-fit5 .event-modal-description{-webkit-line-clamp:2}
+#evtModal.evm2-fit6 #evtScripture{display:none!important}
+#evtModal.evm2-fit6 #evtTitle{font-size:21px}
+.evm2-more-btn{display:block;margin:4px auto 0;background:none;border:0;padding:6px 10px;font:700 13px "Inter Tight",system-ui,sans-serif;color:#a86f12;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.evm2-more-btn[hidden]{display:none}

@@ -74,7 +74,7 @@ const PLAY = {
   }
 };
 
-async function who(p) { if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC'); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(500); } }
+async function who(p) { if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC ' + Math.random().toString(36).slice(2, 6)); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(500); } }
 async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b) { await b.click(); await p.waitForTimeout(200); } }
 
 (async () => {

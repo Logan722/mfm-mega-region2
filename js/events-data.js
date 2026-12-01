@@ -333,6 +333,38 @@ window.MFM_EVENTS = [
     "badgeStyle": "fire"
   },
   {
+    "date": "2026-12-01",
+    "endDate": "2026-12-03",
+    "start": "2026-12-01T22:00",
+    "tz": "America/Chicago",
+    "page": "/events/austin-command-the-month-december-2026",
+    "title": "Command the Month — MFM Austin",
+    "theme": "El Shaddai: The Almighty, the All-Sufficient God (Part Three)",
+    "time": "10:00 PM CT nightly",
+    "venue": "Online via Zoom",
+    "ministering": "Pastor (Dr.) Segun Obatusin",
+    "host": "MFM Austin, Texas (The Lord Has Spoken Branch)",
+    "image": "img/announcements/austin-command-the-month-december-2026.jpg",
+    "cardPos": "50% 42%",
+    "alt": "Mountain of Fire and Miracles Ministries, Austin TX (The Lord Has Spoken Branch) — December 2026 Command the Month. El Shaddai: The Almighty, the All-Sufficient God. Genesis 17:1, 28:3, Exodus 6:3, Ruth 1:20. Part Three. Ministering: Pastor (Dr.) Segun Obatusin. Zoom Meeting ID 82916590228, passcode 316140. 10 PM CST, December 1 to 3, 2026.",
+    "anchor": "austin-command-the-month-december-2026",
+    "link": "https://zoom.us/j/82916590228",
+    "linkLabel": "Join on Zoom",
+    "dateDisplay": "Tuesday, December 1 – Thursday, December 3, 2026",
+    "dateLines": [
+      "Tue–Thu, Dec 1–3",
+      "10:00 PM CT each night"
+    ],
+    "schedule": [
+      { "label": "Night 1 — Prayer on Zoom", "when": "Tuesday, December 1, 2026 · 10:00 PM CT" },
+      { "label": "Night 2 — Prayer on Zoom", "when": "Wednesday, December 2, 2026 · 10:00 PM CT" },
+      { "label": "Night 3 — Prayer on Zoom", "when": "Thursday, December 3, 2026 · 10:00 PM CT" }
+    ],
+    "scripture": "I am the Almighty God; walk before me, and be thou perfect.|Genesis 17:1",
+    "description": "Three nights of prayer to command December, on the theme El Shaddai, the Almighty, the All-Sufficient God (Part Three). Join on Zoom at 10:00 PM Central each night: Meeting ID 829 1659 0228, passcode 316140.",
+    "badgeStyle": "fire"
+  },
+  {
     "date": "2026-12-06",
     "start": "2026-12-06T08:30",
     "tz": "America/Chicago",
@@ -346,7 +378,7 @@ window.MFM_EVENTS = [
     "alt": "MFM Rehoboth, Houston: Thanksgiving Service, the last thanksgiving of 2026. Come with a song, bring your dancing shoes. Sunday, December 6, 8:30 AM Central, 12142 Bissonnet Street, Houston, Texas 77099. Psalm 100:4.",
     "anchor": "thanksgiving-rehoboth-2026",
     "dateDisplay": "Sunday, December 6, 2026",
-    "description": "MFM Rehoboth's thanksgiving service, the final one for the year 2026. Come with a song of praise and bring your dancing shoes as we give God thanks for all He has done this year. “Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name” (Psalm 100:4). Sunday, December 6, at 8:30 AM (Central Time), 12142 Bissonnet Street, Houston, TX.",
+    "description": "The last thanksgiving service of 2026 at MFM Rehoboth. Come with a song of praise and your dancing shoes as we thank God for all He has done this year.",
     "features": [
       "Thanksgiving service",
       "The last one of 2026",
@@ -369,7 +401,7 @@ window.MFM_EVENTS = [
     "anchor": "couples-night",
     "link": "https://www.eventbrite.com/e/couples-night-2026-mfm-mega-region-2-usa-tickets-2003175525922",
     "dateDisplay": "Friday, December 11, 2026",
-    "description": "An evening set apart for couples — a time to be strengthened, refreshed, and blessed together in the presence of God. Come expecting.",
+    "description": "An evening for married and intending couples to be strengthened, refreshed and blessed together in the presence of God. Come expecting.",
     "badgeStyle": "gold"
   },
   {
@@ -389,7 +421,7 @@ window.MFM_EVENTS = [
     "alt": "MFM Revival Center Atlanta presents Praise Night — theme: His Praises in My Mouth. Psalm 71:8. Friday December 11, 2026, 10:00 PM to 5:00 AM EST, MFM Revival Center Atlanta, 3480 Howell Street NW, Duluth, Georgia 30096.",
     "anchor": "praise-night-atlanta",
     "dateDisplay": "Friday, December 11, 2026",
-    "description": "MFM Revival Center Atlanta presents Praise Night — a special night of praise, worship and thanksgiving, celebrating God's faithfulness, with praise and worship ministration. Theme: His Praises in My Mouth — “My mouth shall shew forth thy praise, and thy glory all the day” (Psalm 71:8). Friday, December 11, from 10:00 PM to 5:00 AM (Eastern Time).",
+    "description": "An all-night service of praise, worship and thanksgiving, celebrating God’s faithfulness. “Let my mouth be filled with thy praise and with thy honour all the day” (Psalm 71:8).",
     "features": [
       "A Night of Praise, Worship & Thanksgiving",
       "Celebrating God's Faithfulness",
@@ -412,7 +444,7 @@ window.MFM_EVENTS = [
     "anchor": "thanksgiving-service",
     "link": "https://www.eventbrite.com/e/thanksgiving-service-2026-mfm-mega-region-2-usa-tickets-1999884820333",
     "dateDisplay": "Saturday, December 12, 2026",
-    "description": "A gathering to give God thanks and praise for His faithfulness, His power, and all He has done. He is faithful, He is able, and He will do it again.",
+    "description": "A service to give God thanks for His faithfulness and for all He has done. He is able, and He will do it again.",
     "badgeStyle": "fire"
   },
   {
@@ -431,7 +463,7 @@ window.MFM_EVENTS = [
     "alt": "MFM Revival Center Atlanta presents Celebration Cultural Sunday — come in your best culture custom to glorify God. Psalm 118:24. Special guest minister. Sunday December 20, 2026, 9:00 AM EST, MFM Revival Center Atlanta, 3480 Howell Street NW, Duluth, Georgia 30096.",
     "anchor": "cultural-sunday-atlanta",
     "dateDisplay": "Sunday, December 20, 2026",
-    "description": "MFM Revival Center Atlanta presents Celebration Cultural Sunday — a special Sunday of praise, worship and thanksgiving, celebrating our diverse cultures in Christ, with a special guest minister and praise and worship ministration. Come in your best culture custom to glorify God! “This is the day which the LORD hath made; we will rejoice and be glad in it” (Psalm 118:24). Sunday, December 20 at 9:00 AM (Eastern Time).",
+    "description": "A Sunday of praise, worship and thanksgiving that celebrates our many cultures in Christ, with a special guest minister. Come dressed in your best cultural attire to glorify God.",
     "features": [
       "Praise, Worship & Thanksgiving",
       "Celebrating Our Diverse Cultures in Christ",
@@ -456,7 +488,7 @@ window.MFM_EVENTS = [
     "alt": "Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Thanksgiving Sunday 2026. Theme: Let everything that hath breath praise the LORD, Psalm 150:6. Sunday 20th December 2026, 9:30 AM to 12 noon. Pastor Ebenezer Afolabi, Area Overseer (host pastor); Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide; Pastor Olumide Oni, P.R.O, MFM Mega Region 2. 511 James Street, Burlington, North Carolina.",
     "anchor": "thanksgiving-sunday-burlington-2026",
     "dateDisplay": "Sunday, December 20, 2026",
-    "description": "Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Thanksgiving Sunday 2026 — a Sunday of praise and thanksgiving to God. Theme: “Let every thing that hath breath praise the LORD” (Psalm 150:6). Ministering: Dr. D. K. Olukoya, General Overseer of MFM Ministries Worldwide, and Pastor Olumide Oni, P.R.O of MFM Mega Region 2, with the host pastor, Pastor Ebenezer Afolabi, Area Overseer. Sunday, December 20, from 9:30 AM to 12 noon (Eastern Time) at 511 James Street, Burlington, NC.",
+    "description": "A Sunday service of praise and thanksgiving to God at MFM Burlington, with Dr. D. K. Olukoya and Pastor Olumide Oni ministering.",
     "features": [
       "Thanksgiving Sunday service",
       "Dr. D. K. Olukoya & Pst. Olumide Oni",
@@ -480,7 +512,7 @@ window.MFM_EVENTS = [
     "link": "https://mfmamerica.org/ministerial-schools-application-for-admission/",
     "linkLabel": "Register",
     "dateDisplay": "January 6–15, 2027",
-    "description": "Registration is now open for the MFM Ministerial Schools at MFM Prayer City USA, Houston. School of Biblical Studies: January 7–15, 2027 (the prerequisite for the other Basic Schools). Basic Schools of Mission & Evangelism, Prayer, Prophets and Deliverance: January 8–15, 2027. School of Ministry, Session 1: January 6–15, 2027 (for those who have completed the Basic School courses). Register online at mfmamerica.org; for questions, call MFM America on (281) 888-5408 (Monday–Friday, 9 AM–5 PM).",
+    "description": "Registration is open. Start with the School of Biblical Studies: it is required before the other Basic Schools. Register at mfmamerica.org, or call MFM America on (281) 888-5408 (Monday to Friday, 9 AM to 5 PM).",
     "features": [
       "School of Biblical Studies — Jan 7–15",
       "Mission & Evangelism · Prayer · Prophets · Deliverance — Jan 8–15",
@@ -507,7 +539,7 @@ window.MFM_EVENTS = [
     "link": "https://www.eventbrite.com/e/speak-to-the-womb-2027-breaking-the-chains-of-marital-delay-tickets-2005583190311",
     "linkLabel": "Register",
     "dateDisplay": "Friday, January 15, 2027",
-    "description": "The 2027 Speak to the Womb of the Year Program opens on Friday, January 15 with “Breaking the Chains of Marital Delay” — a night of prayer with Dr. Daniel K. Olukoya, General Overseer of MFM Worldwide, for singles, intending couples and everyone believing God for marriage. 6:00 PM to 9:00 PM (Central Time) at MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas. Free; reserve your seat on Eventbrite.",
+    "description": "A night of prayer for singles, intending couples and everyone believing God for marriage. It opens the 2027 Speak to the Womb of the Year Program. Free: reserve your seat on Eventbrite.",
     "features": [
       "Fri, Jan 15 — Breaking the Chains of Marital Delay, 6–9 PM",
       "Free — reserve your seat"
@@ -531,7 +563,7 @@ window.MFM_EVENTS = [
     "alt": "Mountain of Fire and Miracles Ministries — Command the Year 2027: Speak to the Womb of the Year. Saturday, January 16: Ministers’ Conference, 9:00 AM – 12 noon. M.F.M Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Dr. Daniel Olukoya, General Overseer, Mountain of Fire and Miracles Ministries Worldwide.",
     "anchor": "ministers-conference-2027",
     "dateDisplay": "Saturday, January 16, 2027",
-    "description": "The Ministers’ Conference opens Command the Year 2027 — Speak to the Womb of the Year — with Dr. Daniel Olukoya, General Overseer of Mountain of Fire and Miracles Ministries Worldwide. Saturday, January 16, from 9:00 AM to 12 noon (Central Time) at MFM Prayer City America, 10,000 Kleckley Drive, Houston, Texas.",
+    "description": "A morning conference for ministers that opens Command the Year 2027.",
     "badgeStyle": "gold"
   },
   {
@@ -562,7 +594,7 @@ window.MFM_EVENTS = [
       { "label": "Part 1 — Command the Year", "when": "Saturday, January 16, 2027 · 6:00 – 9:00 PM CT" },
       { "label": "Part 2 — Command the Year: Marathon Prayers", "when": "Sunday, January 17, 2027 · 8:00 AM – 12 noon CT" }
     ],
-    "description": "Command the Year 2027 — Speak to the Womb of the Year — with Dr. Daniel Olukoya, General Overseer of Mountain of Fire and Miracles Ministries Worldwide, at MFM Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Part 1, Saturday, January 16: Command the Year from 6:00 PM to 9:00 PM. Part 2, Sunday, January 17: Command the Year – Marathon Prayers from 8:00 AM to 12 noon (all times Central). Part of the 2027 Speak to the Womb of the Year Program, which opens on Friday, January 15 with “Breaking the Chains of Marital Delay”. Register on Eventbrite.",
+    "description": "Two services to speak to the womb of 2027: Command the Year on Saturday evening, then Marathon Prayers on Sunday morning. Part of the 2027 Speak to the Womb of the Year Program. Register on Eventbrite.",
     "features": [
       "Part 1 · Sat, Jan 16 — Command the Year, 6–9 PM",
       "Part 2 · Sun, Jan 17 — Marathon Prayers, 8 AM–12 noon"
@@ -746,7 +778,7 @@ window.MFM_EVT = (function () {
     alt: 'Healing & Deliverance Hour — every Tuesday, 7:00 PM CT, online prayer line',
     anchor: 'healing-deliverance-hour',
     host: 'MFM Mega Region 2 USA',
-    description: 'Our weekly online prayer line — a focused hour of healing and deliverance ministry. Join us live each Tuesday for prayer against affliction, for breakthrough, and for the demonstration of God’s delivering power.',
+    description: 'Our weekly online prayer line every Tuesday: an hour of prayer for healing, deliverance and breakthrough.',
     recurring: true
   });
 
@@ -767,7 +799,7 @@ window.MFM_EVT = (function () {
     alt: 'Open Heaven Encounter — every Thursday, weekly prayer service',
     anchor: 'open-heaven-encounter',
     host: 'MFM Mega Region 2 USA',
-    description: 'A weekly prayer service that draws the region together — across the USA, Ghana, the UK, Nigeria and Canada — for an encounter under an open heaven.',
+    description: 'A weekly online prayer service that brings the region together across the USA, Canada, the UK, Ghana and Nigeria.',
     schedule: [
       { label: 'USA (Central)', when: at('America/Chicago') + ' CT' },
       { label: 'Canada (Eastern)', when: at('America/Toronto') + ' ET' },
@@ -797,7 +829,7 @@ window.MFM_EVT = (function () {
     host: 'MFM Tampa, Florida',
     link: tampaRsvp ? 'https://www.eventbrite.com/e/mountain-of-fire-and-miracles-ministries-tampa-florida-tickets-2002810199220' : '',
     linkLabel: tampaRsvp ? 'RSVP' : '',
-    description: 'Whatever you are carrying, you do not have to carry it alone. MFM Tampa invites you up to the mountain every Thursday night to lay your burdens before the Lord — an evening of prayer, worship and the Word, with targeted prayers for finances, health and family and pastoral help on site. Open to all' + (tampaRsvp ? '; reserve your spot on Eventbrite.' : '.'),
+    description: 'Whatever you are carrying, you do not have to carry it alone. Every Thursday night: prayer, worship and the Word, with prayers for finances, health and family, and pastoral help on site. Open to all' + (tampaRsvp ? '; reserve your spot on Eventbrite.' : '.'),
     scripture: 'Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.|Psalm 55:22',
     recurring: true
   });
@@ -830,7 +862,7 @@ window.MFM_EVT = (function () {
           anchor: 'weekend-deliverance',
           host: 'MFM USA Prayer City',
           description: 'Three days of focused deliverance ministry at MFM USA Prayer City — sustained spiritual warfare, the breaking of yokes, and the demonstration of God’s delivering power. Held every weekend except the first weekend of the month, when Power Must Change Hands takes place.',
-          scripture: 'The righteous cry out, and the Lord hears them; he delivers them from all their troubles.|Psalm 34:17',
+          scripture: 'The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.|Psalm 34:17',
           schedule: [
             { label: 'Friday', when: '7:00 PM – 12:00 AM CT' },
             { label: 'Saturday', when: '9:00 AM – 2:00 PM CT' },

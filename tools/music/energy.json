@@ -1,0 +1,103 @@
+{
+ "note": "Energy = 0.5*busyness (onset strength) + 0.3*loudness (RMS) + 0.2*brightness (spectral centroid), as z-scores across the 14 tracks; measured with librosa, Nov 30 2026. Used to order the playlists in js/music.js.",
+ "tracks": {
+  "soaking-prayer-piano": {
+   "energy": -1.67,
+   "seconds": 227,
+   "onset": 0.68,
+   "loudness_rms": 0.0481,
+   "brightness_hz": 544
+  },
+  "worship-gospel-groove": {
+   "energy": -1.15,
+   "seconds": 134,
+   "onset": 0.9,
+   "loudness_rms": 0.0502,
+   "brightness_hz": 894
+  },
+  "gospel-church-groove": {
+   "energy": -0.75,
+   "seconds": 95,
+   "onset": 1.1,
+   "loudness_rms": 0.0484,
+   "brightness_hz": 1343
+  },
+  "gospel-celebration": {
+   "energy": -0.66,
+   "seconds": 179,
+   "onset": 0.96,
+   "loudness_rms": 0.0614,
+   "brightness_hz": 944
+  },
+  "gospel-prayer": {
+   "energy": -0.56,
+   "seconds": 101,
+   "onset": 1.17,
+   "loudness_rms": 0.052,
+   "brightness_hz": 1246
+  },
+  "gospel-band-praise": {
+   "energy": -0.18,
+   "seconds": 123,
+   "onset": 1.12,
+   "loudness_rms": 0.0637,
+   "brightness_hz": 1427
+  },
+  "mornings-first-light": {
+   "energy": 0.09,
+   "seconds": 199,
+   "onset": 1.28,
+   "loudness_rms": 0.0668,
+   "brightness_hz": 1183
+  },
+  "ebenezer-afro": {
+   "energy": 0.14,
+   "seconds": 199,
+   "onset": 1.44,
+   "loudness_rms": 0.0574,
+   "brightness_hz": 1559
+  },
+  "praise-revival-dance": {
+   "energy": 0.54,
+   "seconds": 252,
+   "onset": 1.16,
+   "loudness_rms": 0.0711,
+   "brightness_hz": 2693
+  },
+  "hope-praise-dance": {
+   "energy": 0.56,
+   "seconds": 231,
+   "onset": 1.36,
+   "loudness_rms": 0.0697,
+   "brightness_hz": 1942
+  },
+  "dance-from-your-throne": {
+   "energy": 0.61,
+   "seconds": 150,
+   "onset": 1.74,
+   "loudness_rms": 0.0531,
+   "brightness_hz": 2006
+  },
+  "from-who-to-me": {
+   "energy": 0.63,
+   "seconds": 110,
+   "onset": 1.41,
+   "loudness_rms": 0.0675,
+   "brightness_hz": 2150
+  },
+  "firelight-praise": {
+   "energy": 0.91,
+   "seconds": 270,
+   "onset": 1.34,
+   "loudness_rms": 0.0766,
+   "brightness_hz": 2408
+  },
+  "afrobeat-instrumental": {
+   "energy": 1.49,
+   "seconds": 178,
+   "onset": 2.0,
+   "loudness_rms": 0.0652,
+   "brightness_hz": 2229
+  }
+ }
+}

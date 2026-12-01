@@ -22,6 +22,10 @@
 //   - Daily 10 and Word of the Day: only the first play of the day counts.
 //   - Quiz, Kids and Blitz: the best score of the day per game type counts.
 //   - Team Battle never counts (one phone, several people).
+//   - One name, one player (Dawn, Nov 30 2026: two "Dan"s showed as separate rows). names/<key> keeps which device a
+//     name belongs to (key = the name in lower case, letters and digits only, so "Dan", "dan" and "D.A.N" are one name).
+//     The first device to post a score under a name keeps it; anyone else is asked to add something to it.
+//     GET ?name=…&dev=… says whether a name is free for this device (it does not claim it).
 //   - Points are capped per game type, names are cleaned, branches must be on the list
 //     ("Other / visiting" counts as "Visitors & friends"), 40 scores per hour per connection.
 import { getStore } from '@netlify/blobs';
@@ -116,6 +120,23 @@ export async function shelf(store, week, g) {
   await store.setJSON(`shelf/${week}`, { s, at: Date.now() });
   return s;
 }
+export const nameKey = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '').slice(0, 30);
+// who owns a name: the registry first; for a name used before the registry existed, the player who used it first this week
+async function nameOwner(store, key, agg) {
+  if (!key) return null;
+  const rec = await store.get('names/' + key, { type: 'json' });
+  if (rec && rec.h) return rec.h;
+  const others = Object.values((agg && agg.players) || {}).filter((p) => nameKey(p.nick) === key).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  return others.length ? others[0].h : null;
+}
+// claim a name for this device if it is free; false when another device has it
+async function claimName(store, nick, h, agg) {
+  const key = nameKey(nick); if (!key) return true;
+  const owner = await nameOwner(store, key, agg);
+  if (owner && owner !== h) { await store.setJSON('names/' + key, { h: owner, at: Date.now() }); return false; }
+  if (!owner || !(await store.get('names/' + key, { type: 'json' }))) await store.setJSON('names/' + key, { h, at: Date.now() });
+  return true;
+}
 function emptyBoard(week, g) { return { v: 2, week, gotw: g, players: {}, updated: Date.now(), built: 0 }; }
 // a player's totals: board points (lp, Game of the Week doubled) and each game's real points (raw)
 export function tally(p, gw) {
@@ -198,6 +219,13 @@ export async function handle(req, store, ip = '') {
     for (const x of blobs) { const r = await store.get(x.key, { type: 'json' }); if (!r || !r.q) continue; for (const it of r.q.split(',')) { const id = it.slice(0, -1), o = out[id] || (out[id] = [0, 0]); o[0]++; if (it.slice(-1) === '1') o[1]++; } }
     return json({ week: w, plays: blobs.length, q: out }, 200, origin, 'public, max-age=0, s-maxage=3600');
   }
+  if (req.method === 'GET' && new URL(req.url).searchParams.has('name')) {
+    const u = new URL(req.url).searchParams, nick = clean(u.get('name'), 20), dev = clean(u.get('dev'), 40);
+    if (!nick || BAD.test(nick)) return json({ ok: true, free: false, why: 'name' }, 200, origin);
+    if (!/^[a-z0-9]{12,40}$/i.test(dev)) return json({ ok: false, error: 'device' }, 400, origin);
+    const owner = await nameOwner(store, nameKey(nick), await board(store, week)), h = await hashId(dev);
+    return json({ ok: true, free: !owner || owner === h }, 200, origin);
+  }
   if (req.method === 'GET') {
     const agg = await board(store, week);
     // short CDN cache: everyone polling at once costs one function run every 10 s
@@ -232,6 +260,7 @@ export async function handle(req, store, ip = '') {
   const h = await hashId(dev), key = `s/${week}/${h}/${day}/${mode}`, g = GAME(mode);
   const prev = await store.get(key, { type: 'json' });
   const agg = await board(store, week);   // read (or rebuild) the board BEFORE adding this score, so it is never counted twice
+  if (!(await claimName(store, nick, h, agg))) return json({ ok: false, error: 'name taken', taken: nick }, 409, origin);
   const p = agg.players[h] || (agg.players[h] = { h, nick, branch, place, r: {} }); p.r = p.r || {};
   const before = tally(p, agg.gotw).lp;
   let counted = false;

@@ -1,0 +1,76 @@
+# 31 Days to 2027 (Dawn, Dec 1 2026: MFM does not celebrate Christmas, so the daily-door page walks through December to
+# the new year instead). One door a day, Dec 1-31: a verse (exact KJV, copied from the KJV text by build_data.py, never
+# typed here), a plain-words question with three choices, a short prayer point and a surprise.
+# Weeks: 1 thanksgiving · 2 God's faithfulness and fire · 3 finishing strong · 4 prayer and vision for 2027 · 29-31 cross over.
+# q: question; opts: three choices, ans: index of the right one; hit: the exact KJV words that hold the answer
+# (highlighted once answered; must appear in the verse). s: surprise key (see SURPRISE in build_data.py). Games appear
+# only from their release Monday (cross Dec 7, tline Dec 14, emoji Dec 21, escape Dec 28).
+DAYS = [
+ # Week 1: thanksgiving
+ dict(t='Enter with thanksgiving', ref='Psalms 100:4', q='How does this verse tell us to enter His gates?', opts=['With thanksgiving', 'With fear', 'In silence'], ans=0, hit='Enter into his gates with thanksgiving',
+      pray='Father, thank You for carrying me through this year. I enter this last month with thanksgiving, in Jesus’ name.', s='share'),
+ dict(t='Forget not His benefits', ref='Psalms 103:2', q='What does the psalmist tell his soul not to forget?', opts=['His enemies', 'All His benefits', 'His troubles'], ans=1, hit='forget not all his benefits',
+      pray='Lord, open my eyes to every good thing You did for me this year, and let me never forget them.', s='testi'),
+ dict(t='Hitherto', ref='1 Samuel 7:12', q='What did Samuel name the stone he set up?', opts=['Bethel', 'Gilgal', 'Eben-ezer'], ans=2, hit='called the name of it Eben-ezer',
+      pray='Hitherto You have helped me, Lord. Help me to the end of this year and beyond, in Jesus’ name.', s='word'),
+ dict(t='In every thing', ref='1 Thessalonians 5:18', q='In what are we told to give thanks?', opts=['In every thing', 'Only in good times', 'Only on Sundays'], ans=0, hit='In every thing give thanks',
+      pray='Father, teach me to thank You in every season, the easy days and the hard ones.', s='news'),
+ dict(t='New every morning', ref='Lamentations 3:23', q='How often does this verse say God’s mercies are new?', opts=['Every year', 'Every morning', 'Every Sabbath'], ans=1, hit='new every morning',
+      pray='Lord, let Your mercy meet me fresh every morning of this month.', s='connect'),
+ dict(t='Where are the nine?', ref='Luke 17:17', q='How many lepers were cleansed?', opts=['Ten', 'Seven', 'Twelve'], ans=0, hit='Were there not ten cleansed',
+      pray='Lord, make me the one who comes back to say thank You. Let me never take Your goodness for granted.', s='pray'),
+ dict(t='A crowned year', ref='Psalms 65:11', q='What does God crown the year with?', opts=['Silver', 'His goodness', 'Thunder'], ans=1, hit='crownest the year with thy goodness',
+      pray='Father, crown the end of this year with Your goodness in my life, my family and my church.', s='cross'),
+ # Week 2: God's faithfulness and His fire
+ dict(t='Great things', ref='Psalms 126:3', q='What has the LORD done for us?', opts=['Great things', 'Small things', 'Nothing yet'], ans=0, hit='The LORD hath done great things for us',
+      pray='Lord, the great things You have done for me this year, let me tell them to others.', s='testi'),
+ dict(t='Not one thing failed', ref='Joshua 23:14', q='How many of God’s good promises failed?', opts=['A few', 'Half of them', 'Not one'], ans=2, hit='not one thing hath failed',
+      pray='Father, every good word You have spoken over my life will come to pass. Not one will fail, in Jesus’ name.', s='quiz'),
+ dict(t='Goodness and mercy', ref='Psalms 23:6', q='What two things shall follow me all my days?', opts=['Fear and doubt', 'Goodness and mercy', 'Gold and silver'], ans=1, hit='goodness and mercy shall follow me',
+      pray='Let goodness and mercy follow me into the new year, and let every evil pursuer turn back, in Jesus’ name.', s='story'),
+ dict(t='The word of their testimony', ref='Revelation 12:11', q='They overcame by the blood of the Lamb and by …', opts=['The word of their testimony', 'Their swords', 'Their riches'], ans=0, hit='by the word of their testimony',
+      pray='By the blood of the Lamb and by my testimony, I overcome every battle of this year, in Jesus’ name.', s='watch'),
+ dict(t='God is faithful', ref='1 Corinthians 1:9', q='What does Paul say God is?', opts=['Far away', 'Faithful', 'Angry'], ans=1, hit='God is faithful',
+      pray='Faithful God, I trust You with every promise I am still waiting for.', s='share'),
+ dict(t='Like as a fire', ref='Jeremiah 23:29', q='What does the LORD compare His word to?', opts=['A fire and a hammer', 'Bread and water', 'A lamp and a sword'], ans=0, hit='like as a fire',
+      pray='Let the fire of Your word burn away every wrong thing in my life, and break every rock in my way.', s='whoami'),
+ dict(t='Possess your possessions', ref='Obadiah 1:17', q='What shall the house of Jacob possess?', opts=['The sea', 'Their possessions', 'The stars'], ans=1, hit='shall possess their possessions',
+      pray='On mount Zion there is deliverance. I possess every blessing that belongs to me before this year ends, in Jesus’ name.', s='tline'),
+ # Week 3: finishing strong
+ dict(t='Press toward the mark', ref='Philippians 3:14', q='What does Paul press toward?', opts=['The mark', 'The city', 'The shore'], ans=0, hit='I press toward the mark',
+      pray='Lord, give me strength to press on and finish this year well.', s='build'),
+ dict(t='I have kept the faith', ref='2 Timothy 4:7', q='What did Paul say he had kept?', opts=['The law', 'The gold', 'The faith'], ans=2, hit='I have kept the faith',
+      pray='Father, help me to keep the faith to the very end. I will not give up.', s='pray'),
+ dict(t='In due season', ref='Galatians 6:9', q='When does this verse say we shall reap?', opts=['In due season', 'Tomorrow', 'Never'], ans=0, hit='in due season we shall reap',
+      pray='Every good seed I have sown this year, let it bring a harvest in its season, in Jesus’ name.', s='room'),
+ dict(t='Better is the end', ref='Ecclesiastes 7:8', q='What is better than the beginning of a thing?', opts=['The middle', 'The end of it', 'Nothing'], ans=1, hit='Better is the end of a thing',
+      pray='Lord, let the end of my year be better than its beginning.', s='share'),
+ dict(t='Wings as eagles', ref='Isaiah 40:31', q='They shall mount up with wings as …', opts=['Eagles', 'Doves', 'Sparrows'], ans=0, hit='wings as eagles',
+      pray='As I wait on You, Lord, renew my strength. I will run and not be weary.', s='story'),
+ dict(t='He will finish it', ref='Philippians 1:6', q='He who began a good work in you will …', opts=['Forget it', 'Perform it', 'Pause it'], ans=1, hit='will perform it',
+      pray='Father, every good work You started in me this year, finish it, in Jesus’ name.', s='pairs'),
+ dict(t='The mountain burned with fire', ref='Deuteronomy 4:11', q='What did the mountain burn with?', opts=['Fire', 'Smoke only', 'Light'], ans=0, hit='the mountain burned with fire',
+      pray='Let the fire of God fall on my prayer altar again. Let me never be cold, in Jesus’ name.', s='emoji'),
+ # Week 4: prayer and vision for 2027
+ dict(t='Fire in my bones', ref='Jeremiah 20:9', q='Where was the word like a burning fire?', opts=['In the temple', 'Shut up in his bones', 'In a lamp'], ans=1, hit='a burning fire shut up in my bones',
+      pray='Lord, put Your word in me like fire in my bones. Let me not be silent about You.', s='watch'),
+ dict(t='An expected end', ref='Jeremiah 29:11', q='What does God promise to give in this verse?', opts=['An expected end', 'A long road', 'A heavy load'], ans=0, hit='to give you an expected end',
+      pray='Father, Your thoughts for me are good. Give me the expected end You planned for me.', s='news'),
+ dict(t='Ask, seek, knock', ref='Matthew 7:7', q='Knock, and it shall be …', opts=['Closed', 'Taken away', 'Opened unto you'], ans=2, hit='knock, and it shall be opened unto you',
+      pray='Lord, every door I am knocking on in prayer, open it in Your time, in Jesus’ name.', s='pray'),
+ dict(t='Arise, shine', ref='Isaiah 60:1', q='Why are we told to arise and shine?', opts=['The sun is up', 'Thy light is come', 'The year is over'], ans=1, hit='Arise, shine; for thy light is come',
+      pray='I arise and shine. Let the glory of the LORD be seen in my life in 2027.', s='room'),
+ dict(t='Going out and coming in', ref='Psalms 121:8', q='What shall the LORD preserve?', opts=['Your going out and coming in', 'Only your house', 'Only your money'], ans=0, hit='preserve thy going out and thy coming in',
+      pray='Lord, preserve my going out and my coming in, this year and in the year ahead.', s='share'),
+ dict(t='Write the vision', ref='Habakkuk 2:2', q='What does the LORD tell Habakkuk to write and make plain?', opts=['A letter', 'The vision', 'A song'], ans=1, hit='Write the vision',
+      pray='Father, show me Your vision for my life in 2027 and help me write it down and run with it.', s='cty'),
+ dict(t='A new thing', ref='Isaiah 43:19', q='What will God make in the wilderness?', opts=['A way', 'A wall', 'A storm'], ans=0, hit='make a way in the wilderness',
+      pray='Lord, do a new thing in my life. Make a way where there seems to be no way.', s='escape'),
+ # Cross over
+ dict(t='Sanctify yourselves', ref='Joshua 3:5', q='What did Joshua say the LORD would do the next day?', opts=['Wonders', 'Nothing', 'Rest'], ans=0, hit='the LORD will do wonders among you',
+      pray='Father, cleanse me and make me ready. Do wonders among us as we cross into the new year.', s='testi'),
+ dict(t='Be strong and of a good courage', ref='Joshua 1:9', q='Who is with you wherever you go?', opts=['Your friends', 'No one', 'The LORD thy God'], ans=2, hit='the LORD thy God is with thee',
+      pray='I will not be afraid of the new year. The LORD my God goes with me wherever I go.', s='share'),
+ dict(t='From the beginning of the year', ref='Deuteronomy 11:12', q='For how long are the eyes of the LORD upon the land?', opts=['For one week', 'Only in the harvest', 'From the beginning of the year to the end'], ans=2, hit='from the beginning of the year even unto the end of the year',
+      pray='Lord, let Your eyes be upon me from the beginning of 2027 to its end. I cross over with You, in Jesus’ name.', s='cty'),
+]

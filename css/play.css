@@ -1016,3 +1016,10 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 .st-top .mu-btn svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.st-top .mu-btn svg path+path{fill:none}
 .st-top .mu-btn.off{opacity:.7}.st-top .mu-btn:hover{background:rgba(255,255,255,.08)}.st-top .mu-btn:focus-visible{outline:3px solid #c9952c;outline-offset:2px}
 @media(max-width:600px){.st-top:has(.mu-btn){gap:8px}.st-top .mu-btn{width:40px;height:40px}}
+/* one name, one player (Dawn, Nov 30): the name is taken, add something to it */
+.st-taken{margin:2px 0 0;padding:14px 16px;border-radius:14px;background:rgba(232,93,38,.12);border:1px solid rgba(255,138,61,.55);color:#fff;font:500 14.5px/1.5 'Inter Tight',sans-serif;text-align:center}
+.st-taken b{display:block;color:#ffc9a8;margin-bottom:2px}
+.st-taken[hidden]{display:none}
+.st-ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.st-ideas button{min-height:40px;padding:0 14px;border-radius:100px;border:1.5px solid rgba(233,183,90,.7);background:rgba(255,255,255,.06);color:#fff;font:700 14px 'Inter Tight',sans-serif;cursor:pointer}
+.st-ideas button:hover,.st-ideas button:focus-visible{background:#e9b75a;color:#142240;outline:none}

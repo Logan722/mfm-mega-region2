@@ -12,7 +12,7 @@ const BASE = process.env.BASE || 'http://localhost:8095/play.html';
       await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400);
       const hb = await p.$('#play-app .gx-howok'); if (hb) await hb.click();
       await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300);
-      if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC'); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(400); }
+      if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC ' + Math.random().toString(36).slice(2, 6)); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(400); }
       await run(id + ' levels');
       await p.click('#play-app [data-lv=n]'); await p.waitForTimeout(700);
       const hb2 = await p.$('#play-app .gx-howok'); if (hb2) await hb2.click();

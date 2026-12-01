@@ -109,7 +109,14 @@
   function markSeen(qs) { var sm = seenMap(); qs.forEach(function (q) { (sm[q.pack] = sm[q.pack] || []).push(q.id); }); ls('mfm-quiz-seen', sm); }
   function byIds(ids) { var m = {}; BANK.questions.forEach(function (q) { m[q.id] = q; }); return ids.map(function (i) { return m[i]; }).filter(Boolean); }
   function packsOfIds(ids) { var o = {}; ids.forEach(function (i) { var p = PREFIX[i.split('-')[0]]; if (p && i.indexOf('-') > 0) o[p] = 1; }); return Object.keys(o); }
-  function player() { return ls('mfm-quiz-me'); }
+  /* a saved player whose name turned out to belong to someone else (Dawn, Nov 30: one name, one player) is asked again */
+  function player() { var p = ls('mfm-quiz-me'); return p && p.taken ? null : p; }
+  function nameKey(n) { return String(n || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '').slice(0, 30); }
+  /* is this name free for this device? true / false, or null when the leaderboard can't be reached (then we let it be) */
+  function nameFree(nick) {
+    return fetch('/.netlify/functions/leaderboard?name=' + encodeURIComponent(nick) + '&dev=' + devId(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(function (d) { return d && d.ok ? !!d.free : null; }).catch(function () { return null; });
+  }
   function placeOf(p) { return p.branch === OTHER ? (p.other || 'Visiting') : p.branch; }
   function initials(n) { n = (n || '').trim(); if (!n) return '?'; var w = n.split(/\s+/); return (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
   function pad(n) { return ('0' + n).slice(-2); }
@@ -180,7 +187,7 @@
 
   /* ---------- Who's playing? ---------- */
   function showWho(next, addOnly) {
-    var me = player() || {};
+    var me = ls('mfm-quiz-me') || {};
     open(); S = S && addOnly ? S : null;
     frame('<div class="st-card st-who"><div class="st-avatar" aria-hidden="true">' + esc(initials(me.guest ? '' : me.nick)) + '</div>' +
       '<p class="st-k">Before you start</p><h2 class="st-h">Who&rsquo;s playing?</h2>' +
@@ -190,6 +197,7 @@
       BRANCHES.map(function (b) { return '<option' + (me.branch === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></label>' +
       '<label class="st-other"' + (me.branch === OTHER ? '' : ' hidden') + '>Where are you joining from?<input name="other" maxlength="40" value="' + esc(me.other || '') + '" placeholder="Your church, city or country"></label>' +
       '<p class="st-err" hidden>Add your name and choose a branch (or &ldquo;Other / visiting&rdquo;).</p>' +
+      '<div class="st-taken" role="alert"' + (me.taken ? '' : ' hidden') + '></div>' +
       '<button class="pg-btn gold wide" type="submit">' + (addOnly ? 'Add my score' : 'Let&rsquo;s play') + '</button>' +
       (addOnly ? '' : '<button class="st-skip" type="button">Just play &mdash; don&rsquo;t add me to the leaderboard</button>') +
       '<p class="st-fine">Only your name and branch appear on the leaderboard. No email, no account.</p></form></div>');
@@ -200,14 +208,31 @@
       e.preventDefault();
       var nick = f.nick.value.trim().slice(0, 20), br = f.branch.value, other = f.other.value.trim().slice(0, 40);
       if (!nick || !br || (br === OTHER && !other)) { stage.querySelector('.st-err').hidden = false; return; }
-      ls('mfm-quiz-me', { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false });
-      next();
+      var go = f.querySelector('[type=submit]'); go.disabled = true;
+      nameFree(nick).then(function (free) {
+        go.disabled = false;
+        if (free === false) { taken(nick, br === OTHER ? other : br); return; }
+        ls('mfm-quiz-me', { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: free ? nameKey(nick) : '' });
+        next();
+      });
     });
+    /* the name is already someone else's: say so kindly and offer a few ways to make it theirs */
+    function taken(nick, where) {
+      var box = stage.querySelector('.st-taken'), base = nick.slice(0, 14), town = String(where || '').replace(/^MFM\s+/i, '').split(/[\s,—–-]+/)[0];
+      var ideas = [base + ' ' + (10 + Math.floor(Math.random() * 89))];
+      if (town && (base + ' from ' + town).length <= 20) ideas.unshift(base + ' from ' + town);
+      box.innerHTML = '<b>&ldquo;' + esc(nick) + '&rdquo; is already used by another player.</b> Add something to make it yours, like your surname&rsquo;s first letter, your city or a number:' +
+        '<span class="st-ideas">' + ideas.map(function (x) { return '<button type="button" data-idea="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</span>';
+      box.hidden = false; f.nick.focus(); f.nick.select && f.nick.select();
+    }
+    stage.querySelector('.st-taken').addEventListener('click', function (e) { var b = e.target.closest('[data-idea]'); if (!b) return; f.nick.value = b.getAttribute('data-idea'); av.textContent = initials(f.nick.value); f.nick.focus(); });
+    if (me.taken) taken(me.nick || '', me.branch === OTHER ? me.other : me.branch);
     var sk = stage.querySelector('.st-skip');
     if (sk) sk.addEventListener('click', function () { ls('mfm-quiz-me', { guest: true }); next(); });
   }
 
   function start(mode, pack, ch) {
+    var pa = document.getElementById('play-app'); if (pa) pa.setAttribute('data-g', mode);   /* music.js picks the playlist mood from this (Nov 30) */
     if (X.games[mode]) { X.games[mode](pack, ch); return; }
     if (!BANK) return;
     if (mode === 'team') { teamSetup(); return; }
@@ -316,7 +341,7 @@
     var body = { dev: devId(), nick: p.nick, branch: p.branch, place: placeOf(p), mode: mode, pts: S.pts, score: S.score, n: rec.n, day: S.today }; if (qs) body.q = qs;
     fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { LB_LIVE = true; if (d && d.h) { myH = d.h; ls('mfm-quiz-h', d.h); } lbResult(d); loadBoard(true); })
+      .then(function (d) { LB_LIVE = true; if (d && d.error === 'name taken') { var me = ls('mfm-quiz-me'); if (me) { me.taken = true; ls('mfm-quiz-me', me); } lbNote('\u201c' + p.nick + '\u201d is already used by another player, so this score could not be added. Next time you play, add something to your name to make it yours.'); return; } if (d && d.h) { myH = d.h; ls('mfm-quiz-h', d.h); } lbResult(d); loadBoard(true); })
       .catch(function () { lbNote(LB_LIVE ? 'Could not reach the leaderboard. Check your connection.' : 'Preview: saved on this device only'); renderBoard(); });
   }
   function lbNote(t) { var el = stage.querySelector('.st-lb small'); if (el) el.textContent = t; }
@@ -713,6 +738,9 @@
   var gq = /games-(\d)/.exec(location.hash || ''); if (gq) gstyle(+gq[1]);  /* Dawn chose style 2, Spotlight (Nov 26) */
   /* ---------- API for the other games (js/games.js) ---------- */
   X.open = open; X.close = close; X.frame = frame; X.esc = esc; X.ls = ls; X.rng = rng; X.shuffle = shuffle; X.ctToday = ctToday; X.fmt = fmt; X.pad = pad;
+  /* a name saved before Nov 30 (or on a new phone): check once that it is this player's; if not, they are asked to add something next time */
+  (function () { var me = ls('mfm-quiz-me'); if (!me || me.guest || !me.nick || me.taken || me.ok === nameKey(me.nick)) return;
+    nameFree(me.nick).then(function (free) { var m = ls('mfm-quiz-me'); if (!m || m.nick !== me.nick || free === null) return; if (free) m.ok = nameKey(m.nick); else m.taken = true; ls('mfm-quiz-me', m); }); })();
   X.dayNo = function (d) { return BANK ? dayNo(d) : 1; }; X.player = player; X.placeOf = placeOf; X.showWho = showWho; X.confetti = confetti; X.scrollToId = scrollToId;
   X.set = function (o) { S = o; }; X.get = function () { return S; }; X.addScore = addScore; X.start = start; X.initials = initials; X.SITE = SITE; X.mondayCT = mondayCT; X.ctParts = ctParts;
   X.TEAM_NAMES = TEAM_NAMES; X.TEAM_COL = TEAM_COL; X.renderBoard = renderBoard; X.loading = loading;

@@ -807,6 +807,13 @@
   ]
  },
  {
+  "img": "31-days",
+  "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"14\" width=\"44\" height=\"40\" rx=\"6\"/><path d=\"M10 26h44M22 8v12M42 8v12M21 36h6M37 36h6M21 45h6\"/></svg>",
+  "k": "December 1 to 31",
+  "h": "31 Days to <em>2027</em>",
+  "sub": "Open a door each day: a verse, a question, a prayer point and a surprise."
+ },
+ {
   "img": "game-live",
   "game": "live",
   "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"8\" width=\"24\" height=\"44\" rx=\"5\"/><path d=\"M29 46h6\"/><path d=\"M12 22a20 20 0 0 0 0 20M52 22a20 20 0 0 1 0 20M6 16a30 30 0 0 0 0 32M58 16a30 30 0 0 1 0 32\"/></svg>",
