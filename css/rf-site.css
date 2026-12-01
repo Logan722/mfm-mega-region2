@@ -1640,3 +1640,4 @@ html body :is(.event-card small, .branch-card small){color:#142240!important;-we
 html body :is(.tsa-feat .tsa-k, .navy .message-card small, .wf .navy .message-card small){color:#f0e6d0!important;-webkit-text-fill-color:#f0e6d0}
 /* small grey labels on white detail cards: darker grey so they read (was #8a8f98, 3.3:1 -> 5.9:1) */
 html body :is(.ev-k, .bp-k, .bp-soc-lbl, .rc-sp, .mag-archive-note){color:#5f6672!important}
+.event-modal-backdrop[hidden],.branch-modal[hidden]{display:none!important} /* Dec 1 2026: a closed pop-up stays hidden from the first paint (it showed for a moment while /events loaded) */

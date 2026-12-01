@@ -815,4 +815,4 @@ a.ek-btn,button.ek-btn{color:#142240!important}a.ek-btn.ghost{color:#142240!impo
 }
 /* Small phones (up to 375px): "Gather with expectation." stays on one line without pushing the page sideways.
    (The site-wide h2 minimum of 34px is 11px too wide at 360px; the repeated id outranks that rule.) */
-@media(max-width:375px){#content #ev2-h#ev2-h{font-size:7.6vw!important}}
+@media(max-width:389px){#content #ev2-h#ev2-h#ev2-h{font-size:7.8vw!important}}

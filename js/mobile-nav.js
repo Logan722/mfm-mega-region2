@@ -38,38 +38,50 @@
       veil.className = 'mn2-veil'; veil.setAttribute('aria-hidden', 'true');
       veil.addEventListener('click', () => { if (toggle.getAttribute('aria-expanded') === 'true') toggle.click(); });
       document.body.appendChild(veil);
+      /* Dec 1 2026, 5:22 PM (Dawn): the same navy box, now centred on the screen below the menu bar, with the whole
+         page behind it blurred a little. It always fits the screen (spacing tightens on short phones). Opening: the
+         blur fades in, the box rises into place and its items come in one after another; the menu button turns into
+         an X; closing plays it in reverse. The X, a tap outside the box, or Escape closes it. */
+      [].forEach.call(menu.querySelectorAll('.mn2-h,.mn2-qt a,.mn2-lbl,.mn2-ls a,.mn2-pr'), function (el, i) { el.style.setProperty('--i', i); });
+      menu.style.setProperty('--n', menu.querySelectorAll('.mn2-h,.mn2-qt a,.mn2-lbl,.mn2-ls a,.mn2-pr').length);
       const st = document.createElement('style');
       st.textContent =
         '@media (max-width:53.125rem){' +
-        '.mfm-mobile-drawer.mn2{left:auto!important;right:0!important;width:min(84vw,400px)!important;inset:calc(var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top)) 0 0 auto!important;' +
-        'display:flex;flex-direction:column;padding:18px 16px max(16px,env(safe-area-inset-bottom))!important;border-radius:26px 0 0 0;border-left:1px solid rgba(233,183,90,.28);' +
-        'background:linear-gradient(200deg,rgba(255,214,140,.14),transparent 32%),linear-gradient(180deg,#182a52,#0b1328)!important;box-shadow:-18px 0 50px rgba(0,0,0,.4)!important;overflow-y:auto}' +
-        '.mfm-mobile-drawer.mn2[hidden]{display:none!important}' +   /* closed means closed (Dec 1 fix: display:flex above was beating [hidden]) */
-        '.mfm-mobile-drawer.mn2:not([hidden]){animation:mn2In .32s cubic-bezier(.2,.8,.2,1)}' +
-        '@keyframes mn2In{from{transform:translateX(104%)}to{transform:none}}' +
-        '.mn2-h{margin:2px 0 12px 4px;font:600 20px/1.2 Fraunces,Georgia,serif;color:#fff;text-align:left}' +
+        '.mfm-mobile-drawer.mn2{position:fixed!important;inset:auto!important;left:50%!important;top:calc((100vh + var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top,0px)) / 2)!important;top:calc((100svh + var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top,0px)) / 2)!important;' +
+        'translate:-50% -50%;width:min(88vw,400px)!important;height:auto!important;max-height:calc(100svh - var(--mfm-mobile-header-height,4.5rem) - env(safe-area-inset-top,0px) - 14px)!important;' +
+        'display:flex;flex-direction:column;padding:clamp(12px,2.2svh,18px) 16px clamp(12px,2.2svh,16px)!important;border-radius:26px;border:1px solid rgba(233,183,90,.28)!important;' +
+        'background:linear-gradient(200deg,rgba(255,214,140,.14),transparent 32%),linear-gradient(180deg,#182a52,#0b1328)!important;box-shadow:0 24px 60px rgba(0,0,0,.5)!important;overflow-y:auto;overscroll-behavior:contain;' +
+        'opacity:0;transform:translateY(14px) scale(.96);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1)}' +
+        '.mfm-mobile-drawer.mn2[hidden]{display:none!important}' +   /* closed means closed (Dec 1 fix) */
+        '.mfm-mobile-drawer.mn2.mn2-in{opacity:1;transform:none}' +
+        '.mn2-h,.mn2-qt a,.mn2-lbl,.mn2-ls a,.mn2-pr{opacity:0;transform:translateY(10px);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1);transition-delay:calc((var(--n) - var(--i)) * 14ms)}' +
+        '.mn2.mn2-in .mn2-h,.mn2.mn2-in .mn2-qt a,.mn2.mn2-in .mn2-lbl,.mn2.mn2-in .mn2-ls a,.mn2.mn2-in .mn2-pr{opacity:1;transform:none;transition-delay:calc(90ms + var(--i) * 26ms)}' +
+        '.mn2-h{margin:2px 0 clamp(8px,1.5svh,12px) 4px;font:600 20px/1.2 Fraunces,Georgia,serif;color:#fff;text-align:left}' +
         '.mn2-qt{display:grid;grid-template-columns:1fr 1fr;gap:9px}' +
-        '.mn2-qt a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:84px;padding:12px 13px;border-radius:16px;text-decoration:none;' +
+        '.mn2-qt a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:clamp(52px,9.6svh,84px);padding:clamp(9px,1.6svh,12px) 13px;border-radius:16px;text-decoration:none;' +
         'font:700 14.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(233,183,90,.28)}' +
         '.mn2-qt a.hot{background:linear-gradient(135deg,#f07a3a,#e85d26 55%,#c9452a);border-color:transparent}' +
-        '.mn2-lbl{margin:18px 0 9px 4px;font:800 10.5px "Inter Tight",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9b75a;text-align:left}' +
+        '.mn2-lbl{margin:clamp(8px,2svh,18px) 0 clamp(5px,1.1svh,9px) 4px;font:800 10.5px "Inter Tight",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9b75a;text-align:left}' +
         '.mn2-ls{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
-        '.mn2-ls a{display:flex;align-items:center;gap:9px;min-height:52px;padding:9px 11px;border-radius:13px;text-decoration:none;font:700 13.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08)}' +
+        '.mn2-ls a{display:flex;align-items:center;gap:9px;min-height:clamp(36px,6.3svh,52px);padding:clamp(6px,1.1svh,9px) 11px;border-radius:13px;text-decoration:none;font:700 13.5px/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08)}' +
         '.mn2-ls a i{font-style:normal;color:#e9b75a}' +
         '.mn2-ic{width:22px;height:22px;flex:none;fill:none;stroke:#e9b75a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
         '.mn2-qt a.hot .mn2-ic,.mn2-pr .mn2-ic{stroke:#fff}' +
-        '.mn2-pr{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;margin-top:auto;padding:0 18px;border-radius:15px;text-decoration:none;' +
+        '.mn2-pr{display:flex;align-items:center;justify-content:center;gap:9px;flex:none;min-height:clamp(44px,7svh,54px);margin-top:clamp(12px,2.2svh,18px);padding:0 18px;border-radius:15px;text-decoration:none;' +
         'font:700 15.5px "Inter Tight",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#f07a3a,#e85d26 55%,#c9452a);box-shadow:0 10px 26px rgba(232,93,38,.35)}' +
-        '.mn2-ls+.mn2-pr{margin-top:max(18px,auto)}' +
         '.mn2 a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}' +
         '.mn2 a[aria-current="page"]{box-shadow:inset 0 0 0 2px #e9b75a}' +
-        '.mn2-veil{position:fixed;inset:0;z-index:998;background:rgba(8,14,30,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}' +
-        'body.mfm-menu-open .mn2-veil{opacity:1;pointer-events:auto}' +
+        '.mn2-veil{position:fixed;inset:0;z-index:998;background:rgba(8,14,30,.34);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .3s ease}' +
+        'body.mn2-on .mn2-veil{opacity:1;pointer-events:auto}' +
         'body.mfm-menu-open [data-mfm-header]{z-index:1000!important}' +
         'body.mfm-menu-open .fftw-float,body.mfm-menu-open .mfm-live{display:none!important}' +
+        /* the menu button becomes an X (and back) */
+        '.mfm-menu-icon i{transition:transform .38s cubic-bezier(.65,0,.35,1),opacity .2s ease!important;transform-origin:center}' +
+        '.mfm-menu-toggle[aria-expanded="true"] .mfm-menu-icon i:nth-child(2){opacity:0;transform:scaleX(0)}' +
         '}' +
+        '@media (max-width:53.125rem) and (max-height:620px){.mn2-qt a{gap:4px;padding:8px 12px}.mn2-qt{gap:7px}.mn2-ls{gap:6px}.mn2-ls a{line-height:1.12}}' +   /* short phones: tighter, still the same box */
         '@media (min-width:53.126rem){.mn2-veil{display:none}}' +
-        '@media (prefers-reduced-motion:reduce){.mfm-mobile-drawer.mn2:not([hidden]){animation:none}.mn2-veil{transition:none}}';
+        '@media (prefers-reduced-motion:reduce){.mfm-mobile-drawer.mn2,.mn2 a,.mn2-h,.mn2-lbl,.mn2-veil,.mfm-menu-icon i{transition:none!important}}';
       document.head.appendChild(st);
     } catch (e) {}
   })();
@@ -91,22 +103,34 @@
     });
   }
 
+  /* open and close animate (the full-screen menu, Dec 1 2026): `hidden` is set only after the closing motion ends */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let hideTimer = 0;
+
   function openMenu() {
+    clearTimeout(hideTimer);
     returnFocus = document.activeElement;
     menu.hidden = false;
     menu.inert = false;
     document.body.classList.add('mfm-menu-open');
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close menu');
-    requestAnimationFrame(() => getMenuFocusables()[0]?.focus());
+    void menu.offsetWidth;                         /* start from the closed state so the motion plays */
+    menu.classList.add('mn2-in');
+    document.body.classList.add('mn2-on');
+    requestAnimationFrame(() => getMenuFocusables()[0]?.focus({ preventScroll: true }));
   }
 
-  function closeMenu({ restoreFocus = true } = {}) {
-    document.body.classList.remove('mfm-menu-open');
+  function closeMenu({ restoreFocus = true, instant = false } = {}) {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open menu');
     menu.inert = true;
-    menu.hidden = true;
+    menu.classList.remove('mn2-in');
+    document.body.classList.remove('mn2-on');
+    clearTimeout(hideTimer);
+    const finish = () => { menu.hidden = true; document.body.classList.remove('mfm-menu-open'); };
+    if (instant || reduceMotion.matches || desktopQuery.matches || !menu.classList.contains('mn2')) finish();
+    else hideTimer = setTimeout(finish, 420);
 
     if (restoreFocus && returnFocus instanceof HTMLElement) {
       returnFocus.focus();
@@ -140,7 +164,8 @@
     }
 
     if (event.target.closest('[data-mfm-menu-link]')) {
-      closeMenu({ restoreFocus: false });
+      closeMenu({ restoreFocus: false, instant: true });   /* the page transition takes over from here */
+      return;
     }
   });
 
@@ -172,7 +197,7 @@
   });
 
   desktopQuery.addEventListener('change', event => {
-    if (event.matches) closeMenu({ restoreFocus: false });
+    if (event.matches) closeMenu({ restoreFocus: false, instant: true });
   });
 
   // Mark internal links that match the current route.

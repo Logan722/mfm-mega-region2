@@ -31,7 +31,9 @@
       var t = document.createElement('b'); t.className = 'xo-dt'; t.textContent = 'Today’s door: “' + T[day - 1] + '”';
       xo.querySelectorAll('[data-xo-ld],[data-xo-sd]').forEach(function (p) {
         p.textContent = ''; p.appendChild(t.cloneNode(true));
-        p.appendChild(document.createTextNode(p.hasAttribute('data-xo-sd') ? 'Open it for a verse, a prayer point and a surprise.' : 'Open it for a verse, a question, a prayer point and a surprise. A new door opens every night at midnight until we cross over into 2027.'));
+        var s = document.createElement('span'); s.setAttribute('data-xo-sub', '');   /* phones under 620px tall hide this line so the hero fits */
+        s.textContent = p.hasAttribute('data-xo-sd') ? 'Open it for a verse, a prayer point and a surprise.' : 'Open it for a verse, a question, a prayer point and a surprise. A new door opens every night at midnight until we cross over into 2027.';
+        p.appendChild(s);
       });
     }
   } else if (mode === 'ny') {

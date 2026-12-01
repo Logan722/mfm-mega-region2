@@ -372,6 +372,27 @@ def ensure_analytics():
         if add:
             write(rel, t.replace('</head>', add + '</head>', 1))
 
+# Page-to-page transitions (Dawn, Dec 1 2026): moving between pages of the site, the menu bar stays put while the
+# page content fades and rises in (about a quarter of a second). Browsers that can't do this simply change page as
+# before; people who ask their device for less motion get no animation. Inline so it is there before the first paint.
+VT_TAG = ('<style id="mfm-vt">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}'
+          '.site-nav{view-transition-name:mfm-header}'
+          '::view-transition-group(mfm-header){animation-duration:0s}'
+          '::view-transition-old(mfm-header){animation:none;opacity:0}::view-transition-new(mfm-header){animation:none}'
+          '::view-transition-old(root){animation:none}'   # the old page stays underneath while the new one fades in (no white flash)
+          '::view-transition-new(root){animation:mfmVtIn .28s cubic-bezier(.2,.8,.2,1) both}'
+          '@keyframes mfmVtIn{from{opacity:0;transform:translateY(12px)}}}</style>')
+
+def ensure_page_transitions():
+    for rel in html_files():
+        if rel.startswith(('admin/', 'share/')) or rel in ('_template.html', 'present.html'):
+            continue
+        t = (ROOT / rel).read_text()
+        if '</head>' not in t or 'http-equiv="refresh"' in t:
+            continue
+        t2 = re.sub(r'<style id="mfm-vt">.*?</style>\n?', '', t, flags=re.S)
+        write(rel, t2.replace('</head>', VT_TAG + '\n</head>', 1))
+
 LEGACY_START = '# --- build_site.py: legacy .html -> clean URLs (do not edit by hand) ---'
 LEGACY_END = '# --- end legacy ---'
 RENAMED = [('/watch', '/live'), ('/branches/mfm-revival-and-solution-center', '/branches/mfm-breakthrough-and-solution-center')]  # Nov 29 2026: NC branch renamed
@@ -486,6 +507,7 @@ def main():
     ensure_touch_icon()
     ensure_csp_meta()
     ensure_analytics()
+    ensure_page_transitions()
     stamp_assets()           # last: hashes reflect the final file contents
     print('sitemap urls:', n)
     print('upcoming events:', len(ev))

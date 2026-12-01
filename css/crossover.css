@@ -230,3 +230,95 @@ html[data-xo=ny] .xm-grid li:last-child .xm-door,html[data-xo=post] .xm-grid li:
  html[data-xo=ny] .xm-door .ok,html[data-xo=post] .xm-door .ok{width:16px;height:16px;top:3px;right:3px}
  html[data-xo=dec] .xm-door.xm-big{min-height:100px}
 }
+
+/* ===== Phones fit the screen (Dawn, Dec 1 5 PM): the whole December hero shows without scrolling, sized to the
+   visible screen (svh counts the browser bars). "Door N is open" is left to the computer tab; the two buttons share
+   one line. Sizes follow the screen height, so a short phone (iPhone SE) gets a smaller 2027, not a scroll. ===== */
+@media(max-width:960px){
+ .xo-v.xo-dec{min-height:100vh;min-height:100svh;padding:calc(var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top,0px) + 1.2svh) 16px calc(14px + env(safe-area-inset-bottom,0px))}
+ .xo-mm>.xo-k{display:none}
+ .xo-mm .xo-xo{margin-top:0;font-size:clamp(20px,3.7svh,28px)}
+ .xo-y20{margin-top:.6svh}
+ .xo-y20 .xo-g3{font-size:min(29vw,16.5svh,124px)}
+ .xo-zero{width:min(23vw,13svh,98px)}
+ .xo-mm .xo-tz{margin-top:.8svh;font-size:10px}
+ .xo-mm .xo-cd{margin-top:2svh}
+ .xo-mm .xo-cdk{margin-bottom:.9svh}
+ .xo-mm .xo-cdr{gap:8px}
+ .xo-mm .xo-cdr>div{min-width:min(21vw,80px);padding:clamp(6px,1.2svh,10px) 4px clamp(5px,1svh,8px);border-radius:14px}
+ .xo-mm .xo-cdr b{font-size:clamp(22px,4.3svh,30px)}
+ .xo-mm .xo-cdr span{margin-top:clamp(3px,.7svh,6px);font-size:9.5px}
+ .xo-mm .xo-ld{margin-top:2svh;font-size:clamp(13.5px,2.2svh,15.5px);line-height:1.45}
+ .xo-mm .xo-dt{font-size:clamp(16px,2.8svh,19px);margin-bottom:.3em}
+ .xo-col{flex-direction:row;align-items:stretch;justify-content:center;width:100%;max-width:420px;gap:10px;margin-top:2.4svh}
+ .xo-col a,.xo-col button{flex:1 1 0;width:auto;min-width:0;min-height:clamp(46px,7svh,52px);padding:4px 12px;font-size:15px;line-height:1.15;text-align:center;white-space:normal}
+ .xo-mm .xo-pill{margin-top:1.8svh}
+ .xo-mm .xo-pill a{min-height:42px;padding:0 16px;font-size:13.5px}
+ .xo-dec .xo-crowd{height:clamp(80px,15svh,150px)!important}
+}
+/* short phones (iPhone SE and smaller): the second line of the daily text gives way to the buttons */
+@media(max-width:960px) and (max-height:620px){
+ .xo-mm .xo-ld [data-xo-sub]{display:none}
+}
+@media(min-width:600px) and (max-width:960px){
+ .xo-y20 .xo-g3{font-size:min(156px,17svh)}.xo-zero{width:min(124px,13.5svh)}
+ .xo-mm .xo-xo{font-size:clamp(24px,3.6svh,34px)}
+ .xo-mm .xo-cdr>div{min-width:86px}.xo-mm .xo-cdr b{font-size:clamp(26px,4svh,36px)}
+ .xo-col{max-width:460px}
+}
+/* January on phones fits the screen the same way (Happy New Year banner, verse, countdown, buttons on one line) */
+@media(max-width:960px){
+ .xo-v.xo-ny{min-height:100vh;min-height:100svh;padding:calc(var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top,0px) + 1svh) 14px calc(clamp(60px,10svh,86px) + env(safe-area-inset-bottom,0px))}
+ .xo-ny .xo-wide{font-size:min(10.4vw,6svh,64px)}
+ .xo-ban .xo-xo{font-size:clamp(18px,3.3svh,24px);margin-top:.8svh}
+ .xo-ban .xo-g3{font-size:min(30vw,14.5svh,150px)}
+ .xo-info{gap:clamp(8px,1.6svh,18px);margin-top:1.4svh;padding:clamp(12px,2svh,20px) 14px}
+ .xo-pq{font-size:clamp(14.5px,2.4svh,18px);line-height:1.35}.xo-pq cite{margin-top:3px;font-size:10.5px}
+ .xo-info .xo-cdk{margin-bottom:.8svh}
+ .xo-info .xo-cdr>div{min-width:min(19vw,70px);padding:clamp(5px,1.1svh,9px) 3px clamp(4px,.9svh,8px)}.xo-info .xo-cdr b{font-size:clamp(21px,3.9svh,27px)}
+ .xo-info .xo-ac{flex-direction:row;gap:8px}
+ .xo-info .xo-ac a{flex:1 1 0;width:auto;min-width:0;min-height:clamp(44px,6.6svh,50px);padding:4px 10px;font-size:14px;line-height:1.15;text-align:center;white-space:normal}
+ .xo-info .xo-ac a svg{display:none}
+ .xo-ban .xo-pill{margin-top:1.4svh}.xo-ban .xo-pill a{min-height:42px;font-size:13.5px;padding:0 16px}
+ .xo-ny .xo-strip i{height:clamp(40px,6.4svh,52px);width:clamp(48px,7.6svh,62px)}
+}
+@media(max-width:960px) and (max-height:620px){
+ .xo-ny .xo-strip{display:none}
+ .xo-v.xo-ny{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ===== Computers fit the window (Dawn, Dec 1 5:27 PM): the December and January heroes take the height of the
+   visible window (whatever the browser's toolbars) and the clock, 2027, countdown and boxes scale with that height,
+   so nothing sits below the fold. ===== */
+@media(min-width:961px){
+ .xo-v{min-height:100vh;min-height:100svh;padding:calc(84px + 2.5vh) 22px 2.5vh}
+ .xo .xo-crowd{height:clamp(90px,17vh,230px)}
+ /* December: clock + countdown on the left, the plaque on the right */
+ .xo-dd .xo-time{width:min(460px,100%,calc(100vh - 300px));width:min(460px,100%,calc(100svh - 300px))}
+ .xo-dd .xo-time .xo-cd{margin-top:min(14px,1.6vh)}
+ .xo-plq{padding:clamp(34px,6vh,52px) clamp(28px,3.4vw,48px) clamp(24px,4.4vh,40px)}
+ .xo-plq .xo-xo{font-size:clamp(24px,min(3.6vw,5.2vh),44px)}
+ .xo-plq .xo-g3{font-size:clamp(84px,min(11vw,19vh),176px)}
+ .xo-plq .xo-ld{margin-top:clamp(8px,2vh,18px)}
+ .xo-plq .xo-ac{margin-top:clamp(12px,2.6vh,24px)}
+ .xo-dd .xo-pill{margin-top:clamp(10px,2vh,18px)}
+ /* January: Happy New Year banner */
+ .xo-v.xo-ny{padding-bottom:calc(clamp(64px,13vh,138px) + 2vh)}
+ .xo-wide{font-size:clamp(36px,min(7vw,10vh),104px)}
+ .xo-ban .xo-g3{font-size:clamp(90px,min(19vw,25vh),250px)}
+ .xo-info{margin-top:clamp(12px,2.6vh,26px);padding:clamp(14px,2.6vh,24px) 30px}
+ .xo-ban .xo-pill{margin-top:clamp(10px,2vh,20px)}
+ .xo-strip{bottom:clamp(14px,3.4vh,34px)}
+ .xo-strip i{width:clamp(86px,13.5vh,150px);height:clamp(60px,9.4vh,104px)}
+}
+@media(min-width:961px) and (max-height:720px){
+ .xo-cdr>div{min-width:68px;padding:8px 5px 7px}.xo-cdr b{font-size:clamp(24px,4.4vh,34px)}.xo-cdr span{margin-top:4px}
+ .xo-cdk{margin-bottom:6px}
+ .xo-plq .xo-ld{font-size:15.5px;line-height:1.5}.xo-dt{font-size:19px}
+ .xo-b1,.xo-b2{min-height:48px}.xo-info .xo-ac a{min-height:44px}
+ .xo-pq{font-size:17px}
+ .xo-v{padding-top:calc(84px + 1vh)}
+ .xo-wide{font-size:clamp(36px,min(7vw,8.5vh),104px)}
+ .xo-ban .xo-g3{font-size:clamp(90px,min(19vw,21vh),250px)}
+ .xo-ban .xo-xo{margin-top:6px}
+}
