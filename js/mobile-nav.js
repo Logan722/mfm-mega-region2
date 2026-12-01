@@ -44,6 +44,7 @@
         '.mfm-mobile-drawer.mn2{left:auto!important;right:0!important;width:min(84vw,400px)!important;inset:calc(var(--mfm-mobile-header-height,4.5rem) + env(safe-area-inset-top)) 0 0 auto!important;' +
         'display:flex;flex-direction:column;padding:18px 16px max(16px,env(safe-area-inset-bottom))!important;border-radius:26px 0 0 0;border-left:1px solid rgba(233,183,90,.28);' +
         'background:linear-gradient(200deg,rgba(255,214,140,.14),transparent 32%),linear-gradient(180deg,#182a52,#0b1328)!important;box-shadow:-18px 0 50px rgba(0,0,0,.4)!important;overflow-y:auto}' +
+        '.mfm-mobile-drawer.mn2[hidden]{display:none!important}' +   /* closed means closed (Dec 1 fix: display:flex above was beating [hidden]) */
         '.mfm-mobile-drawer.mn2:not([hidden]){animation:mn2In .32s cubic-bezier(.2,.8,.2,1)}' +
         '@keyframes mn2In{from{transform:translateX(104%)}to{transform:none}}' +
         '.mn2-h{margin:2px 0 12px 4px;font:600 20px/1.2 Fraunces,Georgia,serif;color:#fff;text-align:left}' +
