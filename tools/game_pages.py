@@ -13,7 +13,6 @@ SITE = 'MFM Mega Region 2 USA'
 # id: (address slug, kind, search title)
 SLUG = {
     'bquiz':    ('bible-quiz', 'Quiz', 'Bible Quiz: Daily Bible Trivia Questions'),
-    'word':     ('bible-word-of-the-day', 'Puzzle', 'Bible Word of the Day: Guess the Bible Word in Six Tries'),
     'connect':  ('bible-connections', 'Puzzle', 'Bible Connections: Find the Four Hidden Groups'),
     'wheel':    ('bible-word-connect', 'Puzzle', 'Bible Word Connect: Swipe Letters to Make Bible Words'),
     'dverse':   ('daily-bible-verse-game', 'Puzzle', 'Daily Bible Verse Game: Find the Book and Chapter'),

@@ -50,7 +50,7 @@ const EXTRA = { wheel: 100, story: 100 };   // bonus words; story walk + prayer 
 export const GAME = (m) => (String(m).startsWith('story') ? 'story' : { daily: 'bquiz', quiz: 'bquiz', kids: 'bquiz', blitz: 'bquiz' }[m] || m);
 const baseMode = (m) => String(m).split('~')[0];
 export const lpOf = (mode, pts) => Math.max(0, Math.min(100, Math.round(pts / FULL[baseMode(mode)] * 100)));
-export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'];
+export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'whoami', 'build', 'pairs', 'story'];   // Word of the Day removed (Dawn, Dec 2 2026)
 export const ROT_START = '2026-11-30';   // the Monday the rotation starts (week 1); set to the go-live week
 const BAD = /(https?:|www\.|\.(com|net|org)\b|\b(fuck\w*|shit\w*|bitch\w*|nigg\w*|porn\w*|pussy|asshole|bastard|satan\w*|sex\w*)\b)/i;
 const ORIGINS = ['https://mfmmegaregion2usa.org', 'https://www.mfmmegaregion2usa.org', 'https://mfmmegaregion2usa.netlify.app'];
@@ -103,10 +103,11 @@ export async function gotw(store, week) {
 // week before. The rest rest, and can come back later. Same rule in js/games2.js.
 export const FIXED = ['story', 'cross'];
 export const TILES = 6;
-export const SHELF_START = { '2026-11-30': ['bquiz', 'word', 'connect', 'whoami'] };   // launch week: no play stats yet
+export const SHELF_START = { '2026-11-30': ['bquiz', 'connect', 'whoami'] };   // launch week: no play stats yet
+export const GONE = ['word'];   // removed games (Word of the Day, Dec 2 2026): never on the shelf again
 export async function shelf(store, week, g) {
   const saved = await store.get(`shelf/${week}`, { type: 'json' });
-  if (saved && Array.isArray(saved.s)) return saved.s;
+  if (saved && Array.isArray(saved.s)) return saved.s.filter((x) => !GONE.includes(x));
   if (SHELF_START[week]) return SHELF_START[week];
   const out = (x) => RELEASE[x] && RELEASE[x] > week;
   const fixed = FIXED.filter((x) => !out(x)), n = TILES - new Set(fixed.concat([g])).size;

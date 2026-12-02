@@ -52,7 +52,7 @@
       copy.querySelector('.evm2-scroll').scrollTop = 0;
       if (!modal.querySelector('.evm2-grab')) { var g = document.createElement('div'); g.className = 'evm2-grab'; g.setAttribute('aria-hidden', 'true'); modal.insertBefore(g, modal.firstChild); }
       var flyer = mb.querySelector('.event-modal-flyer');
-      if (flyer && e.image) flyer.style.setProperty('--evm2-bg', 'url("' + String(e.image).replace(/"/g, '') + '")');
+      if (flyer && e.image) flyer.style.setProperty('--evm2-bg', 'url("' + String(e.image).replace(/"/g, '').replace(/^(?!\/|https?:)/, '/') + '")');
       /* "View full flyer" opens the picture itself */
       var vf = mb.querySelector('.evm2-view');
       if (!vf && flyer) { vf = document.createElement('a'); vf.className = 'evm2-view'; vf.target = '_blank'; vf.rel = 'noopener'; flyer.appendChild(vf); }

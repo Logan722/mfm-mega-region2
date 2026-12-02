@@ -478,6 +478,12 @@ def main():
         quiz_messages.build()
     except Exception as e:                         # never let the quiz stop a site build
         print('quiz messages: skipped (%s)' % e)
+    try:                                           # one icon set for leader social links (Dec 2 2026)
+        import social_icons, branch_albums
+        social_icons.main()
+        branch_albums.main()
+    except Exception as e:
+        print('social icons: skipped (%s)' % e)
     ev = snapshot()
     build_latest_video()
     import newsletter_hub                          # /newsletter: latest issue + archive from Brevo sends

@@ -816,3 +816,7 @@ a.ek-btn,button.ek-btn{color:#142240!important}a.ek-btn.ghost{color:#142240!impo
 /* Small phones (up to 375px): "Gather with expectation." stays on one line without pushing the page sideways.
    (The site-wide h2 minimum of 34px is 11px too wide at 360px; the repeated id outranks that rule.) */
 @media(max-width:389px){#content #ev2-h#ev2-h#ev2-h{font-size:7.8vw!important}}
+/* Testimony share: the real WhatsApp mark, white on WhatsApp green with readable contrast (Dec 2 2026) */
+.dz .tc .wa,.dz .wa{width:40px;height:40px;background:#15803d;box-shadow:0 2px 8px rgba(21,128,61,.25);transition:background .2s,transform .2s}
+.dz .wa svg.si{width:20px;height:20px;fill:#fff!important;stroke:none!important}
+.dz .wa:hover,.dz .wa:focus-visible{background:#166534;transform:translateY(-1px)}

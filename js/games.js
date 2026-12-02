@@ -45,7 +45,6 @@
     function shut() { box.remove(); } ok.addEventListener('click', shut); box.addEventListener('click', function (e) { if (e.target === box) shut(); });
   }
   function firstHelp(id) { var seen = ls('mfm-how') || {}; if (!seen[id]) setTimeout(function () { showHelp(id); }, 250); }
-  document.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('[data-mode="word"]'); if (w && !(ls('mfm-how') || {}).word) { var tries = 0, iv = setInterval(function () { if (document.querySelector('#play-app .wd-row')) { clearInterval(iv); showHelp('word'); } else if (++tries > 40) clearInterval(iv); }, 150); } });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#play-app [data-help]'); if (b) showHelp(b.getAttribute('data-help')); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var hb = document.querySelector('#play-app .gx-howbox'); if (hb) { e.stopImmediatePropagation(); e.preventDefault(); hb.remove(); } }, true);
   X.GAMES = G; X.ICON = ICON;
@@ -284,7 +283,7 @@
     s.cur = [];
     if (s.P.t.indexOf(w) >= 0) { if (s.found.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.found.push(w); s.pts += w.length * 20; s.foundT++; whFrame(); popAt(document.querySelector('#play-app .wh-cur'), '+' + (w.length * 20)); topPts(); if (s.found.length === s.P.t.length) later(whNext, reduce ? 0 : 700); return; }
     if (s.P.b.indexOf(w) >= 0) { if (s.bonus.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.bonus.push(w); if (s.bonusN < 10) { s.pts += 10; s.bonusN++; } whFrame(); msg('Bonus word: ' + w + ' +10', 'good'); topPts(); return; }
-    whFrame(); shake(document.querySelector('#play-app .wh-cur')); msg('Not in the list');
+    whFrame(); shake(document.querySelector('#play-app .wh-wheel')); msg('Not in the list');   /* only the wheel shakes (Dawn, Dec 2 2026) */
   }
   function whNext() {
     var s = S(); s.totalT += s.P.t.length; s.done = s.done || []; s.done.push({ P: s.P, found: s.found.length });

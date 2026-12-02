@@ -1,0 +1,30 @@
+{
+ "from-who-to-me": {
+  "seconds": 67.988027,
+  "samples": 2998272,
+  "tempo": 84.7,
+  "from": 6.43,
+  "of": 110.0
+ },
+ "hope-praise-dance": {
+  "seconds": 76.90449,
+  "samples": 3391488,
+  "tempo": 112.3,
+  "from": 6.42,
+  "of": 230.6
+ },
+ "afrobeat-instrumental": {
+  "seconds": 73.560816,
+  "samples": 3244032,
+  "tempo": 143.6,
+  "from": 6.25,
+  "of": 177.8
+ },
+ "soaking-prayer-piano": {
+  "seconds": 150.0,
+  "samples": 6615000,
+  "tempo": 0.0,
+  "from": 4.0,
+  "of": 226.6
+ }
+}

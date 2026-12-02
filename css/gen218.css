@@ -112,3 +112,12 @@ main.gf .message-card>div>div{justify-content:center}
 /* QC 2026-11-26: contrast */
 .gf .gen-moments blockquote cite{color:#142240}
 .gf .gen-moments .gm-note{opacity:1;color:#5f6776}
+/* Gen218 conference photos on the Gen218 page (from the gallery album) */
+.gf .gen-moments .gm-photos{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 10px;text-decoration:none;border-radius:16px}
+.gf .gen-moments .gm-photos picture{display:block;aspect-ratio:1;overflow:hidden;border-radius:12px;background:#e9e4d8}
+.gf .gen-moments .gm-photos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gf .gen-moments .gm-photos:hover img{transform:scale(1.05)}
+.gf .gen-moments .gm-more-n{position:absolute;right:0;top:0;width:calc((100% - 24px)/4);aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:rgba(20,34,64,.72);color:#fff;font:700 clamp(18px,2.2vw,26px)/1 Fraunces,Georgia,serif}
+.gf .gen-moments .gm-photos:focus-visible{outline:3px solid #c9952c;outline-offset:4px}
+.gf .gen-moments .gm-photos-link{display:inline-block;margin:0 0 6px;font-weight:700;font-size:15px;color:#9a6b12;text-decoration:none;border-bottom:2px solid rgba(201,149,44,.45)}
+.gf .gen-moments .gm-photos-link:hover{border-color:#c9952c}

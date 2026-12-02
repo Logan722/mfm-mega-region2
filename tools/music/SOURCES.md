@@ -35,3 +35,19 @@ Silence trimmed from the start and end of every file, and the player crossfades 
 Other candidates Dawn can choose from (preview music page): I Surrender All 146073, Be Still My Soul 247207, All Creatures of Our God and King 247210, Be Thou My Vision 255035, Crown Him with Many Crowns 252157, Jesus Paid It All 314836, Praise to the Lord 247399, Peaceful Joy 395073, Peaceful Prayer Piano 223373, Beautiful Worship Piano 240319, Guitar Worship to Jesus 301253, Worship (uplifting) 164266, Gospel Worship Keys 391977, Gospel Worship Band 400470 (numbers = the end of the Pixabay page address). Originals are kept in Dawn's `Documents\MFM-web-incoming\music` folder.
 
 Hymns removed Nov 29 (Dawn). Rules: no hymns; instrumental only (no vocals, so no lyrics to check); no covers of copyrighted modern worship songs; Christmas music only in December, if ever.
+
+## Dec 2 2026 (Dawn): no hymns at all, one track looped
+
+Dawn heard hymn-like music in the games and asked for no hymns at all, and for one track looping smoothly instead of switching songs.
+Removed from the site: every track with no drums (gospel-celebration, gospel-church-groove, worship-gospel-groove: church organ/piano styles that can sound like hymns, measured percussive share 1.5-4%), gospel-band-praise, gospel-prayer, mornings-first-light, and the tracks no longer in use (ebenezer-afro, dance-from-your-throne, firelight-praise, praise-revival-dance).
+
+Now one seamless loop per kind of game (`tools/music/make_loops.py`, sources in `tools/music/src/`, lengths in `loops.json`):
+
+| Kind | Loop file | From | Length |
+|---|---|---|---|
+| Word games and puzzles (focus) | loop-from-who-to-me.mp3 | From Who To Me (gospel hip-hop beat), 85 bpm | 68 s |
+| Quizzes (steady) | loop-hope-praise-dance.mp3 | Hope (gospel praise dance instrumental), 112 bpm | 77 s |
+| Party and team games (lively) | loop-afrobeat-instrumental.mp3 | Afrobeat Instrumental, 144 bpm | 74 s |
+| Bible Stories | loop-soaking-prayer-piano.mp3 | Christian Instrumental Piano Worship (soaking, no melody of a hymn) | 150 s |
+
+Each loop is cut on whole bars, with the bar after the cut blended into the start, and plays through Web Audio, so it repeats with no gap and stays in time.

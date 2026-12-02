@@ -19,7 +19,7 @@
   };
   var G = {
     bquiz: { name: 'Quiz', line: 'Daily 10, a fresh quiz, a 60-second speed round, kids questions or a team battle. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
-    word: { name: 'Word of the Day', line: 'Guess the Bible word in six tries, then read the verse it comes from.', badges: ['Daily', 'Solo'], lb: 1 },
+    word: { name: 'Word of the Day', line: 'Guess the Bible word in six tries, then read the verse it comes from.', badges: ['Daily', 'Solo'], lb: 1, gone: 1 },   /* removed Dec 2 2026 (Dawn): kept only so old scores in a profile still have a name */
     connect: { name: 'Connections', line: '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
     wheel: { name: 'Word Connect', line: 'Swipe the letters to make words and unlock a verse.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
     dverse: { name: 'Daily Verse', line: 'Read today’s verse and find where it is: the book, then the chapter, in 5 tries.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
@@ -37,7 +37,7 @@
   };
   var COL = { bquiz: ['#2c63d6', '#1d46a6'], word: ['#1f9d63', '#127046'], connect: ['#8a5cc7', '#5c3797'], wheel: ['#e2511f', '#a3330e'], dverse: ['#c48a1f', '#86590f'], whoami: ['#11908f', '#0a5e5d'], build: ['#d6336c', '#9a1d4a'], imposter: ['#44557a', '#232d46'], charades: ['#ff8a3d', '#c9501a'], pairs: ['#3fa34d', '#246f30'], story: ['#7a3fa0', '#4f2470'], emoji: ['#f0a31a', '#b36a00'], tline: ['#2f8fd0', '#1b5f91'], cross: ['#5a6fd8', '#3445a0'], escape: ['#b8442f', '#7d2817'] };
   /* weeks 1-8: each scorable game gets one turn; after that the server picks from play stats (netlify/functions/leaderboard.mjs uses the same ORDER and ROT_START) */
-  var ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'word', 'whoami', 'build', 'pairs', 'story'], ROT_START = '2026-11-30';
+  var ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'whoami', 'build', 'pairs', 'story'], ROT_START = '2026-11-30';
   /* a new game starts as Game of the Week on the Monday it comes out; the weekly turns carry on around it (same DEBUT in leaderboard.mjs) */
   var DEBUT = { '2026-12-07': 'cross', '2026-12-14': 'tline', '2026-12-21': 'emoji', '2026-12-28': 'escape' };
   function turn(wk) { var i = Math.max(0, Math.round((Date.parse(wk) - Date.parse(ROT_START)) / (7 * 864e5))); Object.keys(DEBUT).forEach(function (d) { if (d < wk) i--; }); return ORDER[((i % ORDER.length) + ORDER.length) % ORDER.length]; }

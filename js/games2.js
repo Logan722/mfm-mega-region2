@@ -69,10 +69,10 @@
      the live room + 6 game tiles. Fixed: Bible Stories, Mini Crossword (once it is out), the live room. The other tiles change
      every Monday: the Game of the Week + the games most played last week (the leaderboard picks them; same rule in
      netlify/functions/leaderboard.mjs). The others rest and can come back. */
-  var FIXED = ['story', 'cross'], TILES = 6, SHELF_START = { '2026-11-30': ['bquiz', 'word', 'connect', 'whoami'] };
+  var FIXED = ['story', 'cross'], TILES = 6, SHELF_START = { '2026-11-30': ['bquiz', 'connect', 'whoami'] };
   function shelfIds() {
     var g = X.gotwId(), fixed = FIXED.filter(function (x) { return G[x] && !W.out(x); });
-    var ok = function (x) { return G[x] && !W.out(x) && FIXED.indexOf(x) < 0 && x !== g; };
+    var ok = function (x) { return G[x] && !G[x].gone && !W.out(x) && FIXED.indexOf(x) < 0 && x !== g; };
     var pop = (X.serverShelf || SHELF_START[W.monday()] || []).filter(ok);
     var O = W.ORDER.concat(NEW), at = Math.max(0, O.indexOf(g)), rest = O.slice(at + 1).concat(O.slice(0, at)).filter(function (x) { return ok(x) && pop.indexOf(x) < 0; });
     var out = [g]; fixed.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });

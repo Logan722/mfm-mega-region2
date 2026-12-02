@@ -510,6 +510,28 @@ def refresh_women():
 GEN_MAX = 7
 GEN_START, GEN_END = '<!-- gen218-videos:start -->', '<!-- gen218-videos:end -->'
 
+GEN_GALLERY = '/gallery-gen218-prayer-conference-2026'
+
+def gen218_photo_strip():
+    """Four photos from the Gen218 conference gallery (read from the gallery hub's data) linking to the full album.
+    Empty string if the album is missing, so the page never shows a broken strip."""
+    try:
+        hub = (ROOT / 'gallery.html').read_text()
+        m = re.search(r'var DATA=(\{.*?\});', hub, re.S)
+        gn = json.loads(m.group(1)).get('gn', []) if m else []
+    except Exception:
+        gn = []
+    if len(gn) < 4 or not (ROOT / (GEN_GALLERY.strip('/') + '.html')).exists():
+        return ''
+    pics = gn[:4]
+    tiles = ''.join(
+        '<picture><source type="image/webp" srcset="' + x['w800'] + '"><img src="' + x['jpg'] + '" alt="" width="400" height="400" loading="lazy" decoding="async"></picture>'
+        for x in pics)
+    more = len(gn) - 3
+    return ('<a class="gm-photos" href="' + GEN_GALLERY + '" aria-label="See all ' + str(len(gn)) + ' photos from the Gen218 Regional Prayer Conference">'
+            + tiles + '<span class="gm-more-n" aria-hidden="true">+' + str(more) + '</span></a>'
+            '<a class="gm-photos-link" href="' + GEN_GALLERY + '">See all ' + str(len(gn)) + ' photos from the conference &rarr;</a>')
+
 def refresh_gen218():
     """Gen218 page 'Ministry moments' = newest Gen218 video (click-to-play) + any other Gen218 messages, from the Media library."""
     cards = library_cards()
@@ -531,7 +553,7 @@ def refresh_gen218():
            'preparation and God&rsquo;s best for marriage. Missed it, or want to pray through it again? The full service is here.</p>'
            '<blockquote>&ldquo;For I know the thoughts that I think toward you, saith the Lord, thoughts of peace, and not of evil, '
            'to give you an expected end.&rdquo;<cite>Jeremiah 29:11</cite></blockquote>'
-           '<p class="gm-note">Photos from the conference are coming soon.</p>'
+           + gen218_photo_strip() +
            '<div class="hero-actions"><a class="button" href="' + top['href'] + '">Watch the conference</a>'
            '<a class="button light" href="/media">More messages</a></div></div>'
            '<div class="gm-video"><a class="yt-lite" href="https://www.youtube.com/watch?v=' + top['id'] + '" data-yt="' + top['id'] + '" data-title="' + t + '">'

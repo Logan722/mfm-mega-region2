@@ -991,7 +991,7 @@ body.mfm-menu-open { overflow: hidden; overscroll-behavior: none; }
 
 /* ===== Icons + spotlight arrows (Dawn approved) ===== */
 .connect-tile.youtube>b{background:#FF0000!important}
-.connect-tile.whatsapp>b{background:#25D366!important}
+.connect-tile.whatsapp>b{background:#15803d!important}
 .connect-tile.facebook>b{background:#1877F2!important}
 .connect-tile.instagram>b{background:#E1306C!important}
 .connect-tile>b svg{width:24px;height:24px}
@@ -1412,7 +1412,7 @@ html body .mfm-pop-btn:hover{background:#22355f!important;color:#fff!important}
 
 /* --- titles: one voice (Fraunces 500), one scale --- */
 h1:not(.pg-word):not(.home-hero-content h1):not(#play-app h1):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(44px,6vw,88px)!important;line-height:1.04!important;letter-spacing:-.01em!important}
-h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(#evtTitle):not(.sub-h2):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
+h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(#evtTitle):not(.sub-h2):not([style*="font"]):not(dialog h2):not(.fftw-section-h){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
 #rf-latest-title{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
 .legal-body h2{font-family:Fraunces,Georgia,serif!important;font-weight:500!important}
 
@@ -1641,3 +1641,22 @@ html body :is(.tsa-feat .tsa-k, .navy .message-card small, .wf .navy .message-ca
 /* small grey labels on white detail cards: darker grey so they read (was #8a8f98, 3.3:1 -> 5.9:1) */
 html body :is(.ev-k, .bp-k, .bp-soc-lbl, .rc-sp, .mag-archive-note){color:#5f6672!important}
 .event-modal-backdrop[hidden],.branch-modal[hidden]{display:none!important} /* Dec 1 2026: a closed pop-up stays hidden from the first paint (it showed for a moment while /events loaded) */
+/* ===== Social links: one look everywhere (Dec 2 2026) =====
+   Same 44px gold-ringed circle, same solid brand glyphs (tools/social_icons.py).
+   Navy glyph on light backgrounds, cream glyph on navy; gold fill on hover. */
+html body .leader-socials{display:flex!important;flex-wrap:wrap;gap:10px!important;justify-content:center;margin-top:14px}
+html body .leader-socials a{width:44px!important;height:44px!important;min-width:44px;min-height:44px;border-radius:50%!important;display:grid!important;place-items:center!important;background:#fff!important;border:1.5px solid #c9952c!important;color:#142240!important;opacity:1!important;box-shadow:0 2px 8px rgba(20,34,64,.08);transition:background .2s,color .2s,transform .2s,border-color .2s}
+html body .leader-socials a svg{width:20px!important;height:20px!important}
+html body .leader-socials a svg.si{fill:currentColor!important;stroke:none!important}
+html body .leader-socials a svg.si-o{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+html body .leader-socials a:hover,html body .leader-socials a:focus-visible{background:#c9952c!important;border-color:#c9952c!important;color:#142240!important;transform:translateY(-2px)}
+html body .leader-socials a:focus-visible{outline:3px solid #c9952c!important;outline-offset:3px}
+html body .navy .leader-socials a,html body .w1-lead .leader-socials a,html body .regional-leadership .leader-socials a{background:rgba(255,255,255,.06)!important;border-color:rgba(224,173,69,.75)!important;color:#f6ead0!important;box-shadow:none}
+html body .navy .leader-socials a:hover,html body .w1-lead .leader-socials a:hover,html body .regional-leadership .leader-socials a:hover,html body .navy .leader-socials a:focus-visible,html body .w1-lead .leader-socials a:focus-visible{background:#e0ad45!important;border-color:#e0ad45!important;color:#142240!important}
+@media (prefers-reduced-motion:reduce){html body .leader-socials a{transition:none}html body .leader-socials a:hover{transform:none}}
+/* Leader profile pop-up on phones: the kicker and the name stay clear of the close button and inside the card */
+@media (max-width:760px){dialog.wf-ld .id{padding-right:40px}dialog.wf-ld .id h2{font-size:clamp(19px,5.6vw,23px);line-height:1.15;overflow-wrap:anywhere}dialog.wf-ld .k{padding-right:0}}
+/* Fire for the Week: section headings readable on cream (were pale gold, 2.5:1) */
+.fftw-page .fftw-section-h{color:#142240;font-size:17px;letter-spacing:.12em;line-height:1.3;border-bottom-color:#c9952c}
+.fftw-page .fftw-btn-wa:hover{background:#166534}
+@media (max-width:760px){dialog.wf-ld .top{grid-template-columns:38% minmax(0,1fr)}dialog.wf-ld .id{min-width:0}dialog.wf-ld .k{flex-wrap:wrap;justify-content:center;white-space:normal;text-align:center;letter-spacing:.12em}dialog.wf-ld .k:before,dialog.wf-ld .k:after{display:none}}

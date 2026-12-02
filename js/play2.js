@@ -496,13 +496,58 @@
     var link = challengeLink({ c: 'blitz', seed: S.seed, s: S.score, p: S.pts }), share = 'MFM Play & Grow — 60-second Blitz: ' + S.score + ' right (' + acc + '%)\nI challenge you to beat me — same statements: ' + link;
     frame('<div class="st-confetti" aria-hidden="true"></div><div class="st-card st-res"><p class="st-k">60-second Blitz</p><div class="bz-big"><b>' + S.score + '</b><span>right in 60 seconds</span></div>' + versus(S.score, S.pts, n) +
       '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + acc + '%</b><small>accuracy</small></div><div><b>' + S.best + '</b><small>best streak</small></div></div>' +
-      (S.miss.length ? '<div class="bz-review"><p class="st-k">Learn from the ones you missed</p>' + S.miss.slice(0, 5).map(function (m) { return '<div class="bz-miss"><p>' + esc(m.s) + (m.a ? ' &mdash; ' + esc(m.a) : '') + '</p><b>' + (m.t ? 'True' : 'False') + '</b> &mdash; ' + esc(m.explain) + (m.source ? ' <a target="_blank" rel="noopener" href="' + esc(m.source.url) + '">Source &rarr;</a>' : '') + '</div>'; }).join('') + '</div>' : '') +
+      bzReview() +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '">' + (S.ch ? 'Challenge them back' : 'Challenge a friend') + '</a><button type="button" class="pg-btn light st-again">Play again</button></div>' + previewTry(link) +
       '<div class="st-acts two"><button type="button" class="pg-btn ghost st-more">Play another game</button><button type="button" class="pg-btn ghost st-board">See the leaderboard</button></div></div>', 'done');
     if (S.score >= 15) confetti();
+    bzReviewBind();
     stage.querySelector('.st-again').addEventListener('click', function () { beginBlitz('blitz'); });
     stage.querySelector('.st-more').addEventListener('click', function () { close(); scrollToId('games'); });
     stage.querySelector('.st-board').addEventListener('click', function () { close(); scrollToId('leaderboard'); });
+  }
+
+  /* Blitz look-back (Dawn, Dec 2 2026): the statements you missed and the ones you got right, one card at a time.
+     Swipe on a phone; arrows, dots or the arrow keys on a computer. "Missed" opens first. */
+  function bzReview() {
+    var len = S.list.length; if (!S.marks.length) return '';
+    var seen = {}, items = [];
+    S.marks.forEach(function (ok, k) { var it = S.list[k % len], key = it.s + '|' + (it.a || ''); if (seen[key]) return; seen[key] = 1; items.push({ it: it, ok: ok }); });
+    var nMiss = items.filter(function (x) { return !x.ok; }).length, nRight = items.length - nMiss, f = nMiss ? 'miss' : 'right';
+    var tab = function (id, label, n) { return '<button type="button" role="tab" class="bz-tab ' + id + '" data-f="' + id + '" aria-selected="' + (f === id) + '"' + (n ? '' : ' disabled') + '>' + label + ' <b>' + n + '</b></button>'; };
+    var cards = items.map(function (x) { var it = x.it, id = x.ok ? 'right' : 'miss';
+      return '<article class="bz-rc ' + id + '" data-f="' + id + '"' + (id === f ? '' : ' hidden') + ' aria-roledescription="slide">' +
+        '<p class="bz-rc-tag">' + (x.ok ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>You got it right' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>You missed this one') + '</p>' +
+        '<p class="bz-rc-s">' + esc(it.s) + (it.a ? '<span> &mdash; ' + esc(it.a) + '</span>' : '') + '</p>' +
+        '<p class="bz-rc-a"><b>' + (it.t ? 'True' : 'False') + '</b>' + (it.explain ? ' &mdash; ' + esc(it.explain) : '') + '</p>' +
+        (it.source ? '<a class="bz-rc-src" target="_blank" rel="noopener" href="' + esc(it.source.url) + '">Source &rarr;</a>' : '') + '</article>'; }).join('');
+    return '<div class="bz-review"><p class="st-k">Look back at your answers</p><div class="bz-tabs" role="tablist" aria-label="Show">' + tab('miss', 'Missed', nMiss) + tab('right', 'Got right', nRight) + '</div>' +
+      '<div class="bz-car-w"><button type="button" class="bz-arr prev" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="bz-car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Your answers">' + cards + '</div>' +
+      '<button type="button" class="bz-arr next" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
+      '<div class="bz-dots" aria-hidden="true"></div><p class="bz-pos" aria-live="polite"></p></div>';
+  }
+  function bzReviewBind() {
+    var box = stage.querySelector('.bz-review'); if (!box) return;
+    var car = box.querySelector('.bz-car'), prev = box.querySelector('.bz-arr.prev'), next = box.querySelector('.bz-arr.next'), dots = box.querySelector('.bz-dots'), pos = box.querySelector('.bz-pos');
+    var smooth = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var shown = function () { return Array.prototype.filter.call(car.children, function (c) { return !c.hidden; }); };
+    var at = function () { return Math.max(0, Math.round(car.scrollLeft / Math.max(1, car.clientWidth))); };
+    var go = function (i) { var n = shown().length; i = Math.max(0, Math.min(n - 1, i)); car.scrollTo({ left: i * car.clientWidth, behavior: smooth }); };
+    var paint = function () { var n = shown().length, i = Math.min(at(), n - 1);
+      prev.disabled = i <= 0; next.disabled = i >= n - 1;
+      pos.textContent = n ? (i + 1) + ' of ' + n + (n > 1 && i === 0 ? ' · swipe for more' : '') : '';
+      if (dots.children.length !== (n <= 15 ? n : 0)) dots.innerHTML = n <= 15 ? new Array(n + 1).join('<i></i>') : '';
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : ''; }); };
+    var raf = 0; car.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); }); }, { passive: true });
+    prev.addEventListener('click', function () { go(at() - 1); });
+    next.addEventListener('click', function () { go(at() + 1); });
+    car.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } });
+    box.querySelectorAll('.bz-tab').forEach(function (t) { t.addEventListener('click', function () {
+      var f = t.dataset.f; box.querySelectorAll('.bz-tab').forEach(function (x) { x.setAttribute('aria-selected', x === t); });
+      Array.prototype.forEach.call(car.children, function (c) { c.hidden = c.dataset.f !== f; });
+      car.scrollLeft = 0; paint(); }); });
+    window.addEventListener('resize', paint);
+    paint();
   }
 
   /* ---------- Word of the Day: guess the Bible word in six tries ---------- */
@@ -694,7 +739,7 @@
   document.querySelectorAll('.lb-tab').forEach(function (t) { t.addEventListener('click', function () { document.querySelectorAll('.lb-tab').forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t ? 'true' : 'false'); }); TAB = t.dataset.tab; renderBoard(); }); });
   (function () {
     var bar = document.getElementById('lb-gtabs'); if (!bar || !window.GOTW) return;
-    var ids = ['all', 'bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story'];
+    var ids = ['all', 'bquiz', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story'];
     bar.innerHTML = ids.map(function (id) { return '<button type="button" role="tab" class="lb-gt' + (id === GT ? ' on' : '') + '" aria-selected="' + (id === GT) + '" data-gt="' + id + '">' + (id === 'all' ? 'All games' : esc(window.GOTW.G[id].name)) + '</button>'; }).join('');
     bar.addEventListener('click', function (e) { var b = e.target.closest('[data-gt]'); if (!b) return; GT = b.getAttribute('data-gt'); bar.querySelectorAll('.lb-gt').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       var note = document.getElementById('lb-gnote'); if (note) note.innerHTML = GT === 'all' ? 'Board points from every game. Each game is worth up to 100 a day; the Game of the Week counts double.' : esc(window.GOTW.G[GT].name) + ' ranking in real ' + esc(window.GOTW.G[GT].name) + ' points this week.';
@@ -904,6 +949,7 @@
     document.querySelectorAll('[data-dayno]').forEach(function (x) { x.textContent = '#' + dn; });
         refreshHub(); loadBoard();
     var ch = readChallenge(location.search) || readChallenge(location.hash.indexOf('c=') >= 0 ? location.hash : '');
+    if (ch && ch.c === 'word') ch = null;   /* Word of the Day was removed (Dawn, Dec 2 2026): old challenge links open the hub */
     if (ch) challengeIntro(ch);
     else { var pq = /[?&#]play=([a-z]+)/.exec(location.search + location.hash), go = function () { if (pq && X.games[pq[1]]) start(pq[1]); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
   });

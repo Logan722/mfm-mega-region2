@@ -92,7 +92,6 @@ PAGES = {
 # Play & Grow: every game gets its own address /play/<id> (a small page with that game's preview that opens the game)
 GAMES = {
     'bquiz': ('Quiz', 'Daily 10, a fresh quiz, a 60-second speed round, kids questions or a team battle. Questions from the Bible, MFM and our pastors’ books.'),
-    'word': ('Word of the Day', 'Guess the Bible word in six tries, then read the verse it comes from.'),
     'connect': ('Connections', '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.'),
     'wheel': ('Word Connect', 'Swipe the letters to make words and unlock a verse.'),
     'dverse': ('Daily Verse', 'Read today’s verse and find where it is: the book, then the chapter, in 5 tries.'),

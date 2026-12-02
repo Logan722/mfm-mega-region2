@@ -129,8 +129,8 @@ require('fs').mkdirSync(OUT, { recursive: true });
 
     // Bible Quiz hub -> Daily 10 opens
     await play('bquiz'); await shot('bquiz-hub'); await p.click('#play-app [data-q=daily]'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 }); ok('bquiz daily opens', true); await shot('bquiz-daily'); await close();
-    // Word of the Day opens
-    await play('word'); await p.waitForSelector('#play-app .wd-row', { timeout: 8000 }); ok('word opens', true); await close();
+    // Word of the Day was removed on Dec 2 2026: its tile must be gone
+    ok('word of the day removed', !(await p.$('.gt[data-game="word"]')));
 
     // Charades (desktop only: waits for a 45 s turn)
     if (tag === 'd') {

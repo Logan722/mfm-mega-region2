@@ -2811,7 +2811,7 @@ html body .mfm-pop-btn:hover{background:#22355f!important;color:#fff!important}
 
 /* --- titles: one voice (Fraunces 500), one scale --- */
 h1:not(.pg-word):not(.home-hero-content h1):not(#play-app h1):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(44px,6vw,88px)!important;line-height:1.04!important;letter-spacing:-.01em!important}
-h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(#evtTitle):not(.sub-h2):not([style*="font"]){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
+h2:not(.pg-h2):not(#play-app h2):not(.legal-body h2):not(#rf-latest-title):not(#evtTitle):not(.sub-h2):not([style*="font"]):not(dialog h2):not(.fftw-section-h){font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
 #rf-latest-title{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
 .legal-body h2{font-family:Fraunces,Georgia,serif!important;font-weight:500!important}
 
@@ -3039,3 +3039,14 @@ html body :is(.event-card small, .branch-card small){color:#142240!important;-we
 html body :is(.tsa-feat .tsa-k, .navy .message-card small, .wf .navy .message-card small){color:#f0e6d0!important;-webkit-text-fill-color:#f0e6d0}
 /* small grey labels on white detail cards: darker grey so they read (was #8a8f98, 3.3:1 -> 5.9:1) */
 html body :is(.ev-k, .bp-k, .bp-soc-lbl, .rc-sp, .mag-archive-note){color:#5f6672!important}
+/* Branch page: photos from this branch's album (tools/branch_albums.py, Dec 2 2026) */
+.bp-album{margin-top:22px}
+.bp-album-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 10px;border-radius:14px;text-decoration:none}
+.bp-album-grid picture{display:block;aspect-ratio:1;overflow:hidden;border-radius:12px;background:#ece6d8}
+.bp-album-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bp-album-grid:hover img{transform:scale(1.05)}
+.bp-album-grid:focus-visible{outline:3px solid #c9952c;outline-offset:4px}
+.bp-album-n{position:absolute;right:0;top:0;width:calc((100% - 24px)/4);aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:rgba(20,34,64,.72);color:#fff;font:700 22px/1 Fraunces,Georgia,serif}
+.bp-album-link{font-weight:700;font-size:15px;color:#8a5c0e;text-decoration:none;border-bottom:2px solid rgba(201,149,44,.45)}
+.bp-album-link:hover{border-color:#c9952c}
+@media (prefers-reduced-motion:reduce){.bp-album-grid img{transition:none}}

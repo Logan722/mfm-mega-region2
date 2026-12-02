@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Seamless one-track loops for Play & Grow (Dawn, Dec 2 2026: "no hymns at all"; "loop one track, repetitively,
+so it feels like a smooth flow" instead of switching between songs).
+
+For each chosen track: find the beats (librosa), cut a whole number of bars, and pre-mix the bar after the loop
+end into the loop start (equal-power), so when the loop repeats, the music carries straight on in time.
+Writes audio/play/loop-<name>.mp3 and prints each loop's exact length for js/music.js (LOOPS).
+Ambient tracks (no beat) use a long 6-second blend instead.
+"""
+import json, subprocess, sys
+from pathlib import Path
+import numpy as np
+import librosa, soundfile as sf
+
+ROOT = Path(__file__).resolve().parents[2]
+SR = 44100
+TRACKS = {  # name: (beat-based?, target loop seconds)
+    'from-who-to-me': (True, 70),          # focus: calm gospel hip-hop beat (word games, puzzles)
+    'hope-praise-dance': (True, 80),       # steady: quizzes
+    'afrobeat-instrumental': (True, 75),   # lively: party and team games
+    'soaking-prayer-piano': (False, 150),  # Bible Stories: soft ambient piano
+}
+
+
+def eqp(n):
+    t = np.linspace(0, 1, n, endpoint=False)
+    return np.cos(t * np.pi / 2), np.sin(t * np.pi / 2)   # fade-out, fade-in
+
+
+def make(name, beaty, target):
+    y, _ = librosa.load(str(ROOT / 'tools/music/src' / (name + '.mp3')), sr=SR, mono=False)
+    if y.ndim == 1:
+        y = np.stack([y, y])
+    mono = librosa.to_mono(y)
+    dur = y.shape[1] / SR
+    if beaty:
+        tempo, beats = librosa.beat.beat_track(y=mono, sr=SR, units='samples', tightness=200)
+        beats = np.asarray(beats)
+        per = float(np.median(np.diff(beats)))           # samples per beat
+        start_i = int(np.searchsorted(beats, 6 * SR))     # skip the intro
+        bars = max(8, int(round(target * SR / per / 4)))  # whole bars of 4 beats
+        bars -= bars % 4                                  # phrases of 4 bars
+        while start_i + bars * 4 + 4 >= len(beats) and bars > 8:
+            bars -= 4
+        s = int(beats[start_i])
+        length = int(round(per * 4 * bars))               # exact grid, so the seam lands on the beat
+        ov = int(round(per * 4))                          # one bar of overlap
+    else:
+        s, length, ov = int(4 * SR), int(target * SR), int(6 * SR)
+        tempo = 0
+    if s + length + ov > y.shape[1]:
+        raise SystemExit('%s: track too short for the loop' % name)
+    a = y[:, s:s + length + ov].copy()
+    out_, in_ = eqp(ov)
+    loop = a[:, :length].copy()
+    loop[:, :ov] = a[:, :ov] * in_ + a[:, length:length + ov] * out_
+    # short safety fade on the very first and last samples is not needed: the seam is continuous by construction
+    wav = ROOT / ('tools/music/tmp-' + name + '.wav')
+    sf.write(str(wav), loop.T, SR, subtype='PCM_16')
+    mp3 = ROOT / 'audio/play' / ('loop-' + name + '.mp3')
+    tmp = mp3.with_suffix('.tmp.mp3')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(wav), '-c:a', 'libmp3lame', '-b:a', '128k', str(tmp)], check=True)
+    tmp.replace(mp3)
+    wav.unlink()
+    return {'seconds': round(length / SR, 6), 'samples': length, 'tempo': round(float(np.atleast_1d(tempo)[0]), 1), 'from': round(s / SR, 2), 'of': round(dur, 1)}
+
+
+if __name__ == '__main__':
+    res = {n: make(n, b, t) for n, (b, t) in TRACKS.items()}
+    (ROOT / 'tools/music/loops.json').write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))

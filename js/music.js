@@ -1,7 +1,7 @@
 /* Play & Grow background music (Dawn, Nov 28 2026): soft piano under every game and Bible Story,
    ON by default with a mute button in the game's top bar; each person's choice is remembered ("mfm-music").
    Browsers only allow sound after a tap, so it starts on the tap that opens a game or starts a story.
-   Music (Dawn, Nov 28: real Christian recordings, rotated): audio/play/*.mp3, from Pixabay under the
+   Music (Dawn, Nov 28: real Christian recordings; Dec 2: one seamless loop per kind of game, no hymns): audio/play/*.mp3, from Pixabay under the
    Pixabay Content License (free on a website, no credit required). Sources: tools/music/SOURCES.md. */
 (function () {
   var KEY = 'mfm-music', BASE = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/');
@@ -16,91 +16,85 @@
      same track twice in a row, and only comes round again after every track in it has played. Each day starts at a
      different place in the list. */
   var isStory = !!document.getElementById('title') && !!document.getElementById('start');
-  var POOLS = {
-    focus:  ['worship-gospel-groove', 'gospel-church-groove', 'gospel-band-praise', 'gospel-celebration'],
-    steady: ['gospel-band-praise', 'ebenezer-afro', 'hope-praise-dance', 'from-who-to-me', 'dance-from-your-throne', 'praise-revival-dance'],
-    lively: ['ebenezer-afro', 'praise-revival-dance', 'firelight-praise', 'afrobeat-instrumental', 'dance-from-your-throne', 'from-who-to-me'],
-    story:  ['soaking-prayer-piano', 'gospel-prayer', 'mornings-first-light']
-  };
+  /* Dawn (Dec 2 2026): NO hymns at all, and no switching between songs: each kind of game loops ONE track,
+     seamlessly. The loops are cut on whole bars with the next bar blended into the start (tools/music/make_loops.py),
+     so the music carries straight on in time when it repeats. Tracks with no drums (church-organ/piano styles that
+     can sound like hymns) are no longer used. */
+  var TRACK = { focus: 'loop-from-who-to-me', steady: 'loop-hope-praise-dance', lively: 'loop-afrobeat-instrumental', story: 'loop-soaking-prayer-piano' };
+  var LEN = { 'loop-from-who-to-me': 67.988027, 'loop-hope-praise-dance': 76.90449, 'loop-afrobeat-instrumental': 73.560816, 'loop-soaking-prayer-piano': 150 };
   var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady',
                blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', live: 'lively' };   /* every other game: focus */
   var VOLS = { focus: 0.2, steady: 0.24, lively: 0.28, story: 0.3 };
-  var DAY = Math.floor((Date.now() - 6 * 3600e3) / 864e5), POS = {};
-  try { POS = JSON.parse(sessionStorage.getItem('mfm-music-pos')) || {}; } catch (e) {}
   function moodNow() { if (isStory) return 'story'; var a = document.getElementById('play-app'), g = a && a.getAttribute('data-g'); return MOOD[g] || 'focus'; }
-  var pool = moodNow(), LIST = POOLS[pool];
-  var idx = POS[pool] != null ? POS[pool] % LIST.length : DAY % LIST.length;
-  function keep() { POS[pool] = idx; try { sessionStorage.setItem('mfm-music-pos', JSON.stringify(POS)); } catch (e) {} }
-  var VOL = VOLS[pool], on = true, started = false;
+  var pool = moodNow(), VOL = VOLS[pool], on = true, started = false;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
-  /* Dawn (Nov 29): smooth changes between tracks. Two players take turns: XF seconds before a track ends the
-     next one fades in while the current one fades out (equal-power crossfade), so the music never stops dead.
-     Volume runs through Web Audio when the browser allows it (iPhones ignore audio.volume), otherwise audio.volume. */
-  var XF = 5, els = [], k = [0, 0], ci = 0, master = 0, mTo = 0, mT = null, xT = null, xing = false, ctx = null, gn = [null, null];
-  function src(i) { return BASE + LIST[i] + '.mp3'; }
-  function mk(n) {
-    var x = new Audio(); x.preload = 'auto'; x.volume = 0;
-    x.addEventListener('timeupdate', function () { if (n === ci && !xing && x.duration && isFinite(x.duration) && x.duration - x.currentTime <= XF) cross(XF); });
-    x.addEventListener('ended', function () { if (n === ci && !xing) cross(0.4); });
-    return x;
+  /* Gapless looping through Web Audio (a decoded buffer loops sample-exact); plain <audio loop> where Web Audio is missing.
+     Changing to a game of another kind blends over to that kind's track in 2.5 s. */
+  var ctx = null, out = null, cur = null, bufs = {}, master = 0, mTo = 0, mT = null, el = null, elName = '';
+  function url(n) { return BASE + n + '.mp3'; }
+  function load(n) {
+    if (bufs[n]) return bufs[n];
+    bufs[n] = fetch(url(n)).then(function (r) { return r.arrayBuffer(); }).then(function (a) {
+      return new Promise(function (ok, no) { var p = ctx.decodeAudioData(a, ok, no); if (p && p.then) p.then(ok, no); });
+    });
+    bufs[n].catch(function () { delete bufs[n]; });
+    return bufs[n];
   }
-  function audio() { if (!els.length) { els = [mk(0), mk(1)]; els[0].src = src(idx); k = [1, 0]; } return els[ci]; }
-  function apply() {
-    for (var i = 0; i < 2; i++) { var v = Math.max(0, Math.min(1, master * k[i])); if (gn[i]) { gn[i].gain.value = v; if (els[i]) els[i].volume = 1; } else if (els[i]) els[i].volume = v; }
+  function voice(n) {   /* one looping track with its own gain, for blending between kinds */
+    var g = ctx.createGain(); g.gain.value = 0; g.connect(out);
+    var v = { n: n, g: g, s: null, dead: false };
+    load(n).then(function (b) {
+      if (v.dead) return;
+      var s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0;
+      s.loopEnd = Math.min(b.duration, LEN[n] || b.duration); s.connect(g); s.start(); v.s = s;
+    }, function () { fallback(); });
+    return v;
   }
-  function graph() { /* route both players through gain nodes once the audio context is running */
-    if (!ctx || ctx.state !== 'running' || gn[0] || !els.length) return;
-    try { for (var i = 0; i < 2; i++) { var g = ctx.createGain(); ctx.createMediaElementSource(els[i]).connect(g); g.connect(ctx.destination); gn[i] = g; } } catch (e) { gn = [null, null]; }
-    apply();
+  function kill(v, sec) {
+    if (!v) return; v.dead = true; var t = ctx.currentTime;
+    try { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + sec); } catch (e) {}
+    setTimeout(function () { try { v.s && v.s.stop(); } catch (e) {} try { v.g.disconnect(); } catch (e) {} }, sec * 1000 + 100);
   }
-  var unlocked = false;
-  function unlock() { /* inside a tap: wake the audio context and let the waiting player play later without a tap */
-    audio();
-    try { if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ctx = new AC(); ctx.onstatechange = graph; } } if (ctx && ctx.state !== 'running') { var r = ctx.resume(); if (r && r.then) r.then(graph, function () {}); } graph(); } catch (e) {}
-    if (unlocked || xing) return;
-    var w = els[1 - ci]; if (!w.getAttribute('src')) w.src = src((idx + 1) % LIST.length);
-    w.muted = true; try { var p = w.play(); if (p && p.then) p.then(function () { unlocked = true; if (!xing) w.pause(); w.muted = false; }, function () { w.muted = false; }); else { unlocked = true; w.muted = false; } } catch (e) { w.muted = false; }
+  function switchTo(n, sec) {
+    if (cur && cur.n === n) return;
+    var old = cur; cur = voice(n); var t = ctx.currentTime;
+    cur.g.gain.setValueAtTime(0, t); cur.g.gain.linearRampToValueAtTime(1, t + (old ? sec : 0.05));
+    if (old) kill(old, sec);
   }
-  function cross(sec, stay) {
-    var o = ci, n = 1 - ci, x = els[n]; xing = true;
-    if (!stay) idx = (idx + 1) % LIST.length;
-    keep();
-    if (x.getAttribute('src') !== src(idx)) x.src = src(idx);
-    try { x.currentTime = 0; } catch (e) {}
-    x.muted = false; k[n] = 0; apply();
-    if (on && active()) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
-    var t0 = Date.now(), ms = Math.max(1, sec * 1000); clearInterval(xT);
-    xT = setInterval(function () {
-      var t = Math.min(1, (Date.now() - t0) / ms); k[n] = Math.sin(t * Math.PI / 2); k[o] = Math.cos(t * Math.PI / 2); apply();
-      if (t >= 1) { clearInterval(xT); els[o].pause(); k[o] = 0; ci = n; xing = false; var nx = els[o]; nx.src = src((idx + 1) % LIST.length); nx.preload = 'auto'; }
-    }, 50);
+  function fallback() {   /* no Web Audio: one <audio loop> */
+    ctx = null;
+    if (!el) { el = new Audio(); el.loop = true; el.preload = 'auto'; el.volume = 0; }
+    var n = TRACK[pool]; if (elName !== n) { el.src = url(n); elName = n; }
   }
+  function ready() {   /* inside a tap: start the audio context (browsers only allow sound after a tap) */
+    if (ctx || el) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC || !window.fetch) return fallback();
+      ctx = new AC(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+    } catch (e) { fallback(); }
+  }
+  function unlock() { ready(); if (ctx && ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } if (ctx) load(TRACK[pool]); }
+  function apply() { if (ctx && out) out.gain.value = Math.max(0, Math.min(1, master)); else if (el) el.volume = Math.max(0, Math.min(1, master)); }
   function fade(to, ms, done) {
-    audio(); clearInterval(mT); var from = master, t0 = Date.now(); mTo = to;
+    clearInterval(mT); var from = master, t0 = Date.now(); mTo = to;
     mT = setInterval(function () { var t = Math.min(1, (Date.now() - t0) / ms); master = from + (to - from) * t; apply(); if (t >= 1) { clearInterval(mT); if (done) done(); } }, 40);
   }
-  function playing() { return els.some(function (x) { return !x.paused; }); }
-  function pauseAll() { els.forEach(function (x) { x.pause(); }); }
+  function playing() { return ctx ? (ctx.state === 'running' && !!cur) : !!(el && !el.paused); }
+  function pauseAll() { if (ctx) { try { ctx.suspend(); } catch (e) {} } else if (el) el.pause(); }
   function active() {
     if (document.hidden || window.PG_LOCKED) return false;
     if (isStory) return started;
     var st = document.getElementById('play-app'); return !!(st && st.classList.contains('on'));
   }
-  function mood() {   /* the player opened a game with another mood: fade over to that playlist's next track */
-    var m = moodNow(); if (m === pool) return;
-    keep(); pool = m; LIST = POOLS[m]; VOL = VOLS[m];
-    idx = POS[m] != null ? POS[m] % LIST.length : DAY % LIST.length;
-    if (!els.length) return;
-    if (playing() && !xing) cross(2.5, true);
-    else if (!playing()) { els[ci].src = src(idx); els[1 - ci].removeAttribute('src'); unlocked = false; }
-  }
   function sync() {
-    mood();
+    var m = moodNow(); if (m !== pool) { pool = m; VOL = VOLS[m]; if (el && !ctx) fallback(); }
     if (on && active()) {
-      var x = audio(); if (x.paused) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
-      if (xing && els[1 - ci].paused) { var q = els[1 - ci].play(); if (q && q.catch) q.catch(function () {}); }
+      ready();
+      if (ctx) { if (ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } switchTo(TRACK[pool], 2.5); }
+      else if (el) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
       fade(VOL, 1400);
-    } else if (els.length && playing()) fade(0, 450, function () { if (!(on && active())) pauseAll(); });
+    } else if (ctx || el) fade(0, 450, function () { if (!(on && active())) pauseAll(); });
     paint();
   }
   var IC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>',

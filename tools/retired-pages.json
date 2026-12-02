@@ -83,5 +83,15 @@
   "from": "/newsletter/sample-issue-B",
   "to": "/newsletter",
   "why": "Internal newsletter working file (kept in the repo, hidden from visitors)"
+ },
+ {
+  "from": "/games/bible-word-of-the-day",
+  "to": "/games",
+  "why": "Word of the Day game removed (Dawn, Dec 2 2026)"
+ },
+ {
+  "from": "/play/word",
+  "to": "/play",
+  "why": "Word of the Day game removed (Dawn, Dec 2 2026)"
  }
 ]

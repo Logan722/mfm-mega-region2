@@ -145,6 +145,10 @@
 /newsletter/sample-issue-A.html  /newsletter  301!
 /newsletter/sample-issue-B  /newsletter  301!
 /newsletter/sample-issue-B.html  /newsletter  301!
+/games/bible-word-of-the-day  /games  301!
+/games/bible-word-of-the-day.html  /games  301!
+/play/word  /play  301!
+/play/word.html  /play  301!
 /31-days.html  /31-days  301!
 /about.html  /about  301!
 /branches/mfm-7-north-houston.html  /branches/mfm-7-north-houston  301!
@@ -222,7 +226,6 @@
 /games/bible-stories.html  /games/bible-stories  301!
 /games/bible-verse-builder.html  /games/bible-verse-builder  301!
 /games/bible-word-connect.html  /games/bible-word-connect  301!
-/games/bible-word-of-the-day.html  /games/bible-word-of-the-day  301!
 /games/daily-bible-verse-game.html  /games/daily-bible-verse-game  301!
 /games/noahs-pairs.html  /games/noahs-pairs  301!
 /games/who-am-i-bible-game.html  /games/who-am-i-bible-game  301!
@@ -315,7 +318,6 @@
 /play/tline.html  /play/tline  301!
 /play/wheel.html  /play/wheel  301!
 /play/whoami.html  /play/whoami  301!
-/play/word.html  /play/word  301!
 /play.html  /play  301!
 /privacy.html  /privacy  301!
 /reach-out/contact.html  /reach-out/contact  301!
