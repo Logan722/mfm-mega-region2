@@ -384,3 +384,6 @@
 .gg .gt.gt-rest{display:none!important}
 @media(min-width:701px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:1000px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Word Connect themes (Dawn, Dec 1 2026): the wheel's theme sits above the count */
+.wh-th{display:block;margin:0 0 6px;font:italic 600 clamp(19px,2.4vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#ffd27a}

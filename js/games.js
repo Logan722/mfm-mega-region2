@@ -25,7 +25,7 @@
     bquiz: ['Choose a way to play: Daily 10, a fresh quiz (Easy, Normal or Challenge), the 60-second speed round, kids questions or a team battle.', 'Answer before the timer runs out. Faster answers earn bonus points.', 'Every answer shows its scripture or source, so you learn as you play.'],
     word: ['Type a 5-letter Bible word and press Enter.', 'Green means the right letter in the right place; yellow means the letter is in the word but somewhere else.', 'You have six tries. Then read the verse the word comes from.'],
     connect: ['16 words hide 4 groups of 4, like four of Jacob\u2019s sons or four mountains.', 'Tap four words you think belong together, then press Submit.', 'Find all four groups. Four wrong guesses and the game ends. Yellow is the easiest group, purple the hardest.'],
-    wheel: ['Swipe across the letters to spell a word, or tap them one by one and press Enter.', 'Every word is a word from the Bible. Fill all the spaces to clear the wheel.', 'Stuck? Shuffle the letters or use a hint (it costs 10 points). Extra words earn bonus points.'],
+    wheel: ['Swipe across the letters to spell a word, or tap them one by one and press Enter.', 'Every wheel has a Bible theme, and every word you need fits it. Fill all the spaces to clear the wheel.', 'Stuck? Shuffle the letters or use a hint (it costs 10 points). Extra words earn bonus points.'],
     dverse: ['Read today\u2019s verse.', 'Choose the book and the chapter you think it is from, then press Guess.', 'Each guess tells you to go earlier or later in the Bible, or higher or lower in chapter. After two misses you get a hint. Find it in 5 tries.'],
     whoami: ['Read the first two clues about a Bible person.', 'Tap the name you think it is. Not sure? Take another clue.', 'The fewer clues you need, the more points: 500 with two clues, down to 200. A wrong guess shows the next clue.'],
     build: ['A verse is cut into pieces.', 'Tap the pieces in the right order to build the verse.', 'The faster you build it, and the fewer wrong taps, the more points.'],
@@ -245,7 +245,7 @@
   function whStart(team, practice) {
     loadingCard();
     load('wheel').then(function (d) {
-      var day = today(), base = (X.dayNo(day) - 1) * 3, list; d = d.filter(function (w) { return w.k.length <= 6; });   /* Nov 27: shorter words */
+      var day = today(), base = (X.dayNo(day) - 1) * 3, list; d = d.filter(function (w) { return w.k.length <= 7; });   /* Dec 1: themed wheels, 5-7 letters (the theme is the hint) */
       if (team || practice) list = [d[Math.floor(Math.random() * d.length)]];
       else list = [0, 1, 2].map(function (j) { return d[(base + j) % d.length]; });
       setS({ title: team ? 'Word Connect' : practice ? 'Word Connect practice' : 'Word Connect · #' + X.dayNo(day), today: day, list: list, w: 0, team: team, practice: !!practice, totalT: 0, foundT: 0, bonusN: 0, hints: 0 });
@@ -261,7 +261,7 @@
     var s = S(), P = s.P, n = s.letters.length, R = 38;
     var slots = P.t.map(function (w) { var f = s.found.indexOf(w) >= 0, rv = s.revealed[w] || 0; return '<div class="wh-slot' + (f ? ' f' : '') + '">' + w.split('').map(function (L, i) { return '<span>' + (f || i < rv ? L : '') + '</span>'; }).join('') + '</div>'; }).join('');
     var letters = s.letters.map(function (L, i) { var a = (i / n) * 2 * Math.PI - Math.PI / 2; return '<button type="button" class="wh-l" data-i="' + i + '" style="left:' + (50 + R * Math.cos(a)).toFixed(1) + '%;top:' + (50 + R * Math.sin(a)).toFixed(1) + '%">' + L + '</button>'; }).join('');
-    frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card wh">' + helpBtn('wheel') + '<p class="st-k">' + (s.list.length > 1 ? 'Wheel ' + (s.w + 1) + ' of ' + s.list.length : 'Make Bible words') + ' &middot; ' + s.found.length + '/' + P.t.length + ' found' + (s.bonus.length ? ' &middot; ' + s.bonus.length + ' bonus' : '') + '</p>' +
+    frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card wh">' + helpBtn('wheel') + '<p class="st-k">' + (P.th ? '<span class="wh-th">' + esc(P.th) + '</span>' : '') + (s.list.length > 1 ? 'Wheel ' + (s.w + 1) + ' of ' + s.list.length : 'Make Bible words') + ' &middot; ' + s.found.length + '/' + P.t.length + ' found' + (s.bonus.length ? ' &middot; ' + s.bonus.length + ' bonus' : '') + '</p>' +
       '<div class="wh-slots">' + slots + '</div><div class="wh-cur" aria-live="polite">' + (s.cur.map(function (i) { return s.letters[i]; }).join('') || '<small>Swipe or tap the letters</small>') + '</div>' +
       '<div class="wh-wheel" aria-label="Letter wheel">' + letters + '<svg class="wh-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div><p class="gx-msg" aria-live="polite"></p>' +
       '<div class="gx-row"><button type="button" class="pg-btn ghost wh-shuf">Shuffle</button><button type="button" class="pg-btn ghost wh-hint">Hint</button><button type="button" class="pg-btn ghost wh-del">Clear</button><button type="button" class="pg-btn gold wh-go">Enter</button></div>' +
@@ -295,7 +295,7 @@
     result({ id: 'wheel', k: s.title, lb: s.practice ? null : 'wheel', daily: !s.practice, win: all, big: '<span class="gx-num">' + s.foundT + '<small>/' + s.totalT + '</small></span><span class="gx-cap">words found</span>', rank: all ? 'Every word!' : s.foundT >= s.totalT * .7 ? 'Well done!' : 'Good effort!', msg: all ? 'You cleared every wheel.' : 'Here are the verses behind today’s words.',
       extra: s.done.map(function (x) { return whVerse(x.P); }).join(''), tally: '<div><b>' + s.bonus.length + '</b><small>bonus words</small></div>', shareLine: s.foundT + '/' + s.totalT + ' words', againLabel: 'Play another wheel', again: function () { whStart(null, true); } });
   }
-  function whVerse(P) { var t = esc(P.v[1]).replace(new RegExp('\\b(' + P.k + ')\\b', 'i'), '<mark>$1</mark>'); return '<blockquote class="wd-verse gx-v">&ldquo;' + t + '&rdquo;<cite>' + esc(P.v[0]) + ' (KJV)</cite></blockquote>'; }
+  function whVerse(P) { var t = esc(P.v[1]).replace(new RegExp('\\b(' + (P.m || P.k) + ')\\b', 'i'), '<mark>$1</mark>'); return '<blockquote class="wd-verse gx-v">&ldquo;' + t + '&rdquo;<cite>' + esc(P.v[0]) + ' (KJV)</cite></blockquote>'; }
   X.key = function (e) {
     var s = S(); if (!s) return;
     if (s.phase === 'wh' && /^[a-z]$/i.test(e.key)) { var L = e.key.toUpperCase(), i = s.letters.findIndex(function (x, k) { return x === L && s.cur.indexOf(k) < 0; }); if (i >= 0) { s.cur.push(i); var b = document.querySelector('#play-app .wh-l[data-i="' + i + '"]'); if (b) b.classList.add('on'); var c = document.querySelector('#play-app .wh-cur'); if (c) c.textContent = s.cur.map(function (k) { return s.letters[k]; }).join(''); } }
