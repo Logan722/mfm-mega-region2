@@ -53,6 +53,10 @@ THEMES = {
 }
 # little-known or unsuitable words never used as answers
 NEVER = {'ass', 'asses', 'satan', 'devil', 'baal'}
+# Dawn, Dec 1 7:38 PM: the words you must find have to relate closely to the theme; simple everyday words only count as bonus
+SIMPLE = set('''sea seas net nets lost soil ask cry watch knock tears wind calm walk sun moon dust herb sand rib ear ears cup way life
+word door light rocks sack sacks name day days man men see eyes red dry made good god lord rest pray amen king kings asa
+ewe ewes oak oaks fig figs lot ram rams'''.split())
 
 TEXT = list(VALL.values())
 _cache = {}
@@ -62,7 +66,11 @@ def in_kjv(w):
         _cache[w] = any(rx.search(t) for t in TEXT)
     return _cache[w]
 
-THEME_WORDS = {th: sorted({w for w in ws.split() if w not in NEVER and in_kjv(w)}) for th, ws in THEMES.items()}
+KEEP = {'Names for the Lord': {'lord', 'god', 'door', 'way', 'word', 'light', 'life', 'king'}, 'Prayer and fasting': {'pray', 'amen'},
+        'Kings and queens': {'king', 'kings', 'asa'}, 'Abraham and Sarah': {'lot', 'ram'}, 'Shepherds and sheep': {'ewe', 'ewes', 'ram', 'rams'},
+        'Animals of the Bible': {'ram', 'rams', 'ewe'}, 'Trees and plants': {'fig', 'figs', 'oak', 'oaks'}, 'Jonah': {'sea'}, 'Creation': {'sun', 'moon', 'dust', 'rib'},
+        'Joseph in Egypt': {'sack', 'sacks', 'cup'}, 'The Exodus': {'red'}, 'Psalms and praise': {'amen'}, 'Heaven': {'amen'}}
+THEME_WORDS = {th: sorted({w for w in ws.split() if w not in NEVER and (w not in SIMPLE or w in KEEP.get(th, set())) and in_kjv(w)}) for th, ws in THEMES.items()}
 DROPPED = {th: sorted({w for w in ws.split() if not in_kjv(w)}) for th, ws in THEMES.items()}
 
 low = collections.Counter(); cap = collections.Counter()
