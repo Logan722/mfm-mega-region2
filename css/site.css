@@ -3050,3 +3050,13 @@ html body :is(.ev-k, .bp-k, .bp-soc-lbl, .rc-sp, .mag-archive-note){color:#5f667
 .bp-album-link{font-weight:700;font-size:15px;color:#8a5c0e;text-decoration:none;border-bottom:2px solid rgba(201,149,44,.45)}
 .bp-album-link:hover{border-color:#c9952c}
 @media (prefers-reduced-motion:reduce){.bp-album-grid img{transition:none}}
+
+/* Footer social row (Dawn, Dec 2 2026): the same centred row on every page; solid glyphs, visible on the navy footer */
+html body .site-footer .foot-social{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0 24px;margin:0 auto;border-top:1px solid #ffffff17;text-align:center}
+html body .site-footer .foot-social p{margin:0;font:700 11px/1 'Inter Tight',Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c9952c}
+html body .site-footer .fs-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+html body .site-footer .fs-row a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(201,149,44,.55);color:#f4efe2;transition:background .2s,color .2s,border-color .2s,transform .2s}
+html body .site-footer .fs-row a svg{width:20px;height:20px;fill:currentColor;stroke:none;display:block}
+html body .site-footer .fs-row a:hover,html body .site-footer .fs-row a:focus-visible{background:#c9952c;border-color:#c9952c;color:#142240;transform:translateY(-2px)}
+html body .site-footer .foot-social+.footer-bottom{border-top:0}
+@media(prefers-reduced-motion:reduce){html body .site-footer .fs-row a{transition:none}html body .site-footer .fs-row a:hover{transform:none}}

@@ -26,7 +26,7 @@ The bank lives in this repo (GitHub, always online) so that work can continue wi
 
 - **Questions:** Bible 1,058 · Fill the Verse 996 · Who Said It 995 · Kids 1,004 · Pastor Oni's books 773 · G.O.'s books 135 · MFM 84 · Dr. D.K. Olukoya 14 · Pastor (Mrs.) Shade Olukoya 15 · Messages 59 · Names of God 20 · Parables & miracles 21 · Prayer & fasting 21 · Promises 21.
 - **Other game data:** Blitz 1,571 statements · Word of the Day 1,000 words · Connections 400 puzzles · Word Connect 92 wheels · Daily Verse 302 · Who Am I? 42 · Verse Builder 226 · Noah's Pairs 5 sets · Imposter/Charades word lists.
-- **Stories:** Joseph 1–3 and The First Christmas.
+- **Stories:** Joseph 1–3 and The Birth of Jesus.
 
 ## Setup (any machine or cloud session)
 
@@ -96,5 +96,5 @@ Read a builder before re-running it: some rebuild a whole pack, and the bank's i
 ## Branches
 
 - `main` = live site; each push is a Netlify deploy (credits).
-- `art-preview` = the waiting batch (redrawn characters, Joseph 2–3, Christmas, Great Events, the live room, wider game screens). Netlify doesn't build it.
+- `art-preview` = the waiting batch (redrawn characters, Joseph 2–3, The Birth of Jesus, Great Events, the live room, wider game screens). Netlify doesn't build it.
 - Bot-owned files when merging main in (take theirs): `media.html`, `js/media-playlists.json`, `tools/*.json`, `_redirects`, `sitemap.xml`.

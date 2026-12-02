@@ -1,5 +1,5 @@
 //@@meta
-{"ch":"christmas-1","name":"The First Christmas","num":1,"ctitle":"A Saviour Is Born","ref":"Luke 1–2 · Matthew 1–2","verses":"Luke 1:26–38 and 2:1–20; Matthew 1:18–25 and 2:1–12","plain":true,"min":10,"event":1,"desc":"Play the first Christmas as an animated storybook, straight from Luke 1–2 and Matthew 1–2: the angel and Mary, Joseph’s dream, the manger in Bethlehem, the shepherds and the wise men. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"The Birth of Jesus, the First Christmas: Animated Bible Story"}
+{"ch":"christmas-1","name":"The Birth of Jesus","num":1,"ctitle":"A Saviour Is Born","ref":"Luke 1–2 · Matthew 1–2","verses":"Luke 1:26–38 and 2:1–20; Matthew 1:18–25 and 2:1–12","plain":true,"min":10,"event":1,"desc":"Play the birth of Jesus as an animated storybook, straight from Luke 1–2 and Matthew 1–2: the angel and Mary, Joseph’s dream, the manger in Bethlehem, the shepherds and the wise men. Answer as the story unfolds and lift your branch on the Play &amp; Grow leaderboard.","seo":"The Birth of Jesus: Animated Bible Story"}
 //@@look
 const COAT=['#2f4f8f','#e9a826','#fbfaf3','#c8312b','#2e9b57','#7a3fa0'];
 const LOOK={
@@ -23,10 +23,10 @@ const DEFS_X=`<radialGradient id="glory" cx=".5" cy=".5" r=".5"><stop offset="0"
 const END={num:1,verse:'“For unto us a child is born, unto us a son is given…”',cite:'ISAIAH 9:6 · KJV',
  q:'is there room for Jesus in your heart?',a:['Yes, He is my Lord','I want to make room for Him'],
  r:['Then do what the shepherds did: tell others the good news, and glorify God for all you have heard and seen.','There was no room for Him in the inn, but there can be room in your heart. He came to save His people from their sins.'],
- pray:'Father, thank You for sending Jesus to save us from our sins. I make room for Him in my heart today. Let Your peace and good will fill my home this Christmas, in the name of Jesus.',
+ pray:'Father, thank You for sending Jesus to save us from our sins. I make room for Him in my heart today. Let Your peace and good will fill my home, in the name of Jesus.',
  next:null,more:'More Great Events are coming soon.',done:'Story complete',again:'Play it again'};
 //@@scenes
-/* Christmas props */
+/* nativity props */
 const glory=(x,y,r,id,on)=>`<circle ${id?`id="${id}" class="fade"`:''} cx="${x}" cy="${y}" r="${r}" fill="url(#glory)" style="opacity:${on===0?0:1}"/>`;
 const house=(x,y,s,lit)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-110" width="140" height="110" fill="#d9c49a" ${ol}/><rect x="-78" y="-122" width="156" height="16" rx="3" fill="#b89a6a" ${ol}/><rect x="-18" y="-60" width="36" height="60" rx="4" fill="#5a3d22" ${ol}/><rect x="30" y="-90" width="24" height="22" rx="3" fill="${lit?'#ffd27a':'#3a2614'}" ${sk(3)}/></g>`;
 const town=(gy,lit)=>[[860,gy,.7],[980,gy-10,.85],[1110,gy,.75],[1210,gy-14,.6],[760,gy+4,.55]].map(([x,y,s],i)=>house(x,y,s,lit&&i%2===0)).join('');

@@ -1660,3 +1660,13 @@ html body .navy .leader-socials a:hover,html body .w1-lead .leader-socials a:hov
 .fftw-page .fftw-section-h{color:#142240;font-size:17px;letter-spacing:.12em;line-height:1.3;border-bottom-color:#c9952c}
 .fftw-page .fftw-btn-wa:hover{background:#166534}
 @media (max-width:760px){dialog.wf-ld .top{grid-template-columns:38% minmax(0,1fr)}dialog.wf-ld .id{min-width:0}dialog.wf-ld .k{flex-wrap:wrap;justify-content:center;white-space:normal;text-align:center;letter-spacing:.12em}dialog.wf-ld .k:before,dialog.wf-ld .k:after{display:none}}
+
+/* Footer social row (Dawn, Dec 2 2026): the same centred row on every page; solid glyphs, visible on the navy footer */
+html body .site-footer .foot-social{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0 24px;margin:0 auto;border-top:1px solid #ffffff17;text-align:center}
+html body .site-footer .foot-social p{margin:0;font:700 11px/1 'Inter Tight',Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c9952c}
+html body .site-footer .fs-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+html body .site-footer .fs-row a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(201,149,44,.55);color:#f4efe2;transition:background .2s,color .2s,border-color .2s,transform .2s}
+html body .site-footer .fs-row a svg{width:20px;height:20px;fill:currentColor;stroke:none;display:block}
+html body .site-footer .fs-row a:hover,html body .site-footer .fs-row a:focus-visible{background:#c9952c;border-color:#c9952c;color:#142240;transform:translateY(-2px)}
+html body .site-footer .foot-social+.footer-bottom{border-top:0}
+@media(prefers-reduced-motion:reduce){html body .site-footer .fs-row a{transition:none}html body .site-footer .fs-row a:hover{transform:none}}

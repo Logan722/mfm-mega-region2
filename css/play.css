@@ -20,7 +20,7 @@
 .pg-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 .pg-btn.xl{min-height:64px;padding:0 34px;font-size:19px;border-radius:20px}
 .pg-btn.wide{width:100%}
-.pg-btn.kids{--b:#38c172;--s:#1d8a4b;--t:#06311a}
+.pg-btn.kids,.pg-btn.more{--b:#c9952c;--s:#8a5c0e;--t:#14213d}   /* Dec 2 2026 (Dawn): gold, not green; the deeper brand gold sits beside the brighter Game of the Week button */
 .pg-btn.dark{--b:var(--navy);--s:#050b18;--t:#fff}
 .pg-btn.light{--b:#fff;--s:#c9cfdb;--t:#14213d}
 .pg-btn.green{--b:#25d366;--s:#139447;--t:#06311a}

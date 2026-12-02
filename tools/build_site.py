@@ -479,9 +479,10 @@ def main():
     except Exception as e:                         # never let the quiz stop a site build
         print('quiz messages: skipped (%s)' % e)
     try:                                           # one icon set for leader social links (Dec 2 2026)
-        import social_icons, branch_albums
+        import social_icons, branch_albums, footer_social
         social_icons.main()
         branch_albums.main()
+        footer_social.main()           # one 'Follow Mega Region 2' row in every footer (Dec 2 2026)
     except Exception as e:
         print('social icons: skipped (%s)' % e)
     ev = snapshot()
