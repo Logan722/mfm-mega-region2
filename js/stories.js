@@ -100,7 +100,7 @@
   }
   function library() {
     X.set({ mode: 'story', pts: 0, phase: 'lib' }); X.open();
-    X.frame('<div class="st-card sb"><p class="st-k">Play &amp; Grow</p><h2 class="st-h">Bible Stories</h2><p class="st-sub">Choose a character or a great event and play it as an animated storybook. Questions follow what happened in the Bible; right or wrong, the story keeps going. Every chapter counts on the leaderboard.</p>' +
+    X.frame('<div class="st-card sb"><p class="st-k">Play &amp; Grow</p><h2 class="st-h">Bible Stories</h2><p class="st-sub">Choose a character or a great event and play it as an animated storybook.<span class="sb-more-t"> Questions follow what happened in the Bible; right or wrong, the story keeps going. Every chapter counts on the leaderboard.</span></p>' +
       SHELVES.map(function (sh) { var its = sh.items.filter(function (i) { return live(i).length; }); if (!its.length) return '';
         return '<section class="sb-shelf"><h3>' + esc(sh.title) + '</h3><p>' + esc(sh.line) + '</p><div class="sb-grid' + (its.length > 4 ? ' two' : '') + '">' + its.map(card).join('') + '</div><p class="sb-swipe" aria-hidden="true">Swipe to see more &rarr;</p></section>'; }).join('') + '</div>', 'sb-stage');
     var st = document.getElementById('play-app');
