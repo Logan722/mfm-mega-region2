@@ -1670,3 +1670,11 @@ html body .site-footer .fs-row a svg{width:20px;height:20px;fill:currentColor;st
 html body .site-footer .fs-row a:hover,html body .site-footer .fs-row a:focus-visible{background:#c9952c;border-color:#c9952c;color:#142240;transform:translateY(-2px)}
 html body .site-footer .foot-social+.footer-bottom{border-top:0}
 @media(prefers-reduced-motion:reduce){html body .site-footer .fs-row a{transition:none}html body .site-footer .fs-row a:hover{transform:none}}
+
+/* Dec 2 2026 (Dawn: white flashes while scrolling on phones). The area behind the page was white (the browser used the
+   white body colour), so when a phone page bounced past the top or bottom, white showed above the navy menu bar or below
+   the navy footer. Navy behind the page instead; the content itself stays white/cream. */
+html{background-color:#142240}
+/* a game is open: nothing behind it may move or bounce */
+html.pg-lock,html.pg-lock body{overscroll-behavior:none}
+html.pg-lock #play-app{overscroll-behavior:none}

@@ -3062,3 +3062,11 @@ html body .site-footer .foot-social+.footer-bottom{border-top:0}
 @media(prefers-reduced-motion:reduce){html body .site-footer .fs-row a{transition:none}html body .site-footer .fs-row a:hover{transform:none}}
 /* Dec 2 2026 scan: small section labels on white/cream were grey-blue (#8899b8, 2.9:1) and hard to read; readable dark brand gold instead */
 html body :is(.section--white,.section--cream) .eyebrow:not(.tp-word .k):not(.tp-quiz .k):not(.tsa-feat .tsa-k):not(.tsa-small .tsa-k):not(#play-app *){color:#8a5c0e!important}   /* beats the label rule above (it carries an id in :not) */
+
+/* Dec 2 2026 (Dawn: white flashes while scrolling on phones). The area behind the page was white (the browser used the
+   white body colour), so when a phone page bounced past the top or bottom, white showed above the navy menu bar or below
+   the navy footer. Navy behind the page instead; the content itself stays white/cream. */
+html{background-color:#142240}
+/* a game is open: nothing behind it may move or bounce */
+html.pg-lock,html.pg-lock body{overscroll-behavior:none}
+html.pg-lock #play-app{overscroll-behavior:none}

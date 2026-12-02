@@ -35,7 +35,8 @@
   };
   X.HOW = HOW;
   function howItems(id) { return '<ol class="gx-how">' + (HOW[id] || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>'; }
-  function howList(id) { var seen = (ls('mfm-how') || {})[id]; var seen2 = seen; seen = ls('mfm-how') || {}; seen[id] = 1; ls('mfm-how', seen); return '<details class="gx-hd"' + (seen2 ? '' : ' open') + '><summary>How to play</summary>' + howItems(id) + '</details>'; }
+  function howList(id) { var seen = (ls('mfm-how') || {})[id]; var seen2 = seen; seen = ls('mfm-how') || {}; seen[id] = 1; ls('mfm-how', seen); var phone = window.matchMedia && matchMedia('(max-width: 560px)').matches;   /* Dec 2 2026: on phones it starts closed so the start screen never scrolls; one tap opens it */
+    return '<details class="gx-hd"' + (seen2 || phone ? '' : ' open') + '><summary>How to play</summary>' + howItems(id) + '</details>'; }
   function helpBtn(id) { return '<button type="button" class="gx-help" data-help="' + id + '" aria-label="How to play ' + esc(G[id].name) + '">?<span>How to play</span></button>'; }
   function showHelp(id) {
     var st = document.getElementById('play-app'); if (!st || st.querySelector('.gx-howbox')) return;
