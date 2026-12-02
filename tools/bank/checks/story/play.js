@@ -5,6 +5,10 @@ const __ctx = async (br, o) => { const c = await br.newContext(o); if (process.e
 const OUTDIR=process.env.OUT||require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'story-shots-'));
 const W=+process.env.W||1280,H=+process.env.H||900,tag=process.env.T||'d',CH=process.env.CH||'joseph-2';
 const RIGHT={
+ 'ebedmelech-1':['He sank in the mud','Ebed-melech the Ethiopian','Thirty','Old rags and worn-out clothes','Because he put his trust in the LORD'],
+ 'jericho-1':['“See, I have given into thine hand Jericho.”','Seven trumpets of rams’ horns','Not to shout or make any noise until he told them','Once','The wall fell down flat'],
+ 'elijah-2':['“How long halt ye between two opinions?”','The God who answered by fire','Twelve','The fire of the LORD fell and burned up everything, even the water','A little cloud out of the sea, like a man’s hand'],
+ 'elijah-1':['There would be no dew nor rain except at his word','The ravens','A handful of meal in a barrel and a little oil in a cruse','They would last until the LORD sent rain','“Now by this I know that thou art a man of God, and that the word of the LORD in thy mouth is truth.”'],
  'joseph-1':['He told his brothers','The sun, the moon and eleven stars','Reuben','Nothing. It was empty','Twenty pieces'],
  'joseph-2':['Potiphar, captain of the guard','The LORD blessed it for Joseph’s sake','He refused, because it would be sin against God','He put him into the prison','All the prisoners in the prison'],
  'christmas-1':['JESUS','Because he would save his people from their sins','In a manger','A babe wrapped in swaddling clothes, lying in a manger','In a house, with Mary his mother'],

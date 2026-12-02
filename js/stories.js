@@ -43,6 +43,11 @@
         { id: 'daniel-2', title: 'The King’s Dream', ref: 'Daniel 2', ready: 1, added: '2026-12-14' },
         { id: 'daniel-3', title: 'The Writing on the Wall', ref: 'Daniel 5', ready: 1, added: '2026-12-14' },
         { id: 'daniel-4', title: 'The Lions’ Den', ref: 'Daniel 6', ready: 1, added: '2026-12-14' }] },
+      { id: 'elijah', name: 'Elijah', ref: '1 Kings 17–18', tag: 'The prophet of fire', ico: 'fire', col: '#c8312b', more: 1, chapters: [
+        { id: 'elijah-1', title: 'Fed by the Ravens', ref: '1 Kings 17', ready: 1, added: '2026-12-21' },
+        { id: 'elijah-2', title: 'Fire on Mount Carmel', ref: '1 Kings 18', ready: 1, added: '2026-12-21' }] },
+      { id: 'ebedmelech', name: 'Ebed-melech', ref: 'Jeremiah 38–39', tag: 'He spoke up and pulled the prophet out', ico: 'rope', col: '#2f6fd0', chapters: [
+        { id: 'ebedmelech-1', title: 'Out of the Pit', ref: 'Jeremiah 38–39', ready: 1, added: '2026-12-21' }] },
       { id: 'maid', name: 'The Little Maid', ref: '2 Kings 5', tag: 'She spoke up for God', ico: 'river', col: '#2f8fd0', chapters: [
         { id: 'maid-1', title: 'The Little Maid', ref: '2 Kings 5:1–15', ready: 1, added: '2026-12-14' }] }] },
     { id: 'events', title: 'Great Events', line: 'The great moments of the Bible, each one a story you can play in one go.', items: [
@@ -51,7 +56,9 @@
       { id: 'noah', name: 'Noah and the Flood', ref: 'Genesis 6–9', tag: 'Two by two', ico: 'ark', col: '#11908f', chapters: [
         { id: 'noah-1', title: 'Two by Two', ref: 'Genesis 6–9', ready: 1, added: '2026-12-07' }] },
       { id: 'redsea', name: 'Through the Sea', ref: 'Exodus 14–15', tag: 'Stand still and see', ico: 'sea', col: '#1f4f86', chapters: [
-        { id: 'redsea-1', title: 'Through the Sea', ref: 'Exodus 14–15', ready: 1, added: '2026-12-14' }] }] }
+        { id: 'redsea-1', title: 'Through the Sea', ref: 'Exodus 14–15', ready: 1, added: '2026-12-14' }] },
+      { id: 'jericho', name: 'The Walls of Jericho', ref: 'Joshua 6', tag: 'Shout, and the walls fall', ico: 'wall', col: '#a0602a', chapters: [
+        { id: 'jericho-1', title: 'The Walls Fall Down', ref: 'Joshua 6', ready: 1, added: '2026-12-21' }] }] }
   ];
   var MAX = 600;
   function prog() { return ls('mfm-story') || {}; }

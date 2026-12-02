@@ -639,18 +639,6 @@
   ]
  },
  {
-  "img": "game-word",
-  "game": "word",
-  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
-  "k": "Play & Grow",
-  "h": "Word of the Day",
-  "h1": 96,
-  "sub": "Guess the Bible word in six tries, then read the verse it comes from.",
-  "chips": [
-   "Can you beat me?"
-  ]
- },
- {
   "img": "game-connect",
   "game": "connect",
   "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
@@ -802,6 +790,18 @@
   "h": "Escape Room",
   "h1": 96,
   "sub": "A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
+  "img": "game-catch",
+  "game": "catch",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "Bible Catch",
+  "h1": 96,
+  "sub": "Words fall from the sky. Catch the ones on the list, like the fruit of the Spirit or the twelve apostles, and let the rest fall.",
   "chips": [
    "Can you beat me?"
   ]

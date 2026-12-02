@@ -148,8 +148,30 @@
    "content_choices": "the hand that wrote on the wall is not drawn (writing appears in light, 5:24 it was sent from God); the angel in the den is light only; Daniel 6:24 (the accusers and their families) left out for children; verses naming eunuchs or concubines are quoted only in part"
   },
   "elijah": {
-   "status": "waiting list",
-   "ref": "1 Kings 17-18"
+   "status": "chapters 1-2 built, live Mon 2026-12-21 9:00 AM CT",
+   "ref": "1 Kings 17-18",
+   "added": "2026-12-21",
+   "chapters_done": [
+    {
+     "id": "elijah-1",
+     "title": "Fed by the Ravens",
+     "ref": "1 Kings 17",
+     "added": "2026-12-21",
+     "checked": "5 quotes, 0 mismatches (x3 KJV editions); story traced verse by verse 1 Kings 16:30-17:24"
+    },
+    {
+     "id": "elijah-2",
+     "title": "Fire on Mount Carmel",
+     "ref": "1 Kings 18",
+     "added": "2026-12-21",
+     "checked": "5 quotes, 0 mismatches; story traced 1 Kings 18:1-46 (verses 18:28 and 18:40 left out for children, nothing added)"
+    }
+   ],
+   "next": [
+    "elijah-3: Under the juniper tree and the still small voice (1 Kings 19)",
+    "elijah-4: The chariot of fire (2 Kings 2)"
+   ],
+   "note": "Dawn, Dec 2 2026: 'start working on more of the chapters ... as many as you can'. Built while she slept; Obadiah appears briefly in chapter 2 (his own story stays on the waiting list)."
   },
   "esther": {
    "status": "waiting list",
@@ -161,8 +183,18 @@
    "note": "short text: 1 chapter only"
   },
   "ebedmelech": {
-   "status": "waiting list",
-   "ref": "Jeremiah 38"
+   "status": "built, live Mon 2026-12-21 9:00 AM CT",
+   "ref": "Jeremiah 38",
+   "added": "2026-12-21",
+   "chapters_done": [
+    {
+     "id": "ebedmelech-1",
+     "title": "Out of the Pit",
+     "ref": "Jeremiah 38:1-13; 39:15-18",
+     "added": "2026-12-21",
+     "checked": "5 quotes, 0 mismatches; story traced verse by verse"
+    }
+   ]
   },
   "obadiah": {
    "status": "waiting list",
@@ -252,8 +284,18 @@
    "content_choices": "God is a voice, light and the pillar of cloud and fire, never drawn; the returning waters cover the chariots, no one is shown drowning (Exodus 14:30b left out); Miriam and the women veiled"
   },
   "jericho": {
-   "status": "waiting list",
-   "ref": "Joshua 6"
+   "status": "built, live Mon 2026-12-21 9:00 AM CT",
+   "ref": "Joshua 6",
+   "added": "2026-12-21",
+   "chapters_done": [
+    {
+     "id": "jericho-1",
+     "title": "The Walls Fall Down",
+     "ref": "Joshua 6",
+     "added": "2026-12-21",
+     "checked": "5 quotes, 0 mismatches; story traced Joshua 6:1-27 (6:21 and 6:24 left out for children); Rahab's scarlet cord from Joshua 2:18-21"
+    }
+   ]
   },
   "furnace": {
    "status": "waiting list",
@@ -284,6 +326,16 @@
    ],
    "events": [
     "redsea (Through the Sea)"
+   ]
+  },
+  "2026-12-21": {
+   "status": "built and checked Dec 2 2026; on the shelf from Mon Dec 21 9:00 AM CT (added-date gate in js/stories.js)",
+   "characters": [
+    "elijah (ch 1-2, new)",
+    "ebedmelech (1 chapter, new, lesser-known)"
+   ],
+   "events": [
+    "jericho (The Walls of Jericho)"
    ]
   }
  }

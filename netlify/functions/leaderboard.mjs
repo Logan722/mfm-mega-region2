@@ -38,7 +38,7 @@ export const VISITORS = 'Visitors & friends';
 const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 900 };
 // full marks: a score this high is 100 board points (Blitz has no ceiling, so a very strong run counts as full marks)
 export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 700 };
-export const STORIES = ['joseph-1', 'joseph-2', 'joseph-3', 'christmas-1', 'joseph-4', 'joseph-5', 'david-1', 'david-2', 'david-3', 'david-4', 'noah-1', 'daniel-1', 'daniel-2', 'daniel-3', 'daniel-4', 'maid-1', 'redsea-1'];
+export const STORIES = ['joseph-1', 'joseph-2', 'joseph-3', 'christmas-1', 'joseph-4', 'joseph-5', 'david-1', 'david-2', 'david-3', 'david-4', 'noah-1', 'daniel-1', 'daniel-2', 'daniel-3', 'daniel-4', 'maid-1', 'redsea-1', 'elijah-1', 'elijah-2', 'jericho-1', 'ebedmelech-1'];
 export const GAMES_LB = ['bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story', 'emoji', 'tline', 'cross', 'escape', 'catch'];
 // new games (Dawn, Nov 28): each comes out on its Monday and is Game of the Week that week (same DEBUT in js/gotw.js); no scores before then
 export const DEBUT = { '2026-12-07': 'cross', '2026-12-14': 'tline', '2026-12-21': 'emoji', '2026-12-28': 'escape' };
