@@ -149,6 +149,15 @@ async function branchGate(store, h, branch) {
   if (pb.changed && Date.now() - pb.changed < LOCK) return { branch: cur, until: pb.changed + LOCK, locked: true };
   const now = Date.now(); await store.setJSON(k, { b: branch, changed: now, prev: cur }); return { branch, until: now + LOCK, changed: true };
 }
+// Names follow the same rule (Dawn, Dec 1 8:24 PM): the first change is free, then once a month.
+// pn/<h> = { n: the registered name, changed: time of the last change }. Only a real change counts (not capitals or spaces).
+async function nameGate(store, h, nick) {
+  const k = 'pn/' + h, pn = await store.get(k, { type: 'json' });
+  if (!pn) { await store.setJSON(k, { n: nick, changed: 0 }); return { nick, until: 0 }; }
+  if (nameKey(pn.n) === nameKey(nick)) { if (pn.n !== nick) await store.setJSON(k, { ...pn, n: nick }); return { nick, until: pn.changed ? pn.changed + LOCK : 0 }; }
+  if (pn.changed && Date.now() - pn.changed < LOCK) return { nick: pn.n, until: pn.changed + LOCK, locked: true };
+  const now = Date.now(); await store.setJSON(k, { n: nick, changed: now, prev: pn.n }); return { nick, until: now + LOCK, changed: true };
+}
 async function notePlay(store, h, g, day, week) {
   const k = 'pl/' + h, pl = (await store.get(k, { type: 'json' })) || { g: {}, d: [], first: Date.now() };
   pl.g[g] = (pl.g[g] || 0) + 1;
@@ -164,12 +173,12 @@ function streakOf(days) {
 }
 async function profile(store, h, week) {
   const agg = await board(store, week), r = ranked(agg), me = r.ps.find((p) => p.h === h);
-  const pb = await store.get('pb/' + h, { type: 'json' }), pl = await store.get('pl/' + h, { type: 'json' });
+  const pb = await store.get('pb/' + h, { type: 'json' }), pl = await store.get('pl/' + h, { type: 'json' }), pn = await store.get('pn/' + h, { type: 'json' });
   const branch = pb ? RN(pb.b) : me ? me.branch : null, ib = r.branches.findIndex((b) => b.name === branch), bRow = r.branches[ib];
   const until = pb && pb.changed && Date.now() - pb.changed < LOCK ? pb.changed + LOCK : 0;
   const wg = pl && pl.wk === week ? pl.wg : {};
   return {
-    ok: true, h, nick: me ? me.nick : null, branch, lockedUntil: until,
+    ok: true, h, nick: pn ? pn.n : me ? me.nick : null, branch, lockedUntil: until, nameLockedUntil: pn && pn.changed && Date.now() - pn.changed < LOCK ? pn.changed + LOCK : 0,
     week: { lp: me ? me.lp : 0, rankAll: me && me.lp ? r.all.findIndex((p) => p.h === h) + 1 : 0, nAll: r.all.length, rankBranch: ib + 1, nBranch: r.branches.length, branchPts: bRow ? bRow.pts : 0,
       games: Object.fromEntries(GAMES_LB.filter((g) => (me && me.raw[g]) || wg[g]).map((g) => [g, { pts: me ? me.raw[g] || 0 : 0, plays: wg[g] || 0 }])) },
     all: pl ? { games: pl.g, days: pl.d.length, streak: streakOf(pl.d), first: pl.first } : null,
@@ -290,13 +299,16 @@ export async function handle(req, store, ip = '') {
     else if (!BRANCHES.includes(branch)) return json({ ok: false, error: 'branch' }, 400, origin);
     else place = branch;
     const h = await hashId(dev), agg = await board(store, week);
+    // check both month locks first, so a refused change leaves everything as it was
+    const pn0 = await store.get('pn/' + h, { type: 'json' }), pb0 = await store.get('pb/' + h, { type: 'json' });
+    if (pn0 && pn0.changed && Date.now() - pn0.changed < LOCK && nameKey(pn0.n) !== nameKey(nick)) return json({ ok: false, error: 'name locked', nick: pn0.n, until: pn0.changed + LOCK }, 409, origin);
+    if (pb0 && pb0.changed && Date.now() - pb0.changed < LOCK && RN(pb0.b) !== branch) return json({ ok: false, error: 'branch locked', branch: RN(pb0.b), until: pb0.changed + LOCK }, 409, origin);
     if (!(await claimName(store, nick, h, agg))) return json({ ok: false, error: 'name taken', taken: nick }, 409, origin);
-    const gate = await branchGate(store, h, branch);
-    if (gate.locked) return json({ ok: false, error: 'branch locked', branch: gate.branch, until: gate.until }, 409, origin);
+    const ng = await nameGate(store, h, nick), gate = await branchGate(store, h, branch);
     const p = agg.players[h]; if (p) { p.nick = nick; p.branch = branch; p.place = place; agg.updated = Date.now(); await store.setJSON(`agg/${week}`, agg); }
-    return json({ ok: true, branch, until: gate.until, changed: !!gate.changed }, 200, origin);
+    return json({ ok: true, nick, branch, until: gate.until, nameUntil: ng.until, changed: !!gate.changed, nameChanged: !!ng.changed }, 200, origin);
   }
-  let mode = clean(b.mode, 10), day = ct().day; const dev = clean(b.dev, 40), nick = clean(b.nick, 20), ch = clean(b.ch, 30);
+  let mode = clean(b.mode, 10), day = ct().day; const dev = clean(b.dev, 40), ch = clean(b.ch, 30); let nick = clean(b.nick, 20);
   let branch = clean(b.branch, 60), place = clean(b.place, 40);
   if (RENAMED[branch]) branch = RENAMED[branch];
   const pts = Math.round(Number(b.pts)), score = Math.round(Number(b.score)), n = Math.round(Number(b.n));
@@ -321,12 +333,15 @@ export async function handle(req, store, ip = '') {
   if (mode === 'escape') day = 'wk';   // one room a week: the first run of the week counts   // each chapter counts once a week (best run)
   const h = await hashId(dev), g = GAME(mode);
   const gate = await branchGate(store, h, branch);   // a branch changed in the last month: the score still counts for the registered branch
+  const pn0 = await store.get('pn/' + h, { type: 'json' });   // a name changed in the last month: the score counts under the registered name
+  if (pn0 && pn0.changed && Date.now() - pn0.changed < LOCK && nameKey(pn0.n) !== nameKey(nick)) nick = pn0.n;
   if (gate.locked) { branch = gate.branch; place = branch === VISITORS ? (place && place !== branch ? place : 'Visiting') : branch; }
   await notePlay(store, h, g, day, week);
   const key = `s/${week}/${h}/${day}/${mode}`;
   const prev = await store.get(key, { type: 'json' });
   const agg = await board(store, week);   // read (or rebuild) the board BEFORE adding this score, so it is never counted twice
   if (!(await claimName(store, nick, h, agg))) return json({ ok: false, error: 'name taken', taken: nick }, 409, origin);
+  const ng = await nameGate(store, h, nick);
   const p = agg.players[h] || (agg.players[h] = { h, nick, branch, place, r: {} }); p.r = p.r || {};
   const before = tally(p, agg.gotw).lp;
   let counted = false;
@@ -340,7 +355,7 @@ export async function handle(req, store, ip = '') {
   }
   const after = tally(p, agg.gotw).lp, featured = g === agg.gotw;
   const reason = counted ? (after === before ? 'your best for this game today is already counted' : '') : baseMode(mode) === 'escape' ? 'your first escape of this week already counted' : FIRST_ONLY[baseMode(mode)] ? 'first play of the day already counted' : g === 'story' ? 'your best run of this chapter this week is higher' : 'your best today is higher';
-  return json({ ok: true, counted, added: after - before, reason, featured, game: g, h, me: standing(agg, h, g), branch, lockedUntil: gate.until }, 200, origin);
+  return json({ ok: true, counted, added: after - before, reason, featured, game: g, h, me: standing(agg, h, g), branch, lockedUntil: gate.until, nick, nameLockedUntil: ng.until }, 200, origin);
 }
 
 export default async (req, context) => {

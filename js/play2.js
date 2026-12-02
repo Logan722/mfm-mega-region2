@@ -349,6 +349,7 @@
   function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function lbResult(d) {
     if (!d || !d.ok) { lbNote('Could not add your score this time'); return; }
+    if (d.nick || d.branch) { var m = ls('mfm-quiz-me'); if (m && !m.guest) { if (d.nick) m.nick = d.nick; if (d.branch && d.branch !== 'Visitors & friends') m.branch = d.branch; if (d.nameLockedUntil) m.nAt = d.nameLockedUntil - MONTH; if (d.lockedUntil) m.bAt = d.lockedUntil - MONTH; ls('mfm-quiz-me', m); paintMe(); } }
     var G = (window.GOTW && window.GOTW.G) || {}, gname = (G[d.game] || {}).name || 'this game';
     var b = stage.querySelector('.st-lb b');
     if (b && d.added > 0) b.textContent = '+' + fmt(d.added) + ' board points' + (d.featured ? ' (Game of the Week, double)' : '');
@@ -763,12 +764,12 @@
     }
     frame('<div class="st-card st-load"><span class="st-spin" aria-hidden="true"></span><p>Getting your profile&hellip;</p></div>');
     fetch(LB_URL + '?me=' + devId(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r; return r.json(); })
-      .then(function (d) { if (!d || !d.ok) throw d; var m = ls('mfm-quiz-me'); if (m) { if (d.lockedUntil) m.bAt = d.lockedUntil - MONTH; if (d.nick) m.nick = d.nick; if (d.branch && d.branch !== 'Visitors & friends') { m.branch = d.branch; m.other = ''; } else if (d.branch === 'Visitors & friends' && m.branch !== OTHER) m.branch = OTHER; ls('mfm-quiz-me', m); paintMe(); } pfRender(d); })   /* the leaderboard's record wins (another phone may have changed it) */
+      .then(function (d) { if (!d || !d.ok) throw d; var m = ls('mfm-quiz-me'); if (m) { if (d.lockedUntil) m.bAt = d.lockedUntil - MONTH; if (d.nameLockedUntil) m.nAt = d.nameLockedUntil - MONTH; if (d.nick) m.nick = d.nick; if (d.branch && d.branch !== 'Visitors & friends') { m.branch = d.branch; m.other = ''; } else if (d.branch === 'Visitors & friends' && m.branch !== OTHER) m.branch = OTHER; ls('mfm-quiz-me', m); paintMe(); } pfRender(d); })   /* the leaderboard's record wins (another phone may have changed it) */
       .catch(function () { pfRender(pfLocal()); });
   }
   function pfRender(d) {
     var me = ls('mfm-quiz-me') || {}, G = (window.GOTW && window.GOTW.G) || {}, w = d.week || {}, a = d.all || {}, br = placeOf(me);
-    var until = d.lockedUntil || (me.bAt && Date.now() - me.bAt < MONTH ? me.bAt + MONTH : 0);
+    var until = d.lockedUntil || (me.bAt && Date.now() - me.bAt < MONTH ? me.bAt + MONTH : 0), nUntil = d.nameLockedUntil || (me.nAt && Date.now() - me.nAt < MONTH ? me.nAt + MONTH : 0);
     var ids = {}; Object.keys(w.games || {}).forEach(function (g) { ids[g] = 1; }); Object.keys(a.games || {}).forEach(function (g) { ids[g] = 1; });
     var list = Object.keys(ids).filter(function (g) { return G[g]; }).sort(function (x, y) { return ((a.games || {})[y] || 0) - ((a.games || {})[x] || 0); });
     var games = list.length ? '<ul class="pf-games">' + list.map(function (g) {
@@ -783,17 +784,24 @@
     frame('<div class="st-card pf"><div class="pf-id"><div class="st-avatar" aria-hidden="true">' + esc(initials(me.nick)) + '</div><div><p class="st-k">My profile</p><h2 class="st-h">' + esc(me.nick) + '</h2><p class="pf-br">' + esc(br) + '</p></div></div>' +
       tally + '<h3 class="pf-h">Games you&rsquo;ve played</h3>' + games +
       '<div class="st-acts two"><button type="button" class="pg-btn gold pf-edit">Change name or branch</button><button type="button" class="pg-btn ghost pf-board">See the leaderboard</button></div>' +
-      '<p class="st-fine">' + (until ? 'You can change your branch again on <b>' + pfDate(until) + '</b>. ' : 'You can change your branch once a month. ') + 'Points you&rsquo;ve already earned stay with the branch you earned them for.' + (d.local ? ' <i>(Saved on this device; the leaderboard couldn&rsquo;t be reached.)</i>' : '') + '</p>' +
+      '<p class="st-fine">' + pfRule(nUntil, until) + ' Points you&rsquo;ve already earned stay with the branch you earned them for.' + (d.local ? ' <i>(Saved on this device; the leaderboard couldn&rsquo;t be reached.)</i>' : '') + '</p>' +
       '<button type="button" class="st-skip pf-guest">Play without the leaderboard</button></div>');
-    stage.querySelector('.pf-edit').addEventListener('click', function () { pfEdit(until); });
+    stage.querySelector('.pf-edit').addEventListener('click', function () { pfEdit(until, nUntil); });
     stage.querySelector('.pf-board').addEventListener('click', function () { close(); scrollToId('leaderboard'); });
     stage.querySelector('.pf-guest').addEventListener('click', function () { var m = ls('mfm-quiz-me') || {}; m.guest = true; ls('mfm-quiz-me', m); paintMe(); showProfile(); });
   }
-  function pfEdit(until) {
-    var me = ls('mfm-quiz-me') || {}, locked = until && until > Date.now();
+  function pfRule(nUntil, bUntil) {   /* the month rule, said plainly for this player */
+    var n = nUntil && nUntil > Date.now(), b = bUntil && bUntil > Date.now();
+    if (n && b && pfDate(nUntil) === pfDate(bUntil)) return 'You can change your name and your branch again on <b>' + pfDate(nUntil) + '</b>.';
+    return (n ? 'You can change your name again on <b>' + pfDate(nUntil) + '</b>. ' : '') + (b ? 'You can change your branch again on <b>' + pfDate(bUntil) + '</b>.' : '') +
+      (!n && !b ? 'You can change your name and your branch once a month.' : !n ? ' Your name can change once a month.' : !b ? ' Your branch can change once a month.' : '');
+  }
+  function pfEdit(until, nUntil) {
+    var me = ls('mfm-quiz-me') || {}, locked = until && until > Date.now(), nLocked = nUntil && nUntil > Date.now();
     frame('<div class="st-card st-who pf"><div class="st-avatar" aria-hidden="true">' + esc(initials(me.nick)) + '</div><p class="st-k">My profile</p><h2 class="st-h">Change name or branch</h2>' +
       '<form class="st-form" autocomplete="off" novalidate>' +
-      '<label>Your name or nickname<input name="nick" maxlength="20" required value="' + esc(me.nick || '') + '" data-focus></label>' +
+      '<label>Your name or nickname<input name="nick" maxlength="20" required value="' + esc(me.nick || '') + '"' + (nLocked ? ' readonly aria-readonly="true"' : ' data-focus') + '></label>' +
+      (nLocked ? '<p class="pf-lock">You changed your name recently. You can change it again on <b>' + pfDate(nUntil) + '</b>.</p>' : '<p class="pf-lock">You can change your name once a month.</p>') +
       '<label>Your branch<select name="branch" required' + (locked ? ' disabled' : '') + '>' + BRANCHES.map(function (b) { return '<option' + ((me.branch === b || ({ 'MFM Mega Region 2 Youth Church': 'MFM Resurgence Center' })[me.branch] === b) ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></label>' +
       (locked ? '<p class="pf-lock">You changed your branch recently. You can change it again on <b>' + pfDate(until) + '</b>.</p>' : '<p class="pf-lock">You can change your branch once a month. Points you&rsquo;ve already earned stay with your old branch.</p>') +
       '<label class="st-other"' + (me.branch === OTHER ? '' : ' hidden') + '>Where are you joining from?<input name="other" maxlength="40" value="' + esc(me.other || '') + '" placeholder="Your church, city or country"></label>' +
@@ -804,16 +812,17 @@
     stage.querySelector('.pf-back').addEventListener('click', showProfile);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var nick = f.nick.value.trim().slice(0, 20), br = locked ? me.branch : f.branch.value, other = f.other.value.trim().slice(0, 40);
+      var nick = nLocked ? me.nick : f.nick.value.trim().slice(0, 20), br = locked ? me.branch : f.branch.value, other = f.other.value.trim().slice(0, 40), nChanged = nameKey(nick) !== nameKey(me.nick);
       var say = function (t) { err.innerHTML = t; err.hidden = false; };
       if (!nick || !br || (br === OTHER && !other)) { say('Add your name and choose a branch (or &ldquo;Other / visiting&rdquo;).'); return; }
       var changed = br !== me.branch, go = f.querySelector('[type=submit]'); go.disabled = true;
-      var save = function (bAt) { var m = { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: nameKey(nick) }; m.bAt = bAt || me.bAt || 0; ls('mfm-quiz-me', m); paintMe(); showProfile(); };
+      var save = function (bAt, nAt) { var m = { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: nameKey(nick) }; m.bAt = bAt || me.bAt || 0; m.nAt = nAt || me.nAt || 0; ls('mfm-quiz-me', m); paintMe(); showProfile(); };
       fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: 'profile', dev: devId(), nick: nick, branch: br, place: br === OTHER ? other : br }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           go.disabled = false;
-          if (d && d.ok) { save(d.until ? d.until - MONTH : 0); return; }
+          if (d && d.ok) { save(d.until ? d.until - MONTH : 0, d.nameUntil ? d.nameUntil - MONTH : 0); return; }
+          if (d && d.error === 'name locked') { say('You changed your name recently. You can change it again on <b>' + pfDate(d.until) + '</b>.'); return; }
           if (d && d.error === 'name taken') { say('&ldquo;' + esc(nick) + '&rdquo; is already used by another player. Add something to make it yours, like your surname&rsquo;s first letter or your city.'); return; }
           if (d && d.error === 'branch locked') { say('You changed your branch recently. You can change it again on <b>' + pfDate(d.until) + '</b>.'); return; }
           say('That didn&rsquo;t save. Please try again.');
@@ -821,7 +830,8 @@
         .catch(function () {   /* leaderboard not reachable (e.g. the preview): keep the month rule on this device */
           go.disabled = false;
           if (changed && me.bAt && Date.now() - me.bAt < MONTH) { say('You changed your branch recently. You can change it again on <b>' + pfDate(me.bAt + MONTH) + '</b>.'); return; }
-          save(changed ? Date.now() : me.bAt);
+          if (nChanged && me.nAt && Date.now() - me.nAt < MONTH) { say('You changed your name recently. You can change it again on <b>' + pfDate(me.nAt + MONTH) + '</b>.'); return; }
+          save(changed ? Date.now() : me.bAt, nChanged ? Date.now() : me.nAt);
         });
     });
   }

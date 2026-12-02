@@ -1048,7 +1048,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 .pf-games em small{display:block;font-size:11px;font-weight:600;color:#c9d2e3}
 .pf-none{margin:0 0 18px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06);color:#dfe5ef;font-size:14.5px}
 .pf-lock{margin:-4px 0 12px;font-size:13px;line-height:1.45;color:#c9d2e3;text-align:left}.pf-lock b{color:#ffd36b}
-.pf select:disabled{opacity:.6}
+.pf select:disabled,.pf input[readonly]{opacity:.6;cursor:not-allowed}.pf input[readonly]:focus{outline:none;box-shadow:none;border-color:inherit}
 @media(max-width:600px){.pf-tally{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-me-t b,.pg-me-t small{max-width:150px}}
 .pf .st-acts{margin-bottom:6px}.pf .st-fine{margin-top:16px}
 .pg-stage .st-card.pf{max-width:760px;margin-left:auto;margin-right:auto}.pf>.st-skip{display:block;margin:12px auto 0}

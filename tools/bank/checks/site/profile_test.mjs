@@ -14,6 +14,7 @@ let p = await get('?me=' + A.dev); ok('profile: name, branch, games', p.ok && p.
 ok('profile: ranks and streak', p.week.rankAll === 1 && p.week.rankBranch === 1 && p.all.streak === 1, JSON.stringify(p.week));
 ok('profile: not locked yet', p.lockedUntil === 0);
 [s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther O', branch: 'MFM Tampa' }); ok('first branch change is free', s === 200 && d.ok && d.branch === 'MFM Tampa' && d.until > Date.now() + 29 * 864e5, JSON.stringify(d));
+ok('first name change is free too, then locked a month', d.nick === 'Esther O' && d.nameUntil > Date.now() + 29 * 864e5, JSON.stringify(d));
 [s, d] = await post({ ...A, nick: 'Esther O', branch: 'MFM Tampa', place: 'MFM Tampa', mode: 'whoami', pts: 1500, score: 4, n: 5 }); ok('A plays for Tampa', s === 200 && d.counted && d.branch === 'MFM Tampa', JSON.stringify(d));
 let bd = await get(); const dal = bd.branches.find((b) => b.name === 'MFM Dallas'), tam = bd.branches.find((b) => b.name === 'MFM Tampa');
 ok('old points stay with Dallas', dal && dal.pts === dallasBefore, JSON.stringify(bd.branches));
@@ -23,15 +24,20 @@ ok('per-game branch board: connect stays with Dallas', bd.games.connect.branches
 [s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther O', branch: 'MFM Irving' }); ok('second change within a month is refused', s === 409 && d.error === 'branch locked' && d.branch === 'MFM Tampa' && d.until > Date.now(), JSON.stringify(d));
 [s, d] = await post({ ...A, nick: 'Esther O', branch: 'MFM Irving', place: 'MFM Irving', mode: 'pairs', pts: 500, score: 5, n: 6 }); ok('a stale branch on a score still counts for Tampa', s === 200 && d.branch === 'MFM Tampa', JSON.stringify(d));
 bd = await get(); ok('Irving gets nothing', !bd.branches.find((b) => b.name === 'MFM Irving'), JSON.stringify(bd.branches));
-[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther Oni', branch: 'MFM Tampa' }); ok('name change alone is fine while locked', s === 200 && d.ok, JSON.stringify(d));
+[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther Oni', branch: 'MFM Tampa' }); ok('second name change within a month is refused', s === 409 && d.error === 'name locked' && d.nick === 'Esther O', JSON.stringify(d));
+[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'esther  o', branch: 'MFM Tampa' }); ok('capitals/spaces only is not a change', s === 200 && d.ok, JSON.stringify(d));
+[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther O', branch: 'MFM Tampa' });
+[s, d] = await post({ ...A, nick: 'Esther New', branch: 'MFM Tampa', place: 'MFM Tampa', mode: 'build', pts: 1000, score: 2, n: 5 }); ok('a stale name on a score counts under the registered name', s === 200 && d.nick === 'Esther O', JSON.stringify(d));
+bd = await get(); ok('board shows the registered name only', bd.players.some((x) => x.name === 'Esther O') && !bd.players.some((x) => x.name === 'Esther New'), JSON.stringify(bd.players));
 [s, d] = await post({ ...B, mode: 'connect', pts: 400, score: 2, n: 4 }); ok('B plays', s === 200);
-[s, d] = await post({ act: 'profile', dev: B.dev, nick: 'Esther Oni', branch: 'MFM Irving' }); ok('a name someone else has is refused', s === 409 && d.error === 'name taken', JSON.stringify(d));
+[s, d] = await post({ act: 'profile', dev: B.dev, nick: 'Esther O', branch: 'MFM Irving' }); ok('a name someone else has is refused', s === 409 && d.error === 'name taken', JSON.stringify(d));
 [s, d] = await post({ act: 'profile', dev: B.dev, nick: 'Caleb', branch: 'Nowhere' }); ok('unknown branch refused', s === 400 && d.error === 'branch');
 [s, d] = await post({ act: 'profile', dev: B.dev, nick: 'Caleb', branch: 'Other / visiting', place: 'Lagos' }); ok('can switch to visiting', s === 200 && d.branch === 'Visitors & friends', JSON.stringify(d));
-p = await get('?me=' + A.dev); ok('profile after: Tampa, locked, 3 games', p.branch === 'MFM Tampa' && p.lockedUntil > Date.now() && Object.keys(p.week.games).length === 3 && p.nick === 'Esther Oni', JSON.stringify(p));
+p = await get('?me=' + A.dev); ok('profile after: Tampa, both locked, 4 games', p.branch === 'MFM Tampa' && p.lockedUntil > Date.now() && p.nameLockedUntil > Date.now() && Object.keys(p.week.games).length === 4 && p.nick === 'Esther O', JSON.stringify(p));
+p = await get('?me=' + B.dev); ok('a refused name leaves no lock', p.nameLockedUntil === 0 && p.nick === 'Caleb', JSON.stringify(p));
 p = await get('?me=nobodyhere00000'); ok('unknown device: empty profile', p.ok && !p.nick && p.week.lp === 0, JSON.stringify(p));
 // time travel: 31 days later the lock is over
 const k = 'pb/' + p.h; const rec = await store.get([...mem.keys()].find((x) => x.startsWith('pb/') && JSON.parse(mem.get(x)).b === 'MFM Tampa')); 
-for (const key of mem.keys()) if (key.startsWith('pb/') && JSON.parse(mem.get(key)).b === 'MFM Tampa') { const v = JSON.parse(mem.get(key)); v.changed -= 31 * 864e5; mem.set(key, JSON.stringify(v)); }
-[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther Oni', branch: 'MFM Irving' }); ok('after a month the branch can change again', s === 200 && d.branch === 'MFM Irving', JSON.stringify(d));
+for (const key of mem.keys()) if ((key.startsWith('pb/') || key.startsWith('pn/')) && JSON.parse(mem.get(key)).changed) { const v = JSON.parse(mem.get(key)); v.changed -= 31 * 864e5; mem.set(key, JSON.stringify(v)); }
+[s, d] = await post({ act: 'profile', dev: A.dev, nick: 'Esther Oni', branch: 'MFM Irving' }); ok('after a month the name and branch can change again', s === 200 && d.branch === 'MFM Irving' && d.nick === 'Esther Oni', JSON.stringify(d));
 console.log(pass + '/' + (pass + fail) + ' passed');
