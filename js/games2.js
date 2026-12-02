@@ -7,7 +7,7 @@
 (function () {
   var X = window.PG, W = window.GOTW; if (!X || !X.lib || !W) return;
   var L = X.lib, esc = X.esc, ls = X.ls, fmt = X.fmt, G = W.G, ICON = W.ICON;
-  var NEW = ['emoji', 'tline', 'cross', 'escape'];
+  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch'];
 
   /* ---------------------------------------------------------------- how to play */
   X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book. Kids mode has bigger buttons, no timer and a free hint.'];
@@ -69,11 +69,11 @@
      the live room + 6 game tiles. Fixed: Bible Stories, Mini Crossword (once it is out), the live room. The other tiles change
      every Monday: the Game of the Week + the games most played last week (the leaderboard picks them; same rule in
      netlify/functions/leaderboard.mjs). The others rest and can come back. */
-  var FIXED = ['story', 'cross'], TILES = 6, SHELF_START = { '2026-11-30': ['bquiz', 'connect', 'whoami'] };
+  var FIXED = ['story', 'cross'], TILES = 6, SHELF_START = { '2026-11-30': ['bquiz', 'catch', 'connect', 'whoami'] };
   function shelfIds() {
     var g = X.gotwId(), fixed = FIXED.filter(function (x) { return G[x] && !W.out(x); });
     var ok = function (x) { return G[x] && !G[x].gone && !W.out(x) && FIXED.indexOf(x) < 0 && x !== g; };
-    var pop = (X.serverShelf || SHELF_START[W.monday()] || []).filter(ok);
+    var pop = (X.serverShelf || SHELF_START[W.monday()] || []).map(function (x) { return x === 'word' ? 'catch' : x; }).filter(ok);
     var O = W.ORDER.concat(NEW), at = Math.max(0, O.indexOf(g)), rest = O.slice(at + 1).concat(O.slice(0, at)).filter(function (x) { return ok(x) && pop.indexOf(x) < 0; });
     var out = [g]; fixed.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
     pop.concat(rest).forEach(function (x) { if (out.length < TILES && out.indexOf(x) < 0) out.push(x); });
@@ -459,6 +459,171 @@
       rank: 'You escaped!', msg: s.R.out, extra: '<p class="st-fine">A new room opens every Monday at 9:00 AM Central.</p>',
       k: 'Escape Room · ' + s.R.title, shareTitle: 'Escape Room: ' + s.R.title, shareLine: 'I escaped in ' + esTime(secs * 1000) + ' (' + LV[s.lv].name + ')', grid: '🔓🔓🔓🔓🚪',
       againLabel: 'Play again', again: function () { esStart(s.lv); } });
+  }
+
+  /* ================================================================ Bible Catch (Dawn, Dec 2 2026: in place of Word of the Day)
+     Words fall; move the basket to catch only the ones on the round's list (the fruit of the Spirit, the armour of God...).
+     Fun and quick, not a puzzle. After each round the player reads the passage (exact KJV, 3 editions agree) or the source.
+     Content: js/games/catch.json from tools/bank/gen/gen_catch.py. Kids: slower, bigger, no hearts lost. */
+  X.HOW.catch = ['Words fall from the sky. The top of the screen tells you what to catch, like the fruit of the Spirit.', 'Drag the basket (or use the arrow keys) to catch the right ones and let the others fall. A wrong catch costs a heart.', 'Catch in a row for bonus points. After each round, read the verse the list comes from.'];
+  var CT_ROUND = 3, CT = {
+    k: { good: 6, bad: 3, gap: 1400, fall: 0.17, hearts: 0 },
+    e: { good: 8, bad: 5, gap: 1000, fall: 0.24, hearts: 3 },
+    n: { good: 9, bad: 6, gap: 820, fall: 0.3, hearts: 3 },
+    c: { good: 10, bad: 8, gap: 680, fall: 0.38, hearts: 3 }
+  };
+  X.games.catch = function () { intro('catch', function (lv) { ctStart(lv, null); }, function (o) { ctStart(o.T.opt.lv, o); }, 'Play 3 rounds', { perLabel: 'Rounds per team', pers: [1, 2, 3] }); };
+  function ctPickRounds(d, lv, n) {
+    var ok = d.rounds.filter(function (r) { return r.lv.indexOf(lv) >= 0; });
+    return L.seenPick('mfm-ct-' + lv, ok.length, Math.min(n, ok.length), Math.random).map(function (i) { return ok[i]; });
+  }
+  function ctStart(lv, team) {
+    L.loadingCard();
+    L.load('catch').then(function (d) {
+      var list;
+      if (team) { var T = team.T; if (!T.ctList || T.turn === 0) T.ctList = ctPickRounds(d, lv, T.per * T.teams.length); list = [T.ctList[T.turn % T.ctList.length]]; }
+      else list = ctPickRounds(d, lv, CT_ROUND);
+      L.setS({ title: 'Bible Catch · ' + LV[lv].name, today: L.today(), lv: lv, list: list, i: 0, team: team, right: 0, n: 0, marks: [], grid: [] });
+      ctReady();
+    }, L.loadFail);
+  }
+  function ctReady() {
+    var s = L.S(), r = s.list[s.i];
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ct-ready ' + kidsCls(s.lv) + '">' + L.helpBtn('catch') +
+      '<p class="st-k">' + (s.list.length > 1 ? 'Round ' + (s.i + 1) + ' of ' + s.list.length : 'Your round') + ' &middot; ' + LV[s.lv].name + '</p>' +
+      '<div class="gx-ico c-catch">' + ICON.catch + '</div><h2 class="st-h">' + esc(r.t) + '</h2>' +
+      (r.ref ? '<p class="ct-ref">' + esc(r.mfm ? 'From the ministry' : r.ref) + '</p>' : '') +
+      '<p class="st-fine">' + (CT[s.lv].hearts ? 'Let the others fall. A wrong catch costs a heart.' : 'Let the others fall. Take your time.') + '</p>' +
+      '<button type="button" class="pg-btn gold wide ct-go" data-focus>Start</button></div>', s.team ? 'team' : '');
+    L.bind('.ct-go', ctPlay);
+  }
+  function ctQueue(r, lv) {
+    var c = CT[lv], good = L.shuffle(r.good.slice()), bad = L.shuffle(r.bad.slice()), g = [], b = [];
+    var ng = Math.min(c.good, r.good.length < 6 ? r.good.length * 2 : r.good.length);
+    while (g.length < ng) g = g.concat(L.shuffle(good.slice())).slice(0, ng);
+    while (b.length < c.bad) b = b.concat(L.shuffle(bad.slice())).slice(0, c.bad);
+    var q = g.map(function (t) { return { t: t, ok: 1 }; }).concat(b.map(function (t) { return { t: t, ok: 0 }; }));
+    /* shuffle, but never three wrong ones in a row and never the same word twice in a row */
+    for (var tries = 0; tries < 40; tries++) {
+      q = L.shuffle(q); var fine = true;
+      for (var i = 1; i < q.length; i++) { if (q[i].t === q[i - 1].t || (i > 1 && !q[i].ok && !q[i - 1].ok && !q[i - 2].ok)) { fine = false; break; } }
+      if (fine && q[0].ok) break;
+    }
+    return q;
+  }
+  function ctPlay() {
+    var s = L.S(), r = s.list[s.i], c = CT[s.lv];
+    s.round = { q: ctQueue(r, s.lv), got: [], wrong: [], missed: 0, pts: 0, combo: 0, hearts: c.hearts, nGood: 0, fell: {} };
+    s.round.nGood = s.round.q.filter(function (x) { return x.ok; }).length;
+    s.phase = 'ct';
+    var hearts = c.hearts ? '<span class="ct-hearts" aria-label="' + c.hearts + ' hearts left">' + new Array(c.hearts + 1).join('<i aria-hidden="true"></i>') + '</span>' : '';
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ct ' + kidsCls(s.lv) + '">' +
+      '<div class="ct-top"><div class="ct-what"><p class="st-k">' + (s.list.length > 1 ? 'Round ' + (s.i + 1) + ' of ' + s.list.length : 'Your round') + '</p><h2 class="ct-h">' + esc(r.t) + '</h2></div>' + hearts + '</div>' +
+      '<div class="ct-bar" aria-hidden="true"><i></i></div>' +
+      '<div class="ct-area" role="application" aria-label="Catch game. Use the left and right arrow keys or drag to move the basket." tabindex="0">' +
+      '<div class="ct-bk" aria-hidden="true"><svg viewBox="0 0 120 64"><path class="ct-bk-r" d="M6 10h108"/><path class="ct-bk-b" d="M10 12h100l-10 46a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5Z"/><path class="ct-bk-w" d="M16 26h88M19 40h82M22 53h76M36 12l4 50M60 12v51M84 12l-4 50"/></svg></div></div>' +
+      '<p class="ct-sr" aria-live="polite"></p></div>', 'ct-on' + (s.team ? ' team' : ''));
+    ctLoop();
+  }
+  function ctLoop() {
+    var s = L.S(), r = s.list[s.i], R = s.round, c = CT[s.lv];
+    var area = document.querySelector('#play-app .ct-area'), bk = area.querySelector('.ct-bk'), bar = document.querySelector('#play-app .ct-bar i'), sr = document.querySelector('#play-app .ct-sr');
+    var W = area.clientWidth, H = area.clientHeight, bkW = bk.offsetWidth, x = (W - bkW) / 2, want = x, keys = 0, drops = [], qi = 0, last = 0, nextAt = 600, t0 = 0, run = true, done = false, paused = false;
+    var speed = H * c.fall * (W < 560 ? 1.08 : 1);   /* px per second */
+    function place() { bk.style.transform = 'translateX(' + x.toFixed(1) + 'px)'; }
+    place(); try { area.focus({ preventScroll: true }); } catch (e) {}
+    function toX(clientX) { var b = area.getBoundingClientRect(); want = Math.max(0, Math.min(W - bkW, clientX - b.left - bkW / 2)); }
+    area.addEventListener('pointerdown', function (e) { e.preventDefault(); toX(e.clientX); try { area.setPointerCapture(e.pointerId); } catch (er) {} });
+    area.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) toX(e.clientX); });
+    area.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'a') { keys = -1; e.preventDefault(); } else if (e.key === 'ArrowRight' || e.key === 'd') { keys = 1; e.preventDefault(); } });
+    area.addEventListener('keyup', function (e) { if ((e.key === 'ArrowLeft' || e.key === 'a') && keys < 0) keys = 0; if ((e.key === 'ArrowRight' || e.key === 'd') && keys > 0) keys = 0; });
+    var onResize = function () { var w2 = area.clientWidth, h2 = area.clientHeight; if (!w2) return; drops.forEach(function (d) { d.x = d.x / W * w2; d.y = d.y / H * h2; }); x = x / W * w2; want = want / W * w2; W = w2; H = h2; bkW = bk.offsetWidth; speed = H * c.fall * (W < 560 ? 1.08 : 1); };
+    window.addEventListener('resize', onResize);
+    var onVis = function () { paused = document.hidden; last = 0; };
+    document.addEventListener('visibilitychange', onVis);
+    function stop() { run = false; window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); }
+    function spawn(item) {
+      var el = document.createElement('span'); el.className = 'ct-d'; el.textContent = item.t; area.appendChild(el);
+      var w = el.offsetWidth, h = el.offsetHeight, dx = Math.random() * Math.max(0, W - w);
+      if (drops.length) { var prev = drops[drops.length - 1]; if (Math.abs(prev.x - dx) < 40) dx = (dx + W / 2) % Math.max(1, W - w); }
+      drops.push({ el: el, it: item, x: dx, y: -h, w: w, h: h, sway: Math.random() * Math.PI * 2 }); if (item.ok) R.fell[item.t] = 1;
+    }
+    function hearts() { var hs = document.querySelector('#play-app .ct-hearts'); if (!hs) return; hs.querySelectorAll('i').forEach(function (i, k) { i.classList.toggle('off', k >= R.hearts); }); hs.setAttribute('aria-label', R.hearts + (R.hearts === 1 ? ' heart left' : ' hearts left')); }
+    function pop(text, good, px, py) { if (reduceMo) return; var p = document.createElement('span'); p.className = 'ct-pop' + (good ? '' : ' bad'); p.textContent = text; p.style.left = px + 'px'; p.style.top = py + 'px'; area.appendChild(p); setTimeout(function () { p.remove(); }, 900); }
+    function caught(d) {
+      d.el.remove();
+      if (d.it.ok) {
+        R.combo++; var gain = pts(s.lv, 10 + Math.min(20, (R.combo - 1) * 4)); R.pts += gain; s.pts += gain; if (R.got.indexOf(d.it.t) < 0) R.got.push(d.it.t); R.gotN = (R.gotN || 0) + 1;
+        pop('+' + gain, true, x + bkW / 2, H - bk.offsetHeight - 10); L.topPts(); sr.textContent = 'Caught ' + d.it.t + '.';
+        bk.classList.remove('yes', 'no'); void bk.offsetWidth; bk.classList.add('yes');
+      } else {
+        R.combo = 0; if (R.wrong.indexOf(d.it.t) < 0) R.wrong.push(d.it.t);
+        pop(c.hearts ? 'Not that one' : 'Not that one', false, x + bkW / 2, H - bk.offsetHeight - 10); sr.textContent = d.it.t + ' is not on the list.';
+        bk.classList.remove('yes', 'no'); void bk.offsetWidth; bk.classList.add('no');
+        if (c.hearts) { R.hearts--; hearts(); if (R.hearts <= 0) { finish(true); } }
+      }
+    }
+    function finish(out) {
+      if (done) return; done = true; stop();
+      drops.forEach(function (d) { d.el.remove(); if (d.it.ok) R.missed++; });
+      for (; qi < R.q.length; qi++) if (R.q[qi].ok) R.missed++;
+      R.out = !!out;
+      later(ctReview, out ? 700 : 350);
+    }
+    function later(fn, ms) { L.later(fn, ms); }
+    function frame(t) {
+      if (!run) return;
+      if (L.S() !== s || !document.body.contains(area)) { stop(); return; }
+      if (paused) { requestAnimationFrame(frame); return; }
+      if (!last) { last = t; if (!t0) t0 = t; }
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (keys) want = Math.max(0, Math.min(W - bkW, x + keys * W * 1.1 * dt));
+      x += (want - x) * Math.min(1, dt * 18); place();
+      if (qi < R.q.length && t - t0 >= nextAt) { spawn(R.q[qi++]); nextAt = t - t0 + c.gap * (0.85 + Math.random() * 0.3); }
+      var bkTop = H - bk.offsetHeight * 0.92;
+      for (var k = drops.length - 1; k >= 0; k--) {
+        var d = drops[k]; d.y += speed * dt; d.sway += dt * 1.6;
+        var sx = d.x + Math.sin(d.sway) * (s.lv === 'k' ? 0 : 6);
+        d.el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + d.y.toFixed(1) + 'px)';
+        var cx = sx + d.w / 2, bottom = d.y + d.h;
+        if (bottom >= bkTop && bottom <= bkTop + d.h + 18 && cx >= x - 4 && cx <= x + bkW + 4) { drops.splice(k, 1); caught(d); if (done) return; continue; }
+        if (d.y > H) { drops.splice(k, 1); d.el.remove(); if (d.it.ok) { R.missed++; R.combo = 0; } }
+      }
+      var left = R.q.length - qi + drops.length; if (bar) bar.style.transform = 'scaleX(' + (left / R.q.length).toFixed(3) + ')';
+      if (qi >= R.q.length && !drops.length) { finish(false); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var reduceMo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ctReview() {
+    var s = L.S(), r = s.list[s.i], R = s.round, n = R.nGood, got = R.gotN || 0;
+    s.right += got; s.n += n; s.marks.push(got >= n ? 1 : 0);
+    s.grid.push(got >= n ? '🟩' : got >= n * 0.6 ? '🟨' : '🟥');
+    /* the whole list: gold = caught, outlined = fell but missed, faint = did not fall this round */
+    var chips = r.good.map(function (t) { var on = R.got.indexOf(t) >= 0, fell = R.fell[t]; return '<li class="' + (on ? 'on' : fell ? '' : 'nf') + '">' + (on ? '<span aria-hidden="true">&#10003;</span>' : '') + esc(t) + (on ? '<span class="vh"> (caught)</span>' : fell ? '<span class="vh"> (missed)</span>' : '') + '</li>'; }).join('');
+    var verses = r.vs.length ? '<blockquote class="ct-v">' + r.vs.map(function (v) { return '<p><b>' + esc(v.r.replace(/^.* (\d+:\d+)$/, '$1')) + '</b> ' + esc(v.v) + '</p>'; }).join('') + '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.ref) + ' (KJV)</a></blockquote>'
+      : (r.u ? '<p class="ct-src"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">Source: ' + esc(r.ref) + '</a></p>' : '');
+    var head = R.out ? 'Out of hearts!' : got >= n ? (n < r.good.length ? 'You caught every one that fell!' : 'You caught them all!') : 'You caught ' + got + ' of ' + n;
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ct-rev ' + kidsCls(s.lv) + '"><p class="st-k">' + esc(r.s) + (r.ref && !r.mfm ? ' &middot; ' + esc(r.ref) : '') + '</p>' +
+      '<h2 class="st-h">' + esc(head) + '</h2>' +
+      '<p class="ct-listk">The whole list</p><ul class="ct-chips" aria-label="The whole list">' + chips + '</ul>' +
+      (R.wrong.length ? '<p class="ct-wrong">Not on the list: ' + R.wrong.map(esc).join(', ') + '</p>' : '') +
+      verses + '<p class="ct-learn">' + esc(r.learn) + '</p>' +
+      '<div class="wa-ans ok"><b>Round points</b><span>+' + fmt(R.pts) + '</span></div>' +
+      '<button type="button" class="pg-btn gold wide ct-next" data-focus>' + (s.team ? 'Done' : s.i < s.list.length - 1 ? 'Next round' : 'See my score') + '</button></div>', s.team ? 'team' : '');
+    L.bind('.ct-next', function () {
+      if (s.team) { s.team.done(R.pts, got >= n, '<p class="gx-note-t">' + esc(r.s) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; ctReady(); } else ctEnd();
+    });
+  }
+  function ctEnd() {
+    var s = L.S(), score = s.right, n = s.n; s.score = Math.min(score, n); s.n = Math.min(n, 30);
+    L.result({ id: 'catch', lb: 'catch', win: score >= n * 0.8, big: '<span class="gx-num">' + score + '<small>/' + n + '</small></span><span class="gx-cap">caught</span>',
+      rank: score >= n ? 'Perfect basket!' : score >= n * 0.8 ? 'Great catching!' : score >= n * 0.5 ? 'Well done!' : 'Keep practising!',
+      msg: 'Every list comes from the Bible or the ministry. The more you play, the more of them you will know by heart.',
+      k: 'Bible Catch · ' + LV[s.lv].name, shareTitle: 'Bible Catch (' + LV[s.lv].name + ')', shareLine: score + '/' + n + ' caught (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { ctStart(s.lv, null); } });
   }
 
   X.games2 = { pickLevel: pickLevel, intro: intro, pts: pts, LV_ORDER: LV_ORDER, kidsCls: kidsCls, lvRadios: lvRadios, lvRead: lvRead, tiles: tiles };

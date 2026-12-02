@@ -739,7 +739,7 @@
   document.querySelectorAll('.lb-tab').forEach(function (t) { t.addEventListener('click', function () { document.querySelectorAll('.lb-tab').forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t ? 'true' : 'false'); }); TAB = t.dataset.tab; renderBoard(); }); });
   (function () {
     var bar = document.getElementById('lb-gtabs'); if (!bar || !window.GOTW) return;
-    var ids = ['all', 'bquiz', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story'];
+    var ids = ['all', 'bquiz', 'catch', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story'];
     bar.innerHTML = ids.map(function (id) { return '<button type="button" role="tab" class="lb-gt' + (id === GT ? ' on' : '') + '" aria-selected="' + (id === GT) + '" data-gt="' + id + '">' + (id === 'all' ? 'All games' : esc(window.GOTW.G[id].name)) + '</button>'; }).join('');
     bar.addEventListener('click', function (e) { var b = e.target.closest('[data-gt]'); if (!b) return; GT = b.getAttribute('data-gt'); bar.querySelectorAll('.lb-gt').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       var note = document.getElementById('lb-gnote'); if (note) note.innerHTML = GT === 'all' ? 'Board points from every game. Each game is worth up to 100 a day; the Game of the Week counts double.' : esc(window.GOTW.G[GT].name) + ' ranking in real ' + esc(window.GOTW.G[GT].name) + ' points this week.';

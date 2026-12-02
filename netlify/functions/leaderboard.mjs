@@ -35,22 +35,22 @@ export const RENAMED = { "MFM Revival & Solution Center": "MFM Breakthrough and 
 const RN = (x) => RENAMED[x] || x;
 export const BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Breakthrough and Solution Center","MFM Tulsa","MFM Nashville","MFM Resurgence Center"];
 export const VISITORS = 'Visitors & friends';
-const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000 };
+const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 900 };
 // full marks: a score this high is 100 board points (Blitz has no ceiling, so a very strong run counts as full marks)
-export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000 };
+export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 700 };
 export const STORIES = ['joseph-1', 'joseph-2', 'joseph-3', 'christmas-1', 'joseph-4', 'joseph-5', 'david-1', 'david-2', 'david-3', 'david-4', 'noah-1', 'daniel-1', 'daniel-2', 'daniel-3', 'daniel-4', 'maid-1', 'redsea-1'];
-export const GAMES_LB = ['bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story', 'emoji', 'tline', 'cross', 'escape'];
+export const GAMES_LB = ['bquiz', 'word', 'connect', 'wheel', 'dverse', 'whoami', 'build', 'pairs', 'story', 'emoji', 'tline', 'cross', 'escape', 'catch'];
 // new games (Dawn, Nov 28): each comes out on its Monday and is Game of the Week that week (same DEBUT in js/gotw.js); no scores before then
 export const DEBUT = { '2026-12-07': 'cross', '2026-12-14': 'tline', '2026-12-21': 'emoji', '2026-12-28': 'escape' };
 export const RELEASE = Object.fromEntries(Object.entries(DEBUT).map(([d, g]) => [g, d]));
 const FIRST_ONLY = { daily: 1, word: 1, connect: 1, dverse: 1, wheel: 1, cross: 1, escape: 1 };   // escape: the week's room, first run of the week
 // most points one right answer / found item can earn (word and dverse are one-puzzle games, checked by CAP only)
-const PER = { daily: 150, quiz: 200, kids: 150, blitz: 150, connect: 200, wheel: 150, whoami: 500, build: 500, pairs: 100, story: 100, emoji: 200, tline: 500, escape: 250 };
+const PER = { daily: 150, quiz: 200, kids: 150, blitz: 150, connect: 200, wheel: 150, whoami: 500, build: 500, pairs: 100, story: 100, emoji: 200, tline: 500, escape: 250, catch: 30 };
 const EXTRA = { wheel: 100, story: 100 };   // bonus words; story walk + prayer moments
 export const GAME = (m) => (String(m).startsWith('story') ? 'story' : { daily: 'bquiz', quiz: 'bquiz', kids: 'bquiz', blitz: 'bquiz' }[m] || m);
 const baseMode = (m) => String(m).split('~')[0];
 export const lpOf = (mode, pts) => Math.max(0, Math.min(100, Math.round(pts / FULL[baseMode(mode)] * 100)));
-export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'whoami', 'build', 'pairs', 'story'];   // Word of the Day removed (Dawn, Dec 2 2026)
+export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'whoami', 'build', 'pairs', 'story', 'catch'];   // Word of the Day removed (Dawn, Dec 2 2026)
 export const ROT_START = '2026-11-30';   // the Monday the rotation starts (week 1); set to the go-live week
 const BAD = /(https?:|www\.|\.(com|net|org)\b|\b(fuck\w*|shit\w*|bitch\w*|nigg\w*|porn\w*|pussy|asshole|bastard|satan\w*|sex\w*)\b)/i;
 const ORIGINS = ['https://mfmmegaregion2usa.org', 'https://www.mfmmegaregion2usa.org', 'https://mfmmegaregion2usa.netlify.app'];
@@ -103,11 +103,12 @@ export async function gotw(store, week) {
 // week before. The rest rest, and can come back later. Same rule in js/games2.js.
 export const FIXED = ['story', 'cross'];
 export const TILES = 6;
-export const SHELF_START = { '2026-11-30': ['bquiz', 'connect', 'whoami'] };   // launch week: no play stats yet
-export const GONE = ['word'];   // removed games (Word of the Day, Dec 2 2026): never on the shelf again
+export const SHELF_START = { '2026-11-30': ['bquiz', 'catch', 'connect', 'whoami'] };   // Dec 2: Bible Catch takes Word of the Day's place   // launch week: no play stats yet
+export const GONE = ['word'];
+export const SWAP = { word: 'catch' };   // a saved shelf that still has a removed game gets its replacement   // removed games (Word of the Day, Dec 2 2026): never on the shelf again
 export async function shelf(store, week, g) {
   const saved = await store.get(`shelf/${week}`, { type: 'json' });
-  if (saved && Array.isArray(saved.s)) return saved.s.filter((x) => !GONE.includes(x));
+  if (saved && Array.isArray(saved.s)) return saved.s.map((x) => SWAP[x] || x).filter((x, i, a) => !GONE.includes(x) && a.indexOf(x) === i);
   if (SHELF_START[week]) return SHELF_START[week];
   const out = (x) => RELEASE[x] && RELEASE[x] > week;
   const fixed = FIXED.filter((x) => !out(x)), n = TILES - new Set(fixed.concat([g])).size;

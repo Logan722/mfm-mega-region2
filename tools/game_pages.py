@@ -26,6 +26,7 @@ SLUG = {
     'tline':    ('bible-timeline', 'Quiz', 'Bible Timeline: Put the Story in Order'),
     'cross':    ('bible-crossword', 'Puzzle', 'Bible Mini Crossword: A Daily Bible Crossword'),
     'escape':   ('bible-escape-room', 'Puzzle', 'Bible Escape Room: Solve the Locks with Scripture'),
+    'catch':    ('bible-catch', 'Arcade', 'Bible Catch: Catch the Fruit of the Spirit and More'),
 }
 # Bible Stories has no HOW list in the game scripts; these steps describe the storybook player.
 STORY_HOW = ['Choose a Bible character or a great event, then a chapter.',
