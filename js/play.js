@@ -10,7 +10,7 @@
   if (!root) return;
   var BANK = null, state = null;
   var OTHER = 'Other / visiting';
-  var BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Breakthrough and Solution Center","MFM Tulsa","MFM Nashville","MFM Mega Region 2 Youth Church", OTHER];
+  var BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Breakthrough and Solution Center","MFM Tulsa","MFM Nashville","MFM Resurgence Center", OTHER];
 
   function ls(k, v) { try { if (v === undefined) { var o = JSON.parse(localStorage.getItem(k) || 'null'); if (o && o.branch === 'MFM Revival & Solution Center') o.branch = 'MFM Breakthrough and Solution Center'; return o; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } } /* NC branch renamed Nov 29 */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -35,7 +35,7 @@
       '<form class="qz-whof" autocomplete="off" novalidate>' +
       '<label>Your name or nickname<input name="nick" maxlength="20" required value="' + esc(me.guest ? '' : me.nick || '') + '" placeholder="e.g. Grace"></label>' +
       '<label>Your branch<select name="branch" required><option value="">Choose your branch</option>' +
-      BRANCHES.map(function (b) { return '<option' + (me.branch === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></label>' +
+      BRANCHES.map(function (b) { return '<option' + ((me.branch === b || ({"MFM Revival & Solution Center": "MFM Breakthrough and Solution Center", "MFM Mega Region 2 Youth Church": "MFM Resurgence Center"})[me.branch] === b) ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></label>' +
       '<label class="qz-other"' + (me.branch === OTHER ? '' : ' hidden') + '>Where are you joining from?<input name="other" maxlength="40" value="' + esc(me.other || '') + '" placeholder="Your church, city or country"></label>' +
       '<p class="qz-err" hidden>Please add your name and choose a branch (or &ldquo;Other / visiting&rdquo;).</p>' +
       '<button class="qz-btn" type="submit">' + (addOnly ? 'Add my score' : 'Start playing &rarr;') + '</button>' +
@@ -128,8 +128,8 @@
   }
 
   /* ---------- Leaderboard (preview: sample + this device's scores) ---------- */
-  var SAMPLE_BR = [["MFM USA Prayer City", 412], ["MFM Revival Chapel", 377], ["MFM Dallas", 351], ["MFM Tampa", 318], ["MFM Mega Region 2 Youth Church", 296], ["MFM Riverdale", 251], ["MFM The Lord Has Spoken", 238], ["Visitors & friends", 120]];
-  var SAMPLE_PL = [["Grace", "MFM Revival Chapel", 35], ["Tobi", "MFM Mega Region 2 Youth Church", 34], ["Esther", "MFM USA Prayer City", 33], ["Daniel", "MFM Dallas", 31], ["Ruth", "London, UK", 30], ["Samuel", "MFM Riverdale", 28]];
+  var SAMPLE_BR = [["MFM USA Prayer City", 412], ["MFM Revival Chapel", 377], ["MFM Dallas", 351], ["MFM Tampa", 318], ["MFM Resurgence Center", 296], ["MFM Riverdale", 251], ["MFM The Lord Has Spoken", 238], ["Visitors & friends", 120]];
+  var SAMPLE_PL = [["Grace", "MFM Revival Chapel", 35], ["Tobi", "MFM Resurgence Center", 34], ["Esther", "MFM USA Prayer City", 33], ["Daniel", "MFM Dallas", 31], ["Ruth", "London, UK", 30], ["Samuel", "MFM Riverdale", 28]];
   function renderBoard() {
     var el = document.getElementById('lb-body'); if (!el) return;
     var tab = el.dataset.tab || 'branches', mine = ls('mfm-quiz-local') || [];
