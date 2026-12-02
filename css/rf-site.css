@@ -1675,8 +1675,6 @@ html body .site-footer .foot-social+.footer-bottom{border-top:0}
    white body colour), so when a phone page bounced past the top or bottom, white showed above the navy menu bar or below
    the navy footer. Navy behind the page instead; the content itself stays white/cream. */
 html{background-color:#142240}
-/* Dec 2 2026 (Dawn: remove it completely): no bounce/rubber-band at the top or bottom of any page on phones */
-html,body{overscroll-behavior-y:none}
 /* a game is open: nothing behind it may move or bounce */
 html.pg-lock,html.pg-lock body{overscroll-behavior:none}
 html.pg-lock #play-app{overscroll-behavior:none}
