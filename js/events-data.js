@@ -405,31 +405,6 @@ window.MFM_EVENTS = [
     "badgeStyle": "gold"
   },
   {
-    "date": "2026-12-11",
-    "endDate": "2026-12-12",
-    "start": "2026-12-11T22:00",
-    "end": "2026-12-12T05:00",
-    "tz": "America/New_York",
-    "page": "/events/praise-night-atlanta",
-    "title": "Praise Night — MFM Revival Center Atlanta",
-    "theme": "His Praises in My Mouth",
-    "time": "10:00 PM – 5:00 AM ET",
-    "venue": "MFM Revival Center Atlanta — 3480 Howell Street NW, Duluth, GA 30096",
-    "host": "MFM Revival Center Atlanta",
-    "image": "img/announcements/praise-night-atlanta.jpg",
-    "cardPos": "50% 40%",
-    "alt": "MFM Revival Center Atlanta presents Praise Night — theme: His Praises in My Mouth. Psalm 71:8. Friday December 11, 2026, 10:00 PM to 5:00 AM EST, MFM Revival Center Atlanta, 3480 Howell Street NW, Duluth, Georgia 30096.",
-    "anchor": "praise-night-atlanta",
-    "dateDisplay": "Friday, December 11, 2026",
-    "description": "An all-night service of praise, worship and thanksgiving, celebrating God’s faithfulness. “Let my mouth be filled with thy praise and with thy honour all the day” (Psalm 71:8).",
-    "features": [
-      "A Night of Praise, Worship & Thanksgiving",
-      "Celebrating God's Faithfulness",
-      "Praise & Worship Ministration"
-    ],
-    "badgeStyle": "gold"
-  },
-  {
     "date": "2026-12-12",
     "start": "2026-12-12T10:00",
     "tz": "America/Chicago",
@@ -446,6 +421,32 @@ window.MFM_EVENTS = [
     "dateDisplay": "Saturday, December 12, 2026",
     "description": "A service to give God thanks for His faithfulness and for all He has done. He is able, and He will do it again.",
     "badgeStyle": "fire"
+  },
+  {
+    "date": "2026-12-18",
+    "endDate": "2026-12-19",
+    "start": "2026-12-18T22:00",
+    "end": "2026-12-19T05:00",
+    "tz": "America/New_York",
+    "page": "/events/praise-night-atlanta",
+    "title": "Praise Night & Father Blessings — MFM Revival Center Atlanta",
+    "theme": "His Praises in My Mouth",
+    "time": "10:00 PM – 5:00 AM ET",
+    "venue": "MFM Revival Center Atlanta — 3480 Howell Street NW, Duluth, GA 30096",
+    "host": "MFM Revival Center Atlanta",
+    "image": "img/announcements/praise-night-atlanta.jpg",
+    "cardPos": "50% 38%",
+    "alt": "MFM Revival Center Atlanta presents Praise Night and Father Blessings — theme: His Praises in My Mouth. Psalm 71:8. Friday December 18, 2026, 10:00 PM to 5:00 AM EST. Father blessings available from 10:00 PM EST, MFM Revival Center Atlanta, 3480 Howell Street NW, Duluth, Georgia 30096.",
+    "anchor": "praise-night-atlanta",
+    "dateDisplay": "Friday, December 18, 2026",
+    "description": "An all-night service of praise, worship and thanksgiving, celebrating God’s faithfulness, with father blessings available from 10:00 PM ET. “Let my mouth be filled with thy praise and with thy honour all the day” (Psalm 71:8).",
+    "features": [
+      "A Night of Praise, Worship & Thanksgiving",
+      "Celebrating God's Faithfulness",
+      "Praise & Worship Ministration",
+      "Father Blessings from 10:00 PM ET"
+    ],
+    "badgeStyle": "gold"
   },
   {
     "date": "2026-12-20",
