@@ -714,7 +714,7 @@
     document.querySelectorAll('[data-streak]').forEach(function (x) { x.textContent = n + (n === 1 ? ' day' : ' days'); });
     document.querySelectorAll('[data-streak-line]').forEach(function (x) { x.textContent = n ? n + '-day streak — keep the fire burning' : 'start your streak today'; });
     var b = ls('mfm-pg-best'); document.querySelectorAll('[data-best]').forEach(function (x) { x.textContent = b && b.day === ctToday() ? fmt(b.pts) + ' pts' : '—'; });
-    renderBoard();
+    renderBoard(); paintMe();
   }
   function embers() {
     var e = document.querySelector('.pg-embers'); if (!e || reduce) return; var h = '';
@@ -736,6 +736,108 @@
   document.querySelectorAll('[data-gcat]').forEach(function (b) { b.addEventListener('click', function () { gcat(b.getAttribute('data-gcat')); }); });
   document.querySelectorAll('.gs-arrow').forEach(function (b) { b.addEventListener('click', function () { var g = document.querySelector('.pg-games .pg-grid'); g.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * 300, behavior: reduce ? 'auto' : 'smooth' }); }); });
   var gq = /games-(\d)/.exec(location.hash || ''); if (gq) gstyle(+gq[1]);  /* Dawn chose style 2, Spotlight (Nov 26) */
+
+  /* ---------- My profile (Dawn, Dec 1 2026) ----------
+     Name, branch, this week's points and ranks, the player's day streak and the games they have played. The name and the
+     branch can be changed here: points already earned stay with the old branch, and a branch can change once a month
+     (the server keeps the date; this device remembers it too, for when the server can't be reached). */
+  var MONTH = 30 * 864e5;
+  function pfDate(ms) { return new Date(ms).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }); }
+  function pfLocal() {   /* this device's own record of plays, used when the leaderboard can't be reached (e.g. the preview) */
+    var mine = ls('mfm-quiz-local') || [], wk = mondayCT(), games = {}, all = {}, days = {};
+    mine.forEach(function (s) { var g = s.game || X.gameOf(s.mode); all[g] = (all[g] || 0) + 1; days[s.day] = 1; if (s.day >= wk) { var o = games[g] || (games[g] = { pts: 0, plays: 0 }); o.plays++; o.pts += s.pts || 0; } });
+    var n = 0, d = ctToday(); if (!days[d]) d = new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+    while (days[d]) { n++; d = new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); }
+    var lp = 0; Object.keys(games).forEach(function (g) { lp += games[g].pts; });
+    return { local: true, week: { lp: 0, pts: lp, games: games }, all: { games: all, streak: n } };
+  }
+  function showProfile() {
+    var me = ls('mfm-quiz-me') || {};
+    S = null; open();
+    if (!me.nick || me.guest) {
+      frame('<div class="st-card st-who pf"><div class="st-avatar" aria-hidden="true">?</div><p class="st-k">My profile</p><h2 class="st-h">You&rsquo;re playing without the leaderboard</h2>' +
+        '<p class="st-sub">Add your name and branch to see your points, your rank and the games you&rsquo;ve played, and to help your branch climb the board.</p>' +
+        '<div class="st-acts"><button type="button" class="pg-btn gold wide pf-join">Add my name and branch</button></div><p class="st-fine">No email, no account. Only your name and branch appear on the leaderboard.</p></div>');
+      stage.querySelector('.pf-join').addEventListener('click', function () { showWho(showProfile); });
+      return;
+    }
+    frame('<div class="st-card st-load"><span class="st-spin" aria-hidden="true"></span><p>Getting your profile&hellip;</p></div>');
+    fetch(LB_URL + '?me=' + devId(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (d) { if (!d || !d.ok) throw d; var m = ls('mfm-quiz-me'); if (m) { if (d.lockedUntil) m.bAt = d.lockedUntil - MONTH; if (d.nick) m.nick = d.nick; if (d.branch && d.branch !== 'Visitors & friends') { m.branch = d.branch; m.other = ''; } else if (d.branch === 'Visitors & friends' && m.branch !== OTHER) m.branch = OTHER; ls('mfm-quiz-me', m); paintMe(); } pfRender(d); })   /* the leaderboard's record wins (another phone may have changed it) */
+      .catch(function () { pfRender(pfLocal()); });
+  }
+  function pfRender(d) {
+    var me = ls('mfm-quiz-me') || {}, G = (window.GOTW && window.GOTW.G) || {}, w = d.week || {}, a = d.all || {}, br = placeOf(me);
+    var until = d.lockedUntil || (me.bAt && Date.now() - me.bAt < MONTH ? me.bAt + MONTH : 0);
+    var ids = {}; Object.keys(w.games || {}).forEach(function (g) { ids[g] = 1; }); Object.keys(a.games || {}).forEach(function (g) { ids[g] = 1; });
+    var list = Object.keys(ids).filter(function (g) { return G[g]; }).sort(function (x, y) { return ((a.games || {})[y] || 0) - ((a.games || {})[x] || 0); });
+    var games = list.length ? '<ul class="pf-games">' + list.map(function (g) {
+      var wk = (w.games || {})[g] || {}, tot = (a.games || {})[g] || wk.plays || 0;
+      return '<li><span class="pf-gi" data-g="' + g + '" aria-hidden="true" style="--c:' + (((window.GOTW && window.GOTW.COL) || {})[g] || ['#c9952c'])[0] + ';--c2:' + (((window.GOTW && window.GOTW.COL) || {})[g] || ['', '#8a6418'])[1] + '">' + ((window.GOTW && window.GOTW.ICON && window.GOTW.ICON[g]) || '') + '</span><span class="pf-gn"><b>' + esc(G[g].name) + '</b><small>' +
+        (tot ? 'Played ' + tot + (tot === 1 ? ' time' : ' times') : '') + (wk.plays ? ' &middot; ' + wk.plays + ' this week' : '') + '</small></span><em>' + (wk.pts ? fmt(wk.pts) + '<small>pts this week</small>' : '<small>not this week</small>') + '</em></li>';
+    }).join('') + '</ul>' : '<p class="pf-none">You haven&rsquo;t played a leaderboard game yet. Pick one below and your games will show here.</p>';
+    var tally = '<div class="st-tally pf-tally"><div><b>' + (d.local ? fmt(w.pts || 0) : fmt(w.lp || 0)) + '</b><small>' + (d.local ? 'points this week' : 'board points this week') + '</small></div>' +
+      '<div><b>' + (w.rankAll ? ord(w.rankAll) : '&ndash;') + '</b><small>your rank' + (w.nAll ? ' of ' + w.nAll : '') + '</small></div>' +
+      '<div><b>' + (w.rankBranch ? ord(w.rankBranch) : '&ndash;') + '</b><small>' + esc(me.branch === OTHER ? 'Visitors & friends' : br) + (w.nBranch ? ' of ' + w.nBranch + ' branches' : '') + '</small></div>' +
+      '<div><b>' + ((a.streak || 0) ? '&#128293; ' + a.streak : '0') + '</b><small>' + ((a.streak || 0) === 1 ? 'day' : 'days') + ' in a row</small></div></div>';
+    frame('<div class="st-card pf"><div class="pf-id"><div class="st-avatar" aria-hidden="true">' + esc(initials(me.nick)) + '</div><div><p class="st-k">My profile</p><h2 class="st-h">' + esc(me.nick) + '</h2><p class="pf-br">' + esc(br) + '</p></div></div>' +
+      tally + '<h3 class="pf-h">Games you&rsquo;ve played</h3>' + games +
+      '<div class="st-acts two"><button type="button" class="pg-btn gold pf-edit">Change name or branch</button><button type="button" class="pg-btn ghost pf-board">See the leaderboard</button></div>' +
+      '<p class="st-fine">' + (until ? 'You can change your branch again on <b>' + pfDate(until) + '</b>. ' : 'You can change your branch once a month. ') + 'Points you&rsquo;ve already earned stay with the branch you earned them for.' + (d.local ? ' <i>(Saved on this device; the leaderboard couldn&rsquo;t be reached.)</i>' : '') + '</p>' +
+      '<button type="button" class="st-skip pf-guest">Play without the leaderboard</button></div>');
+    stage.querySelector('.pf-edit').addEventListener('click', function () { pfEdit(until); });
+    stage.querySelector('.pf-board').addEventListener('click', function () { close(); scrollToId('leaderboard'); });
+    stage.querySelector('.pf-guest').addEventListener('click', function () { var m = ls('mfm-quiz-me') || {}; m.guest = true; ls('mfm-quiz-me', m); paintMe(); showProfile(); });
+  }
+  function pfEdit(until) {
+    var me = ls('mfm-quiz-me') || {}, locked = until && until > Date.now();
+    frame('<div class="st-card st-who pf"><div class="st-avatar" aria-hidden="true">' + esc(initials(me.nick)) + '</div><p class="st-k">My profile</p><h2 class="st-h">Change name or branch</h2>' +
+      '<form class="st-form" autocomplete="off" novalidate>' +
+      '<label>Your name or nickname<input name="nick" maxlength="20" required value="' + esc(me.nick || '') + '" data-focus></label>' +
+      '<label>Your branch<select name="branch" required' + (locked ? ' disabled' : '') + '>' + BRANCHES.map(function (b) { return '<option' + ((me.branch === b || ({ 'MFM Mega Region 2 Youth Church': 'MFM Resurgence Center' })[me.branch] === b) ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></label>' +
+      (locked ? '<p class="pf-lock">You changed your branch recently. You can change it again on <b>' + pfDate(until) + '</b>.</p>' : '<p class="pf-lock">You can change your branch once a month. Points you&rsquo;ve already earned stay with your old branch.</p>') +
+      '<label class="st-other"' + (me.branch === OTHER ? '' : ' hidden') + '>Where are you joining from?<input name="other" maxlength="40" value="' + esc(me.other || '') + '" placeholder="Your church, city or country"></label>' +
+      '<p class="st-err" hidden></p>' +
+      '<button class="pg-btn gold wide" type="submit">Save</button><button class="st-skip pf-back" type="button">Back to my profile</button></form></div>');
+    var f = stage.querySelector('form'), oth = stage.querySelector('.st-other'), err = stage.querySelector('.st-err');
+    f.branch.addEventListener('change', function () { oth.hidden = f.branch.value !== OTHER; });
+    stage.querySelector('.pf-back').addEventListener('click', showProfile);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nick = f.nick.value.trim().slice(0, 20), br = locked ? me.branch : f.branch.value, other = f.other.value.trim().slice(0, 40);
+      var say = function (t) { err.innerHTML = t; err.hidden = false; };
+      if (!nick || !br || (br === OTHER && !other)) { say('Add your name and choose a branch (or &ldquo;Other / visiting&rdquo;).'); return; }
+      var changed = br !== me.branch, go = f.querySelector('[type=submit]'); go.disabled = true;
+      var save = function (bAt) { var m = { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: nameKey(nick) }; m.bAt = bAt || me.bAt || 0; ls('mfm-quiz-me', m); paintMe(); showProfile(); };
+      fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: 'profile', dev: devId(), nick: nick, branch: br, place: br === OTHER ? other : br }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          go.disabled = false;
+          if (d && d.ok) { save(d.until ? d.until - MONTH : 0); return; }
+          if (d && d.error === 'name taken') { say('&ldquo;' + esc(nick) + '&rdquo; is already used by another player. Add something to make it yours, like your surname&rsquo;s first letter or your city.'); return; }
+          if (d && d.error === 'branch locked') { say('You changed your branch recently. You can change it again on <b>' + pfDate(d.until) + '</b>.'); return; }
+          say('That didn&rsquo;t save. Please try again.');
+        })
+        .catch(function () {   /* leaderboard not reachable (e.g. the preview): keep the month rule on this device */
+          go.disabled = false;
+          if (changed && me.bAt && Date.now() - me.bAt < MONTH) { say('You changed your branch recently. You can change it again on <b>' + pfDate(me.bAt + MONTH) + '</b>.'); return; }
+          save(changed ? Date.now() : me.bAt);
+        });
+    });
+  }
+  /* the "My profile" button on the Play & Grow page (hero + leaderboard) */
+  function paintMe() {
+    var me = ls('mfm-quiz-me') || {}, has = me.nick && !me.guest;
+    var html = has ? '<span class="pg-me-av" aria-hidden="true">' + esc(initials(me.nick)) + '</span><span class="pg-me-t"><b>' + esc(me.nick) + '</b><small>' + esc(placeOf(me)) + '</small></span><span class="pg-me-go">My profile <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>'
+      : '<span class="pg-me-av" aria-hidden="true">+</span><span class="pg-me-t"><b>My profile</b><small>Add your name and branch</small></span><span class="pg-me-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>';
+    [['.hv2-copy .pg-next', 'afterend'], ['#leaderboard .pg-lede', 'afterend']].forEach(function (pl) {
+      var anchor = document.querySelector(pl[0]); if (!anchor) return;
+      var b = anchor.parentNode.querySelector(':scope > .pg-me');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'pg-me'; b.addEventListener('click', showProfile); anchor.insertAdjacentElement(pl[1], b); }
+      b.setAttribute('aria-label', has ? 'My profile: ' + me.nick + ', ' + placeOf(me) : 'My profile: add your name and branch'); b.innerHTML = html;
+    });
+  }
+  X.showProfile = showProfile;
   /* ---------- API for the other games (js/games.js) ---------- */
   X.open = open; X.close = close; X.frame = frame; X.esc = esc; X.ls = ls; X.rng = rng; X.shuffle = shuffle; X.ctToday = ctToday; X.fmt = fmt; X.pad = pad;
   /* a name saved before Nov 30 (or on a new phone): check once that it is this player's; if not, they are asked to add something next time */
