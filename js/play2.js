@@ -815,9 +815,10 @@
       var nick = nLocked ? me.nick : f.nick.value.trim().slice(0, 20), br = locked ? me.branch : f.branch.value, other = f.other.value.trim().slice(0, 40), nChanged = nameKey(nick) !== nameKey(me.nick);
       var say = function (t) { err.innerHTML = t; err.hidden = false; };
       if (!nick || !br || (br === OTHER && !other)) { say('Add your name and choose a branch (or &ldquo;Other / visiting&rdquo;).'); return; }
-      var changed = br !== me.branch, go = f.querySelector('[type=submit]'); go.disabled = true;
-      var save = function (bAt, nAt) { var m = { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: nameKey(nick) }; m.bAt = bAt || me.bAt || 0; m.nAt = nAt || me.nAt || 0; ls('mfm-quiz-me', m); paintMe(); showProfile(); };
-      fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: 'profile', dev: devId(), nick: nick, branch: br, place: br === OTHER ? other : br }) })
+      var changed = br !== me.branch, go = f.querySelector('[type=submit]'), newPlace = br === OTHER ? other : br;
+      var msg = changed && nChanged ? 'Saved. Welcome to ' + newPlace + ', ' + nick + '!' : changed ? 'Saved. Welcome to ' + newPlace + '!' : nChanged ? 'Saved. Your name is now ' + nick + '.' : 'Saved.';
+      var save = function (bAt, nAt) { var m = { nick: nick, branch: br, other: br === OTHER ? other : '', guest: false, ok: nameKey(nick) }; m.bAt = bAt || me.bAt || 0; m.nAt = nAt || me.nAt || 0; ls('mfm-quiz-me', m); paintMe(); showProfile(); pfToast(msg); };
+      var send = function () { go.disabled = true; fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act: 'profile', dev: devId(), nick: nick, branch: br, place: br === OTHER ? other : br }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           go.disabled = false;
@@ -832,8 +833,44 @@
           if (changed && me.bAt && Date.now() - me.bAt < MONTH) { say('You changed your branch recently. You can change it again on <b>' + pfDate(me.bAt + MONTH) + '</b>.'); return; }
           if (nChanged && me.nAt && Date.now() - me.nAt < MONTH) { say('You changed your name recently. You can change it again on <b>' + pfDate(me.nAt + MONTH) + '</b>.'); return; }
           save(changed ? Date.now() : me.bAt, nChanged ? Date.now() : me.nAt);
-        });
+        }); };
+      if (!changed && !nChanged) { send(); return; }
+      /* a real change: say what changes and what it costs before saving */
+      var next = '<b>' + pfDate(Date.now() + MONTH) + '</b>', rows = '', notes = '';
+      if (nChanged) rows += '<li><span>Your name</span><s>' + esc(me.nick || '') + '</s><b>' + esc(nick) + '</b></li>';
+      if (changed) rows += '<li><span>Your branch</span><s>' + esc(placeOf(me)) + '</s><b>' + esc(newPlace) + '</b></li>';
+      notes = '<p>' + (changed && nChanged ? 'You won&rsquo;t be able to change your name or your branch again until ' : changed ? 'You won&rsquo;t be able to change your branch again until ' : 'You won&rsquo;t be able to change your name again until ') + next + '.</p>';
+      if (changed) notes += '<p>Points you&rsquo;ve already earned stay with ' + esc(placeOf(me)) + '. New points go to ' + esc(newPlace) + '.</p>';
+      pfConfirm(rows, notes, send, go);
     });
+  }
+  function pfConfirm(rows, notes, onYes, back) {
+    var old = document.querySelector('.pf-cf'); if (old) old.remove();
+    var w = document.createElement('div'); w.className = 'pf-cf';
+    w.innerHTML = '<div class="pf-cf-box" role="alertdialog" aria-modal="true" aria-labelledby="pf-cf-h" aria-describedby="pf-cf-d">' +
+      '<p class="st-k">Please confirm</p><h3 id="pf-cf-h">Save these changes?</h3><ul class="pf-cf-rows">' + rows + '</ul><div id="pf-cf-d" class="pf-cf-note">' + notes + '</div>' +
+      '<div class="pf-cf-acts"><button type="button" class="pg-btn gold wide pf-cf-yes">Yes, save</button><button type="button" class="pg-btn dark wide pf-cf-no">Go back</button></div></div>';
+    stage.appendChild(w);
+    var yes = w.querySelector('.pf-cf-yes'), no = w.querySelector('.pf-cf-no');
+    var done = function (ok) { document.removeEventListener('keydown', key, true); w.classList.remove('in'); setTimeout(function () { w.remove(); }, 180); if (ok) onYes(); else if (back) back.focus(); };
+    var key = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === yes ? no : yes).focus(); }
+    };
+    document.addEventListener('keydown', key, true);
+    yes.addEventListener('click', function () { done(true); });
+    no.addEventListener('click', function () { done(false); });
+    w.addEventListener('click', function (e) { if (e.target === w) done(false); });
+    requestAnimationFrame(function () { w.classList.add('in'); yes.focus(); });
+  }
+  function pfToast(text) {
+    var old = document.querySelector('.pf-toast'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'pf-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+    t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>';
+    t.querySelector('span').textContent = text;
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('in'); });
+    setTimeout(function () { t.classList.remove('in'); setTimeout(function () { t.remove(); }, 300); }, 4200);
   }
   /* the "My profile" button on the Play & Grow page (hero + leaderboard) */
   function paintMe() {
