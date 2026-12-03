@@ -215,8 +215,11 @@ def build_detail(e, template):
     for name in ('description', 'og:description', 'twitter:description'):
         attr = 'property' if name.startswith('og:') else 'name'
         t = re.sub(r'(<meta %s="%s" content=")[^"]*(")' % (attr, re.escape(name)), lambda m: m.group(1) + esc(desc_meta) + m.group(2), t)
-    t = re.sub(r'<p class="ev-date">.*?</p>', '<p class="ev-date">%s</p>' % esc(when), t, count=1, flags=re.S)
-    t = re.sub(r'(<span class="ev-k">When</span><span class="ev-v">)[^<]*(</span>)', lambda m: m.group(1) + esc(when) + m.group(2), t, count=1)
+    # multi-night programmes: one line per night on the page (a run-on "; " line was hard to read on a real iPhone, Dec 3);
+    # the meta descriptions above keep the one-line form
+    when_html = '<br>'.join(esc(l) for l in e['dateLines']) if e.get('dateLines') else esc(when)
+    t = re.sub(r'<p class="ev-date">.*?</p>', lambda m: '<p class="ev-date">%s</p>' % when_html, t, count=1, flags=re.S)
+    t = re.sub(r'(<span class="ev-k">When</span><span class="ev-v">).*?(</span>)', lambda m: m.group(1) + when_html + m.group(2), t, count=1, flags=re.S)
     t = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "Event".*?</script>', lambda m: schema_tag(e), t, count=1, flags=re.S)
     t = re.sub(r'<div class="ev-cta"[^>]*>.*?</div>', lambda m: detail_cta(e), t, count=1, flags=re.S)
     t = t.replace('<a class="ev-back" href="/events.html">', '<a class="ev-back" href="/events">')

@@ -1,0 +1,6 @@
+# Security contact for mfmmegaregion2usa.org
+# If you find a security problem on this website, please tell us through the contact page below.
+Contact: https://mfmmegaregion2usa.org/reach-out
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en
+Canonical: https://mfmmegaregion2usa.org/.well-known/security.txt
