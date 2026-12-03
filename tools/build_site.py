@@ -434,7 +434,9 @@ SITEMAP_TOP = [('/', 'index.html', 'weekly', '1.0'), ('/about', 'about.html', 'm
                ('/live', 'live.html', 'weekly', '0.8'), ('/ministries', 'ministries.html', 'monthly', '0.7'), ('/women', 'women.html', 'monthly', '0.7'),
                ('/gen218', 'gen218.html', 'monthly', '0.7'), ('/links', 'links.html', 'monthly', '0.5'),
                ('/play', 'play.html', 'daily', '0.7'), ('/testimonies', 'testimonies.html', 'monthly', '0.6'), ('/reach-out', 'reach-out.html', 'yearly', '0.6'),
-               ('/reach-out/prayer', 'reach-out/prayer.html', 'yearly', '0.6'), ('/reach-out/testimony', 'reach-out/testimony.html', 'yearly', '0.6'), ('/reach-out/contact', 'reach-out/contact.html', 'yearly', '0.6')]
+               ('/reach-out/prayer', 'reach-out/prayer.html', 'yearly', '0.6'), ('/reach-out/testimony', 'reach-out/testimony.html', 'yearly', '0.6'), ('/reach-out/contact', 'reach-out/contact.html', 'yearly', '0.6'),
+               # Dec 3 SEO code scan: these indexable pages were missing from the sitemap
+               ('/fire-for-the-week', 'fire-for-the-week.html', 'weekly', '0.7'), ('/subscribe', 'subscribe.html', 'monthly', '0.6'), ('/privacy', 'privacy.html', 'yearly', '0.3')]
 # Gallery album pages ('See all') — picked up automatically
 SITEMAP_TOP += [('/' + Path(f).stem, Path(f).name, 'monthly', '0.6') for f in sorted(Path(__file__).resolve().parent.parent.glob('gallery-*.html'))]
 
