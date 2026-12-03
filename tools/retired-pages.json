@@ -93,5 +93,10 @@
   "from": "/play/word",
   "to": "/play",
   "why": "Word of the Day game removed (Dawn, Dec 2 2026)"
+ },
+ {
+  "from": "/events/speak-to-the-womb-2027",
+  "to": "/events/command-the-year-2027",
+  "why": "Dec 2 2026: Friday Speak to the Womb entry merged into the Command the Year 2027 weekend entry (one Eventbrite)"
  }
 ]
