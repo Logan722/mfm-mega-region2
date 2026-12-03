@@ -523,27 +523,39 @@ window.MFM_EVENTS = [
   },
   {
     "date": "2027-01-15",
+    "endDate": "2027-01-17",
     "start": "2027-01-15T18:00",
-    "end": "2027-01-15T21:00",
+    "end": "2027-01-17T12:00",
     "tz": "America/Chicago",
-    "page": "/events/speak-to-the-womb-2027",
-    "title": "Breaking the Chains of Marital Delay — Speak to the Womb of the Year 2027",
-    "theme": "Breaking the Chains of Marital Delay",
-    "time": "6:00 PM – 9:00 PM CT",
+    "page": "/events/command-the-year-2027",
+    "title": "Command the Year 2027 — Speak to the Womb of the Year",
+    "time": "Fri & Sat 6:00 – 9:00 PM · Sun 8:00 AM – 12 noon CT",
     "venue": "MFM USA Prayer City — 10000 Kleckley Drive, Houston, TX 77075",
     "ministering": "Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide",
     "host": "Mountain of Fire & Miracles Ministries USA",
-    "image": "img/announcements/speak-to-the-womb-2027.jpg",
+    "image": "img/announcements/speak-to-the-womb-2027-weekend.jpg",
     "cardPos": "50% 24%",
-    "alt": "Mountain of Fire and Miracles Ministries USA presents the 2027 Speak to the Womb of the Year Program. Friday, January 15, 2027: Breaking the Chains of Marital Delay, 6:00 PM to 9:00 PM. Ministering: Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide. MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas 77075.",
-    "anchor": "speak-to-the-womb-2027",
-    "link": "https://www.eventbrite.com/e/speak-to-the-womb-2027-breaking-the-chains-of-marital-delay-tickets-2005583190311",
+    "alt": "Two flyers side by side for the 2027 Speak to the Womb of the Year Program, presented by Mountain of Fire and Miracles Ministries USA at MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas 77075, with Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide, ministering. Left: Friday, January 15, Breaking the Chains of Marital Delay, 6:00 PM to 9:00 PM. Right: Saturday, January 16, Command the Year, 6:00 PM to 9:00 PM; Sunday, January 17, Command the Year – Marathon Prayers, 8:00 AM to 12:00 noon.",
+    "anchor": "command-the-year-2027",
+    "link": "https://www.eventbrite.com/e/command-the-year-2027-speak-to-the-womb-of-the-year-tickets-2005553924777",
     "linkLabel": "Register",
-    "dateDisplay": "Friday, January 15, 2027",
-    "description": "A night of prayer for singles, intending couples and everyone believing God for marriage. It opens the 2027 Speak to the Womb of the Year Program. Free: reserve your seat on Eventbrite.",
+    "dateDisplay": "Friday, January 15 – Sunday, January 17, 2027",
+    "dateLines": [
+      "Night 1 · Fri, Jan 15 · 6–9 PM CT",
+      "Night 2 · Sat, Jan 16 · 6–9 PM CT",
+      "Night 3 · Sun, Jan 17 · 8 AM–12 noon CT"
+    ],
+    "schedule": [
+      { "label": "Night 1 — Breaking the Chains of Marital Delay", "when": "Friday, January 15, 2027 · 6:00 – 9:00 PM CT" },
+      { "label": "Night 2 — Command the Year", "when": "Saturday, January 16, 2027 · 6:00 – 9:00 PM CT" },
+      { "label": "Night 3 — Command the Year: Marathon Prayers", "when": "Sunday, January 17, 2027 · 8:00 AM – 12 noon CT" }
+    ],
+    "description": "The 2027 Speak to the Womb of the Year Program: three services with Dr. D. K. Olukoya. Friday is Breaking the Chains of Marital Delay, a night of prayer for singles, intending couples and everyone believing God for marriage. Saturday is Command the Year, and Sunday morning is Marathon Prayers. One free Eventbrite registration covers all three.",
     "features": [
       "Fri, Jan 15 — Breaking the Chains of Marital Delay, 6–9 PM",
-      "Free — reserve your seat"
+      "Sat, Jan 16 — Command the Year, 6–9 PM",
+      "Sun, Jan 17 — Marathon Prayers, 8 AM–12 noon",
+      "Free — one registration covers all three"
     ],
     "badgeStyle": "gold"
   },
@@ -564,42 +576,7 @@ window.MFM_EVENTS = [
     "alt": "Mountain of Fire and Miracles Ministries — Command the Year 2027: Speak to the Womb of the Year. Saturday, January 16: Ministers’ Conference, 9:00 AM – 12 noon. M.F.M Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Dr. Daniel Olukoya, General Overseer, Mountain of Fire and Miracles Ministries Worldwide.",
     "anchor": "ministers-conference-2027",
     "dateDisplay": "Saturday, January 16, 2027",
-    "description": "A morning conference for ministers that opens Command the Year 2027.",
-    "badgeStyle": "gold"
-  },
-  {
-    "date": "2027-01-16",
-    "endDate": "2027-01-17",
-    "start": "2027-01-16T18:00",
-    "end": "2027-01-17T12:00",
-    "tz": "America/Chicago",
-    "page": "/events/command-the-year-2027",
-    "title": "Command the Year 2027",
-    "theme": "Speak to the Womb of the Year",
-    "time": "Part 1: Sat 6:00 – 9:00 PM · Part 2: Sun 8:00 AM – 12 noon CT",
-    "venue": "MFM Prayer City America — 10000 Kleckley Drive, Houston, TX 77075",
-    "ministering": "Dr. Daniel Olukoya, General Overseer, MFM Worldwide",
-    "host": "Mountain of Fire and Miracles Ministries",
-    "image": "img/announcements/command-the-year-2027-combined.jpg",
-    "cardPos": "50% 24%",
-    "alt": "Mountain of Fire and Miracles Ministries USA presents the 2027 Speak to the Womb of the Year Program. Saturday, January 16, 2027: Command the Year, 6:00 PM to 9:00 PM. Sunday, January 17, 2027: Command the Year – Marathon Prayers, 8:00 AM to 12:00 noon. Ministering: Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide. MFM USA Prayer City, 10000 Kleckley Drive, Houston, Texas 77075.",
-    "anchor": "command-the-year-2027",
-    "link": "https://www.eventbrite.com/e/command-the-year-2027-speak-to-the-womb-of-the-year-tickets-2005553924777",
-    "linkLabel": "Register",
-    "dateDisplay": "Saturday, January 16 & Sunday, January 17, 2027",
-    "dateLines": [
-      "Part 1 · Sat, Jan 16 · 6–9 PM CT",
-      "Part 2 · Sun, Jan 17 · 8 AM–12 noon CT"
-    ],
-    "schedule": [
-      { "label": "Part 1 — Command the Year", "when": "Saturday, January 16, 2027 · 6:00 – 9:00 PM CT" },
-      { "label": "Part 2 — Command the Year: Marathon Prayers", "when": "Sunday, January 17, 2027 · 8:00 AM – 12 noon CT" }
-    ],
-    "description": "Two services to speak to the womb of 2027: Command the Year on Saturday evening, then Marathon Prayers on Sunday morning. Part of the 2027 Speak to the Womb of the Year Program. Register on Eventbrite.",
-    "features": [
-      "Part 1 · Sat, Jan 16 — Command the Year, 6–9 PM",
-      "Part 2 · Sun, Jan 17 — Marathon Prayers, 8 AM–12 noon"
-    ],
+    "description": "A morning conference for ministers during Command the Year 2027, the Speak to the Womb of the Year weekend.",
     "badgeStyle": "gold"
   }
 ];

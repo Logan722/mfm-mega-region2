@@ -8,7 +8,7 @@ const mk=async(w,h,tag)=>{const c=await __ctx(b, {viewport:{width:w,height:h},is
 const host=await mk(1280,900,'host');let n=0;const shot=async(p,name)=>{await p.screenshot({path:require('os').tmpdir()+'/'+`${String(++n).padStart(2,'0')}-${name}.png`})};
 await host.goto(B+'/play');await host.waitForTimeout(800);await host.locator('#live').scrollIntoViewIfNeeded();await host.locator('#live').screenshot({path:'00-section.png'});
 await host.click('#live [data-live="host"]');await host.waitForTimeout(500);await shot(host,'setup');
-await host.check('input[name=n][value="5"]',{force:true});await host.check('input[name=teams][value="1"]',{force:true});await host.check('input[name=tv][value="1"]',{force:true});await host.waitForTimeout(200);await shot(host,'setup-filled');
+await host.check('input[name=n][value="5"]',{force:true});await host.check('input[name=teams][value="1"]',{force:true});await host.check('input[name=tvc]',{force:true});await host.waitForTimeout(200);await shot(host,'setup-filled');
 await host.click('.lr-setup button[type=submit]');await host.waitForSelector('.lr-code',{timeout:8000});await host.waitForTimeout(1200);await shot(host,'lobby-empty');
 const code=(await host.textContent('.lr-code')).trim();console.log('code',code);
 const P=[];const names=[['Ann','Lions',true],['Ben','Lions',false],['Cy','Eagles',true]];

@@ -37,7 +37,7 @@
   function home(code) {
     stop(); L = null; X.open();
     frame('<p class="st-k">Live room</p><h2 class="st-h">Play together, live</h2>' +
-      '<p class="st-sub">Everyone plays on their own phone: in the church hall with the questions on the TV, or in different cities. Open a room, share the code, and everyone gets the same question at the same moment.</p>' +
+      '<p class="st-sub">Play with family and friends anywhere: across town, in another city or in another country. Everyone plays on their own phone. Open a room, share the code, and everyone gets the same question at the same moment.</p>' +
       '<div class="lr-two"><div class="lr-box"><h3>Open a room</h3><p>Choose the game, then share the code, the QR or the link.</p><button type="button" class="pg-btn gold wide" data-lv="host" data-focus>Open a room</button></div>' +
       '<form class="lr-box" data-lv="join"><h3>Join a room</h3><label class="lr-f">Room code<input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(code || '') + '" placeholder="K7MPQ" required></label><button type="submit" class="pg-btn light wide">Join</button><p class="lr-err" role="alert"></p></form></div>' +
       '<p class="st-fine">Live room games do not count on the weekly leaderboard.</p>');
@@ -56,15 +56,16 @@
       '<fieldset><legend>Questions</legend><div class="lr-opts seg">' + [5, 10, 15].map(function (n) { return opt('n', n, n, +prev.n === n); }).join('') + '</div></fieldset>' +
       '<fieldset class="lr-lv"><legend>Level</legend><div class="lr-opts seg">' + LEVELS.map(function (l) { return opt('level', l[0], l[1], prev.level === l[0]); }).join('') + '</div></fieldset>' +
       (again ? '' : '<fieldset><legend>Teams</legend><div class="lr-opts two">' + opt('teams', '0', 'Everyone for themselves', !prev.teams) + opt('teams', '1', 'Play in teams', !!prev.teams, 'The first person in a team names it') + '</div></fieldset>' +
-      '<fieldset><legend>This screen</legend><div class="lr-opts two">' + opt('tv', '0', 'I’m playing too', !prev.tv) + opt('tv', '1', 'Just for showing', !!prev.tv, 'For a TV or projector. This screen shows the questions and the scores') + '</div></fieldset>' +
-      '<label class="lr-f lr-nm">Your name<input name="name" maxlength="20" autocomplete="nickname" value="' + esc(nick()) + '"></label>') +
+      '<label class="lr-f lr-nm">Your name<input name="name" maxlength="20" autocomplete="nickname" value="' + esc(nick()) + '"></label>' +
+      /* Dec 2 2026 (Dawn): the room is for playing together from anywhere, so the host plays by default; showing it on a TV is a small extra */
+      '<label class="lr-tvline"><input type="checkbox" name="tvc"><span>Showing this on a TV or projector? Tick this and this screen shows the questions and scores, and you don’t play.</span></label>') +
       '<button type="submit" class="pg-btn gold wide xl">' + (again ? 'Start the new game' : 'Open the room') + '</button><p class="lr-err" role="alert"></p></form>');
     var f = document.querySelector('#play-app .lr-setup');
-    function sync() { var g = f.game.value; f.querySelector('.lr-lv').hidden = g !== 'quiz'; var nm = f.querySelector('.lr-nm'); if (nm) nm.hidden = f.tv.value === '1'; }
+    function sync() { var g = f.game.value; f.querySelector('.lr-lv').hidden = g !== 'quiz'; var nm = f.querySelector('.lr-nm'); if (nm) nm.hidden = !!(f.tvc && f.tvc.checked); }
     f.addEventListener('change', sync); sync();
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var cfg = { game: f.game.value, n: +f.n.value, level: f.level.value, teams: again ? prev.teams : f.teams.value === '1', tv: again ? prev.tv : f.tv.value === '1' };
+      var cfg = { game: f.game.value, n: +f.n.value, level: f.level.value, teams: again ? prev.teams : f.teams.value === '1', tv: again ? prev.tv : !!(f.tvc && f.tvc.checked) };
       var name = again ? (L && L.name) : (f.name ? f.name.value.trim().slice(0, 20) : '');
       if (!cfg.tv && !again && !name) { f.querySelector('.lr-err').textContent = msg('name'); return; }
       var btn = f.querySelector('button[type=submit]'); btn.disabled = true;

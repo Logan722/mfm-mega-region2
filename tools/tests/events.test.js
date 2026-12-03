@@ -34,7 +34,7 @@ const w6=load('2027-01-02T15:00:00Z');
 t('Weekend Deliverance back from Jan 2027 (Jan 8-10, first weekend skipped)', ()=>assert.equal(w6.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance').date,'2027-01-08'));
 const w7=load('2027-01-11T15:00:00Z');
 t('No Weekend Deliverance on Jan 15-17 2027 (Speak to the Womb at Prayer City); next is Jan 22', ()=>assert.equal(w7.MFM_EVENTS.find(e=>e.anchor==='weekend-deliverance').date,'2027-01-22'));
-t('Speak to the Womb (Jan 15) and Burlington Thanksgiving (Dec 20) listed', ()=>{ const ww=load('2026-11-29T15:00:00Z').MFM_EVENTS; assert.ok(ww.find(e=>e.anchor==='speak-to-the-womb-2027')); assert.ok(ww.find(e=>e.anchor==='thanksgiving-sunday-burlington-2026')); });
+t('Speak to the Womb weekend (one card, Fri Jan 15 - Sun Jan 17, one Eventbrite) and Burlington Thanksgiving (Dec 20) listed', ()=>{ const ww=load('2026-11-29T15:00:00Z').MFM_EVENTS; const sw=ww.filter(e=>/Speak to the Womb/.test(e.title)&&e.link); assert.equal(sw.length,1); assert.equal(sw[0].date,'2027-01-15'); assert.equal(sw[0].endDate,'2027-01-17'); assert.ok(/2005553924777/.test(sw[0].link)); assert.ok(!ww.find(e=>/2005583190311/.test(e.link||''))); assert.ok(ww.find(e=>e.anchor==='thanksgiving-sunday-burlington-2026')); });
 const w5=load('2026-11-18T07:00:00Z');
 t('No Weekend Deliverance listed Nov 20 - Dec 31 2026', ()=>{ const ds=w5.MFM_EVENTS.filter(e=>e.anchor==='weekend-deliverance').map(e=>e.date); assert.equal(ds.length,0,ds.join()); });
 console.log(n,'tests passed');
