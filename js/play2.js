@@ -303,7 +303,7 @@
     if (S.mode === 'team') { var tm = S.teams[S.i % S.teams.length]; tm.pts += gain; if (ok) tm.ok++; }
     stage.querySelectorAll('.ans').forEach(function (b) { b.disabled = true; var v = +b.dataset.oi; if (v === q.answer) b.classList.add('right'); else if (v === oi) b.classList.add('wrong'); else b.classList.add('dim'); });
     var pts = stage.querySelector('.st-pts b'); if (pts) { pts.textContent = fmt(S.pts); if (ok) { pts.parentNode.classList.remove('bump'); void pts.offsetWidth; pts.parentNode.classList.add('bump'); } }
-    if (ok && btn) pop(btn, '+' + gain);
+    /* the points show in the pop-up's title ("Correct! +149 pts"), so no floating +points behind it */
     if (!ok && btn) btn.classList.add('shake');
     var sheet = stage.querySelector('.st-sheet'); sheet.hidden = false;
     var scrim = document.createElement('div'); scrim.className = 'st-scrim'; scrim.setAttribute('aria-hidden', 'true'); sheet.parentNode.insertBefore(scrim, sheet);
