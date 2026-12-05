@@ -106,10 +106,40 @@ when Dawn says something new in chat, add it here in the same session.
 ## 5. Site and publishing
 
 - **Netlify credits:** push to `main` only when Dawn says so. The current hold lasts until the next credit reset.
-  Exception: weekly Bible Stories that pass every check may go live automatically, in one batch push a week.
+  Exceptions: weekly Bible Stories and new games (section 7) that pass every check go live automatically, in one batch push a week.
 - Pushes to the `art-preview` branch cost nothing (Netlify doesn't build that branch). Check the commit has no Netlify checks if unsure.
 - Previews go to Dawn's private Claude artifact first; the live site changes only after her pass.
 - One brand gold (#c9952c); no words on a gold fill; solid buttons (white on navy, navy on white or cream); orange is never a button colour.
 - Never default to left alignment: centre and balance first.
 - Never deploy the held Instagram files. `netlify.toml`, `package.json` and `netlify/` are git-ignored; force-add only real tracked functions.
 - Never commit `node_modules` or `__pycache__`. The GitHub token lives in the project instructions; never write it into a file.
+
+## 6. Wording, answers and checks (Dawn, Dec 4 2026)
+
+- **Ask about the fact, never about a source.** No question may ask what a website, page, post, document or account says
+  ("How does mfmamerica.org describe PMCH?", "according to MFM's statement of beliefs …", "What is the official Instagram account …").
+  Ask the fact itself ("What is Power Must Change Hands?"). Sources stay in the `source` field and the explanation, not the question.
+  No social-media handle or website trivia at all. `checks/site/wording_lint.py` enforces this and must print NO ISSUES.
+- **Explanations teach.** Every explanation says why the answer is right (a verse, a fact, a line from the book), not just a reference.
+- **The answer pop-up.** After every answer in every question game, the result, the right answer (when wrong), the explanation and the
+  Next button come up in a pop-up over the game. Nobody scrolls to find them. Review screens (Timeline, Bible Catch) pin the result and Next
+  to the bottom instead. Timers stop while it is open.
+- **Question header.** "Question N of 10", the pack name and the timer stay on one line at every phone width (320 to 430 px);
+  long pack names wrap inside their pill; the streak pill is centred.
+- **Day badge.** Players see the day of the current week: "Day 1 of 7" (Monday) to "Day 7 of 7" (Sunday), back to Day 1 every Monday with the games.
+- **Every build runs the games QC**, and nothing ships if any part fails:
+  `python3 tools/bank/checks/site/bank_qc.py`, `python3 tools/bank/checks/site/wording_lint.py`, `python3 tools/bank/checks/site/calendar_check.py`,
+  `node tools/bank/checks/site/answer_flow_qc.js` (every width 320 to 430 + desktop; run it again with `AT=<the next debut Monday>`),
+  `node tools/bank/checks/site/games_qc.js` and `node tools/bank/checks/site/games2_qc.js`. Dawn should never be the one who finds a game bug.
+
+## 7. New games every week (Dawn, Dec 4 2026)
+
+- A new game comes out **every Monday** as the Game of the Week, for good. The **Play & Grow Studio** (a weekly cloud scheduled task that runs
+  without Dawn's laptop) researches, designs, builds and checks the next game **three weeks ahead**, and the next week's Bible Stories.
+- **New games go live on their own** (Dawn approved, Dec 4 2026): the Studio pushes them to `main` dated with their Monday (`from:` in
+  `js/games2.js` / `G`, `DEBUT` in `js/gotw.js` and `netlify/functions/leaderboard.mjs`), so they switch on by themselves.
+  Only a game that passes every check in section 6 may go out. A game that fails is held and reported, never shipped half-checked.
+- The Studio's push carries only the new game, its data and its checks (plus the week's stories). It never carries other waiting site
+  changes; those still wait for Dawn's word.
+- Game ideas follow every rule above: all ages with Kids/Easy/Normal/Challenge, KJV-exact, the ministry in it where it fits, no hymns,
+  nothing for Christmas, no brain-taxing word puzzles like Word of the Day, no scrolling during play on phones, site palette only.

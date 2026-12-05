@@ -1,0 +1,21 @@
+{
+  "_about": "Game list for the Play & Grow Studio (tools/bank/STUDIO.md). One new game every Monday as the Game of the Week (Dawn, Dec 4 2026). The Studio adds ideas from its research, moves an idea to 'built' when it ships (with its Monday), and never repeats a built or rejected idea.",
+  "built": [
+    {"id": "bquiz", "name": "Quiz"}, {"id": "connect", "name": "Connections"}, {"id": "wheel", "name": "Word Connect"},
+    {"id": "dverse", "name": "Daily Verse"}, {"id": "whoami", "name": "Who Am I?"}, {"id": "build", "name": "Verse Builder"},
+    {"id": "pairs", "name": "Noah's Pairs"}, {"id": "story", "name": "Bible Stories"}, {"id": "imposter", "name": "Imposter"},
+    {"id": "charades", "name": "Charades"}, {"id": "catch", "name": "Bible Catch", "monday": "2026-12-01"},
+    {"id": "cross", "name": "Mini Crossword", "monday": "2026-12-07"}, {"id": "tline", "name": "Timeline", "monday": "2026-12-14"},
+    {"id": "emoji", "name": "Emoji Bible", "monday": "2026-12-21"}, {"id": "escape", "name": "Escape Room", "monday": "2026-12-28"}
+  ],
+  "rejected": [
+    {"id": "word", "name": "Word of the Day", "why": "Removed Dec 2 2026 (Dawn): brain-taxing; no games like it."}
+  ],
+  "ideas": [
+    {"name": "Two Truths and a Lie", "line": "Three statements about a Bible person or the ministry; tap the one that is false, then read the verses.", "why": "fast, teaches with every reveal, great in Team mode"},
+    {"name": "Higher or Lower", "line": "Numbers in the Bible (Methuselah's years, Gideon's 300, the 5 loaves): is the next one higher or lower?", "why": "one tap per round, streak-driven, easy for kids"},
+    {"name": "Sort It", "line": "Swipe each card into the right group: Old or New Testament, prophet or king, miracle or parable.", "why": "quick rounds, swipe play suits phones"},
+    {"name": "Sword Drill", "line": "The classic church game: a reference appears, find the book's place fastest (before/after, which part of the Bible).", "why": "a church favourite, builds Bible navigation"},
+    {"name": "Bible Map Quest", "line": "Tap where a Bible event happened on a simple map of the lands of the Bible.", "why": "visual, teaches geography; needs a clean map drawing"}
+  ]
+}

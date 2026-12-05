@@ -147,6 +147,7 @@
       (s.over ? '<button type="button" class="pg-btn gold wide em-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next puzzle' : s.team ? 'Done' : 'See my score') + '</button>'
         : (kids || s.lv === 'e') ? '<button type="button" class="pg-btn ghost em-hint"' + (s.hint ? ' disabled' : '') + '>' + (s.hint ? 'Hint: it is in ' + esc(p.r.replace(/ \d+:\d+$/, '')) : kids ? 'Show a hint' : 'Hint (&minus;50)') + '</button>' : '') +
       '</div>', s.team ? 'team' : '');
+    if (s.over) X.sheet('.em .wa-ans, .em-v, .em-x, .em-next', s.got, 'pop');
     L.bindAll('.em-o', function (b) { emGuess(b.getAttribute('data-o'), b); });
     L.bind('.em-hint', function () { s.hint = true; emFrame(); });
     L.bind('.em-next', function () {
@@ -232,6 +233,7 @@
       (s.over ? (s.got ? '<div class="wa-ans ok"><b>' + (s.tries === 1 ? 'First try!' : 'Solved in ' + s.tries + ' checks') + '</b><span>+' + s.gain + '</span></div>' : '') + '<button type="button" class="pg-btn gold wide tl-next" data-focus>' + (s.team ? 'Done' : s.i < s.list.length - 1 ? 'Next timeline' : 'See my score') + '</button>'
         : '<button type="button" class="pg-btn gold wide tl-check">Check the order</button>') + '</div>', s.team ? 'team' : '');
     if (note) L.msg(note);
+    if (s.over) X.sheet('.tl .wa-ans, .tl-next', s.got, 'bar');
     L.bindAll('.tl-c[data-i]', function (b) { tlTap(+b.getAttribute('data-i')); });
     L.bind('.tl-check', tlCheck);
     L.bind('.tl-next', function () {
@@ -431,6 +433,7 @@
       (s.open ? '<div class="wa-ans ok"><b>Unlocked: ' + esc(Lk.t === 'word' ? Lk.o[0] : Lk.a) + '</b><span>+' + s.gain + '</span></div><button type="button" class="pg-btn gold wide es-next" data-focus>' + (s.i < s.n - 1 ? 'Next lock' : 'Open the door') + '</button>'
         : kids ? '' : '<button type="button" class="pg-btn ghost es-hint"' + (s.hints >= 2 ? ' disabled' : '') + '>' + (s.hints === 0 ? 'Hint: where is it? (&minus;50)' : s.hints === 1 ? 'Hint: show the verse (&minus;50)' : 'No more hints') + '</button>') + '</div>');
     if (note) L.msg(note);
+    if (s.open) X.sheet('.es .wa-ans, .es-v, .es-next', true, 'pop');
     L.bindAll('.es-o', function (b) { esTry(b.getAttribute('data-o'), b); });
     var f = document.querySelector('#play-app .es-form'); if (f) { f.addEventListener('submit', function (e) { e.preventDefault(); esTry(f.a.value, f.a); }); setTimeout(function () { try { f.a.focus(); } catch (e) {} }, 80); }
     L.bind('.es-hint', function () { if (s.hints < 2) { s.hints++; esFrame(); } });
@@ -612,6 +615,7 @@
       verses + '<p class="ct-learn">' + esc(r.learn) + '</p>' +
       '<div class="wa-ans ok"><b>Round points</b><span>+' + fmt(R.pts) + '</span></div>' +
       '<button type="button" class="pg-btn gold wide ct-next" data-focus>' + (s.team ? 'Done' : s.i < s.list.length - 1 ? 'Next round' : 'See my score') + '</button></div>', s.team ? 'team' : '');
+    X.sheet('.ct-rev .wa-ans, .ct-next', true, 'bar');
     L.bind('.ct-next', function () {
       if (s.team) { s.team.done(R.pts, got >= n, '<p class="gx-note-t">' + esc(r.s) + '</p>'); return; }
       if (s.i < s.list.length - 1) { s.i++; ctReady(); } else ctEnd();

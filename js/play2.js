@@ -83,6 +83,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ctParts() { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p; }
   function ctToday() { var p = ctParts(); return p.year + '-' + p.month + '-' + p.day; }
+  /* day of THIS week for anything players see: Mon = 1 … Sun = 7 (Dawn, Dec 4 2026). dayNo below still picks the daily content. */
+  function weekDay() { return ({ Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 })[ctParts().weekday] || 1; }
   function dayNo(today) { var a = Date.parse(BANK.launch + 'T00:00:00Z'), b = Date.parse(today + 'T00:00:00Z'); return Math.max(1, Math.floor((b - a) / 864e5) + 1); }
   function rng(seed) { var h = 2166136261; for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1e6) / 1e6; }; }
   function shuffle(arr, r) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -130,7 +132,7 @@
     });
     return byLevel(out);
   }
-  function titleOf() { if (S && S.title) return S.title; if (S.mode === 'daily') return 'Daily 10 · Day ' + dayNo(S.today); if (S.mode === 'kids') return 'Kids Mode'; if (S.mode === 'blitz') return '60-second Blitz'; if (S.mode === 'word') return S.practice ? 'Word practice' : 'Word of the Day · Day ' + dayNo(S.today); if (S.mode === 'team') return 'Team Battle'; if (S.mode === 'quiz') return S.ch ? 'Quiz \u00b7 Challenge' : 'Quiz \u00b7 ' + (DIFF[S.diff] || DIFF.normal).label; return BANK.packs[S.pack] ? BANK.packs[S.pack].label : 'Play & Grow'; }
+  function titleOf() { if (S && S.title) return S.title; if (S.mode === 'daily') return 'Daily 10 · Day ' + weekDay() + ' of 7'; if (S.mode === 'kids') return 'Kids Mode'; if (S.mode === 'blitz') return '60-second Blitz'; if (S.mode === 'word') return S.practice ? 'Word practice' : 'Word of the Day · Day ' + dayNo(S.today); if (S.mode === 'team') return 'Team Battle'; if (S.mode === 'quiz') return S.ch ? 'Quiz \u00b7 Challenge' : 'Quiz \u00b7 ' + (DIFF[S.diff] || DIFF.normal).label; return BANK.packs[S.pack] ? BANK.packs[S.pack].label : 'Play & Grow'; }
 
   /* ---------- stage open / close ---------- */
   function open() {
@@ -268,7 +270,7 @@
     var it = S.qs[S.i], q = it.q; S.phase = 'q';
     var C = 2 * Math.PI * 26;
     frame(progress() +
-      '<div class="st-card st-q"><div class="st-row"><span class="st-qn">Question ' + (S.i + 1) + ' of ' + S.qs.length + '</span><span class="st-pack ' + (PACK_CLASS[/^(verse|who)$/.test(q.pack) ? 'bible' : q.pack] || '') + '">' + esc(BANK.packs[/^(verse|who)$/.test(q.pack) ? 'bible' : q.pack].label) + '</span>' +
+      '<div class="st-card st-q"><div class="st-row"><span class="st-qn"><span class="w">Question </span>' + (S.i + 1) + ' of ' + S.qs.length + '</span><span class="st-pack ' + (PACK_CLASS[/^(verse|who)$/.test(q.pack) ? 'bible' : q.pack] || '') + '">' + esc(BANK.packs[/^(verse|who)$/.test(q.pack) ? 'bible' : q.pack].label) + '</span>' +
       '<span class="st-timer" role="timer" aria-label="Time left"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" class="bg"/><circle cx="30" cy="30" r="26" class="fg" style="stroke-dasharray:' + C + ';stroke-dashoffset:0"/></svg><b>' + S.T + '</b></span></div>' +
       (S.combo >= 2 ? '<p class="st-combo"><svg viewBox="0 0 24 24" aria-hidden="true">' + SHAPES[0] + '</svg>' + S.combo + ' in a row!</p>' : '') +
       (S.mode === 'team' ? teamBar() : '') + '<h2 class="st-question">' + esc(q.q) + '</h2>' + (S.mode === 'team' ? '' : whoLine()) +
@@ -304,12 +306,14 @@
     if (ok && btn) pop(btn, '+' + gain);
     if (!ok && btn) btn.classList.add('shake');
     var sheet = stage.querySelector('.st-sheet'); sheet.hidden = false;
+    var scrim = document.createElement('div'); scrim.className = 'st-scrim'; scrim.setAttribute('aria-hidden', 'true'); sheet.parentNode.insertBefore(scrim, sheet);
     var src = q.source ? '<a class="st-src" href="' + esc(q.source.url) + '"' + (/^https?:/.test(q.source.url) ? ' target="_blank" rel="noopener"' : '') + '>Source: ' + esc(q.source.label) + ' &rarr;</a>' : '';
     var last = S.i >= S.qs.length - 1;
-    sheet.className = 'st-sheet ' + (ok ? 'ok' : 'no');
+    sheet.className = 'st-sheet pop ' + (ok ? 'ok' : 'no'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', ok ? 'Correct' : 'The answer');
+    var right = ok ? '' : '<p class="st-right">The answer: <b>' + esc(q.options[q.answer]) + '</b></p>';
     sheet.innerHTML = '<div class="st-verdict"><span class="vi" aria-hidden="true">' + (ok ? '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>') + '</span><div><b>' +
       (ok ? (S.combo >= 3 ? 'On fire! ' : 'Correct! ') + '+' + gain + ' pts' : oi === -1 ? 'Time&rsquo;s up!' : 'Not quite.') + '</b>' +
-      '<p>' + esc(q.explain) + '</p>' + src + '</div></div><button type="button" class="pg-btn ' + (ok ? 'gold' : 'light') + ' wide st-next" data-focus>' + (last ? 'See my score' : 'Next question') + '</button>';
+      right + '<p>' + esc(/^(\d )?[A-Z][A-Za-z ]{1,28} \d+:\d+(-\d+)?\.?$/.test(q.explain || '') ? 'This is ' + q.explain.replace(/\.$/, '') + ' (KJV).' : q.explain) + '</p>' + src + '</div></div><button type="button" class="pg-btn ' + (ok ? 'gold' : 'light') + ' wide st-next" data-focus>' + (last ? 'See my score' : 'Next question') + '</button>';
     var nb = sheet.querySelector('.st-next');
     nb.addEventListener('click', function () { S.i++; if (S.i < S.qs.length) { if (S.mode === 'team') passTo(); else showQ(); } else if (S.mode === 'team') teamResults(); else results(); });
     setTimeout(function () { try { nb.focus({ preventScroll: true }); } catch (e) {} }, 50);
@@ -935,18 +939,32 @@
   /* a name saved before Nov 30 (or on a new phone): check once that it is this player's; if not, they are asked to add something next time */
   (function () { var me = ls('mfm-quiz-me'); if (!me || me.guest || !me.nick || me.taken || me.ok === nameKey(me.nick)) return;
     nameFree(me.nick).then(function (free) { var m = ls('mfm-quiz-me'); if (!m || m.nick !== me.nick || free === null) return; if (free) m.ok = nameKey(m.nick); else m.taken = true; ls('mfm-quiz-me', m); }); })();
-  X.dayNo = function (d) { return BANK ? dayNo(d) : 1; }; X.player = player; X.placeOf = placeOf; X.showWho = showWho; X.confetti = confetti; X.scrollToId = scrollToId;
+  X.dayNo = function (d) { return BANK ? dayNo(d) : 1; }; X.weekDay = weekDay; X.player = player; X.placeOf = placeOf; X.showWho = showWho; X.confetti = confetti; X.scrollToId = scrollToId;
   X.set = function (o) { S = o; }; X.get = function () { return S; }; X.addScore = addScore; X.start = start; X.initials = initials; X.SITE = SITE; X.mondayCT = mondayCT; X.ctParts = ctParts;
   X.TEAM_NAMES = TEAM_NAMES; X.TEAM_COL = TEAM_COL; X.renderBoard = renderBoard; X.loading = loading;
   X.lbNote = lbNote;
+  /* After an answer, the result + Next button come up over the game instead of sitting below it (no scrolling; Dawn, Dec 4 2026).
+     kind 'pop': a sheet over the screen with a dimmed backdrop (one question at a time).
+     kind 'bar': a bar pinned to the bottom (review screens like Timeline and Bible Catch, where the list itself is the answer). */
+  X.sheet = function (sel, ok, kind) {
+    var nodes = stage.querySelectorAll('.st-body ' + sel.split(',').join(', .st-body ')); if (!nodes.length) return;
+    var sh = document.createElement('div'); sh.className = 'st-sheet gx ' + (kind === 'bar' ? 'bar ' : 'pop ') + (ok ? 'ok' : 'no');
+    if (kind !== 'bar') { sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', ok ? 'Correct' : 'The answer');
+      var sc = document.createElement('div'); sc.className = 'st-scrim'; sc.setAttribute('aria-hidden', 'true'); stage.appendChild(sc); }
+    var rank = function (n) { return n.classList.contains('wa-ans') ? 0 : n.classList.contains('pg-btn') ? 2 : 1; };   /* the result first, the Next button last */
+    Array.prototype.slice.call(nodes).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (n) { sh.appendChild(n); });
+    if (kind === 'bar') stage.querySelector('.st-body').appendChild(sh); else stage.appendChild(sh);
+    var f = sh.querySelector('[data-focus]'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 80);
+  };
   embers(); embers2(); tick(); setInterval(tick, 1000);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mode]'); if (b && !stage.contains(b)) start(b.dataset.mode, b.dataset.pack || null); });
   bindNl(document);
   fetch('/js/quiz-bank.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
     BANK = b;
-    var dn = dayNo(ctToday()), dt = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Chicago' });
-    document.querySelectorAll('[data-dayline]').forEach(function (x) { x.textContent = x.classList.contains('hv3-date') ? new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Chicago' }) : 'Day #' + dn + ' · ' + dt; });
-    document.querySelectorAll('[data-dayno]').forEach(function (x) { x.textContent = '#' + dn; });
+    /* the badge counts the days of THIS week (Dawn, Dec 4 2026): Mon = Day 1 … Sun = Day 7, back to Day 1 every Monday with the games */
+    var dn = weekDay(), dt = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Chicago' });
+    document.querySelectorAll('[data-dayline]').forEach(function (x) { x.textContent = x.classList.contains('hv3-date') ? new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Chicago' }) : 'Day ' + dn + ' of 7 · ' + dt; });
+    document.querySelectorAll('[data-dayno]').forEach(function (x) { x.textContent = 'Day ' + dn; });
         refreshHub(); loadBoard();
     var ch = readChallenge(location.search) || readChallenge(location.hash.indexOf('c=') >= 0 ? location.hash : '');
     if (ch && ch.c === 'word') ch = null;   /* Word of the Day was removed (Dawn, Dec 2 2026): old challenge links open the hub */

@@ -45,6 +45,8 @@ Optional environment variables:
 
 ```bash
 python3 tools/bank/checks/site/bank_qc.py                       # bank: prints NO ISSUES, exits 1 on any issue
+python3 tools/bank/checks/site/wording_lint.py                  # question wording: no "according to the website" questions (Dec 4)
+python3 tools/bank/checks/site/calendar_check.py                # a new game for each of the next 2 Mondays + next week's stories (Dec 4)
 python3 tools/bank/checks/story/verify2.py tools/stories/<id>.js  # quote check, one chapter (0 mismatches)
 CH=<id> MAX=600000 node tools/bank/checks/story/play.js          # play-through; W=390 H=844 T=m for phone
 node tools/bank/checks/site/lb2_test.mjs                         # leaderboard rules (27)
@@ -55,6 +57,8 @@ node tools/bank/server/server.mjs . 8095 &                       # local site + 
 node tools/bank/checks/site/games_qc.js                          #   every game, computer + phone
 node tools/bank/checks/site/games2_qc.js                         #   the newer games: every level, computer + phone, release dates
 node tools/bank/checks/site/games2_team.js                       #   their team play
+node tools/bank/checks/site/answer_flow_qc.js                    #   EVERY BUILD: answer pop-up, header on one line, day badge at 320-430 px + desktop
+AT=<next debut Monday>T18:00:00Z node tools/bank/checks/site/answer_flow_qc.js   #   the same, as of the next new game's Monday
 (cd tools/bank/checks && node site/axe_games2.js)               #   accessibility on the newer games
 node tools/bank/checks/site/live_room_e2e.js                     #   live room: host + phones
 node tools/bank/checks/site/axe_play.js                          #   accessibility on /play

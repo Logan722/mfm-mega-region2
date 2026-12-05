@@ -193,7 +193,7 @@
       var day = today(), daily = !team && !practice, idx = daily ? (X.dayNo(day) - 1) % d.p.length : Math.floor(Math.random() * d.p.length), P = d.p[idx];
       var key = 'mfm-cn2-' + day, sv = daily ? ls(key) : null, r = rnd('cn' + day + idx);
       var words = []; P.forEach(function (g, gi) { g[1].forEach(function (w) { words.push({ w: w, g: gi }); }); });
-      setS({ title: daily ? 'Connections · #' + X.dayNo(day) : practice ? 'Connections practice' : 'Connections', today: day, practice: !!practice, d: d, P: P, words: shuffle(words, r), found: sv ? sv.found : [], miss: sv ? sv.miss : 0, hist: sv ? sv.hist : [], tried: sv ? sv.tried || [] : [], sel: [], team: team, daily: daily, key: key, n: 4 });
+      setS({ title: daily ? 'Connections · Day ' + X.weekDay() + ' of 7' : practice ? 'Connections practice' : 'Connections', today: day, practice: !!practice, d: d, P: P, words: shuffle(words, r), found: sv ? sv.found : [], miss: sv ? sv.miss : 0, hist: sv ? sv.hist : [], tried: sv ? sv.tried || [] : [], sel: [], team: team, daily: daily, key: key, n: 4 });
       var s = S(); s.pts = cnPts(s);
       if (sv && sv.done) cnEnd(true); else cnFrame();
     }, loadFail);
@@ -248,7 +248,7 @@
       var day = today(), base = (X.dayNo(day) - 1) * 3, list; d = d.filter(function (w) { return w.k.length <= 7; });   /* Dec 1: themed wheels, 5-7 letters (the theme is the hint) */
       if (team || practice) list = [d[Math.floor(Math.random() * d.length)]];
       else list = [0, 1, 2].map(function (j) { return d[(base + j) % d.length]; });
-      setS({ title: team ? 'Word Connect' : practice ? 'Word Connect practice' : 'Word Connect · #' + X.dayNo(day), today: day, list: list, w: 0, team: team, practice: !!practice, totalT: 0, foundT: 0, bonusN: 0, hints: 0 });
+      setS({ title: team ? 'Word Connect' : practice ? 'Word Connect practice' : 'Word Connect · Day ' + X.weekDay() + ' of 7', today: day, list: list, w: 0, team: team, practice: !!practice, totalT: 0, foundT: 0, bonusN: 0, hints: 0 });
       whLevel();
     }, loadFail);
   }
@@ -312,7 +312,7 @@
     load('dverse').then(function (d) {
       var day = today(), daily = !team && !practice, idx = daily ? (X.dayNo(day) - 1) % d.verses.length : Math.floor(Math.random() * d.verses.length), v = d.verses[idx];
       var key = 'mfm-dv-' + day, sv = daily ? ls(key) : null;
-      setS({ title: daily ? 'Daily Verse · #' + X.dayNo(day) : 'Daily Verse', today: day, d: d, v: v, g: sv ? sv.g : [], done: sv ? sv.done : 0, team: team, daily: daily, key: key, n: 1, b: sv && sv.b != null ? sv.b : -1 });
+      setS({ title: daily ? 'Daily Verse · Day ' + X.weekDay() + ' of 7' : 'Daily Verse', today: day, d: d, v: v, g: sv ? sv.g : [], done: sv ? sv.done : 0, team: team, daily: daily, key: key, n: 1, b: sv && sv.b != null ? sv.b : -1 });
       if (S().done) dvEnd(true); else dvFrame();
     }, loadFail);
   }
@@ -373,6 +373,7 @@
       (s.over ? '<div class="wa-ans ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : 'It was ') + esc(p.n) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' + (s.over && !s.got ? '<ol class="wa-clues rest">' + p.c.slice(s.shown).map(function (c) { return '<li><span>' + esc(c[0]) + '</span><a href="' + esc(c[2]) + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a></li>'; }).join('') + '</ol>' : '') : '') +
       '<div class="wa-opts">' + s.opts.map(function (o) { var bad = s.wrong.indexOf(o) >= 0, good = s.over && o === p.n; return '<button type="button" class="wa-o' + (bad ? ' bad' : '') + (good ? ' good' : '') + '" data-o="' + esc(o) + '"' + (bad || s.over ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div><p class="gx-msg" aria-live="polite"></p>' +
       (s.over ? '<button type="button" class="pg-btn gold wide wa-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next person' : 'See my score') + '</button>' : '<button type="button" class="pg-btn ghost wa-more"' + (s.shown >= p.c.length ? ' disabled' : '') + '>Next clue (&minus;100)</button>') + '</div>', s.team ? 'team' : '');
+    if (s.over) X.sheet('.wa-ans, .wa-clues.rest, .wa-next', s.got, 'pop');
     bindAll('.wa-o', function (b) { waGuess(b.getAttribute('data-o')); });
     bind('.wa-more', function () { if (s.shown < p.c.length) { s.shown++; waFrame(); } });
     bind('.wa-next', function () { if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">It was ' + esc(p.n) + '.</p>'); return; } if (s.i < s.list.length - 1) { s.i++; waNext(); } else waEnd(); });
@@ -412,6 +413,7 @@
       '<div class="vb-built">' + (s.at ? v[1].slice(0, s.at).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join(' ') : '<small>Tap the pieces in order</small>') + '</div>' +
       '<div class="vb-pool">' + s.order.map(function (k) { return k < s.at ? '' : '<button type="button" class="vb-p" data-k="' + k + '">' + esc(v[1][k]) + '</button>'; }).join('') + '</div><p class="gx-msg" aria-live="polite"></p>' +
       (s.at >= v[1].length ? '<div class="wa-ans ok"><b>Built!</b><span>+' + gain + '</span></div><button type="button" class="pg-btn gold wide vb-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next verse' : s.team ? 'Done' : 'See my score') + '</button>' : '') + '</div>', s.team ? 'team' : '');
+    if (s.at >= v[1].length) X.sheet('.vb .wa-ans, .vb-next', true, 'pop');
     bindAll('.vb-p', function (b) {
       var k = +b.getAttribute('data-k');
       if (k === s.at) { s.at++; if (s.at >= v[1].length) { clearAll(); var secs = (Date.now() - s.t0) / 1000, g = Math.round(Math.max(100, 500 - secs * 10 - s.mist * 40)); s.pts += g; s.score++; s.miss += s.mist; topPts(); vbFrame(g); } else vbFrame(); }
