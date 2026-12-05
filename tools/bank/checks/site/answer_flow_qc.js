@@ -56,7 +56,8 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
     await p.evaluate((t) => { document.querySelector('#play-app .st-pack').textContent = t; }, origPack);   /* put the real pack name back */
     if (vw === 320 || vw === 390) {
       await p.evaluate(() => { document.querySelector('#play-app .st-pack').textContent = 'Pastor Oni’s Books'; });
-      await p.screenshot({ path: `${OUT}/${vw}-quiz-question.png` });
+      await p.screenshot({ path: `${OUT}/${vw}-quiz-question.png` });   /* longest pack name, to show the header holds */
+      await p.evaluate((t) => { document.querySelector('#play-app .st-pack').textContent = t; }, origPack);
     }
     const checkPop = async (tag, kind) => {
       const s = await p.evaluate(() => {
