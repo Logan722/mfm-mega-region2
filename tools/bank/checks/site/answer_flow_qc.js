@@ -41,6 +41,7 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
     const nm = await p.evaluate(() => { const e = document.querySelector('#play-app .st-name'); const lh = parseFloat(getComputedStyle(e).lineHeight) || 20; return { h: e.getBoundingClientRect().height, lh, t: e.textContent }; });
     ok(vw, 'game title on one line', nm.h <= nm.lh * 1.4 + 2, JSON.stringify(nm));
     ok(vw, 'Daily 10 title uses the day of the week', /Day [1-7] of 7/.test(nm.t), nm.t);
+    const origPack = await p.$eval('#play-app .st-pack', e => e.textContent);
     for (const lab of labels) {
       const m = await p.evaluate((lab) => {
         const pk = document.querySelector('#play-app .st-pack'); pk.textContent = lab;
@@ -52,7 +53,7 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
       ok(vw, 'header one line: ' + lab, oneLine && m.timer.r <= m.rowR + 1, JSON.stringify(m));
       ok(vw, 'pack name not cut: ' + lab, m.packFull, '');
     }
-    await p.evaluate(() => { const pk = document.querySelector('#play-app .st-pack'); pk.textContent = pk.textContent; });
+    await p.evaluate((t) => { document.querySelector('#play-app .st-pack').textContent = t; }, origPack);   /* put the real pack name back */
     if (vw === 320 || vw === 390) {
       await p.evaluate(() => { document.querySelector('#play-app .st-pack').textContent = 'Pastor Oni’s Books'; });
       await p.screenshot({ path: `${OUT}/${vw}-quiz-question.png` });
