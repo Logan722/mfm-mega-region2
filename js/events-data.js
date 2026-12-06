@@ -510,16 +510,16 @@ window.MFM_EVENTS = [
     "cardPos": "50% 84%",
     "alt": "Mountain of Fire and Miracles Ministries, Tampa Florida Regional Headquarters — December Activities. Pray Your Way to 2027 begins December 24. Cross Over into 2027: 10 PM in the church hall.",
     "anchor": "tampa-cross-over-2027",
-    "dateDisplay": "Begins Thursday, December 24, 2026",
+    "dateDisplay": "December 24–31, 2026",
     "dateLines": [
-      "Pray Your Way to 2027 · begins Thu, Dec 24",
+      "Pray Your Way to 2027 · Dec 24–31",
       "Cross Over · Thu, Dec 31 · 10 PM ET"
     ],
     "schedule": [
-      { "label": "Part 1 — Pray Your Way to 2027", "when": "Begins Thursday, December 24, 2026" },
+      { "label": "Part 1 — Pray Your Way to 2027", "when": "December 24–31, 2026" },
       { "label": "Part 2 — Cross Over into 2027", "when": "Thursday, December 31, 2026 · 10:00 PM ET" }
     ],
-    "description": "MFM Tampa prays its way into the new year from December 24, then crosses over into 2027 together in the church hall on the last night of the year.",
+    "description": "MFM Tampa prays its way into the new year from December 24 to 31, then crosses over into 2027 together in the church hall on the last night of the year.",
     "badgeStyle": "gold"
   },
   {
