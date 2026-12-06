@@ -98,5 +98,15 @@
   "from": "/events/speak-to-the-womb-2027",
   "to": "/events/command-the-year-2027",
   "why": "Dec 2 2026: Friday Speak to the Womb entry merged into the Command the Year 2027 weekend entry (one Eventbrite)"
+ },
+ {
+  "from": "/branches/mfm-resurgence-center",
+  "to": "/branches/mfm-mega-region-2-youth-church",
+  "why": "Dec 6 2026: visitors type the Resurgence Center name (404s in the Netlify log)"
+ },
+ {
+  "from": "/contact",
+  "to": "/reach-out/contact",
+  "why": "Dec 6 2026: 404s in the Netlify log"
  }
 ]

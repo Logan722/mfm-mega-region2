@@ -498,6 +498,54 @@ window.MFM_EVENTS = [
     "badgeStyle": "gold"
   },
   {
+    "date": "2026-12-24",
+    "endDate": "2026-12-31",
+    "tz": "America/New_York",
+    "page": "/events/tampa-cross-over-2027",
+    "title": "Pray Your Way to 2027 & Cross Over — MFM Tampa",
+    "theme": "Cross Over into 2027",
+    "venue": "MFM Tampa — 4618 North Florida Avenue, Tampa, FL 33603",
+    "host": "MFM Tampa, Florida Regional Headquarters",
+    "image": "img/announcements/tampa-cross-over-2027.jpg",
+    "cardPos": "50% 84%",
+    "alt": "Mountain of Fire and Miracles Ministries, Tampa Florida Regional Headquarters — December Activities. Pray Your Way to 2027 begins December 24. Cross Over into 2027: 10 PM in the church hall.",
+    "anchor": "tampa-cross-over-2027",
+    "dateDisplay": "Begins Thursday, December 24, 2026",
+    "dateLines": [
+      "Pray Your Way to 2027 · begins Thu, Dec 24",
+      "Cross Over · Thu, Dec 31 · 10 PM ET"
+    ],
+    "schedule": [
+      { "label": "Part 1 — Pray Your Way to 2027", "when": "Begins Thursday, December 24, 2026" },
+      { "label": "Part 2 — Cross Over into 2027", "when": "Thursday, December 31, 2026 · 10:00 PM ET" }
+    ],
+    "description": "MFM Tampa prays its way into the new year from December 24, then crosses over into 2027 together in the church hall on the last night of the year.",
+    "badgeStyle": "gold"
+  },
+  {
+    "date": "2026-12-26",
+    "start": "2026-12-26T17:00",
+    "tz": "America/Chicago",
+    "page": "/events/essence-of-praise-2026",
+    "title": "Essence of Praise 4.0 — MFM Revival Chapel",
+    "theme": "Praise Night",
+    "time": "5:00 PM CT",
+    "venue": "MFM Revival Chapel — 16211 Clay Road, Suite 114, Houston, TX 77084",
+    "ministering": "Minister Ronke Adesokan · Evangelist Ebuka Agwunobi · Minister Gloria Joseph",
+    "host": "Pastor Substance Ibegbulem, Regional Overseer — MFM Revival Chapel",
+    "image": "img/announcements/essence-of-praise-2026.jpg",
+    "cardPos": "50% 34%",
+    "alt": "Mountain of Fire and Miracles Ministries, Revival Chapel — Praise Night: Essence of Praise 4.0. Saturday, December 26, 2026, 5 PM, 16211 Clay Road, Suite 114, Houston TX 77084. Ministering: Minister Ronke Adesokan, Evangelist Ebuka Agwunobi, Minister Gloria Joseph. Dr. D. K. Olukoya, General Overseer, MFM Worldwide; Pastor Substance Ibegbulem, Regional Overseer; Pastor Olumide Oni, PRO Mega Region 2.",
+    "anchor": "essence-of-praise-2026",
+    "dateDisplay": "Saturday, December 26, 2026",
+    "description": "An evening of praise, worship and the presence of God at MFM Revival Chapel, Houston. Save the date, invite someone and come expectant.",
+    "features": [
+      "Praise Night",
+      "Guest praise ministers"
+    ],
+    "badgeStyle": "fire"
+  },
+  {
     "date": "2027-01-06",
     "endDate": "2027-01-15",
     "tz": "America/Chicago",
