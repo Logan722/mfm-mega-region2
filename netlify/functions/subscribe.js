@@ -25,6 +25,8 @@ const ALLOWED_ORIGINS = [
   'https://mfmmegaregion2usa.org',
   'https://www.mfmmegaregion2usa.org',
   'https://mfmmegaregion2usa.netlify.app',
+  // pastorolumideoni.com does NOT call this directly: it uses subscribe-partner.mjs, which adds the bot checks
+  // (site check, honeypot, time trap, 5 sign-ups an hour) and then hands over to this code (Dawn, Dec 6 2026).
 ];
 
 const CORS = (origin) => ({
