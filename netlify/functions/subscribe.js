@@ -25,6 +25,9 @@ const ALLOWED_ORIGINS = [
   'https://mfmmegaregion2usa.org',
   'https://www.mfmmegaregion2usa.org',
   'https://mfmmegaregion2usa.netlify.app',
+  // Pastor Olumide Oni's site shares this newsletter list (Dawn, Dec 6 2026)
+  'https://pastorolumideoni.com',
+  'https://www.pastorolumideoni.com',
 ];
 
 const CORS = (origin) => ({
