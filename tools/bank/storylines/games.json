@@ -2,7 +2,7 @@
   "_about": "Game list for the Play & Grow Studio (tools/bank/STUDIO.md). One new game every Monday as the Game of the Week (Dawn, Dec 4 2026). The Studio adds ideas from its research, moves an idea to 'built' when it ships (with its Monday), and never repeats a built or rejected idea.",
   "built": [
     {"id": "bquiz", "name": "Quiz"}, {"id": "connect", "name": "Connections"}, {"id": "wheel", "name": "Word Connect"},
-    {"id": "dverse", "name": "Daily Verse"}, {"id": "whoami", "name": "Who Am I?"}, {"id": "build", "name": "Verse Builder"},
+    {"id": "whoami", "name": "Who Am I?"}, {"id": "build", "name": "Verse Builder"},
     {"id": "pairs", "name": "Noah's Pairs"}, {"id": "story", "name": "Bible Stories"}, {"id": "imposter", "name": "Imposter"},
     {"id": "charades", "name": "Charades"}, {"id": "catch", "name": "Bible Catch", "monday": "2026-12-01"},
     {"id": "cross", "name": "Mini Crossword", "monday": "2026-12-07"}, {"id": "tline", "name": "Timeline", "monday": "2026-12-14"},

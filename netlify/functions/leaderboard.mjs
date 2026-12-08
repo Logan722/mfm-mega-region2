@@ -50,7 +50,7 @@ const EXTRA = { wheel: 100, story: 100 };   // bonus words; story walk + prayer 
 export const GAME = (m) => (String(m).startsWith('story') ? 'story' : { daily: 'bquiz', quiz: 'bquiz', kids: 'bquiz', blitz: 'bquiz' }[m] || m);
 const baseMode = (m) => String(m).split('~')[0];
 export const lpOf = (mode, pts) => Math.max(0, Math.min(100, Math.round(pts / FULL[baseMode(mode)] * 100)));
-export const ORDER = ['wheel', 'connect', 'bquiz', 'dverse', 'whoami', 'build', 'pairs', 'story', 'catch'];   // Word of the Day removed (Dawn, Dec 2 2026)
+export const ORDER = ['wheel', 'connect', 'bquiz', 'whoami', 'build', 'pairs', 'story', 'catch'];   // Word of the Day removed (Dawn, Dec 2 2026); Daily Verse removed (Dawn, Dec 8 2026: never again)
 export const ROT_START = '2026-11-30';   // the Monday the rotation starts (week 1); set to the go-live week
 const BAD = /(https?:|www\.|\.(com|net|org)\b|\b(fuck\w*|shit\w*|bitch\w*|nigg\w*|porn\w*|pussy|asshole|bastard|satan\w*|sex\w*)\b)/i;
 const ORIGINS = ['https://mfmmegaregion2usa.org', 'https://www.mfmmegaregion2usa.org', 'https://mfmmegaregion2usa.netlify.app'];
@@ -103,7 +103,7 @@ export async function gotw(store, week) {
 export const FIXED = ['story', 'cross'];
 export const TILES = 6;
 export const SHELF_START = { '2026-11-30': ['bquiz', 'catch', 'connect', 'whoami'] };   // Dec 2: Bible Catch takes Word of the Day's place   // launch week: no play stats yet
-export const GONE = ['word'];
+export const GONE = ['word', 'dverse'];
 export const SWAP = { word: 'catch' };   // a saved shelf that still has a removed game gets its replacement   // removed games (Word of the Day, Dec 2 2026): never on the shelf again
 // Dawn, Dec 7 2026 (replaces "the games most played stay"): only the ONE most-played game of the week before stays.
 // Every other tile must be a game that was NOT on the shelf (or Game of the Week) the week before. Fixed tiles stay.
@@ -124,8 +124,9 @@ export async function shelf(store, week, g) {
   const top = pool.filter((x) => score(x) > 0).sort((a, b) => score(b) - score(a) || pool.indexOf(a) - pool.indexOf(b))[0];
   const start = Math.max(0, ORDER.indexOf(g));
   const turn = ORDER.slice(start + 1).concat(ORDER.slice(0, start)).concat(Object.keys(RELEASE)).filter((x, i, a) => pool.includes(x) && a.indexOf(x) === i && x !== top);
-  const fresh = turn.filter((x) => !last.has(x)), stale = turn.filter((x) => last.has(x));
-  const s = (top ? [top] : []).concat(fresh, stale).slice(0, n);
+  // never pad with last week's games (Dawn, Dec 8): a week with few new games has a shorter shelf
+  const fresh = turn.filter((x) => !last.has(x));
+  const s = (top ? [top] : []).concat(fresh).slice(0, n);
   await store.setJSON(`shelf2/${week}`, { s, at: Date.now() });
   return s;
 }

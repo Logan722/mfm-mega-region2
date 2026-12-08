@@ -8,14 +8,15 @@ const wk = weekOf();
 // rotation
 ok('launch week = wheel', await gotw(store, '2026-11-30') === 'wheel');
 ok('connections gets its turn on Jan 4', await gotw(store, '2027-01-04') === 'connect');
-ok('week 11 = pairs (after the 5 new-game weeks; Word of the Day removed Dec 2)', await gotw(store, '2027-02-08') === 'pairs');
+ok('Feb 1 = pairs (Word of the Day removed Dec 2, Daily Verse Dec 8)', await gotw(store, '2027-02-01') === 'pairs');
 ok('new game debuts: crossword Dec 7', await gotw(store, '2026-12-07') === 'cross');
 ok('tline Dec 14', await gotw(store, '2026-12-14') === 'tline');
 ok('emoji Dec 21', await gotw(store, '2026-12-21') === 'emoji');
 ok('escape Dec 28', await gotw(store, '2026-12-28') === 'escape');
 ok('turns carry on: bquiz Jan 11', await gotw(store, '2027-01-11') === 'bquiz');
-ok('week 12 = story', await gotw(store, '2027-02-15') === 'story');
-ok('week 13 = Bible Catch', await gotw(store, '2027-02-22') === 'catch');
+ok('Feb 8 = story', await gotw(store, '2027-02-08') === 'story');
+ok('Daily Verse never Game of the Week again', await gotw(store, '2027-01-18') === 'whoami');
+ok('Feb 15 = Bible Catch', await gotw(store, '2027-02-15') === 'catch');
 ok('saved pick sticks', JSON.parse(mem.get('gotw/2026-11-30')).g === 'wheel');
 const g = await gotw(store, wk);
 const B = { dev: 'abcdefghijkl0001', nick: 'Grace', branch: 'MFM Dallas', place: 'MFM Dallas', day: '' };
@@ -65,12 +66,12 @@ console.log(`${pass}/${pass + fail} passed`);
   for (const [g, n] of [['bquiz', 5], ['connect', 3], ['catch', 2], ['wheel', 1]]) for (let i = 0; i < n; i++) mem.set(`s/2026-11-30/${g}${i}/2026-12-01/${g}`, JSON.stringify({ mode: g, pts: 1 }));
   mem.delete('shelf2/2026-12-07'); mem.delete('shelf2/2026-12-14'); mem.delete('shelf2/2026-12-21');   // the GET above already saved this week with no play stats
   const s6 = await shelf(store, '2026-12-07', 'cross');
-  ok('Dec 7: 4 changing tiles, quiz stays, the other 3 were not on last week', s6.length === 4 && s6[0] === 'bquiz' && s6.slice(1).every((x) => !['wheel', 'bquiz', 'catch', 'connect', 'whoami', 'cross', 'story'].includes(x)), JSON.stringify(s6));
+  ok('Dec 7: quiz stays, every other tile new (no Daily Verse, no padding with last week)', s6.length === 3 && !s6.includes('dverse') && s6[0] === 'bquiz' && s6.slice(1).every((x) => !['wheel', 'bquiz', 'catch', 'connect', 'whoami', 'cross', 'story'].includes(x)), JSON.stringify(s6));
   const s3 = await shelf(store, '2026-12-07', 'whoami'); ok('saved shelf sticks for the week', JSON.stringify(s3) === JSON.stringify(s6));
   // Dec 14: Timeline debuts; the most played on Dec 7's shelf stays, the rest were not on Dec 7's shelf
-  for (let i = 0; i < 4; i++) mem.set(`s/2026-12-07/d${i}/2026-12-08/dverse`, JSON.stringify({ mode: 'dverse', pts: 1 }));
+  for (let i = 0; i < 4; i++) mem.set(`s/2026-12-07/d${i}/2026-12-08/build`, JSON.stringify({ mode: 'build', pts: 1 }));
   const s5 = await shelf(store, '2026-12-14', 'tline');
-  ok('Dec 14: 3 changing tiles, top stays, 2 fresh', s5.length === 3 && s5[0] === 'dverse' && s5.slice(1).every((x) => !s6.includes(x) && x !== 'cross' && x !== 'tline'), JSON.stringify(s5));
+  ok('Dec 14: top stays, the rest fresh', s5[0] === 'build' && !s5.includes('dverse') && s5.slice(1).every((x) => !s6.includes(x) && x !== 'cross' && x !== 'tline'), JSON.stringify(s5));
   const s7 = await shelf(store, '2026-12-21', 'emoji');
   ok('Dec 21: nothing but the top game repeats from Dec 14', s7.slice(1).every((x) => !s5.includes(x) && x !== 'tline'), JSON.stringify(s7));
   console.log(`${pass}/${pass + fail} passed (with shelf)`);

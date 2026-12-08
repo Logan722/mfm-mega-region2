@@ -318,7 +318,8 @@
   };
 
   /* ================================================================ Daily Verse */
-  X.games.dverse = function () { chooser('dverse', function () { dvStart(null); }, function (o) { dvStart(o); }, 'Today&rsquo;s verse'); };
+  /* Daily Verse removed Dec 8 2026 (Dawn: never use it again). An old link opens the games list instead. */
+  X.games.dverse = function () { if (X.close) X.close(); if (X.scrollToId) X.scrollToId('games'); };
   var BOOK_ALIAS = { 'Psalms': 'Psalms' };
   function dvStart(team, practice) {
     loadingCard();
@@ -569,7 +570,7 @@
   }
 
   /* team rounds for the scorable games */
-  var ROUND = { connect: function (o) { cnStart(o); }, wheel: function (o) { whStart(o); }, dverse: function (o) { dvStart(o); }, whoami: function (o) { waStart(o); }, build: function (o) { vbStart(o); } };
+  var ROUND = { connect: function (o) { cnStart(o); }, wheel: function (o) { whStart(o); }, whoami: function (o) { waStart(o); }, build: function (o) { vbStart(o); } };
   var _teamSetup = teamSetup;
   teamSetup = function (id, round, opts) { _teamSetup(id, round || ROUND[id], opts); };
   /* shared helpers for the newer games in js/games2.js */

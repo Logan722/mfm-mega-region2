@@ -388,6 +388,8 @@
 /* the shelf: 7 at a time (6 tiles here + the live room) */
 .gg .gt.gt-rest{display:none!important}
 @media(min-width:701px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 4 tiles + Bible Stories (a week with fewer new games): 2 by 2 above Bible Stories, centred */
+@media(min-width:701px){.gg .gg-grid[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto}.gg .gg-grid[data-n="5"]>.gt.c-story{grid-column:1/-1}}
 /* Dawn, Dec 7: no half-empty row on the left. 5 tiles + Bible Stories: the short row sits in the middle. */
 @media(min-width:1001px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}.gg .gg-grid[data-n="6"]>.gt{grid-column:span 2}.gg .gg-grid[data-n="6"]>.gt:nth-child(4){grid-column:2/span 2}.gg .gg-grid[data-n="6"]>.gt.c-story{grid-column:1/-1}}
 @media(min-width:701px) and (max-width:1000px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(4,minmax(0,1fr))}.gg .gg-grid[data-n="6"]>.gt{grid-column:span 2}.gg .gg-grid[data-n="6"]>.gt:nth-child(5){grid-column:2/span 2}.gg .gg-grid[data-n="6"]>.gt.c-story{grid-column:1/-1}}

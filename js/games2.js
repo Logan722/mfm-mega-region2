@@ -76,7 +76,8 @@
     var pop = (X.serverShelf || SHELF_START[W.monday()] || []).map(function (x) { return x === 'word' ? 'catch' : x; }).filter(ok);
     var O = W.ORDER.concat(NEW), at = Math.max(0, O.indexOf(g)), rest = O.slice(at + 1).concat(O.slice(0, at)).filter(function (x) { return ok(x) && pop.indexOf(x) < 0; });
     var out = [g]; fixed.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
-    pop.concat(rest).forEach(function (x) { if (out.length < TILES && out.indexOf(x) < 0) out.push(x); });
+    /* the server's shelf is the whole shelf: never pad it with last week's games (Dawn, Dec 7-8: everything else new every week) */
+    (X.serverShelf ? pop : pop.concat(rest)).forEach(function (x) { if (out.length < TILES && out.indexOf(x) < 0) out.push(x); });
     out.splice(out.indexOf('story'), 1); out.push('story');   /* Game of the Week first, Bible Stories last */
     return out;
   }
@@ -87,6 +88,8 @@
     grid.querySelectorAll('.gt').forEach(function (t) { t.classList.toggle('gt-rest', ids.indexOf(t.getAttribute('data-game')) < 0); });
     ids.slice().reverse().forEach(function (id) { var t = grid.querySelector('.gt[data-game="' + id + '"]'); if (t) grid.insertBefore(t, grid.firstChild); });
     grid.setAttribute('data-n', ids.length);
+    var h = document.getElementById('pg-games-h'), N = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][ids.length + 1];   /* the tiles + the live room */
+    if (h && N) h.textContent = N + ' ways to play';
   };
   tiles();
   X.paintShelf();

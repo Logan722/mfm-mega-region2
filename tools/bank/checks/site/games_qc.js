@@ -72,12 +72,9 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.mouse.move(pts[0][0], pts[0][1]); await p.mouse.down(); for (const q of pts.slice(1)) await p.mouse.move(q[0], q[1], { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300);
     s = await S(); ok('wheel swipe finds word', s.found.indexOf(target) >= 0, target); await close();
 
-    // Daily Verse solo: one wrong guess then right
-    await play('dverse'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .dv-form', { timeout: 8000 });
-    s = await S(); const wrongB = s.v[1] === 0 ? 1 : 0;
-    await p.selectOption('#play-app select[name=b]', String(wrongB)); await p.click('#play-app .dv-form button'); await p.waitForTimeout(300); await shot('dverse-1');
-    await p.selectOption('#play-app select[name=b]', String(s.v[1])); await p.selectOption('#play-app select[name=c]', String(s.v[2])); await p.click('#play-app .dv-form button');
-    await p.waitForSelector('#play-app .gx-res', { timeout: 5000 }); s = await S(); ok('dverse 2 tries = 500', s.pts === 500, s.pts); await shot('dverse-result'); await close();
+    // Daily Verse removed for good (Dawn, Dec 8 2026): no tile, and an old link opens no game
+    ok('no Daily Verse tile', await p.$$eval('.gt[data-game="dverse"]', t => t.length) === 0);
+    await p.evaluate(() => window.PG.start('dverse')); await p.waitForTimeout(500); ok('Daily Verse link opens no game', !(await p.$('#play-app .dv-form')));
 
     // Who Am I? solo: get first after 1 clue, second after a wrong guess, rest straight
     await play('whoami'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .wa-opts', { timeout: 8000 }); await shot('whoami-1');

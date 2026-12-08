@@ -94,7 +94,6 @@ GAMES = {
     'bquiz': ('Quiz', 'Pick Easy, Normal or Challenge, then play Quick 10 or the 60-second Blitz. Questions from the Bible, MFM and our pastors’ books.'),
     'connect': ('Connections', '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.'),
     'wheel': ('Word Connect', 'Swipe the letters to make words and unlock a verse.'),
-    'dverse': ('Daily Verse', 'Read today’s verse and find where it is: the book, then the chapter, in 5 tries.'),
     'whoami': ('Who Am I?', 'Clues about a Bible person, one at a time. The fewer you need, the more you score.'),
     'build': ('Verse Builder', 'A verse in pieces. Put it back in order against the clock.'),
     'imposter': ('Imposter', 'Everyone sees the same secret word except one. Give clues, then find the imposter.'),

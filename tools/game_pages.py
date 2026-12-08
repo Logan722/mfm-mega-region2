@@ -15,7 +15,7 @@ SLUG = {
     'bquiz':    ('bible-quiz', 'Quiz', 'Bible Quiz: Daily Bible Trivia Questions'),
     'connect':  ('bible-connections', 'Puzzle', 'Bible Connections: Find the Four Hidden Groups'),
     'wheel':    ('bible-word-connect', 'Puzzle', 'Bible Word Connect: Swipe Letters to Make Bible Words'),
-    'dverse':   ('daily-bible-verse-game', 'Puzzle', 'Daily Bible Verse Game: Find the Book and Chapter'),
+    # 'dverse' (Daily Verse) removed Dec 8 2026 (Dawn: never again); /games/daily-bible-verse-game redirects to /games
     'whoami':   ('who-am-i-bible-game', 'Quiz', 'Who Am I? Bible Character Guessing Game'),
     'build':    ('bible-verse-builder', 'Puzzle', 'Bible Verse Builder: Put the Verse Back in Order'),
     'imposter': ('bible-imposter-game', 'Party game', 'Bible Imposter: A Party Game for Church Groups'),
