@@ -933,8 +933,8 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 /* The "Fire for the Week" floating flame does not show anywhere on the Play page or in its games (Dawn, Nov 28).
    It is injected by js/fftw-widget.js on every page; play.css only loads on /play, so this hides it here alone. */
 .fftw-float,.fftw-sparkles,.fftw-overlay{display:none!important}
-html body.fftw-on .back-to-top{bottom:24px}html body.fftw-on .site-footer{padding-bottom:40px}
-@media(max-width:600px){html body.fftw-on .back-to-top{bottom:18px}}
+html body.fftw-on .back-to-top{right:20px;bottom:24px}html body.fftw-on .site-footer{padding-bottom:40px}
+@media(max-width:600px){html body.fftw-on .back-to-top{right:16px;bottom:18px}}
 /* Wide screens: fit every game on one screen */
 @media(min-width:1000px) and (min-aspect-ratio:5/4){
  .pg-stage .st-body{padding:18px 0}

@@ -28,11 +28,11 @@
     '@keyframes fftwSparkle{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:1;transform:translateY(-4px) scale(1)}70%{opacity:.9;transform:translateY(-28px) scale(.9)}100%{opacity:0;transform:translateY(-48px) scale(.3)}}',
     '@media (max-width:560px){.fftw-float,.fftw-sparkles{right:16px;bottom:16px;width:50px;height:50px}.fftw-float svg{width:30px;height:38px}}',
     /* Dawn, Dec 7: the flame must never sit on top of anything. Hide it while any pop-up is open,
-       stack the back-to-top button above it, and leave room under the footer so the last lines are not covered. */
+       put the back-to-top button beside it, and leave room under the footer so the last lines are not covered. */
     'html.mfm-overlay-open .fftw-float,html.mfm-overlay-open .fftw-sparkles,body:has(.dz-modal.open) .fftw-float,body:has(.dz-modal.open) .fftw-sparkles,body:has(dialog[open]) .fftw-float,body.drawer-open .fftw-float{display:none!important}',
-    'body.fftw-on .back-to-top{bottom:96px}',
+    'body.fftw-on .back-to-top{right:94px;bottom:29px}',
     'body.fftw-on .site-footer{padding-bottom:104px}',
-    '@media (max-width:600px){body.fftw-on .back-to-top{bottom:80px}body.fftw-on .site-footer{padding-bottom:88px}}',
+    '@media (max-width:600px){body.fftw-on .back-to-top{right:76px;bottom:19px}body.fftw-on .site-footer{padding-bottom:88px}}',
     /* Popup overlay */
     '.fftw-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,10,24,.75);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);animation:fftwFadeIn .2s ease}',
     '.fftw-overlay.open{display:flex}',
