@@ -175,3 +175,6 @@
 .evm2-arr:hover:not(:disabled){border-color:#c9952c}
 .evm2-arr:disabled{opacity:.35;cursor:default}
 .evm2-dots .evm2-ds{margin-left:0}.evm2-dots>span:last-child{margin-left:4px}
+
+.evm2-sold{display:table;margin:0 auto 10px;padding:6px 14px;border-radius:6px;background:#f3e9d4;color:#6b4a0e;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+@media(min-width:761px){#evtModal .evm2-sold{display:none}}

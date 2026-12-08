@@ -68,6 +68,8 @@
       }).join('') + '</div>';
       /* Dawn, Dec 7: on a computer there was no way to move to the next night; arrows now sit with the dots */
       if (many) html += '<div class="evm2-dots"><button type="button" class="evm2-arr" data-dv="-1" aria-label="Previous date" disabled>&#8249;</button><span class="evm2-ds" aria-hidden="true">' + cs.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><button type="button" class="evm2-arr" data-dv="1" aria-label="Next date">&#8250;</button><span>1 of ' + cs.length + '</span></div>';
+      /* Dawn, Dec 8: sold-out events show a tag and no ticket button */
+      if (e.soldOut) html = '<p class="evm2-sold">Sold out</p>' + html;
       when.innerHTML = html;
       if (many) {
         var sc = when.querySelector('.evm2-cards'), dots = when.querySelectorAll('.evm2-dots i'), lab = when.querySelector('.evm2-dots>span:last-child'), arr = when.querySelectorAll('.evm2-arr');

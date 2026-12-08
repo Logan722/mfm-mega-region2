@@ -101,7 +101,7 @@ def build_grids(ev):
     # Events page grid: truthful no-JS list (the runtime re-renders it with modal buttons)
     t = (ROOT / 'events.html').read_text()
     g = t.index('<div class="events-grid"')
-    inner = ''.join(card(e, 'Happening now' if e['_live'] else 'Upcoming') for e in ev)
+    inner = ''.join(card(e, 'Sold out' if e.get('soldOut') else 'Happening now' if e['_live'] else 'Upcoming') for e in ev)
     t = replace_inner(t, g, inner)
     t = re.sub(r'(<div class="filter-summary"><b>Upcoming &amp; ongoing</b><span>)[^<]*(</span>)',
                lambda m: m.group(1) + '%d event%s' % (len(ev), '' if len(ev) == 1 else 's') + m.group(2), t)
@@ -123,6 +123,8 @@ DETAIL_GUARD = ('<script>(function(){var c=document.querySelector(".ev-cta[data-
 
 def detail_cta(e):
     btns = ''
+    if e.get('soldOut'):
+        btns += '<span class="ev-soldout" data-live-only style="display:inline-flex;align-items:center;align-self:center;min-height:32px;padding:0 14px;border-radius:6px;background:#f3e9d4;color:#6b4a0e;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;cursor:default">Sold out</span>'
     if e.get('_ticket'):
         btns += '<a class="btn btn--fire" data-live-only href="%s" target="_blank" rel="noopener">%s</a>' % (esc(e['_ticket']), esc(e.get('linkLabel') or 'Register / Get Tickets'))
     btns += '<a class="btn btn--primary" data-live-only href="%s" target="_blank" rel="noopener">Add to Calendar</a>' % esc(e['_gcal'])

@@ -400,8 +400,9 @@ window.MFM_EVENTS = [
     "alt": "Couples Night — MFM Mega Region 2, Friday December 11, 2026, Marriott Houston Energy Corridor, Houston TX",
     "anchor": "couples-night",
     "link": "https://www.eventbrite.com/e/couples-night-2026-mfm-mega-region-2-usa-tickets-2003175525922",
+    "soldOut": true,
     "dateDisplay": "Friday, December 11, 2026",
-    "description": "An evening for married and intending couples to be strengthened, refreshed and blessed together in the presence of God. Come expecting.",
+    "description": "An evening for married and intending couples to be strengthened, refreshed and blessed together in the presence of God. Tickets are sold out. Thank you for the overwhelming response.",
     "badgeStyle": "gold"
   },
   {
@@ -726,12 +727,12 @@ window.MFM_EVT = (function () {
       location: loc, image: [origin + '/' + String(e.image || '').replace(/^\//, '')],
       url: origin + (e.page || '/events'), description: e.description || '',
       organizer: { '@type': 'Organization', name: 'Mountain of Fire and Miracles Ministries — Mega Region 2 USA', url: origin + '/' } };
-    if (e.link) o.offers = { '@type': 'Offer', url: e.link, availability: 'https://schema.org/InStock' };
+    if (e.link) o.offers = { '@type': 'Offer', url: e.link, availability: 'https://schema.org/' + (e.soldOut ? 'SoldOut' : 'InStock') };
     if (o.endDate === undefined) delete o.endDate;
     return o;
   }
   /* Real ticket/registration URL only (never "#" or empty). */
-  function ticketUrl(e) { return (e && e.link && /^https?:\/\//i.test(e.link)) ? e.link : ''; }
+  function ticketUrl(e) { return (e && e.link && !e.soldOut && /^https?:\/\//i.test(e.link)) ? e.link : ''; }
   /* Events page + homepage keep themselves current (Dawn, Nov 29: "the events page doesn't refresh, and doesn't update
      the slideshow on the home page"). Once a minute (and when the visitor comes back to the tab) the list is worked out
      again; if a programme has ended or a new one has started, the page reloads itself, but never while a pop-up is open. */
