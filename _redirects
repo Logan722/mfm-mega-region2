@@ -76,6 +76,9 @@
 /share/zonal-womens-conference  /events  301!
 /share/zonal-womens-conference.html  /events  301!
 # --- end build_site.py ---
+# Short event links for social posts (TikTok etc.), Dec 6 2026 — no ads, no preview page. Repoint as events change.
+/thanksgiving  https://www.eventbrite.com/e/thanksgiving-service-2026-mfm-mega-region-2-usa-tickets-1999884820333?aff=mr2short  302!
+/january  https://www.eventbrite.com/e/command-the-year-2027-speak-to-the-womb-of-the-year-tickets-2005553924777?aff=mr2short  302!
 # Reach Out moved to its own page (Nov 26 2026): old homepage form links still land on it
 /  subject=:subject  branch=:branch  /reach-out/:subject?branch=:branch  301!
 /  subject=:subject  origin=:origin  /reach-out/:subject?origin=:origin  301!
