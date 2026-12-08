@@ -160,127 +160,127 @@ exports.handler = async (event) => {
 
 function buildWelcomeEmail(to, firstName) {
   const name = firstName || 'friend';
+  // One combined welcome email (Dawn, Dec 8 2026): the thank-you plus the
+  // "Pray with us this week" content. There is no follow-up series.
+  const shareText = encodeURIComponent(
+    'https://www.mfmmegaregion2usa.org/subscribe?utm_source=newsletter&utm_medium=email&utm_campaign=welcome-share\n\n' +
+    '\u{1F525} MFM Mega Region 2 USA\n' +
+    'Free weekly prayer guide + live prayer nights every Tuesday and Thursday.\n\n' +
+    '\u{1F449} Tap the link above to join.'
+  );
   const html = `<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
-<body style="margin:0;padding:0;background:#0f1a30;font-family:-apple-system,'Inter Tight',Helvetica,Arial,sans-serif;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0f1a30;"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;">
-  <tr><td style="background:#c9952c;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Welcome. Pray with us this week.</title></head>
+<body style="margin:0;padding:0;background:#f8f6f1;font-family:-apple-system,'Inter Tight',Helvetica,Arial,sans-serif;color:#3a3f4a;">
+<div style="display:none;max-height:0;overflow:hidden;">A free prayer guide every week, and two live prayer nights.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f6f1;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;">
 
-  <!-- HEADER -->
-  <tr><td style="background:#142240;padding:36px 40px 24px;text-align:center;">
-    <img src="https://www.mfmmegaregion2usa.org/img/logo.png" alt="MFM Mega Region 2 USA" width="88" height="88" style="display:block;margin:0 auto 14px;width:88px;height:88px;" />
-    <div style="font-family:Georgia,serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#c9952c;">MFM Mega Region 2 &middot; USA</div>
-  </td></tr>
+<tr><td align="center" style="background:#142240;padding:34px 28px 32px;text-align:center;">
+  <img src="https://res.cloudinary.com/crkbyb3a/image/upload/c_fill,w_168,h_168/r_max/f_png/mfm-email/brand/mfm-logo-circle" width="84" height="84" alt="Mountain of Fire and Miracles Ministries" style="display:block;margin:0 auto 18px;width:84px;height:84px;border:0;">
+  <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c9952c;font-weight:600;margin-bottom:12px;">Welcome to the family</div>
+  <h1 style="margin:0;font-family:Georgia,serif;font-weight:500;font-size:32px;line-height:1.18;color:#f0e6d0;">Pray with us<br>this week.</h1>
+</td></tr>
 
-  <tr><td style="background:#142240;padding:0 40px 44px;text-align:center;">
-    <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;color:#f0e6d0;">Welcome to the family.</h1>
-    <p style="margin:0;font-family:'Inter Tight',sans-serif;font-size:15px;line-height:1.6;color:#8899b8;">Grace and peace to you, ${escapeHtml(name)}.</p>
-  </td></tr>
+<tr><td style="padding:34px 28px 0;background:#ffffff;text-align:left;">
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#3a3f4a;">Hello ${escapeHtml(name)},</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#3a3f4a;">Thank you for joining MFM Mega Region 2 USA. We&rsquo;re glad you&rsquo;re here.<br>Prayer is where this family meets first. Here are two simple ways to start.</p>
+</td></tr>
 
-  <!-- BODY -->
-  <tr><td style="background:#ffffff;padding:44px 40px 32px;">
-    <p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#5a6270;">You&rsquo;ve just joined Mountain of Fire and Miracles Ministries, Mega Region 2, in the USA. We&rsquo;re glad you did.</p>
+<tr><td style="padding:22px 28px 0;background:#ffffff;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf6ea;border-top:3px solid #c9952c;">
+    <tr><td align="center" style="padding:18px 14px;text-align:center;">
+      <p style="margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.45;color:#1a1f2e;"><strong>Fire for the Week</strong><br>A free weekly prayer guide.</p>
+    </td></tr>
+  </table>
+</td></tr>
+<tr><td align="center" style="padding:24px 28px 0;background:#ffffff;text-align:center;">
+  <a href="https://www.mfmmegaregion2usa.org/fire-for-the-week?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#c4461a;color:#ffffff;font-size:14px;font-weight:700;letter-spacing:.08em;text-decoration:none;padding:14px 28px;border-radius:2px;">GET THE PRAYER GUIDE &rarr;</a>
+</td></tr>
 
-    <p style="margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c9952c;">Here&rsquo;s what to expect</p>
-    <ul style="margin:0 0 24px;padding-left:20px;font-size:15px;line-height:1.7;color:#5a6270;">
-      <li>About twice a month &mdash; sermons, prayer points, testimonies, the next crusade near you.</li>
-      <li>One-off notes only when something big is coming.</li>
-      <li>No spam. No shared lists. Ever.</li>
-    </ul>
+<tr><td style="padding:30px 28px 0;background:#ffffff;text-align:left;">
+  <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#8a6a1f;font-weight:600;margin-bottom:12px;">Pray with us live &middot; online</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr><td style="padding:12px 0 12px 14px;border-left:3px solid #c9952c;">
+      <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b7079;margin-bottom:3px;">Every Tue &middot; 7:00 PM CT</div>
+      <div style="font-family:Georgia,serif;font-size:18px;line-height:1.35;color:#1a1f2e;">Healing &amp; Deliverance Hour</div>
+    </td></tr>
+    <tr><td style="height:8px;line-height:8px;font-size:0;">&nbsp;</td></tr>
+    <tr><td style="padding:12px 0 12px 14px;border-left:3px solid #e8e4da;">
+      <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b7079;margin-bottom:3px;">Every Thu &middot; 6:00 PM CT</div>
+      <div style="font-family:Georgia,serif;font-size:18px;line-height:1.35;color:#1a1f2e;">Open Heaven Encounter</div>
+    </td></tr>
+  </table>
+</td></tr>
+<tr><td align="center" style="padding:14px 28px 0;background:#ffffff;text-align:center;"><p style="margin:0;font-size:15px;line-height:1.5;color:#3a3f4a;">Both stream live on <a href="https://youtube.com/@mfmmegaregion2usa" style="color:#8a6a1f;text-decoration:underline;">our YouTube channel</a>.</p></td></tr>
 
-    <!-- SCRIPTURE / PRAYER -->
-    <div style="background:#f8f6f1;border-left:3px solid #c9952c;padding:16px 20px;margin:0 0 24px;">
-      <p style="margin:0 0 8px;font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.55;color:#8b6f33;">&ldquo;But upon mount Zion shall be deliverance, and there shall be holiness; and the house of Jacob shall possess their possessions.&rdquo;</p>
-      <p style="margin:0;font-size:13px;color:#8a8f98;">&mdash; Obadiah 1:17</p>
-    </div>
+<tr><td style="padding:26px 28px 0;background:#ffffff;">
+  <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7079;"><strong style="color:#142240;">One quick favor:</strong> add newsletter@mfmmegaregion2usa.org to your contacts so our letters land in your inbox, not Promotions or Spam.</p>
+</td></tr>
 
-    <!-- INBOX TIP -->
-    <div style="background:#f8f6f1;border:1px solid #e8e4da;border-radius:6px;padding:14px 18px;margin:0 0 24px;">
-      <p style="margin:0;font-size:13px;line-height:1.6;color:#5a6270;"><strong style="color:#142240;">One quick favor:</strong> add <strong style="color:#142240;">newsletter@mfmmegaregion2usa.org</strong> to your contacts, and drag this email to your Primary tab. That way future issues land in your inbox instead of Promotions or Spam.</p>
-    </div>
+<tr><td style="padding:26px 28px 0;background:#ffffff;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f6f1;border:1px solid #e8e4da;">
+    <tr><td align="center" style="padding:22px 16px;text-align:center;">
+      <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8a6a1f;font-weight:600;margin-bottom:8px;">Pass it on</div>
+      <p style="margin:0 0 16px;font-family:Georgia,serif;font-size:18px;line-height:1.4;color:#1a1f2e;">Who should pray with you<br>this week?</p>
+      <a href="https://wa.me/?text=${shareText}" style="display:inline-block;background:#25D366;color:#ffffff;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;padding:12px 22px;border-radius:2px;"><img src="https://www.mfmmegaregion2usa.org/img/social/whatsapp-white-mark.png" width="16" height="16" alt="" style="vertical-align:-3px;margin-right:8px;border:0;">SHARE ON WHATSAPP</a>
+    </td></tr>
+  </table>
+</td></tr>
 
-    <!-- TWO NEXT ACTIONS (was 3; branch link removed) -->
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c9952c;">Two things you can do next</p>
-    <p style="margin:0 0 10px;font-size:15px;line-height:1.7;color:#5a6270;"><strong style="color:#142240;">1.</strong> Watch this week&rsquo;s live prayer &mdash; <a href="https://youtube.com/@mfmmegaregion2usa" style="color:#c9952c;text-decoration:underline;">Healing &amp; Deliverance Hour, Tuesdays 7 PM CT / 8 PM ET</a>.</p>
-    <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#5a6270;"><strong style="color:#142240;">2.</strong> Save <strong>newsletter@mfmmegaregion2usa.org</strong> to your contacts so future issues land in your inbox, not Promotions.</p>
+<tr><td style="padding:34px 28px 34px;background:#ffffff;text-align:left;">
+  <p style="margin:0 0 4px;font-size:16px;line-height:1.6;color:#3a3f4a;">Standing with you in prayer,</p>
+  <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#7d5f1a;">MFM Mega Region 2 USA</p>
+</td></tr>
 
-    <p style="margin:0;font-size:15px;line-height:1.7;color:#5a6270;">We&rsquo;re praying with you and for you.</p>
-    <p style="margin:20px 0 0;font-family:Georgia,serif;font-size:15px;color:#142240;"><strong>Pastor Olumide Oni</strong><br/>
-    <span style="font-family:'Inter Tight',sans-serif;font-size:13px;color:#8a8f98;">Principal Regional Overseer &middot; Mega Region 2 USA</span></p>
-  </td></tr>
-
-  <!-- SOCIAL ICONS (NEW — 4 PNG icons, Royal Flame gold-outlined) -->
-  <tr><td style="background:#142240;padding:28px 40px 20px;text-align:center;">
-    <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9952c;font-weight:600;margin-bottom:14px;">Follow us</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
-      <tr>
-        <td style="padding:0 6px;"><a href="https://www.whatsapp.com/channel/0029VaO63PADJ6H057Ikrl3G" style="display:inline-block;text-decoration:none;" title="WhatsApp Channel"><img src="https://www.mfmmegaregion2usa.org/img/social/whatsapp.png" alt="WhatsApp" width="36" height="36" style="display:block;border:0;outline:none;text-decoration:none;" /></a></td>
-        <td style="padding:0 6px;"><a href="https://youtube.com/@mfmmegaregion2usa" style="display:inline-block;text-decoration:none;" title="YouTube"><img src="https://www.mfmmegaregion2usa.org/img/social/youtube.png" alt="YouTube" width="36" height="36" style="display:block;border:0;outline:none;text-decoration:none;" /></a></td>
-        <td style="padding:0 6px;"><a href="https://www.facebook.com/profile.php?id=61556716678081" style="display:inline-block;text-decoration:none;" title="Facebook"><img src="https://www.mfmmegaregion2usa.org/img/social/facebook.png" alt="Facebook" width="36" height="36" style="display:block;border:0;outline:none;text-decoration:none;" /></a></td>
-        <td style="padding:0 6px;"><a href="https://instagram.com/mfmmegaregion2usa" style="display:inline-block;text-decoration:none;" title="Instagram"><img src="https://www.mfmmegaregion2usa.org/img/social/instagram.png" alt="Instagram" width="36" height="36" style="display:block;border:0;outline:none;text-decoration:none;" /></a></td>
-      </tr>
-    </table>
-  </td></tr>
-
-  <!-- FOOTER (site URL + privacy removed per Dawn; unsubscribe added) -->
-  <tr><td style="background:#0f1a30;padding:24px 40px 32px;text-align:center;">
-    <p style="margin:0;font-size:12px;line-height:1.6;color:#6a7a96;">MFM USA Prayer City &middot; 10000 Kleckley Dr &middot; Houston, TX 77075</p>
-    <p style="margin:14px 0 0;font-size:11px;line-height:1.55;color:#6a7a96;">
-      Didn&rsquo;t sign up? <a href="mailto:newsletter@mfmmegaregion2usa.org?subject=Unsubscribe%20request" style="color:#c9952c;text-decoration:underline;">Unsubscribe</a> &mdash; one click, no questions. &middot;
-      <a href="https://www.mfmmegaregion2usa.org/privacy.html" style="color:#6a7a96;text-decoration:underline;">Privacy Policy</a>
-    </p>
-    <p style="margin:18px 0 0;font-family:Georgia,serif;font-style:italic;font-size:12px;color:#3a4a68;">&ldquo;Is not my word like as a fire?&rdquo; &mdash; Jeremiah 23:29</p>
-  </td></tr>
+<tr><td align="center" style="background:#142240;padding:20px 28px;text-align:center;">
+  <p style="margin:0 0 6px;font-size:12px;line-height:1.6;color:#c9a876;">MFM Mega Region 2 USA &middot; 10000 Kleckley Dr, Houston, TX 77075</p>
+  <p style="margin:0;font-size:12px;line-height:1.6;color:#aab3c5;">You joined the MFM Mega Region 2 mailing list. <a href="mailto:newsletter@mfmmegaregion2usa.org?subject=Unsubscribe%20request" style="color:#e0c27a;text-decoration:underline;">Unsubscribe</a> &middot; <a href="https://www.mfmmegaregion2usa.org/privacy.html" style="color:#aab3c5;text-decoration:underline;">Privacy Policy</a></p>
+</td></tr>
 
 </table>
 </td></tr></table>
 </body></html>
 `;
 
-  const text = `Welcome to the MFM Mega Region 2 family.
+  const text = `Welcome to the MFM Mega Region 2 family. Pray with us this week.
 
-Grace and peace to you, ${name}.
+Hello ${name},
 
-You've just joined Mountain of Fire and Miracles Ministries,
-Mega Region 2, in the USA. We're glad you did.
+Thank you for joining MFM Mega Region 2 USA. We're glad you're here.
+Prayer is where this family meets first. Here are two simple ways to start.
 
-Here's what to expect:
-- One newsletter each month.
-- One-off notes when something big is coming.
-- No spam. No shared lists. Ever.
+FIRE FOR THE WEEK: a free weekly prayer guide.
+https://www.mfmmegaregion2usa.org/fire-for-the-week
 
-"But upon mount Zion shall be deliverance, and there shall be
-holiness; and the house of Jacob shall possess their possessions."
-— Obadiah 1:17
+PRAY WITH US LIVE (online):
+- Healing & Deliverance Hour: every Tuesday, 7:00 PM CT
+- Open Heaven Encounter: every Thursday, 6:00 PM CT
+Both stream live on YouTube: https://youtube.com/@mfmmegaregion2usa
 
-One quick favor: add newsletter@mfmmegaregion2usa.org to your contacts,\nand drag this email to Primary so future issues land in your inbox.\n\nThree things you can do next:
-1. Find the branch nearest you: https://www.mfmmegaregion2usa.org/branches.html
-2. Watch Healing & Deliverance Hour, Tuesdays 7 PM CT / 8 PM ET:
-   https://youtube.com/@mfmmegaregion2usa
-3. Save newsletter@mfmmegaregion2usa.org to your contacts.
+One quick favor: add newsletter@mfmmegaregion2usa.org to your contacts
+so our letters land in your inbox, not Promotions or Spam.
 
-We're praying with you and for you.
+Who should pray with you this week? Share this:
+https://www.mfmmegaregion2usa.org/subscribe
 
-Pastor Olumide Oni
-Principal Regional Overseer, Mega Region 2 USA
+Standing with you in prayer,
+MFM Mega Region 2 USA
 
 —
-MFM USA Prayer City · 10000 Kleckley Dr · Houston, TX 77075
-mfmmegaregion2usa.org
+MFM Mega Region 2 USA · 10000 Kleckley Dr, Houston, TX 77075
+You joined the MFM Mega Region 2 mailing list.
+Unsubscribe: email newsletter@mfmmegaregion2usa.org with the subject "Unsubscribe"
 Privacy: https://www.mfmmegaregion2usa.org/privacy.html
-
-"Is not my word like as a fire?" — Jeremiah 23:29
 `;
 
   return {
     sender: SENDER,
     to: [{ email: to, name: name === 'friend' ? undefined : name }],
-    subject: 'Welcome to the MFM Mega Region 2 family',
+    subject: 'Welcome to the family. Pray with us this week',
     htmlContent: html,
     textContent: text,
-    replyTo: SENDER,
+    replyTo: { name: 'MFM Mega Region 2', email: 'info@mfmmegaregion2usa.org' },
     tags: ['welcome'],
   };
 }
