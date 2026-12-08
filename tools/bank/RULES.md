@@ -83,12 +83,12 @@ when Dawn says something new in chat, add it here in the same session.
   **Fixed:** Bible Stories, Mini Crossword (from Dec 7) and the live room. Keep the fixed list as short as possible.
   **Changing every Monday:** the Game of the Week + the games most played the week before (the leaderboard function picks them: `shelf()` in
   `netlify/functions/leaderboard.mjs`, same rule in `js/games2.js`). Everything else rests (still playable from a link) and can come back later.
-  Quiz and Word of the Day are in the rotation like the rest (Dawn chose to keep Word of the Day, not scrap it). The number 7 can go up or down later.
+  Quiz is in the rotation like the rest. Word of the Day (Dec 2) and Daily Verse (Dec 8) are gone for good. The number 7 can go up or down later.
 - **New games:** design as many as we like; each comes out on a Monday as the Game of the Week (`DEBUT` in `js/gotw.js` and the leaderboard function),
   its tile appears only from that Monday (no "coming soon" cards), and a "New this week" tag shows for 7 days.
   Schedule: Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28. After the new games, each older game gets one turn
-  (Connections Jan 4, then Quiz, Daily Verse, Word of the Day, Who Am I?, Verse Builder, Noah's Pairs, Bible Stories), then play stats decide.
-- **Every game is for all ages** with the same four levels (see 3b). Content for every level is written before a game ships, and every clue,
+  (Connections Jan 4, then Quiz, Who Am I?, Verse Builder, Noah's Pairs, Bible Stories), then play stats decide.
+- **Every game is for all ages** with the same three levels (see 3b). Content for every level is written before a game ships, and every clue,
   card, puzzle and lock comes with its KJV verse (the verse text is taken from the KJV files, never retyped).
   Builders: `tools/bank/gen/gen_emoji.py`, `gen_tline.py`, `gen_cross.py`, `gen_escape.py` (each checks its data against the 3 KJV texts and exits 1 on a problem).
   Checks: `site/games2_qc.js` (every level, computer + phone, release gate), `site/games2_team.js` (team play), `site/axe_games2.js` (accessibility).
@@ -145,3 +145,31 @@ when Dawn says something new in chat, add it here in the same session.
   changes; those still wait for Dawn's word.
 - Game ideas follow every rule above: all ages with Easy/Normal/Challenge (no Kids level), KJV-exact, the ministry in it where it fits, no hymns,
   nothing for Christmas, no brain-taxing word puzzles like Word of the Day, no scrolling during play on phones, site palette only.
+
+## 8. Mistakes never to repeat (Dawn, Dec 8 2026, firm)
+
+Dawn: "note all the errors I noticed ... and add new ones as they pop up, so when new games are built, mistakes are not repeated."
+Every new game, and every change to an old one, is checked against this list before it ships. Add each new mistake here the day it is found.
+
+**Screen and layout**
+- Phones 320-430 px wide (375x667 included): the whole game fits one screen, bottom buttons too. Mini Crossword's "Check" was below the screen.
+- Result and review screens fit too: a long answer list becomes swipe slides with arrows and dots.
+- Grids sit centred inside their card and never cross its edge. Short rows and half-empty grid rows are centred.
+- A pair of buttons sits side by side, not stacked.
+- The game title in the header shows in full (never "MINI CROSSWORD · NOR…").
+- No text out of its box or pill ("Join with a code" on phones), no text over text, nothing covered (the floating flame over buttons and the footer).
+- Desktop has arrows wherever phones swipe (event date cards).
+- Explanations come up in a pop-up, never below the options.
+
+**Play feel**
+- No jump or shake on a tap: update only what changed, never redraw the whole stage on each key.
+- Puzzles open on clue 1 (1 Across).
+- "Check" on an empty board tells the player to start; it never praises.
+- Revealed answers never score: a fully revealed puzzle gives 0 points, no "Solved!", no confetti, no leaderboard prompt.
+- A name already on the leaderboard is refused with a prompt to add to it.
+
+**Content**
+- Nothing about Christmas or the nativity, clues included (manger, swaddling clothes, the wise men's star, gold and myrrh, "unto you is born").
+- Clues are exact and fair for their level (not "the state of Akure" for ONDO, not a vague "A sycomore ___").
+- Never bring back Word of the Day (removed Dec 2) or Daily Verse (banned Dec 8): not as Game of the Week, on the shelf or as a carry-over.
+- Easy / Normal / Challenge only. No Kids mode and no age labels.
