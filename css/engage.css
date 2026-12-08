@@ -820,3 +820,6 @@ a.ek-btn,button.ek-btn{color:#142240!important}a.ek-btn.ghost{color:#142240!impo
 .dz .tc .wa,.dz .wa{width:40px;height:40px;background:#15803d;box-shadow:0 2px 8px rgba(21,128,61,.25);transition:background .2s,transform .2s}
 .dz .wa svg.si{width:20px;height:20px;fill:#fff!important;stroke:none!important}
 .dz .wa:hover,.dz .wa:focus-visible{background:#166534;transform:translateY(-1px)}
+
+/* QC Dec 8 2026: "Leave transformed." fits the smallest phones */
+@media(max-width:340px){#new-here#new-here#new-here#new-here h2{font-size:30px!important}}

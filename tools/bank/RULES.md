@@ -160,6 +160,8 @@ Every new game, and every change to an old one, is checked against this list bef
 - No text out of its box or pill ("Join with a code" on phones), no text over text, nothing covered (the floating flame over buttons and the footer).
 - Desktop has arrows wherever phones swipe (event date cards).
 - Explanations come up in a pop-up, never below the options.
+- Start and title cards (Bible Stories included) fit the stage on a 320x568 phone; the start button is never hidden under the edge (found Dec 8).
+- No text under 10px anywhere; every button or link is at least 24px tall to tap (back links, carousel dots). Decorative glows stay inside their panel, never over text (found Dec 8).
 
 **Play feel**
 - No jump or shake on a tap: update only what changed, never redraw the whole stage on each key.

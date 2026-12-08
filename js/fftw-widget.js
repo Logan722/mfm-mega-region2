@@ -86,7 +86,7 @@
     document.body.appendChild(sparks);
 
     var btn = document.createElement('a');
-    btn.href = '#'; btn.className = 'fftw-float'; btn.title = 'Fire for the Week'; btn.setAttribute('aria-label','Open Fire for the Week');
+    btn.href = '/fire-for-the-week'; btn.className = 'fftw-float'; btn.title = 'Fire for the Week'; btn.setAttribute('aria-label','Open Fire for the Week');
     btn.innerHTML = FLAME_SVG;
     btn.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
     document.body.appendChild(btn); document.body.classList.add('fftw-on');

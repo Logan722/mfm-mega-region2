@@ -134,7 +134,7 @@
   #evtModal.evm2 .evm2-who{grid-template-columns:1fr 1fr;gap:10px 12px}
   #evtModal.evm2 .evm2-who>.evm2-ln:only-child{grid-column:1/-1}
   .evm2-ln{font-size:13px}
-  .evm2-ln .evm2-lb{font-size:9.5px}
+  .evm2-ln .evm2-lb{font-size:10px}
   #evtModal.evm2 .evm2-host{grid-column:1/-1;display:flex;justify-content:center;align-items:baseline;gap:6px}
   #evtModal.evm2 .evm2-host>svg{display:none}
   #evtModal.evm2 .evm2-host>div{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;justify-content:center}

@@ -1211,3 +1211,6 @@ html body.fftw-on .back-to-top{right:20px;bottom:24px}html body.fftw-on .site-fo
 @media(hover:none){.bz-keys{display:none}}
 /* header title: never an ellipsis (Dawn, Dec 7). js/play2.js fitName() shrinks it, then allows two lines */
 .st-name.two{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;text-wrap:balance}
+
+/* QC Dec 8 2026: keep the Game of the Week art glow inside its panel (it sat over the note on 320px phones) */
+.gw>.pg-art.gw-art{overflow:hidden}

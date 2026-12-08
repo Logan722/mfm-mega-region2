@@ -14,14 +14,14 @@
   css.textContent='.nl-bar{position:sticky;top:0;z-index:60;background:#142240;border-bottom:1px solid rgba(201,149,44,.35);font-family:"Inter Tight",Inter,-apple-system,Helvetica,Arial,sans-serif}'+
     '.nl-bar-in{max-width:1180px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}'+
     '.nl-brand{display:flex;align-items:center;gap:10px;color:#f0e6d0;text-decoration:none;min-width:0}'+
-    '.nl-brand img{width:38px;height:38px;flex:none}.nl-brand b{font-family:Georgia,Fraunces,serif;font-weight:400;font-size:17px;white-space:nowrap}'+
+    '.nl-brand img{width:38px;height:38px;flex:none;object-fit:contain}.nl-brand b{font-family:Georgia,Fraunces,serif;font-weight:400;font-size:17px;white-space:nowrap}'+
     '.nl-brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c9952c;margin-top:1px}'+
     '.nl-links{display:flex;align-items:center;gap:8px;flex:none}'+
     '.nl-links a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#f0e6d0;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;border:1px solid transparent;border-radius:2px}'+
     '.nl-links a.pri{border-color:rgba(201,149,44,.6);color:#c9952c}.nl-links a:hover{background:rgba(255,255,255,.06)}'+
     '.nl-links a:focus-visible,.nl-brand:focus-visible{outline:3px solid #f0c760;outline-offset:2px}'+
     '.nl-links svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
-    '@media(max-width:560px){.nl-brand b{font-size:15px}.nl-brand small{display:none}.nl-links a{padding:0 10px;font-size:12px}.nl-links a.home{display:none}}';
+    '@media(max-width:380px){.nl-brand b{display:none}}@media(max-width:560px){.nl-brand b{font-size:15px}.nl-brand small{display:none}.nl-links a{padding:0 10px;font-size:12px}.nl-links a.home{display:none}}';
   document.head.appendChild(css);
   h.className+=' nl-bar';
   h.innerHTML='<div class="nl-bar-in"><a class="nl-brand" href="/" aria-label="MFM Mega Region 2 USA home"><img src="/img/logo.png" alt="" width="38" height="38"><span><b>Mega Region 2 USA</b><small>The Newsletter</small></span></a>'+
@@ -44,11 +44,11 @@
     '.nl-foot *{box-sizing:border-box}'+
     '.nl-foot .fg{display:grid;grid-template-columns:1.7fr repeat(3,.7fr);gap:55px;max-width:1288px;margin:0 auto;padding:72px 24px}'+
     '.nl-foot .fg>div.col{display:flex;flex-direction:column;gap:9px;font-size:12px;color:#9ba9bd}'+
-    '.nl-foot .fg>div.col b{color:#c9952c;text-transform:uppercase;letter-spacing:.14em;font-size:9px;margin-bottom:8px}'+
+    '.nl-foot .fg>div.col b{color:#c9952c;text-transform:uppercase;letter-spacing:.14em;font-size:10px;margin-bottom:8px}'+
     '.nl-foot a{color:inherit;text-decoration:none;transition:color .15s}.nl-foot .fg a:hover{color:#fff}'+
     '.nl-foot .id{display:grid;grid-template-columns:64px 1fr;gap:14px;align-content:start}.nl-foot .id img{width:64px;height:64px;object-fit:contain}'+
     '.nl-foot .id strong{font-family:Fraunces,Georgia,serif;font-size:20px;color:#fff;font-weight:500;display:block}'+
-    '.nl-foot .id p{font-size:9px;color:#8493aa;text-transform:uppercase;letter-spacing:.12em;margin:4px 0 0}'+
+    '.nl-foot .id p{font-size:10px;color:#8493aa;text-transform:uppercase;letter-spacing:.12em;margin:4px 0 0}'+
     '.nl-foot .su h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;color:#fff;margin:0 0 6px}'+
     '.nl-foot .su>p{font-size:13px;line-height:1.55;color:#9ba9bd;margin:0 0 18px;max-width:440px}'+
     '.nl-foot .su form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px}'+
