@@ -16,7 +16,7 @@
     quiz: { name: 'Live Bible Quiz', line: 'The same question for everyone at the same moment. Faster right answers score more.' },
     whoami: { name: 'Who Am I? Live', line: 'Clues about a Bible person appear one at a time. Answer early for more points.' }
   };
-  var LEVELS = [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Challenge'], ['kids', 'Kids']];
+  var LEVELS = [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Challenge']];   /* Dec 7: no Kids level (Easy is for children) */
   var L = null;           // the room this device is in
 
   function rid(n) { var s = '', a = 'abcdefghijklmnopqrstuvwxyz0123456789'; var r = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(r); for (var i = 0; i < n; i++) s += a[r[i] % 36]; return s; }
@@ -37,7 +37,7 @@
   function home(code) {
     stop(); L = null; X.open();
     frame('<p class="st-k">Live room</p><h2 class="st-h">Play together, live</h2>' +
-      '<p class="st-sub">Play with family and friends anywhere: across town, in another city or in another country. Everyone plays on their own phone. Open a room, share the code, and everyone gets the same question at the same moment.</p>' +
+      '<p class="st-sub">Family and friends anywhere, each on their own phone. Open a room, share the code, and everyone gets the same question at the same moment.</p>' +
       '<div class="lr-two"><div class="lr-box"><h3>Open a room</h3><p>Choose the game, then share the code, the QR or the link.</p><button type="button" class="pg-btn gold wide" data-lv="host" data-focus>Open a room</button></div>' +
       '<form class="lr-box" data-lv="join"><h3>Join a room</h3><label class="lr-f">Room code<input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(code || '') + '" placeholder="K7MPQ" required></label><button type="submit" class="pg-btn light wide">Join</button><p class="lr-err" role="alert"></p></form></div>' +
       '<p class="st-fine">Live room games do not count on the weekly leaderboard.</p>');

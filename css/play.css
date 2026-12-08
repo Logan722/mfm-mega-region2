@@ -852,10 +852,11 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 .lr-box{border-radius:22px;padding:22px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;gap:10px}
 .lr-box h3{font:800 22px Fraunces,Georgia,serif;margin:0}.lr-box p{margin:0;color:#cfd6e4;font-size:15px}
 .lr-f{display:grid;gap:6px;width:100%;max-width:360px;margin:0 auto 12px;font:700 14px 'Inter Tight';color:#dfe5f1;text-align:left}
-.lr-f input{font:600 18px 'Inter Tight';min-height:52px;padding:0 14px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#fff;color:#14213d}
+.lr-f input{min-width:0;width:100%;box-sizing:border-box;font:600 18px 'Inter Tight';min-height:52px;padding:0 14px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#fff;color:#14213d}
 .lr-f input[name=code]{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:800}
 .lr-err{min-height:1.2em;margin:8px 0 0;color:#ffb4a8;font-weight:700;font-size:14px}
-.lr-setup{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.lr-setup{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:720px;margin:0 auto}
+.lr-box{min-width:0;box-sizing:border-box}   /* Dawn, Dec 7: the live-room boxes spilled off the right edge on phones */
 .lr-setup fieldset{border:0;margin:0;padding:0}.lr-setup legend{font:800 12px 'Inter Tight';letter-spacing:.16em;text-transform:uppercase;color:#e8d7a8;margin:0 auto 8px;text-align:center}
 .lr-setup fieldset[hidden],.lr-f[hidden]{display:none}
 .lr-opts{display:grid;gap:10px}.lr-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.lr-opts.seg{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.lr-opts.teams{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -904,7 +905,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 .lr-pod b{font:800 15px 'Inter Tight';max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr-pod span{font-weight:700;color:#e8d7a8}.lr-pod i{font:900 30px 'Inter Tight';font-style:normal;padding:8px 0}
 .lr-pod.p1{min-height:150px;background:linear-gradient(180deg,rgba(201,149,44,.45),rgba(201,149,44,.15));border-color:var(--gold)}.lr-pod.p2{min-height:118px}.lr-pod.p3{min-height:96px}.lr-pod.empty{visibility:hidden}
 .lr-win{font:800 18px 'Inter Tight';margin:-8px 0 12px}.lr-win b{color:#e8d7a8}
-@media(max-width:640px){.lr-two,.lr-opts.two{grid-template-columns:1fr}.lr-lobby{grid-template-columns:1fr;justify-items:center;text-align:center}.lr-qr{width:150px;height:150px}.lr-ans{grid-template-columns:1fr}.lr-top{font-size:11px}}
+@media(max-width:640px){.lr-two{grid-template-columns:minmax(0,1fr)}.lr-opts.two{grid-template-columns:minmax(0,1fr)}.lr-lobby{grid-template-columns:1fr;justify-items:center;text-align:center}.lr-qr{width:150px;height:150px}.lr-ans{grid-template-columns:1fr}.lr-top{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.lr-wait i{animation:none}}
 .lr-tvh .st-pts{visibility:hidden}
 /* Wider game screens (Dawn, 2026-11-27): cards fill the space instead of shrinking to their content */
@@ -932,6 +933,8 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 /* The "Fire for the Week" floating flame does not show anywhere on the Play page or in its games (Dawn, Nov 28).
    It is injected by js/fftw-widget.js on every page; play.css only loads on /play, so this hides it here alone. */
 .fftw-float,.fftw-sparkles,.fftw-overlay{display:none!important}
+html body.fftw-on .back-to-top{bottom:24px}html body.fftw-on .site-footer{padding-bottom:40px}
+@media(max-width:600px){html body.fftw-on .back-to-top{bottom:18px}}
 /* Wide screens: fit every game on one screen */
 @media(min-width:1000px) and (min-aspect-ratio:5/4){
  .pg-stage .st-body{padding:18px 0}
@@ -1202,3 +1205,9 @@ html.pg-lock,html.pg-lock body{overflow:hidden!important}
 @media(max-width:360px){.st-name{font-size:12px;letter-spacing:.08em}}
 .st-pop{z-index:2055}
 @media(max-width:360px){.st-qn .w{display:none}}
+/* Dawn, Dec 7: live room start screen fits one phone screen; nothing touches its box edge */
+@media(max-width:640px){.pg-stage .lr-two{gap:10px;margin:6px 0 8px}.pg-stage .lr-box{padding:14px 14px;gap:8px}.pg-stage .lr-box h3{font-size:19px}.pg-stage .lr-box>p{display:none}.pg-stage .lr-box .lr-f{margin-bottom:4px}.pg-stage .lr-box .lr-f input{min-height:46px}}
+@media(max-width:380px){.pg-stage .lr-setup .lr-opt b{font-size:14px}.pg-stage .lr-setup .lr-opt span{padding:6px 4px}}
+@media(hover:none){.bz-keys{display:none}}
+/* header title: never an ellipsis (Dawn, Dec 7). js/play2.js fitName() shrinks it, then allows two lines */
+.st-name.two{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;text-wrap:balance}

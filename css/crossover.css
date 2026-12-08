@@ -322,3 +322,5 @@ html[data-xo=ny] .xm-grid li:last-child .xm-door,html[data-xo=post] .xm-grid li:
  .xo-ban .xo-g3{font-size:clamp(90px,min(19vw,21vh),250px)}
  .xo-ban .xo-xo{margin-top:6px}
 }
+/* Dawn, Dec 7: on the smallest phones the two buttons keep their words on one line */
+@media(max-width:360px){.xo-b1,.xo-b2{padding:0 14px;font-size:14px;gap:6px;white-space:nowrap}.xo-b2 svg{width:15px;height:15px}}

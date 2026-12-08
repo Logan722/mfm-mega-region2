@@ -17,7 +17,7 @@ async function begin(p, id, lv) {
 }
 (async () => {
   const b = await chromium.launch();
-  for (const [at, room] of [['2027-01-05T16:00:00Z', 'peace-storm'], ['2027-02-02T16:00:00Z', 'prayer-rain']]) for (const lv of ['k', 'n']) {
+  for (const [at, room] of [['2027-01-05T16:00:00Z', 'peace-storm'], ['2027-02-02T16:00:00Z', 'prayer-rain']]) for (const lv of ['e', 'n']) {
     const [c, p] = await open(b, at); await begin(p, 'escape', lv);
     ok(`escape ${room} ${lv}: this week's room`, await p.evaluate(() => window.PG.get().R.id) === room);
     await p.click('#play-app .es-go'); await p.waitForTimeout(300);

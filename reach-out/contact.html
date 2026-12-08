@@ -218,7 +218,7 @@ sel.addEventListener('change',function(){apply(true);});
 var hv=HASH[(location.hash||'').slice(1).toLowerCase()];
 if(hv&&hv!==sel.value&&!/\.html$/.test(location.pathname)){for(var i=0;i<sel.options.length;i++)if(sel.options[i].textContent===hv){sel.selectedIndex=i;break;}sel.dispatchEvent(new Event('change'));apply(false,true);}else apply(false);
 setTimeout(function(){Object.keys(T).forEach(function(k){var i=new Image();i.src=T[k][0];});},1500);})();</script>
-  <script src="/js/fftw-widget.js?v=57b61eaf5a" defer></script>
+  <script src="/js/fftw-widget.js?v=fa79bce205" defer></script>
 </body></html>
 
 

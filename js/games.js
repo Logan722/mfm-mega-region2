@@ -22,7 +22,7 @@
   var ICON = window.GOTW.ICON;
   var G = window.GOTW.G;
   var HOW = {
-    bquiz: ['Choose a way to play: Daily 10, a fresh quiz (Easy, Normal or Challenge), the 60-second speed round, kids questions or a team battle.', 'Answer before the timer runs out. Faster answers earn bonus points.', 'Every answer shows its scripture or source, so you learn as you play.'],
+    bquiz: ['Choose your level (Easy, Normal or Challenge), then Quick 10 or the 60-second Blitz. You can also play a team battle.', 'Answer before the timer runs out. Faster answers earn bonus points.', 'Every answer shows its scripture or source, so you learn as you play.'],
     word: ['Type a 5-letter Bible word and press Enter.', 'Green means the right letter in the right place; yellow means the letter is in the word but somewhere else.', 'You have six tries. Then read the verse the word comes from.'],
     connect: ['16 words hide 4 groups of 4, like four of Jacob\u2019s sons or four mountains.', 'Tap four words you think belong together, then press Submit.', 'Find all four groups. Four wrong guesses and the game ends. Yellow is the easiest group, purple the hardest.'],
     wheel: ['Swipe across the letters to spell a word, or tap them one by one and press Enter.', 'Every wheel has a Bible theme, and every word you need fits it. Fill all the spaces to clear the wheel.', 'Stuck? Shuffle the letters or use a hint (it costs 10 points). Extra words earn bonus points.'],
@@ -177,12 +177,25 @@
 
   /* ================================================================ Bible Quiz (hub for the quiz modes in play2.js) */
   X.games.bquiz = function () {
+    /* Dawn, Dec 7 2026: one streamlined Quiz. No Kids mode (that is what Easy is for). Daily 10 and the fresh quiz are one mode,
+       Quick 10. Press Quiz -> choose the level -> Quick 10 or the 60-second Blitz (a team battle stays as a small extra). */
     ensureOpen(); setS({ title: 'Quiz' });
-    var M = [['daily', 'Today&rsquo;s Daily 10', 'Same 10 questions for everyone today'], ['quiz', 'A fresh quiz', '10 new questions from everything. Choose Easy, Normal or Challenge'], ['blitz', '60-second speed round', 'True or false, as many as you can'], ['kids', 'Kids questions', 'Easier questions, more time'], ['team', 'Team battle', '2 to 4 teams on one phone or TV']];
-    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">Quiz</h2><p class="st-fine">Every answer shows its scripture or source.</p>' + howList('bquiz') + '<div class="gx-modes">' +
-      M.map(function (m) { return '<button type="button" class="gx-mode' + (m[0] === 'team' ? ' team' : '') + '" data-q="' + m[0] + '"><b>' + m[1] + '</b><small>' + m[2] + '</small></button>'; }).join('') + '</div></div>');
-    bindAll('[data-q]', function (b) { X.set(null); X.start(b.getAttribute('data-q')); });
+    var LVQ = [['easy', 'Easy', 'Well-known stories and verses'], ['normal', 'Normal', 'Mostly easy, harder at the end'], ['challenge', 'Challenge', 'For people who know their Bible well']];
+    var last = ls('mfm-quiz-diff'); if (!/^(easy|normal|challenge)$/.test(last || '')) last = 'normal';
+    frame('<div class="st-card gx-choose lv-pick"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Quiz') + '</p><h2 class="st-h">Choose your level</h2>' + howList('bquiz') +
+      '<div class="lv-grid n3">' + LVQ.map(function (l) { return '<button type="button" class="lv-b lv-' + l[0].charAt(0) + (l[0] === last ? ' on' : '') + '" data-qlv="' + l[0] + '"' + (l[0] === last ? ' data-focus' : '') + '><b>' + l[1] + '</b><small>' + l[2] + '</small></button>'; }).join('') + '</div>' +
+      '<p class="st-fine">Every answer shows its scripture or source.</p></div>');
+    bindAll('[data-qlv]', function (b) { var lv = b.getAttribute('data-qlv'); ls('mfm-quiz-diff', lv); quizWay(lv, LVQ.filter(function (l) { return l[0] === lv; })[0][1]); });
   };
+  function quizWay(lv, name) {
+    setS({ title: 'Quiz \u00b7 ' + name });
+    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">Quiz &middot; ' + esc(name) + '</p><h2 class="st-h">How do you want to play?</h2>' +
+      '<div class="gx-modes two"><button type="button" class="gx-mode" data-qw="quiz" data-focus><b>Quick 10</b><small>10 new questions every time, from the Bible, MFM and our pastors&rsquo; books</small></button>' +
+      '<button type="button" class="gx-mode" data-qw="blitz"><b>60-second Blitz</b><small>True or false, as many as you can in a minute</small></button></div>' +
+      '<div class="gx-row qw-foot"><button type="button" class="pg-btn ghost qw-back">Change level</button><button type="button" class="pg-btn ghost" data-qw="team">Team battle</button></div></div>');
+    bindAll('[data-qw]', function (b) { var m = b.getAttribute('data-qw'); X.set(null); if (m !== 'team') X.diffChosen = lv; X.start(m); });
+    bind('.qw-back', function () { X.games.bquiz(); });
+  }
 
   /* ================================================================ Bible Connections */
   var CN_COL = ['', 'l1', 'l2', 'l3', 'l4'], CN_EMO = ['', '🟨', '🟩', '🟦', '🟪'];

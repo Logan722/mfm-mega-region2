@@ -288,6 +288,11 @@
 .gt-new i{width:7px;height:7px;border-radius:50%;background:#c9952c;box-shadow:0 0 0 3px rgba(201,149,44,.28)}
 /* level picker */
 .lv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 14px}
+.lv-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.lv-grid.n3{grid-template-columns:1fr;gap:10px}.lv-grid.n3 .lv-b{padding:12px 10px}}
+.gx-modes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.gx-modes.two{grid-template-columns:1fr}}
+.qw-foot{justify-content:center;margin-top:16px}
 .lv-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;border-radius:18px;border:3px solid transparent;background:#fff;color:#14213d;cursor:pointer;box-shadow:0 5px 0 #c9cfdb;font:inherit;transition:transform .12s}
 .lv-b b{font:800 19px/1.2 'Inter Tight',sans-serif}.lv-b small{font-size:13px;color:#4a5670}
 .lv-b:hover{transform:translateY(-2px)}.lv-b:active{transform:translateY(3px);box-shadow:0 2px 0 #c9cfdb}
@@ -383,7 +388,9 @@
 /* the shelf: 7 at a time (6 tiles here + the live room) */
 .gg .gt.gt-rest{display:none!important}
 @media(min-width:701px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:701px) and (max-width:1000px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Dawn, Dec 7: no half-empty row on the left. 5 tiles + Bible Stories: the short row sits in the middle. */
+@media(min-width:1001px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}.gg .gg-grid[data-n="6"]>.gt{grid-column:span 2}.gg .gg-grid[data-n="6"]>.gt:nth-child(4){grid-column:2/span 2}.gg .gg-grid[data-n="6"]>.gt.c-story{grid-column:1/-1}}
+@media(min-width:701px) and (max-width:1000px){.gg .gg-grid[data-n="6"]{grid-template-columns:repeat(4,minmax(0,1fr))}.gg .gg-grid[data-n="6"]>.gt{grid-column:span 2}.gg .gg-grid[data-n="6"]>.gt:nth-child(5){grid-column:2/span 2}.gg .gg-grid[data-n="6"]>.gt.c-story{grid-column:1/-1}}
 
 /* Word Connect themes (Dawn, Dec 1 2026): the wheel's theme sits above the count */
 .wh-th{display:block;margin:0 0 6px;font:italic 600 clamp(19px,2.4vw,24px)/1.2 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;color:#ffd27a}

@@ -1,5 +1,5 @@
 // Play-throughs for the newer games (Dawn, Nov 28 2026): Emoji Bible, Timeline, Mini Crossword, Escape Room.
-// Every level (Kids, Easy, Normal, Challenge), computer and phone, plus the release gate (no tile before its Monday).
+// Every level (Easy, Normal, Challenge; no Kids since Dec 7), computer and phone, plus the release gate (no tile before its Monday).
 // Run with the local server:  node tools/bank/server/server.mjs . 8095 &   then   GAMES=emoji node tools/bank/checks/site/games2_qc.js
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8095/play.html';
@@ -98,12 +98,12 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
       ok(tag, `${id}: tile shows after release`, await p.$(`.gg .gt[data-game="${id}"]`));
       ok(tag, `${id}: is Game of the Week in its first week`, await p.evaluate(() => window.PG.gotwId()) === id, await p.evaluate(() => window.PG.gotwId()));
       ok(tag, `${id}: "New this week" tag`, await p.$(`.gg .gt[data-game="${id}"] .gt-new`));
-      for (const lv of ['k', 'e', 'n', 'c']) {
+      for (const lv of ['e', 'n', 'c']) {
         await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400); await closeHelp(p);
-        if (lv === 'k') await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
+        if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
         await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(p);
         await p.waitForSelector('#play-app .lv-grid', { timeout: 6000 });
-        if (lv === 'k') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
+        if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
         await p.click(`#play-app [data-lv=${lv}]`); await p.waitForTimeout(700); await closeHelp(p);
         await p.screenshot({ path: `${OUT}/${tag}-${id}-${lv}-play.png` });
         const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

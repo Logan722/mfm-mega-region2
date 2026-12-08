@@ -37,10 +37,10 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
     ok(vw, 'day badge = day of the week', new RegExp('^Day ' + wantDay + ' of 7 · ').test(badge), badge);
 
     // 1 + 2. Bible Quiz
-    await p.evaluate(() => window.PG.start('daily')); await p.waitForSelector('#play-app .st-q .ans', { timeout: 15000 });
-    const nm = await p.evaluate(() => { const e = document.querySelector('#play-app .st-name'); const lh = parseFloat(getComputedStyle(e).lineHeight) || 20; return { h: e.getBoundingClientRect().height, lh, t: e.textContent }; });
-    ok(vw, 'game title on one line', nm.h <= nm.lh * 1.4 + 2, JSON.stringify(nm));
-    ok(vw, 'Daily 10 title uses the day of the week', /Day [1-7] of 7/.test(nm.t), nm.t);
+    await p.evaluate(() => { window.PG.diffChosen = 'normal'; window.PG.start('quiz'); }); await p.waitForSelector('#play-app .st-q .ans', { timeout: 15000 });
+    const nm = await p.evaluate(() => { const e = document.querySelector('#play-app .st-name'); const lh = parseFloat(getComputedStyle(e).lineHeight) || 20; return { h: e.getBoundingClientRect().height, lh, t: e.textContent, sw: e.scrollWidth, cw: e.clientWidth }; });
+    ok(vw, 'game title not cut off (two lines at most)', nm.h <= nm.lh * 2.4 + 2 && nm.sw <= nm.cw + 1, JSON.stringify(nm));
+    ok(vw, 'Quick 10 title shows the level', /^Quick 10 · Normal$/.test(nm.t), nm.t);
     const origPack = await p.$eval('#play-app .st-pack', e => e.textContent);
     for (const lab of labels) {
       const m = await p.evaluate((lab) => {

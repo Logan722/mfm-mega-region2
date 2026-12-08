@@ -19,7 +19,7 @@
     escape: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="4" class="w"/><rect x="20" y="12" width="24" height="40" rx="2" class="w2"/><circle cx="38" cy="33" r="3" class="d"/><rect x="40" y="38" width="16" height="14" rx="3" class="f"/><path d="M44 38v-4a4 4 0 0 1 8 0v4" class="s2"/></svg>'
   };
   var G = {
-    bquiz: { name: 'Quiz', line: 'Daily 10, a fresh quiz, a 60-second speed round, kids questions or a team battle. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
+    bquiz: { name: 'Quiz', line: 'Pick Easy, Normal or Challenge, then play Quick 10 or the 60-second Blitz. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
     word: { name: 'Word of the Day', line: 'Guess the Bible word in six tries, then read the verse it comes from.', badges: ['Daily', 'Solo'], lb: 1, gone: 1 },   /* removed Dec 2 2026 (Dawn): kept only so old scores in a profile still have a name */
     connect: { name: 'Connections', line: '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
     wheel: { name: 'Word Connect', line: 'Swipe the letters to make words and unlock a verse.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
@@ -30,12 +30,12 @@
     charades: { name: 'Charades', line: 'Phone on your forehead. Your team acts it out. Guess as many as you can in 60 seconds.', badges: ['Team'], group: 1 },
     pairs: { name: 'Noah’s Pairs', line: 'Find the animals two by two. Made for children, fun for everyone.', badges: ['Kids', 'Solo', 'Team'], lb: 1, team: 1 },
     story: { name: 'Bible Stories', line: 'Play through a Bible story as an animated storybook. Choose your character, answer as the story unfolds, and it keeps going.', badges: ['Story', 'Solo', 'Kids'], lb: 1 },
-    /* new games (Dawn, Nov 28): one a Monday, each starting as Game of the Week (Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28); every game for all ages, with Kids / Easy / Normal / Challenge */
-    emoji: { name: 'Emoji Bible', line: 'Guess the Bible story, person, verse or ministry book from the emojis, then read where it comes from.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-21' },
-    tline: { name: 'Timeline', line: 'Put the events of a Bible story, or the story of MFM, in the right order. Every card shows where it comes from.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-14' },
-    cross: { name: 'Mini Crossword', line: 'A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.', badges: ['Daily', 'Solo', 'Kids'], lb: 1, from: '2026-12-07' },
-    catch: { name: 'Bible Catch', line: 'Words fall from the sky. Catch the ones on the list, like the fruit of the Spirit or the twelve apostles, and let the rest fall.', badges: ['Solo', 'Team', 'Kids'], lb: 1, team: 1, from: '2026-12-01' },   /* Dec 2 2026 (Dawn): in place of Word of the Day */
-    escape: { name: 'Escape Room', line: 'A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.', badges: ['Weekly', 'Solo', 'Kids'], lb: 1, from: '2026-12-28' }
+    /* new games (Dawn, Nov 28): one a Monday, each starting as Game of the Week (Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28); every game for all ages, with Easy / Normal / Challenge (Kids levels removed Dec 7; Easy is for children) */
+    emoji: { name: 'Emoji Bible', line: 'Guess the Bible story, person, verse or ministry book from the emojis, then read where it comes from.', badges: ['Solo', 'Team'], lb: 1, team: 1, from: '2026-12-21' },
+    tline: { name: 'Timeline', line: 'Put the events of a Bible story, or the story of MFM, in the right order. Every card shows where it comes from.', badges: ['Solo', 'Team'], lb: 1, team: 1, from: '2026-12-14' },
+    cross: { name: 'Mini Crossword', line: 'A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.', badges: ['Daily', 'Solo'], lb: 1, from: '2026-12-07' },
+    catch: { name: 'Bible Catch', line: 'Words fall from the sky. Catch the ones on the list, like the fruit of the Spirit or the twelve apostles, and let the rest fall.', badges: ['Solo', 'Team'], lb: 1, team: 1, from: '2026-12-01' },   /* Dec 2 2026 (Dawn): in place of Word of the Day */
+    escape: { name: 'Escape Room', line: 'A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.', badges: ['Weekly', 'Solo'], lb: 1, from: '2026-12-28' }
   };
   var COL = { bquiz: ['#2c63d6', '#1d46a6'], word: ['#1f9d63', '#127046'], connect: ['#8a5cc7', '#5c3797'], wheel: ['#e2511f', '#a3330e'], dverse: ['#c48a1f', '#86590f'], whoami: ['#11908f', '#0a5e5d'], build: ['#d6336c', '#9a1d4a'], imposter: ['#44557a', '#232d46'], charades: ['#ff8a3d', '#c9501a'], pairs: ['#3fa34d', '#246f30'], story: ['#7a3fa0', '#4f2470'], emoji: ['#f0a31a', '#b36a00'], tline: ['#2f8fd0', '#1b5f91'], cross: ['#5a6fd8', '#3445a0'], escape: ['#b8442f', '#7d2817'] , catch: ['#1f7a99', '#124f66']};
   /* weeks 1-8: each scorable game gets one turn; after that the server picks from play stats (netlify/functions/leaderboard.mjs uses the same ORDER and ROT_START) */

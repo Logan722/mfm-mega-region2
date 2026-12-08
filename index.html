@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/css/engage.css?v=73a7e386c2">
 <script defer src="/js/track.js?v=f1d0a65f9a"></script>
 <script async src="https://plausible.io/js/pa-2lyptzyKAMqi7UhcH0X6Z.js"></script><script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,600&display=swap"><link rel="stylesheet" href="/css/crossover.css?v=4e7445a128">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,600&display=swap"><link rel="stylesheet" href="/css/crossover.css?v=1e774eedc1">
 <style id="mfm-vt">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.site-nav{view-transition-name:mfm-header}::view-transition-group(mfm-header){animation-duration:0s}::view-transition-old(mfm-header){animation:none;opacity:0}::view-transition-new(mfm-header){animation:none}::view-transition-old(root){animation:none}::view-transition-new(root){animation:mfmVtIn .28s cubic-bezier(.2,.8,.2,1) both}@keyframes mfmVtIn{from{opacity:0;transform:translateY(12px)}}}</style>
 </head><body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -218,9 +218,9 @@ var pick=hero.querySelectorAll('[data-pick]');
 function show(n){n=T[n]?n:1;box.setAttribute('data-d',n);box.innerHTML=T[n];box.hidden=false;tick();for(var i=0;i<pick.length;i++)pick[i].setAttribute('aria-pressed',pick[i].getAttribute('data-pick')==n?'true':'false');}
 for(var i=0;i<pick.length;i++)pick[i].addEventListener('click',function(){show(+this.getAttribute('data-pick'));});
 show(3);setInterval(tick,1000);})();</script>
-<script src="/js/gotw.js?v=8300546d65"></script>
+<script src="/js/gotw.js?v=2ea6d11977"></script>
 <script>/* Today card: real top branch + Game of the Week from the leaderboard */(function(){var el=document.querySelector("[data-home-top]");if(!el)return;fetch("/.netlify/functions/leaderboard").then(function(r){return r.json()}).then(function(d){if(d&&d.gotw&&window.GOTW){GOTW.server=d.gotw;GOTW.paint();}if(d&&d.branches&&d.branches[0]){el.innerHTML="Top branch this week: <b></b>";el.querySelector("b").textContent=d.branches[0].name;}}).catch(function(){});})();</script>
-  <script src="/js/fftw-widget.js?v=57b61eaf5a" defer></script>
+  <script src="/js/fftw-widget.js?v=fa79bce205" defer></script>
 <script src="/js/crossover.js?v=ccdb903f88" defer></script>
 </body></html>
 

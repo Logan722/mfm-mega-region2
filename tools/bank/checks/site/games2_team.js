@@ -1,9 +1,9 @@
-// Team play (pass the phone) for Emoji Bible and Timeline, Kids and Challenge levels (Dawn, Nov 28 2026)
+// Team play (pass the phone) for Emoji Bible and Timeline, Easy and Challenge levels (Dawn, Nov 28 2026)
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8095/play.html';
 (async () => {
   const b = await chromium.launch(); const res = [];
-  for (const [id, at] of [['emoji', '2026-12-22T16:00:00Z'], ['tline', '2026-12-15T16:00:00Z']]) for (const lv of ['k', 'c']) {
+  for (const [id, at] of [['emoji', '2026-12-22T16:00:00Z'], ['tline', '2026-12-15T16:00:00Z']]) for (const lv of ['e', 'c']) {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await c.clock.install({ time: new Date(at) });
     const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);

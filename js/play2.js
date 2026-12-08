@@ -132,7 +132,7 @@
     });
     return byLevel(out);
   }
-  function titleOf() { if (S && S.title) return S.title; if (S.mode === 'daily') return 'Daily 10 · Day ' + weekDay() + ' of 7'; if (S.mode === 'kids') return 'Kids Mode'; if (S.mode === 'blitz') return '60-second Blitz'; if (S.mode === 'word') return S.practice ? 'Word practice' : 'Word of the Day · Day ' + dayNo(S.today); if (S.mode === 'team') return 'Team Battle'; if (S.mode === 'quiz') return S.ch ? 'Quiz \u00b7 Challenge' : 'Quiz \u00b7 ' + (DIFF[S.diff] || DIFF.normal).label; return BANK.packs[S.pack] ? BANK.packs[S.pack].label : 'Play & Grow'; }
+  function titleOf() { if (S && S.title) return S.title; if (S.mode === 'daily') return 'Daily 10 · Day ' + weekDay() + ' of 7'; if (S.mode === 'kids') return 'Kids Mode'; if (S.mode === 'blitz') return S.lv && DIFF[S.lv] ? 'Blitz \u00b7 ' + DIFF[S.lv].label : '60-second Blitz';   /* short, so the header never cuts it off */ if (S.mode === 'word') return S.practice ? 'Word practice' : 'Word of the Day · Day ' + dayNo(S.today); if (S.mode === 'team') return 'Team Battle'; if (S.mode === 'quiz') return 'Quick 10 \u00b7 ' + (DIFF[S.diff] || DIFF.normal).label; return BANK.packs[S.pack] ? BANK.packs[S.pack].label : 'Play & Grow'; }
 
   /* ---------- stage open / close ---------- */
   function open() {
@@ -166,12 +166,22 @@
     kids.forEach(function (ch, i) { if (ch.classList.contains('gx-help')) return; (i <= cut ? a : b).appendChild(ch); });
     c.appendChild(a); c.appendChild(b); c.classList.add('cs-split');
   }
+  /* Dawn, Dec 7: a game's title in the header is never cut off. Shrink it to fit; if it still doesn't, let it take two lines. */
+  function fitName() {
+    var n = stage.querySelector('.st-top .st-name'); if (!n) return;
+    n.style.fontSize = ''; n.style.letterSpacing = ''; n.classList.remove('two');
+    var fs = parseFloat(getComputedStyle(n).fontSize) || 14, k = 0;
+    if (n.scrollWidth > n.clientWidth + 1) n.style.letterSpacing = '.04em';
+    while (n.scrollWidth > n.clientWidth + 1 && fs > 10.5 && k++ < 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
+    if (n.scrollWidth > n.clientWidth + 1) { n.style.fontSize = ''; n.classList.add('two'); }
+  }
+  X.fitName = fitName;
   function frame(inner, extra) {
     var top = '<div class="st-top"><button type="button" class="st-x" aria-label="Close the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
       '<div class="st-name">' + (S ? esc(titleOf()) : 'Play &amp; Grow') + '</div><div class="st-pts"><b>' + (S ? fmt(S.pts) : 0) + '</b><small>pts</small></div></div>';
     stage.className = 'pg-stage on' + (S && S.mode === 'kids' ? ' kids' : '') + (extra ? ' ' + extra : '');
     stage.innerHTML = '<div class="st-glow" aria-hidden="true"></div>' + top + '<div class="st-body">' + inner + '</div>';
-    stage.scrollTop = 0;
+    stage.scrollTop = 0; fitName(); if (window.requestAnimationFrame) requestAnimationFrame(fitName);
     splitRes(stage.querySelector('.st-body>.st-res'));
     splitIntro(stage.querySelector('.st-body>.st-card:not(.st-res)'));
     stage.querySelector('.st-x').addEventListener('click', close);
@@ -379,7 +389,7 @@
     S.phase = 'r';
     var n = S.qs.length, rk = rank(S.score, n), C = 2 * Math.PI * 70;
     var streak = ls('mfm-quiz-streak') || { last: null, n: 0 };
-    if (S.mode === 'daily' && streak.last !== S.today) {
+    if ((S.mode === 'daily' || (S.mode === 'quiz' && !S.ch)) && streak.last !== S.today) {   /* Dec 7: Quick 10 keeps the day streak the Daily 10 had */
       var y = new Date(Date.parse(S.today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
       streak.n = streak.last === y ? streak.n + 1 : 1; streak.last = S.today; ls('mfm-quiz-streak', streak);
     }
@@ -397,7 +407,7 @@
       '<div class="st-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" class="bg"/><circle cx="80" cy="80" r="70" class="fg" style="stroke-dasharray:' + C + ';stroke-dashoffset:' + C + '" data-to="' + (C * (1 - S.score / n)).toFixed(2) + '"/></svg><div><b>' + S.score + '<small>/' + n + '</small></b><span>correct</span></div></div>' +
       '<h2 class="st-rank">' + esc(rk[0]) + '</h2><p class="st-msg">' + esc(rk[1]) + '</p>' + versus(S.score, S.pts, n) +
       '<div class="st-marks">' + S.marks.map(function (m, k) { return '<span class="' + (m ? 'ok' : 'no') + '" style="--d:' + (k * 90) + 'ms"><svg viewBox="0 0 24 24" aria-hidden="true">' + (m ? SHAPES[0] : '<path d="M7 7l10 10M17 7 7 17"/>') + '</svg></span>'; }).join('') + '</div>' +
-      '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + S.best + '</b><small>best combo</small></div>' + (S.mode === 'daily' ? '<div><b>' + streak.n + '</b><small>day streak</small></div>' : '') + '</div>' + lb +
+      '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + S.best + '</b><small>best combo</small></div>' + (S.mode === 'daily' || S.mode === 'quiz' ? '<div><b>' + streak.n + '</b><small>day streak</small></div>' : '') + '</div>' + lb +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>' + (S.ch ? 'Challenge them back' : 'Challenge a friend') + '</a><button type="button" class="pg-btn light st-copy">Copy challenge link</button></div>' + previewTry(link) +
       '<div class="st-acts two"><button type="button" class="pg-btn ghost st-more">Play another game</button><button type="button" class="pg-btn ghost st-board">See the leaderboard</button></div></div>', 'done');
     var fg = stage.querySelector('.st-ring .fg'); setTimeout(function () { if (fg) fg.style.strokeDashoffset = fg.getAttribute('data-to'); }, 120);
@@ -418,7 +428,7 @@
     if (!m.c) return null;
     return { c: m.c, ids: m.q ? m.q.split(',').slice(0, 20) : null, seed: m.seed || '', d: m.d || '', lv: m.lv || '', n: (m.n || 'A friend').slice(0, 20), s: +m.s || 0, p: +m.p || 0, t: +m.t || 0, g: m.g || '' };
   }
-  function gameName(c) { return c === 'quiz' ? 'Quiz' : c === 'daily' ? 'Daily 10' : c === 'kids' ? 'Kids Mode' : c === 'blitz' ? '60-second Blitz' : c === 'word' ? 'Word of the Day' : (BANK.packs[c] ? BANK.packs[c].label : 'Play & Grow'); }
+  function gameName(c) { return c === 'quiz' ? 'Quick 10' : c === 'daily' ? 'Daily 10' : c === 'kids' ? 'Kids Mode' : c === 'blitz' ? '60-second Blitz' : c === 'word' ? 'Word of the Day' : (BANK.packs[c] ? BANK.packs[c].label : 'Play & Grow'); }
   function challengeIntro(ch) {
     open(); S = null;
     var what = ch.c === 'word' ? (ch.g && ch.g !== 'X' ? 'got it in ' + ch.g + '/6' : 'played today&rsquo;s word') : ch.c === 'blitz' ? ch.s + ' right in 60 seconds' : ch.s + '/' + (ch.t || 10) + ' &middot; ' + fmt(ch.p) + ' pts';
@@ -462,15 +472,17 @@
     loading();
     need(['blitz']).then(function () {
       var all = BANK.questions.filter(function (q) { return q.pack === 'blitz'; }), seed = ch && ch.seed ? ch.seed : Math.random().toString(36).slice(2, 9);
-      var r = rng('blitz-' + seed), list = byLevel(ch && ch.seed ? shuffle(all, r) : fresh('blitz', all.length, r), r);   /* easy statements first */
-      S = { mode: 'blitz', pack: 'blitz', today: ctToday(), ch: ch || null, seed: seed, list: list, i: 0, score: 0, pts: 0, combo: 0, best: 0, marks: [], miss: [], T: 60, end: Date.now() + 60000 };
+      var lv = ch ? (DIFF[ch.lv] ? ch.lv : '') : (X.diffChosen || ls('mfm-quiz-diff') || 'normal'); X.diffChosen = null;
+      var inLv = function (q) { return lv === 'easy' ? lvOf(q) !== 'hard' : lv === 'challenge' ? lvOf(q) !== 'easy' : true; };   /* Dec 7: the Blitz follows the level picked */
+      var r = rng('blitz-' + seed), list = byLevel((ch && ch.seed ? shuffle(all, r) : fresh('blitz', all.length, r)).filter(inLv), r);   /* easier statements first */
+      S = { lv: lv, mode: 'blitz', pack: 'blitz', today: ctToday(), ch: ch || null, seed: seed, list: list, i: 0, score: 0, pts: 0, combo: 0, best: 0, marks: [], miss: [], T: 60, end: Date.now() + 60000 };
       blitzFrame(); blitzTick();
     });
   }
   function blitzFrame() {
     frame('<div class="bz-clock"><i style="--p:1"></i><b>60</b></div><div class="st-card bz-card"><p class="bz-k">True or false?</p><p class="bz-s" aria-live="polite"></p>' +
       '<div class="bz-btns"><button type="button" class="bz-t" data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>True</button><button type="button" class="bz-f" data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>False</button></div>' +
-      '<p class="bz-meta"><span><b class="bz-n">0</b> right</span><span class="bz-combo"></span></p><p class="st-fine">Keys: T / &larr; for true, F / &rarr; for false</p></div>', 'blitz');
+      '<p class="bz-meta"><span><b class="bz-n">0</b> right</span><span class="bz-combo"></span></p><p class="st-fine bz-keys">Keys: T / &larr; for true, F / &rarr; for false</p></div>', 'blitz');
     stage.querySelectorAll('.bz-btns button').forEach(function (b) { b.addEventListener('click', function () { blitzAnswer(b.dataset.v === '1'); }); });
     blitzShow();
   }
@@ -497,7 +509,7 @@
   function blitzEnd() {
     S.phase = 'r'; markSeen(S.list.slice(0, S.i)); addScore();
     var n = S.marks.length, acc = n ? Math.round(S.score / n * 100) : 0;
-    var link = challengeLink({ c: 'blitz', seed: S.seed, s: S.score, p: S.pts }), share = 'MFM Play & Grow — 60-second Blitz: ' + S.score + ' right (' + acc + '%)\nI challenge you to beat me — same statements: ' + link;
+    var link = challengeLink({ c: 'blitz', lv: S.lv || '', seed: S.seed, s: S.score, p: S.pts }), share = 'MFM Play & Grow — 60-second Blitz: ' + S.score + ' right (' + acc + '%)\nI challenge you to beat me — same statements: ' + link;
     frame('<div class="st-confetti" aria-hidden="true"></div><div class="st-card st-res"><p class="st-k">60-second Blitz</p><div class="bz-big"><b>' + S.score + '</b><span>right in 60 seconds</span></div>' + versus(S.score, S.pts, n) +
       '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + acc + '%</b><small>accuracy</small></div><div><b>' + S.best + '</b><small>best streak</small></div></div>' +
       bzReview() +

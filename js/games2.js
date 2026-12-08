@@ -1,7 +1,7 @@
 /* Play & Grow — the newer games (Dawn, Nov 28 2026).
    One new game a Monday, each starting as Game of the Week (js/gotw.js DEBUT): Mini Crossword (Dec 7), Timeline (Dec 14),
-   Emoji Bible (Dec 21), Escape Room (Dec 28). Every game is for all ages: Kids, Easy, Normal and Challenge.
-   Kids mode = easier content, more time, bigger buttons, hints; a Kids score counts like Easy on the leaderboard.
+   Emoji Bible (Dec 21), Escape Room (Dec 28). Every game is for all ages: Easy, Normal and Challenge. Dawn, Dec 7: no Kids level anywhere (Easy is for children);
+   the old Kids content still feeds Easy, and a saved or linked Kids choice opens as Easy.
    A game's tile only appears on the Monday it comes out (no "coming soon" cards). Content: /js/games/<id>.json, built
    and checked against the KJV by tools/bank/gen/gen_<id>.py. */
 (function () {
@@ -10,7 +10,7 @@
   var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch'];
 
   /* ---------------------------------------------------------------- how to play */
-  X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book. Kids mode has bigger buttons, no timer and a free hint.'];
+  X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book.'];
   X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows where it comes from.'];
   X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Finish fast for more points. One new puzzle a day for each level.'];
   X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
@@ -22,15 +22,15 @@
     n: { name: 'Normal', line: 'A real test', mult: 0.85 },
     c: { name: 'Challenge', line: 'Less time, harder, speed bonus', mult: 1 }
   };
-  var LV_ORDER = ['k', 'e', 'n', 'c'];
+  var LV_ORDER = ['e', 'n', 'c'];
   X.LV = LV;
-  function lvLast(id) { var v = (ls('mfm-lv') || {})[id]; return LV[v] ? v : 'e'; }
+  function lvLast(id) { var v = (ls('mfm-lv') || {})[id]; return LV[v] && v !== 'k' ? v : 'e'; }
   function lvSave(id, v) { var o = ls('mfm-lv') || {}; o[id] = v; ls('mfm-lv', o); }
   function pickLevel(id, go) {
     L.ensureOpen(); L.setS({ title: G[id].name }); var last = lvLast(id);
     L.frame('<div class="st-card gx-choose lv-pick"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + esc(G[id].name) + '</p><h2 class="st-h">Choose your level</h2>' +
-      '<div class="lv-grid">' + LV_ORDER.map(function (k) { return '<button type="button" class="lv-b lv-' + k + (k === last ? ' on' : '') + '" data-lv="' + k + '"' + (k === last ? ' data-focus' : '') + '><b>' + LV[k].name + '</b><small>' + LV[k].line + '</small></button>'; }).join('') + '</div>' +
-      '<p class="st-fine">Kids counts like Easy on the leaderboard. Challenge can score the most.</p></div>');
+      '<div class="lv-grid n3">' + LV_ORDER.map(function (k) { return '<button type="button" class="lv-b lv-' + k + (k === last ? ' on' : '') + '" data-lv="' + k + '"' + (k === last ? ' data-focus' : '') + '><b>' + LV[k].name + '</b><small>' + LV[k].line + '</small></button>'; }).join('') + '</div>' +
+      '<p class="st-fine">Challenge can score the most.</p></div>');
     L.bindAll('[data-lv]', function (b) { var v = b.getAttribute('data-lv'); lvSave(id, v); go(v); });
   }
   function lvRadios(id) { var last = lvLast(id); return '<fieldset class="tm-n lv-r"><legend>Level</legend>' + LV_ORDER.map(function (k) { return '<label><input type="radio" name="lv" value="' + k + '"' + (k === last ? ' checked' : '') + '><span>' + LV[k].name + '</span></label>'; }).join('') + '</fieldset>'; }

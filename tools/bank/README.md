@@ -57,6 +57,7 @@ node tools/bank/server/server.mjs . 8095 &                       # local site + 
 node tools/bank/checks/site/games_qc.js                          #   every game, computer + phone
 node tools/bank/checks/site/games2_qc.js                         #   the newer games: every level, computer + phone, release dates
 node tools/bank/checks/site/games2_team.js                       #   their team play
+node tools/bank/checks/site/layout_qc.js                         #   EVERY BUILD (Dawn, Dec 7): no overlap / covered / spilling text on any page, phones + computer
 node tools/bank/checks/site/answer_flow_qc.js                    #   EVERY BUILD: answer pop-up, header on one line, day badge at 320-430 px + desktop
 AT=<next debut Monday>T18:00:00Z node tools/bank/checks/site/answer_flow_qc.js   #   the same, as of the next new game's Monday
 (cd tools/bank/checks && node site/axe_games2.js)               #   accessibility on the newer games

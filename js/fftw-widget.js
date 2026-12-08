@@ -27,6 +27,12 @@
     '.fftw-sparkles span:nth-child(8){left:95%;top:80%;width:4px;height:4px;animation-delay:2.1s;animation-duration:2.6s}',
     '@keyframes fftwSparkle{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:1;transform:translateY(-4px) scale(1)}70%{opacity:.9;transform:translateY(-28px) scale(.9)}100%{opacity:0;transform:translateY(-48px) scale(.3)}}',
     '@media (max-width:560px){.fftw-float,.fftw-sparkles{right:16px;bottom:16px;width:50px;height:50px}.fftw-float svg{width:30px;height:38px}}',
+    /* Dawn, Dec 7: the flame must never sit on top of anything. Hide it while any pop-up is open,
+       stack the back-to-top button above it, and leave room under the footer so the last lines are not covered. */
+    'html.mfm-overlay-open .fftw-float,html.mfm-overlay-open .fftw-sparkles,body:has(.dz-modal.open) .fftw-float,body:has(.dz-modal.open) .fftw-sparkles,body:has(dialog[open]) .fftw-float,body.drawer-open .fftw-float{display:none!important}',
+    'body.fftw-on .back-to-top{bottom:96px}',
+    'body.fftw-on .site-footer{padding-bottom:104px}',
+    '@media (max-width:600px){body.fftw-on .back-to-top{bottom:80px}body.fftw-on .site-footer{padding-bottom:88px}}',
     /* Popup overlay */
     '.fftw-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,10,24,.75);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);animation:fftwFadeIn .2s ease}',
     '.fftw-overlay.open{display:flex}',
@@ -83,7 +89,7 @@
     btn.href = '#'; btn.className = 'fftw-float'; btn.title = 'Fire for the Week'; btn.setAttribute('aria-label','Open Fire for the Week');
     btn.innerHTML = FLAME_SVG;
     btn.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
-    document.body.appendChild(btn);
+    document.body.appendChild(btn); document.body.classList.add('fftw-on');
 
     var overlay = document.createElement('div'); overlay.className='fftw-overlay'; overlay.id='fftwOverlay';
     overlay.innerHTML = [

@@ -127,8 +127,16 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.waitForSelector('#play-app .tm-res', { timeout: 5000 }); await shot('team-result');
     const win = await p.$eval('#play-app .tm-res .st-rank', e => e.textContent); ok('team result', /wins/.test(win), win); await close();
 
-    // Bible Quiz hub -> Daily 10 opens
-    await play('bquiz'); await shot('bquiz-hub'); await p.click('#play-app [data-q=daily]'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 }); ok('bquiz daily opens', true); await shot('bquiz-daily'); await close();
+    // Quiz (Dawn, Dec 7): level first (Easy / Normal / Challenge, no Kids), then Quick 10 or the 60-second Blitz
+    await play('bquiz'); await shot('bquiz-hub');
+    const lvs = await p.$$eval('#play-app [data-qlv]', b => b.map(x => x.textContent));
+    ok('bquiz: three levels, no Kids', lvs.length === 3 && !/kid/i.test(lvs.join(' ')) && !/kid/i.test(await p.$eval('#play-app', e => e.innerText)), lvs.join('|'));
+    await p.click('#play-app [data-qlv=easy]'); await p.waitForSelector('#play-app [data-qw=quiz]');
+    const ways = await p.$$eval('#play-app .gx-mode', b => b.map(x => x.querySelector('b').textContent));
+    ok('bquiz: Quick 10 and Blitz', ways.join('|') === 'Quick 10|60-second Blitz', ways.join('|')); await shot('bquiz-ways');
+    await p.click('#play-app [data-qw=quiz]'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 }); ok('bquiz Quick 10 opens', /Quick 10/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await shot('bquiz-quick10'); await close();
+    await play('bquiz'); await p.click('#play-app [data-qlv=challenge]'); await p.click('#play-app [data-qw=blitz]'); await p.waitForSelector('#play-app .bz-btns', { timeout: 8000 });
+    ok('bquiz Blitz opens at the level picked', await p.evaluate(() => { const s = window.PG.get(); return s.lv === 'challenge' && s.list.every(q => (q.level || q.lv) !== 'easy'); })); await close();
     // Word of the Day was removed on Dec 2 2026: its tile must be gone
     ok('word of the day removed', !(await p.$('.gt[data-game="word"]')));
 
