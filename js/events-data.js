@@ -576,7 +576,7 @@ window.MFM_EVENTS = [
     "end": "2027-01-17T12:00",
     "tz": "America/Chicago",
     "page": "/events/command-the-year-2027",
-    "title": "Command the Year 2027 — Speak to the Womb of the Year",
+    "title": "Speak to the Womb of the Year 2027 | 3 Nights with Dr. D.K. Olukoya",
     "time": "Fri & Sat 6:00 – 9:00 PM · Sun 8:00 AM – 12 noon CT",
     "venue": "MFM USA Prayer City — 10000 Kleckley Drive, Houston, TX 77075",
     "ministering": "Dr. Daniel K. Olukoya, General Overseer, MFM Worldwide",
@@ -624,7 +624,7 @@ window.MFM_EVENTS = [
     "alt": "Mountain of Fire and Miracles Ministries — Command the Year 2027: Speak to the Womb of the Year. Saturday, January 16: Ministers’ Conference, 9:00 AM – 12 noon. M.F.M Prayer City America, 10,000 Kleckley Drive, Houston, Texas. Dr. Daniel Olukoya, General Overseer, Mountain of Fire and Miracles Ministries Worldwide.",
     "anchor": "ministers-conference-2027",
     "dateDisplay": "Saturday, January 16, 2027",
-    "description": "A morning conference for ministers during Command the Year 2027, the Speak to the Womb of the Year weekend.",
+    "description": "A morning conference for ministers during Speak to the Womb of the Year 2027, the Saturday of Command the Year.",
     "badgeStyle": "gold"
   }
 ];

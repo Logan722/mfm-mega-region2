@@ -175,3 +175,4 @@ Every new game, and every change to an old one, is checked against this list bef
 - Clues are exact and fair for their level (not "the state of Akure" for ONDO, not a vague "A sycomore ___").
 - Never bring back Word of the Day (removed Dec 2) or Daily Verse (banned Dec 8): not as Game of the Week, on the shelf or as a carry-over.
 - Easy / Normal / Challenge only. No Kids mode and no age labels.
+- Every word must be readable on what is really behind it (photos and gradients too): 4.5:1 for normal text, 3:1 for large text, checked with `checks/site/readability_qc.js`. Watch site-wide `-webkit-text-fill-color` rules, which can turn a label navy on a navy card (Dec 8).

@@ -201,7 +201,7 @@
  .ye-year{font-size:min(46vw,220px);top:44%}
  .xm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
  .xm-door .n{font-size:24px}
- .xm-door .d{font-size:7.5px;letter-spacing:.06em}
+ .xm-door .d{font-size:10px;letter-spacing:.06em}
  .xm-door .st{width:13px;height:13px}
- .xm-door .tag{font-size:7.5px;padding:3px 6px}
+ .xm-door .tag{font-size:9.5px;padding:3px 6px}
 }

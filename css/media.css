@@ -118,3 +118,6 @@ main.mx [hidden]{display:none!important}
 }
 @keyframes mfDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.m4 .media-filters.open .filter-selects,.m4 .media-filters.open .quick-filter-row{animation:none}}
+
+/* QC Dec 8 2026: the featured (navy) card's label was navy on navy: a site-wide rule set its text fill to navy */
+.m4 #mGrid .message-card:first-child small{-webkit-text-fill-color:var(--gold2,#e9b75a)!important}

@@ -3076,3 +3076,5 @@ html.pg-lock #play-app{overscroll-behavior:none}
 /* QC Dec 8 2026: carousel dots keep their look but get a finger-sized tap area */
 button[aria-label^="Slide "]::after,button[aria-label^="Item "]::after,button[aria-label^="Testimony "]::after{content:"";position:absolute;inset:-9px}
 .sw-dots>button,.tsa-dots>button{position:relative}
+/* QC Dec 8 2026: gold words on gold-tinted pills over navy were 4.4:1; a lighter tint keeps the look and reads 5:1+ */
+.msg-chip.msg-chip,.ev-badge.gold.gold,.bp-badge--gold.bp-badge--gold{background:rgba(201,149,44,.07)}

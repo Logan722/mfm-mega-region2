@@ -326,3 +326,6 @@ html[data-xo=ny] .xm-grid li:last-child .xm-door,html[data-xo=post] .xm-grid li:
 @media(max-width:360px){.xo-b1,.xo-b2{padding:0 14px;font-size:14px;gap:6px;white-space:nowrap}.xo-b2 svg{width:15px;height:15px}}
 /* Dawn, Dec 7: a little air between "Cross over into" and the big 2027 on computers */
 @media(min-width:901px){.xo-plq .xo-xo{margin-bottom:10px}}
+
+/* QC Dec 8 2026: "Open now" on the bright door gets a navy pill so it reads (white on gold measured 2:1) */
+html[data-xo=dec] .xm-doors:not(.xo-open) .xm-today .d{background:#142240;color:#fff;padding:5px 11px;border-radius:999px;text-shadow:none;letter-spacing:.1em}

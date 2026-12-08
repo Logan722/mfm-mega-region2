@@ -823,3 +823,5 @@ a.ek-btn,button.ek-btn{color:#142240!important}a.ek-btn.ghost{color:#142240!impo
 
 /* QC Dec 8 2026: "Leave transformed." fits the smallest phones */
 @media(max-width:340px){#new-here#new-here#new-here#new-here h2{font-size:30px!important}}
+/* QC Dec 8 2026: intro text under "Come prepared" was 4.49:1 on cream; a shade darker reads 6:1 */
+#new-here.home-visitor .home-visitor-grid>div:first-child>p:not(.eyebrow){color:#4f5868}
