@@ -56,14 +56,22 @@ const w11 = await gotw(store, '2027-03-15'); ok('no 3rd week in a row', w11 !== 
 // a new game can't score before it comes out (today is before Dec 7 only while testing early)
 if (weekOf() < '2026-12-21') { const [s2] = await post({ ...B, dev: 'abcdefghijkl0099', mode: 'emoji', pts: 600, score: 3, n: 6 }); ok('emoji refused before Dec 21', s2 === 400); }
 console.log(`${pass}/${pass + fail} passed`);
-// the shelf (Dawn, Nov 28): 7 at a time; launch week shows Connections and Who Am I?, later weeks the 2 most played last week
+// the shelf (Dawn, Nov 28; rule changed Dec 7): 7 at a time; only the ONE most-played game of last week stays,
+// every other changing tile was not on last week's shelf or Game of the Week
 {
   const { shelf } = await import('../../../../netlify/functions/leaderboard.mjs');
   const s1 = await shelf(store, '2026-11-30', 'wheel'); ok('launch shelf = quiz, catch, connect, whoami', JSON.stringify(s1) === '["bquiz","catch","connect","whoami"]', JSON.stringify(s1));
-  for (const [h, n] of [['p1', 4], ['p2', 3], ['p3', 2], ['p4', 1]]) for (let i = 0; i < n; i++) mem.set(`s/2027-01-04/${h}${i}/2027-01-05/${['build', 'pairs', 'dverse', 'word'][['p1', 'p2', 'p3', 'p4'].indexOf(h)]}`, JSON.stringify({ h, mode: 'x', pts: 1 }));
-  const s2 = await shelf(store, '2027-01-11', 'bquiz'); ok('after the crossword is out: 3 most played (crossword + stories fixed)', JSON.stringify(s2) === '["build","pairs","dverse"]', JSON.stringify(s2));
-  const s3 = await shelf(store, '2027-01-11', 'build'); ok('saved shelf sticks for the week', JSON.stringify(s3) === '["build","pairs","dverse"]');
-  const s4 = await shelf(store, '2026-11-30', 'wheel'); ok('before the crossword: 4 changing tiles', s4.length === 4 && !s4.includes('cross') && !s4.includes('story'), JSON.stringify(s4));
-  const s5 = await shelf(store, '2026-12-14', 'tline'); ok('crossword out: 3 changing tiles', s5.length === 3 && !s5.includes('cross'), JSON.stringify(s5));
+  // Dec 7: last week = Word Connect (GOTW) + quiz, catch, connect, whoami; quiz was the most played
+  for (const [g, n] of [['bquiz', 5], ['connect', 3], ['catch', 2], ['wheel', 1]]) for (let i = 0; i < n; i++) mem.set(`s/2026-11-30/${g}${i}/2026-12-01/${g}`, JSON.stringify({ mode: g, pts: 1 }));
+  mem.delete('shelf2/2026-12-07'); mem.delete('shelf2/2026-12-14'); mem.delete('shelf2/2026-12-21');   // the GET above already saved this week with no play stats
+  const s6 = await shelf(store, '2026-12-07', 'cross');
+  ok('Dec 7: 4 changing tiles, quiz stays, the other 3 were not on last week', s6.length === 4 && s6[0] === 'bquiz' && s6.slice(1).every((x) => !['wheel', 'bquiz', 'catch', 'connect', 'whoami', 'cross', 'story'].includes(x)), JSON.stringify(s6));
+  const s3 = await shelf(store, '2026-12-07', 'whoami'); ok('saved shelf sticks for the week', JSON.stringify(s3) === JSON.stringify(s6));
+  // Dec 14: Timeline debuts; the most played on Dec 7's shelf stays, the rest were not on Dec 7's shelf
+  for (let i = 0; i < 4; i++) mem.set(`s/2026-12-07/d${i}/2026-12-08/dverse`, JSON.stringify({ mode: 'dverse', pts: 1 }));
+  const s5 = await shelf(store, '2026-12-14', 'tline');
+  ok('Dec 14: 3 changing tiles, top stays, 2 fresh', s5.length === 3 && s5[0] === 'dverse' && s5.slice(1).every((x) => !s6.includes(x) && x !== 'cross' && x !== 'tline'), JSON.stringify(s5));
+  const s7 = await shelf(store, '2026-12-21', 'emoji');
+  ok('Dec 21: nothing but the top game repeats from Dec 14', s7.slice(1).every((x) => !s5.includes(x) && x !== 'tline'), JSON.stringify(s7));
   console.log(`${pass}/${pass + fail} passed (with shelf)`);
 }

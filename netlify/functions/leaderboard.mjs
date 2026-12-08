@@ -99,27 +99,34 @@ export async function gotw(store, week) {
   return g;
 }
 // The shelf (Dawn, Nov 28 2026): 7 on /play at a time = the live room + 6 game tiles. Fixed: Bible Stories and Mini Crossword
-// (once it is out) and the live room. The other tiles change every Monday: the Game of the Week + the games most played the
-// week before. The rest rest, and can come back later. Same rule in js/games2.js.
+// (once it is out) and the live room. The other tiles change every Monday (rule of Dec 7 below). Same rule in js/games2.js.
 export const FIXED = ['story', 'cross'];
 export const TILES = 6;
 export const SHELF_START = { '2026-11-30': ['bquiz', 'catch', 'connect', 'whoami'] };   // Dec 2: Bible Catch takes Word of the Day's place   // launch week: no play stats yet
 export const GONE = ['word'];
 export const SWAP = { word: 'catch' };   // a saved shelf that still has a removed game gets its replacement   // removed games (Word of the Day, Dec 2 2026): never on the shelf again
+// Dawn, Dec 7 2026 (replaces "the games most played stay"): only the ONE most-played game of the week before stays.
+// Every other tile must be a game that was NOT on the shelf (or Game of the Week) the week before. Fixed tiles stay.
+// Saved under shelf2/ so this week's shelf is worked out again with the new rule.
 export async function shelf(store, week, g) {
-  const saved = await store.get(`shelf/${week}`, { type: 'json' });
+  const saved = await store.get(`shelf2/${week}`, { type: 'json' });
   if (saved && Array.isArray(saved.s)) return saved.s.map((x) => SWAP[x] || x).filter((x, i, a) => !GONE.includes(x) && a.indexOf(x) === i);
   if (SHELF_START[week]) return SHELF_START[week];
   const out = (x) => RELEASE[x] && RELEASE[x] > week;
   const fixed = FIXED.filter((x) => !out(x)), n = TILES - new Set(fixed.concat([g])).size;
-  const pool = ORDER.concat(Object.keys(RELEASE).filter((x) => !out(x))).filter((x) => !FIXED.includes(x) && x !== g);
-  const st = await playStats(store, prevWeek(week));
+  const pool = ORDER.concat(Object.keys(RELEASE).filter((x) => !out(x))).filter((x) => !FIXED.includes(x) && x !== g && !GONE.includes(x));
+  const pw = prevWeek(week);
+  const ps = (await store.get(`shelf2/${pw}`, { type: 'json' })) || (await store.get(`shelf/${pw}`, { type: 'json' }));
+  const pg = await store.get(`gotw/${pw}`, { type: 'json' });
+  const last = new Set([].concat(ps && Array.isArray(ps.s) ? ps.s : SHELF_START[pw] || [], pg && pg.g ? [pg.g] : []).map((x) => SWAP[x] || x));
+  const st = await playStats(store, pw);
   const score = (x) => ((st[x] || {}).players || 0) * 10 + ((st[x] || {}).returning || 0);
-  const hot = pool.filter((x) => score(x) > 0).sort((a, b) => score(b) - score(a) || pool.indexOf(a) - pool.indexOf(b));
+  const top = pool.filter((x) => score(x) > 0).sort((a, b) => score(b) - score(a) || pool.indexOf(a) - pool.indexOf(b))[0];
   const start = Math.max(0, ORDER.indexOf(g));
-  const rest = ORDER.slice(start + 1).concat(ORDER.slice(0, start)).filter((x) => pool.includes(x) && !hot.includes(x));
-  const s = hot.concat(rest).slice(0, n);
-  await store.setJSON(`shelf/${week}`, { s, at: Date.now() });
+  const turn = ORDER.slice(start + 1).concat(ORDER.slice(0, start)).concat(Object.keys(RELEASE)).filter((x, i, a) => pool.includes(x) && a.indexOf(x) === i && x !== top);
+  const fresh = turn.filter((x) => !last.has(x)), stale = turn.filter((x) => last.has(x));
+  const s = (top ? [top] : []).concat(fresh, stale).slice(0, n);
+  await store.setJSON(`shelf2/${week}`, { s, at: Date.now() });
   return s;
 }
 export const nameKey = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '').slice(0, 30);
