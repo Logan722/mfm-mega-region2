@@ -441,3 +441,30 @@
 @media(max-width:560px) and (max-height:720px){.gx-choose .gx-ico,.st-card>.gx-ico{width:64px;height:64px;border-radius:18px;margin-bottom:8px}.gx-choose .gx-ico svg,.st-card>.gx-ico svg{width:42px;height:42px}
  .gx-hd{margin-top:10px}.gx-modes{margin-top:12px;gap:8px}.gx-mode{min-height:80px;padding:10px 8px}.gx-choose .st-h{margin-bottom:2px}}
 @media(max-width:560px) and (max-height:720px){.st-card .st-form{gap:10px}.st-card .st-form .pg-btn{margin-top:2px}}
+/* Mini Crossword, Dawn Dec 7: one screen, centred grid, buttons side by side, answer slides */
+.cw .cw-grid{max-width:100%}
+.cw-acts{flex-wrap:nowrap}.cw-acts .pg-btn{flex:1 1 0;min-width:0;max-width:240px;white-space:nowrap;padding-left:10px;padding-right:10px}
+.cw .gx-msg{min-height:1.3em;margin:0 0 6px}
+.cw-tight .cw-k{height:36px}.cw-tight .cw-kb{gap:5px;margin:4px auto 8px}.cw-tight .cw-bar{margin:2px auto 8px}.cw-tight .cw-clue{min-height:48px;padding:6px 10px}.cw-tight .cw-acts .pg-btn{min-height:44px;padding-top:8px;padding-bottom:8px}.cw-tight .st-k{margin-bottom:4px}
+.cw-tight.kids .cw-kb.bank .cw-k,.cw-tight .cw-kb.bank .cw-k{height:44px}
+.cw-sl{margin:0 auto 14px;max-width:520px}
+.cw-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.cw-slides::-webkit-scrollbar{display:none}
+.cw-slide{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;text-align:center;color:#fff}
+.cw-slide>b{font:800 11.5px 'Inter Tight',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd36b}
+.cw-slide h3{margin:4px 0 2px;font:600 26px/1.1 Fraunces,Georgia,serif;letter-spacing:.06em;color:#fff}
+.cw-slide .cw-sq{margin:0 0 8px;font-size:13.5px;color:#dbe2f1}
+.cw-slide blockquote{margin:0;font:500 15px/1.5 Fraunces,Georgia,serif;color:#fff}.cw-slide blockquote a{color:#ffd36b;font:700 12.5px 'Inter Tight',sans-serif;white-space:nowrap}
+.cw-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.cw-sb{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:800 22px/1 'Inter Tight',sans-serif;cursor:pointer}
+.cw-dots{display:flex;gap:6px}.cw-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .2s}.cw-dots i.on{width:20px;border-radius:4px;background:#ffd36b}
+.cw-tight .cw-acts .pg-btn{font-size:14.5px}
+.cw-slides{align-items:center}
+.st-res:has(.cw-sl) .st-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st-res:has(.cw-sl) .st-acts .pg-btn{min-width:0;padding-left:8px;padding-right:8px;font-size:14.5px}
+.st-res:has(.cw-sl) .st-msg{margin-bottom:10px}
+@media(max-width:560px){.st-res:has(.cw-sl) .gx-big .gx-num{font-size:44px}.st-res:has(.cw-sl) .st-rank{margin:2px 0}.cw-slide{padding:10px 14px}.cw-slide h3{font-size:22px}.cw-slide blockquote{font-size:14px;line-height:1.45}.st-res:has(.cw-sl) .st-tally{padding:6px 10px}.st-res:has(.cw-sl) .st-fine{display:none}}
+@media(max-width:560px) and (max-height:700px){.st-res:has(.cw-sl) .st-msg{display:none}.st-res:has(.cw-sl) .st-k{display:none}}
+.cw-nav{margin-top:6px}.cw-sb{width:32px;height:32px;font-size:20px}
+@media(max-width:560px){.st-res:has(.cw-sl) .gx-cap{display:none}.st-res:has(.cw-sl) .st-tally b{font-size:24px}.st-res:has(.cw-sl) .st-lb{padding:8px 12px;gap:10px}.st-res:has(.cw-sl) .st-lb b{font-size:14px}.st-res:has(.cw-sl) .st-lb .pg-btn{padding:8px 12px;font-size:13.5px}.st-res:has(.cw-sl) .cw-sl{margin-bottom:8px}}
+@media(max-width:560px) and (max-height:700px){.st-res:has(.cw-sl) .gx-big .gx-num{font-size:36px}.st-res:has(.cw-sl) .st-tally{display:none}.cw-slide blockquote{font-size:13.5px}}

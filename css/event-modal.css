@@ -167,3 +167,11 @@
 #evtModal.evm2-fit6 #evtTitle{font-size:21px}
 .evm2-more-btn{display:block;margin:4px auto 0;background:none;border:0;padding:6px 10px;font:700 13px "Inter Tight",system-ui,sans-serif;color:#a86f12;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .evm2-more-btn[hidden]{display:none}
+/* Dawn, Dec 7: arrows to move between dates (computers have no swipe) */
+.evm2-dots{justify-content:center;gap:10px}
+.evm2-ds{display:flex;gap:6px;align-items:center}
+.evm2-dots>span:last-child{margin-left:4px}
+.evm2-arr{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid rgba(20,34,64,.18);background:#fff;color:#142240;font:800 20px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.evm2-arr:hover:not(:disabled){border-color:#c9952c}
+.evm2-arr:disabled{opacity:.35;cursor:default}
+.evm2-dots .evm2-ds{margin-left:0}.evm2-dots>span:last-child{margin-left:4px}

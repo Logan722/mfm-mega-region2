@@ -66,15 +66,22 @@
       var html = '<div class="evm2-cards"' + (many ? ' tabindex="0" aria-label="Dates: swipe for more"' : '') + '>' + cs.map(function (c) {
         return '<div class="evm2-card">' + (c.k ? '<b>' + esc(c.k) + '</b>' : '') + '<span class="d">' + esc(c.d) + '</span>' + (c.t ? '<span class="t">' + esc(c.t) + '</span>' : '') + (c.n ? '<span class="n">' + esc(c.n) + '</span>' : '') + '</div>';
       }).join('') + '</div>';
-      if (many) html += '<div class="evm2-dots" aria-hidden="true">' + cs.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '<span>1 of ' + cs.length + ' · swipe</span></div>';
+      /* Dawn, Dec 7: on a computer there was no way to move to the next night; arrows now sit with the dots */
+      if (many) html += '<div class="evm2-dots"><button type="button" class="evm2-arr" data-dv="-1" aria-label="Previous date" disabled>&#8249;</button><span class="evm2-ds" aria-hidden="true">' + cs.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><button type="button" class="evm2-arr" data-dv="1" aria-label="Next date">&#8250;</button><span>1 of ' + cs.length + '</span></div>';
       when.innerHTML = html;
       if (many) {
-        var sc = when.querySelector('.evm2-cards'), dots = when.querySelectorAll('.evm2-dots i'), lab = when.querySelector('.evm2-dots span');
-        sc.addEventListener('scroll', function () {
-          var w = sc.firstChild ? sc.firstChild.getBoundingClientRect().width + 10 : 1, k = Math.min(cs.length - 1, Math.round(sc.scrollLeft / w));
+        var sc = when.querySelector('.evm2-cards'), dots = when.querySelectorAll('.evm2-dots i'), lab = when.querySelector('.evm2-dots>span:last-child'), arr = when.querySelectorAll('.evm2-arr');
+        var step = function () { return sc.firstChild ? sc.firstChild.getBoundingClientRect().width + 12 : 1; };
+        var at = function () { return sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4 ? cs.length - 1 : Math.min(cs.length - 1, Math.round(sc.scrollLeft / step())); };
+        var mark = function () {
+          var k = at();
           for (var i = 0; i < dots.length; i++) dots[i].className = i === k ? 'on' : '';
-          lab.textContent = (k + 1) + ' of ' + cs.length + ' · swipe';
-        }, { passive: true });
+          lab.textContent = (k + 1) + ' of ' + cs.length;
+          arr[0].disabled = sc.scrollLeft <= 2; arr[1].disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4;
+        };
+        sc.addEventListener('scroll', mark, { passive: true });
+        for (var q = 0; q < arr.length; q++) arr[q].addEventListener('click', function () { sc.scrollBy({ left: +this.getAttribute('data-dv') * step(), behavior: 'smooth' }); });
+        setTimeout(mark, 0);
       }
 
       /* where / who */
