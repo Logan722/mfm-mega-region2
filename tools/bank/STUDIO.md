@@ -23,7 +23,7 @@ Read `README.md` and `RULES.md` (sections 1–7) first; they win over anything h
 - Keep a short list in `tools/bank/storylines/games.json` (`ideas`, `built`, `rejected` with Dawn's reason). Never repeat a built
   or rejected idea. Never: brain-taxing word guessing like Word of the Day, hymns, anything about Christmas or other celebrations
   MFM does not keep, anything that needs scrolling during play on a phone, gambling mechanics, anything that shames a wrong answer.
-- Fun first and it teaches every time (RULES 3b). All ages with Kids / Easy / Normal / Challenge written at the same time.
+- Fun first and it teaches every time (RULES 3b). All ages with Easy / Normal / Challenge written at the same time (no Kids level since Dec 7; Easy works for children).
   Say how the ministry fits (RULES 4). Every clue, card or item carries its KJV verse, taken from the KJV files, never retyped.
 - Good fits so far: quick rounds (1–3 minutes), one tap per answer, a reveal that teaches, a share line, Team mode on one phone.
 

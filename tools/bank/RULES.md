@@ -64,10 +64,12 @@ when Dawn says something new in chat, add it here in the same session.
 - Sermon questions test **what was taught**: the main teaching points of each week's Healing & Deliverance Hour and Open Heaven Encounter messages (and other sermons), in the minister's own wording. Source: the key points / lessons approved in that week's sermon review (claude/hd-wNN-production-status.md, claude/ohe-wNN-production-status.md) and the published sermon description. Never from a rough transcript alone. Pack `messages`.
 - **Every game is fun first and teaches every time.** Adults (20s–30s, 30s–50s) should want to share it ("let's play this, I'm learning a lot"); teens should want to compete ("beat me"); never long or boring.
 - **Every game is for all ages** (Dawn, Nov 28 2026; replaces the earlier "one game per age range" idea). No game is built for, or labelled with, an age range. Families and groups play the same game together, each on their own level.
-- **Every game has levels: Kids, Easy, Normal, Challenge.** Kids mode = easier content (simpler words, best-known stories, picture clues), more time, bigger tap targets, fewer steps, earlier hints. Challenge = deeper content, less time, speed bonus, for teens and adults who want to compete. "Kids" is the only level that names an age; no other age labels anywhere.
-- **Kids mode scores fairly:** a Kids mode result counts on the leaderboard like Easy, so nobody gains by choosing Kids mode.
+- **Every game has three levels: Easy, Normal, Challenge** (Dawn, Dec 7 2026: "Remove every part that says kids version. That's why there's an easy mode"). No Kids level or Kids mode anywhere, in any game, the Quiz or the live room. Easy = best-known stories, simpler words, more time, bigger tap targets, earlier hints, so children play on Easy. Challenge = deeper content, less time, speed bonus. No level names an age.
 - A game may naturally lean to one age (e.g. Noah's Pairs for children); it still stays open and playable for everyone.
-- When a new game is designed, write its Kids and Challenge content at the same time; a game does not ship without its Kids mode.
+- When a new game is designed, write its Easy, Normal and Challenge content at the same time; Easy must work for children.
+
+- **Quiz layout (Dawn, Dec 7 2026):** press Quiz, choose the level, then Quick 10 (ten new questions every time; it replaced Daily 10 and "a fresh quiz") or the 60-second Blitz at that level. Team battle stays as a small extra button.
+- **Layout on every screen (Dawn, Dec 7 2026):** no text overlapping text, nothing covering anything (the floating flame included), no text spilling out of its box or pill, game titles in the header never cut off, games fit one phone screen (320-430 px), grids and short rows centred. `checks/site/layout_qc.js` runs on every build.
 
 ## 4. Games and the leaderboard
 
@@ -94,7 +96,7 @@ when Dawn says something new in chat, add it here in the same session.
   Pastor (Mrs.) Shade Olukoya, the G.O.'s books and Pastor Olumide Oni's books belong in the games, not only in the Quiz (which rotates off the shelf):
   Mini Crossword: one ministry clue in every Normal and Challenge puzzle (`data/cross_ministry.txt`); Emoji Bible: book-title puzzles (kind B);
   Escape Room: about one room a month built on a book or MFM teaching (`"m":1`); Timeline: "The story of MFM" set; Quiz: all of it, plus sermon
-  teaching points. Kids levels stay Bible-only unless the item is simple. **Every ministry item points at a bank item (`@<id>`) that was checked against
+  teaching points. Easy stays Bible-only unless the item is simple. **Every ministry item points at a bank item (`@<id>`) that was checked against
   the book or an official MFM source**, and the builders check (tools/bank/gen/ministry.py) that the answer, title or date really appears in it.
   When designing any new game, say how the ministry fits in it.
 - **Escape Room:** a new room every Monday (`tools/bank/gen/data/escape.json`, one room per week, 4 locks, rooms come round again if none is added).
@@ -141,5 +143,5 @@ when Dawn says something new in chat, add it here in the same session.
   Only a game that passes every check in section 6 may go out. A game that fails is held and reported, never shipped half-checked.
 - The Studio's push carries only the new game, its data and its checks (plus the week's stories). It never carries other waiting site
   changes; those still wait for Dawn's word.
-- Game ideas follow every rule above: all ages with Kids/Easy/Normal/Challenge, KJV-exact, the ministry in it where it fits, no hymns,
+- Game ideas follow every rule above: all ages with Easy/Normal/Challenge (no Kids level), KJV-exact, the ministry in it where it fits, no hymns,
   nothing for Christmas, no brain-taxing word puzzles like Word of the Day, no scrolling during play on phones, site palette only.
