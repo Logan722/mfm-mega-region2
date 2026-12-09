@@ -141,8 +141,6 @@
 🐛|A worm smites the gourd|Jonah 4:7|worm|c
 
 @luke|The life of Jesus|kenc
-👼|The angel Gabriel is sent to Mary|Luke 1:26|angel gabriel|e
-👶|Jesus is born and laid in a manger|Luke 2:7|manger|k
 🐑|Shepherds hear the angels|Luke 2:8|shepherds|k
 🏛️|The boy Jesus in the temple|Luke 2:46|temple|n
 🕊️|Jesus is baptized|Luke 3:22|like a dove|e
@@ -198,7 +196,6 @@
 🏛️|Solomon builds the temple|1 Kings 6:14|built the house|c
 ⛓️|Judah is carried away to Babylon|2 Kings 25:11|carry away|c
 🧱|Cyrus lets the Jews go back to build the house of the LORD|Ezra 1:3|build the house of the lord|c
-👶|Jesus is born|Luke 2:7|manger|n
 🔥|The Holy Ghost comes at Pentecost|Acts 2:4|holy ghost|n
 
 # Ministry set (Dawn, Nov 28 2026). An event can point at a bank item instead of a verse:

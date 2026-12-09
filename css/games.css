@@ -554,3 +554,22 @@
 /* Verse Builder levels (Dec 9 2026): longer verses and a decoy piece must still fit one phone screen */
 @media(max-width:560px){.vb .vb-built{min-height:68px;padding:10px 14px;font-size:17px;line-height:1.45;margin-bottom:10px}.vb .vb-p{padding:9px 12px;font-size:15px}.vb .vb-pool{gap:7px}}
 @media(max-width:560px) and (max-height:620px){.vb .vb-ref{font-size:26px;margin:2px 0 8px}.vb .vb-built{min-height:50px;padding:8px 12px;font-size:16px;margin-bottom:8px}.vb .vb-p{padding:7px 10px;font-size:14px}.vb .vb-pool{gap:5px}.vb>.st-k{margin-top:26px}}
+.gx-choose .st-fine+.gx-more{margin-top:18px;position:relative}
+/* Timeline on phones (Dec 9 2026): up to 7 cards, the title and the Check button on one screen, no scrolling */
+@media(max-width:560px){.tl>.st-k{margin-top:30px}.tl .tl-h{font-size:22px;line-height:1.15}.tl .tl-sub{font-size:13px;line-height:1.35;margin-bottom:8px}.tl .tl-list{gap:6px;margin-bottom:8px}.tl .tl-c{padding:5px 10px;font-size:14px;line-height:1.25;min-height:44px}.tl .tl-c.done{min-height:0;padding:0}.tl .tl-c.done details summary{padding:5px 10px;gap:10px}.tl .tl-n{width:22px;height:22px;font-size:11.5px}.tl .tl-e{font-size:20px}.tl .tl-t small{font-size:11.5px;margin-top:0}.lv-kids.tl .tl-c{min-height:52px;font-size:15.5px}.lv-kids.tl .tl-e{font-size:26px}.tl .pg-btn.wide{min-height:46px;padding-top:9px;padding-bottom:9px}}
+@media(max-width:560px) and (max-height:700px){.tl .tl-h{font-size:20px}.tl .tl-c{min-height:40px;padding:4px 9px;font-size:13.5px}.tl .tl-list{gap:5px}.lv-kids.tl .tl-c{min-height:46px}}
+@media(max-width:560px) and (max-height:620px){.tl>.st-k{margin-top:26px;margin-bottom:2px}.tl .tl-sub{font-size:12.5px;margin-bottom:6px}.tl .tl-c{min-height:36px;padding:3px 8px;font-size:13px;line-height:1.2}.tl .tl-e{font-size:17px}.tl .tl-n{width:20px;height:20px}.tl .tl-list{gap:4px}.lv-kids.tl .tl-c{min-height:40px;font-size:14px}.tl .pg-btn.wide{min-height:42px}}
+@media(max-width:560px) and (max-height:620px){.tl .tl-how{display:none}.tl .tl-h{font-size:18px}.tl.st-card{padding-top:12px;padding-bottom:12px}}
+/* Escape Room on short phones (Dec 9 2026): the lock, the clue, the answers and the hint on one screen */
+@media(max-width:560px) and (max-height:700px){.es .es-lock{font-size:40px;margin:0 0 4px}.es .es-locks{margin-bottom:8px}.es .es-locks span{width:32px;height:32px;font-size:18px}.es .es-opts .es-o{min-height:48px}.es .es-q{margin-bottom:10px}}
+@media(max-width:560px) and (max-height:620px){.es .es-lock{display:none}.es .es-q{font-size:18px}.es .es-opts .es-o{min-height:44px;font-size:14.5px}.es.st-card{padding-top:12px;padding-bottom:12px}}
+/* result screens (Dec 9 2026): the fine print under the buttons is never covered by a button's shadow */
+.st-res .st-acts+.st-fine{margin-top:12px}
+@media(max-width:560px){.gx-res .st-msg{margin-bottom:10px}.gx-res .st-tally{margin-top:10px;margin-bottom:10px}.gx-res .st-acts{margin-top:10px}.gx-res .lv-strip{margin-top:8px;margin-bottom:8px}}
+/* result screens on short phones (Dec 9 2026): one screen, no scrolling. Points stay in the header; XP and streak in the strip */
+@media(max-width:560px) and (max-height:760px){.gx-res:has(.lv-strip) .st-tally{display:none}.gx-res .gx-big .gx-num{font-size:44px}.gx-res .gx-big{margin:2px 0 4px}.gx-res .st-rank{margin:2px 0 4px}.gx-res .st-acts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gx-res .st-acts.two .pg-btn{min-height:44px;padding:8px 6px;font-size:14px}.gx-res .st-acts .pg-btn{min-height:46px}}
+@media(max-width:560px) and (max-height:620px){.gx-res .gx-big{display:none}.gx-res .st-fine{display:none}.gx-res .st-lb{padding:8px 10px}.gx-res .st-msg{font-size:14px}}
+@media(max-width:560px){.gx-res:has(.lv-strip) .st-tally{display:none}.gx-res .st-lb{padding:8px 12px;gap:10px}.gx-res .st-lb .pg-btn{min-height:40px;padding:6px 12px;font-size:13.5px;line-height:1.2}.gx-res .st-lb b{font-size:14px;line-height:1.25}}
+@media(max-width:560px) and (max-height:760px){.gx-res.st-card{padding-top:14px;padding-bottom:12px}.gx-res .st-k{margin-bottom:2px}}
+@media(max-width:560px) and (max-height:620px){.gx-res .lv-strip{padding:6px 10px}.gx-res .st-acts{gap:8px}.gx-res .st-acts .pg-btn{min-height:42px}}
+@media(max-width:560px) and (max-height:620px){.gx-res .st-rank{font-size:26px;margin:0 0 2px}.gx-res .st-msg{margin-bottom:6px}}

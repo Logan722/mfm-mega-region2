@@ -97,7 +97,7 @@
   /* ================================================================ Emoji Bible */
   var EM_N = 6, EM_T = { k: 0, e: 30, n: 20, c: 15 }, EM_OPT = { k: 3, e: 4, n: 4, c: 6 };
   var EM_POOL = { k: ['k'], e: ['e', 'k'], n: ['n', 'e'], c: ['c', 'n'] };
-  X.games.emoji = function () { intro('emoji', function (lv) { emStart(lv, null); }, function (o) { emStart(o.T.opt.lv, o); }, 'Play 6 puzzles', { perLabel: 'Puzzles per team', pers: [2, 3, 5] }); };
+  X.games.emoji = function () { intro('emoji', function (lv) { emStart(lv, null); }, function (o) { emStart(o.T.opt.lv, o); }, 'Play 6 puzzles', { perLabel: 'Puzzles per team', pers: [2, 3, 5] }, function (n) { emStart(window.PGL.cfg('emoji', n).lv, null, n); }); };
   function emPick(d, lv, n) {
     /* mostly this level, two from the level below; never two from the same story in one round; rarely a repeat */
     var lo = EM_POOL[lv][1], own = d.filter(function (x) { return x.l === lv; }), low = lo ? d.filter(function (x) { return x.l === lo; }) : [];
@@ -113,13 +113,13 @@
     var same = d.filter(function (x) { return x.k === p.k && x.a !== p.a && (near[x.l] || p.k === 'B') && x.g !== p.g; });   /* books: any other book title */
     return L.shuffle(L.shuffle(same).slice(0, EM_OPT[lv] - 1).map(function (x) { return x.a; }).concat([p.a]));
   }
-  function emStart(lv, team) {
+  function emStart(lv, team, lvn) {
     L.loadingCard();
     L.load('emoji').then(function (d) {
-      var list;
+      var list, c = lvn && window.PGL ? window.PGL.cfg('emoji', lvn) : null;   /* levels (Dec 9 2026): 4 puzzles, then 5, then 6; the pool gets harder by band */
       if (team) { var T = team.T; if (!T.emList || T.turn === 0) T.emList = emPick(d, lv, T.per * T.teams.length); list = [T.emList[T.turn % T.emList.length]]; }   /* one puzzle a turn */
-      else list = emPick(d, lv, EM_N);
-      L.setS({ title: 'Emoji Bible · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
+      else list = emPick(d, lv, c ? c.items : EM_N);
+      L.setS({ lvl: lvn || 0, c: c, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Emoji Bible · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
       emNext();
     }, L.loadFail);
   }
@@ -140,7 +140,7 @@
   function emFrame() {
     var s = L.S(), p = s.p, kids = s.lv === 'k';
     L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng em ' + kidsCls(s.lv) + '">' + L.helpBtn('emoji') +
-      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Emoji Bible') + ' &middot; ' + LV[s.lv].name + '</p>' +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Emoji Bible') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p>' +
       '<p class="em-q">' + ({ S: 'Which Bible story is this?', V: 'Which verse is this?', P: 'Who is this?', B: 'Which ministry book is this?' })[p.k] + '</p>' +
       '<div class="em-clue" aria-label="Emoji clue">' + esc(p.e) + '</div>' +
       (EM_T[s.lv] && !s.over ? '<div class="em-time" aria-hidden="true"><span><i></i></span><b>' + EM_T[s.lv] + '</b></div>' : '') +
@@ -181,6 +181,15 @@
   }
   function emEnd() {
     var s = L.S(); s.score = s.right; s.n = s.list.length;
+    if (s.lvl && window.PGL) {
+      var p0 = s.list[0], lvl = s.lvl;
+      window.PGL.card({ id: 'emoji', n: lvl, frac: s.right / s.n, lb: 'emoji', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">puzzles solved</span>',
+        line: s.right === s.n ? 'Every puzzle solved.' : s.right + ' of ' + s.n + ' solved.', verse: { r: p0.r, u: p0.u, v: p0.m ? '' : p0.v },
+        review: s.list.map(function (p, k) { return '<p class="lv-wh"><b>' + esc(p.e) + '</b> ' + (s.marks[k] ? '&#10003; ' : '&#10007; ') + esc(p.a) + ' &middot; ' + esc(p.r) + '</p>'; }).join(''),
+        shareLine: s.right + '/' + s.n + ' emoji puzzles', grid: s.grid.join(''), gotw: X.gotwId() === 'emoji',
+        next: function (m) { emStart(window.PGL.cfg('emoji', m).lv, null, m); }, retry: function () { emStart(s.lv, null, lvl); } });
+      return;
+    }
     L.result({ id: 'emoji', lb: 'emoji', win: s.right >= s.n - 1, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">puzzles solved</span>',
       rank: s.right === s.n ? 'Emoji master!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every puzzle comes from a verse you can read again. Try another level next time.',
       k: 'Emoji Bible · ' + LV[s.lv].name, shareTitle: 'Emoji Bible (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
@@ -190,43 +199,52 @@
   /* ================================================================ Timeline */
   var TL_N = { k: 4, e: 5, n: 6, c: 7 }, TL_TRIES = { k: 99, e: 4, n: 3, c: 3 }, TL_RANK = { k: 0, e: 1, n: 2, c: 3 }, TL_ROUND = 3;
   var TL_BASE = [500, 350, 250, 150];
-  X.games.tline = function () { intro('tline', function (lv) { tlStart(lv, null); }, function (o) { tlStart(o.T.opt.lv, o); }, 'Play 3 timelines', { perLabel: 'Timelines per team', pers: [1, 2, 3] }); };
+  X.games.tline = function () { intro('tline', function (lv) { tlStart(lv, null); }, function (o) { tlStart(o.T.opt.lv, o); }, 'Play 3 timelines', { perLabel: 'Timelines per team', pers: [1, 2, 3] }, function (n) { tlStart(window.PGL.cfg('tline', n).lv, null, n); }); };
   function tlSets(d, lv, n) {
     var ok = d.sets.filter(function (x) { return x.lv.indexOf(lv) >= 0; });
     return L.seenPick('mfm-tl-' + lv, ok.length, Math.min(n, ok.length), Math.random).map(function (i) { return ok[i]; });
   }
-  function tlCards(set, lv) {
+  function tlCards(set, lv, cnt) {
+    var N = cnt || TL_N[lv];
     var el = set.ev.map(function (e, i) { return Object.assign({ o: i }, e); }).filter(function (e) { return TL_RANK[e.l] <= TL_RANK[lv]; });
     var mine = L.shuffle(el.filter(function (e) { return e.l === lv; })), rest = L.shuffle(el.filter(function (e) { return e.l !== lv; }));
-    var want = lv === 'k' ? TL_N.k : Math.min(mine.length, lv === 'c' ? 3 : 2);
-    var pick = mine.slice(0, want).concat(rest).slice(0, TL_N[lv]);
-    if (pick.length < TL_N[lv]) pick = pick.concat(mine.slice(want)).slice(0, TL_N[lv]);
+    var want = lv === 'k' ? N : Math.min(mine.length, lv === 'c' ? 3 : 2);
+    var pick = mine.slice(0, want).concat(rest).slice(0, N);
+    if (pick.length < N) pick = pick.concat(mine.slice(want)).slice(0, N);
     pick.sort(function (a, b) { return a.o - b.o; });
     pick.forEach(function (e, i) { e.pos = i; });
     var sh; do { sh = L.shuffle(pick.slice()); } while (sh.filter(function (e, i) { return e.pos === i; }).length > Math.floor(pick.length / 2));
     return sh;
   }
-  function tlStart(lv, team) {
+  function tlStart(lv, team, lvn) {
     L.loadingCard();
     L.load('tline').then(function (d) {
-      var list;
+      var list, c = lvn && window.PGL ? window.PGL.cfg('tline', lvn) : null;   /* levels (Dec 9 2026): 4 cards up to 8, fewer checks */
       if (team) { var T = team.T; if (!T.tlList || T.turn === 0) T.tlList = tlSets(d, lv, T.per * T.teams.length); list = [T.tlList[T.turn % T.tlList.length]]; }
-      else list = tlSets(d, lv, TL_ROUND);
-      L.setS({ title: 'Timeline · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
+      else list = tlSets(d, lv, c ? c.rounds : TL_ROUND);
+      L.setS({ lvl: lvn || 0, c: c, cred: 0, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Timeline · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [] });
       tlNext();
     }, L.loadFail);
   }
+  function tlFit(set, n) {
+    /* one phone screen, no scrolling (Dawn's QC rule): long titles (the MFM story) and short screens take fewer cards */
+    if (window.innerWidth >= 560) return n;
+    var avg = set.ev.reduce(function (a, e) { return a + e.t.length; }, 0) / set.ev.length, h = window.innerHeight;
+    if (avg > 50) n = Math.min(n, h < 620 ? 3 : 4);
+    else if (h < 620) n = Math.min(n, 5);
+    return n;
+  }
   function tlNext() {
-    var s = L.S(); s.set = s.list[s.i]; s.cards = tlCards(s.set, s.lv); s.sel = -1; s.tries = 0; s.lock = {}; s.over = false; s.t0 = Date.now(); s.phase = 'tl';
+    var s = L.S(); s.set = s.list[s.i]; s.cards = tlCards(s.set, s.lv, tlFit(s.set, s.c ? s.c.events : TL_N[s.lv])); s.sel = -1; s.tries = 0; s.lock = {}; s.over = false; s.t0 = Date.now(); s.phase = 'tl';
     tlFrame();
     L.clearAll(); if (s.lv === 'c') L.every(function () { var t = document.querySelector('#play-app .tl-clock'); if (t) t.textContent = Math.floor((Date.now() - s.t0) / 1000) + 's'; }, 500);
   }
   function tlFrame(note) {
-    var s = L.S(), cards = s.cards, max = TL_TRIES[s.lv];
+    var s = L.S(), cards = s.cards, max = s.c ? s.c.checks : TL_TRIES[s.lv];
     L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng tl ' + kidsCls(s.lv) + '">' + L.helpBtn('tline') +
-      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Timeline') + ' &middot; ' + LV[s.lv].name + (s.lv === 'c' && !s.over ? ' &middot; <span class="tl-clock">0s</span>' : '') + '</p>' +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Timeline') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + (s.lv === 'c' && !s.over ? ' &middot; <span class="tl-clock">0s</span>' : '') + '</p>' +
       '<h2 class="st-h tl-h">' + esc(s.set.t) + '</h2>' +
-      '<p class="tl-sub">' + (s.over ? (s.got ? 'In order!' : 'Here is the right order') + ' &middot; tap a card to read its verse' : 'First at the top, last at the bottom. Tap two cards to swap them.' + (max < 99 ? ' ' + (max - s.tries) + (max - s.tries === 1 ? ' check' : ' checks') + ' left.' : '')) + '</p>' +
+      '<p class="tl-sub">' + (s.over ? (s.got ? 'In order!' : 'Here is the right order') + ' &middot; tap a card to read its verse' : '<span class="tl-how">First at the top, last at the bottom. Tap two cards to swap them. </span>' + (max < 99 ? '' + (max - s.tries) + (max - s.tries === 1 ? ' check' : ' checks') + ' left.' : '')) + '</p>' +
       '<ol class="tl-list">' + cards.map(function (c, i) {
         var lk = s.lock[i], sel = s.sel === i;
         if (s.over) return '<li class="tl-c done' + (s.wrongAt && s.wrongAt[c.pos] ? ' was' : '') + '"><details><summary><span class="tl-n">' + (i + 1) + '</span><span class="tl-e" aria-hidden="true">' + esc(c.e) + '</span><span class="tl-t">' + esc(c.t) + '<small>' + esc(c.r) + '</small></span></summary><blockquote class="tl-v">' + (c.m ? esc(c.v) + ' <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.s) + '</a>' : '&ldquo;' + esc(c.v) + '&rdquo; <a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a>') + '</blockquote></details></li>';
@@ -256,10 +274,10 @@
     if (!wrong) {
       L.clearAll(); s.over = true; s.got = true;
       var raw = s.lv === 'c' ? Math.round((TL_BASE[Math.min(s.tries, 4) - 1] * 0.8) + Math.max(0, 100 - (Date.now() - s.t0) / 600)) : TL_BASE[Math.min(s.tries, 4) - 1];
-      s.gain = pts(s.lv, raw); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(['🟩', '🟨', '🟧', '🟧'][Math.min(s.tries, 4) - 1]);
+      s.gain = pts(s.lv, raw); s.pts += s.gain; s.right++; s.cred = (s.cred || 0) + Math.max(0.5, 1 - 0.2 * (s.tries - 1)); s.marks.push(1); s.grid.push(['🟩', '🟨', '🟧', '🟧'][Math.min(s.tries, 4) - 1]);
       L.topPts(); tlFrame(); if (!s.team) X.confetti(); return;
     }
-    if (s.tries >= TL_TRIES[s.lv]) {
+    if (s.tries >= (s.c ? s.c.checks : TL_TRIES[s.lv])) {
       L.clearAll(); s.over = true; s.got = false; s.gain = 0; s.marks.push(0); s.grid.push('🟥');
       s.wrongAt = {}; s.cards.forEach(function (c, i) { if (c.pos !== i) s.wrongAt[c.pos] = 1; });
       s.cards = s.cards.slice().sort(function (a, b) { return a.pos - b.pos; }); tlFrame(); return;
@@ -268,6 +286,14 @@
   }
   function tlEnd() {
     var s = L.S(); s.score = s.right; s.n = s.list.length;
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, e0 = s.list[0].ev[0];
+      window.PGL.card({ id: 'tline', n: lvl, frac: s.cred / s.n, lb: 'tline', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">timelines in order</span>',
+        line: s.right === s.n ? (s.cred === s.n ? 'All in order on the first check.' : 'All in order. First-check answers earn 3 stars.') : s.right + ' of ' + s.n + ' in order.', verse: e0 ? { r: e0.r, u: e0.u } : null,
+        shareLine: s.right + '/' + s.n + ' timelines in order', grid: s.grid.join(''), gotw: X.gotwId() === 'tline',
+        next: function (m) { tlStart(window.PGL.cfg('tline', m).lv, null, m); }, retry: function () { tlStart(s.lv, null, lvl); } });
+      return;
+    }
     L.result({ id: 'tline', lb: 'tline', win: s.right === s.n, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">timelines in order</span>',
       rank: s.right === s.n ? 'Master of the story!' : s.right ? 'Well done!' : 'Read the story again!', msg: 'Every card shows where it comes from. Knowing the order helps you understand the whole story.',
       k: 'Timeline · ' + LV[s.lv].name, shareTitle: 'Timeline (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' in order (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
@@ -434,23 +460,24 @@
 
   /* ================================================================ Escape Room (a new room every Monday) */
   var ES_NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20, thirty: 30, forty: 40 };
-  X.games.escape = function () { intro('escape', function (lv) { esStart(lv); }, null, 'This week&rsquo;s room'); };
+  X.games.escape = function () { intro('escape', function (lv) { esStart(lv); }, null, 'This week&rsquo;s room', null, function (n) { esStart(window.PGL.cfg('escape', n).lv, n); }); };
   function esRoom(d) {
     var wk = W.monday(), rs = d.rooms, i = Math.round((Date.parse(wk) - Date.parse(rs[0].week)) / (7 * 864e5));
     return rs[((Math.max(0, i) % rs.length) + rs.length) % rs.length];
   }
-  function esStart(lv) {
+  function esStart(lv, lvn) {
     L.loadingCard();
     L.load('escape').then(function (d) {
-      var R = esRoom(d), done = (ls('mfm-es-done') || {})[W.monday() + '|' + R.id];
-      L.setS({ title: 'Escape Room · ' + LV[lv].name, today: L.today(), lv: lv, R: R, i: 0, right: 0, n: R.locks.length, marks: [], phase: 'es', replay: !!done, t0: 0 });
+      var c = lvn && window.PGL ? window.PGL.cfg('escape', lvn) : null;   /* levels (Dec 9 2026): one room a level, harder locks by band */
+      var R = c ? d.rooms[(c.room - 1) % d.rooms.length] : esRoom(d), done = !c && (ls('mfm-es-done') || {})[W.monday() + '|' + R.id];
+      L.setS({ lvl: lvn || 0, c: c, miss: 0, title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Escape Room · ' + LV[lv].name, today: L.today(), lv: lv, R: R, i: 0, right: 0, n: R.locks.length, marks: [], phase: 'es', replay: !!done, t0: 0 });
       esIntro();
     }, L.loadFail);
   }
   function esLocks(s) { return '<div class="es-locks" role="img" aria-label="' + s.right + ' of ' + s.n + ' locks open">' + s.R.locks.map(function (x, k) { return '<span class="' + (k < s.right ? 'open' : k === s.i ? 'cur' : '') + '" aria-hidden="true">' + (k < s.right ? '🔓' : '🔒') + '</span>'; }).join('') + '</div>'; }
   function esIntro() {
     var s = L.S(), R = s.R;
-    L.frame('<div class="st-card ng es ' + kidsCls(s.lv) + '">' + L.helpBtn('escape') + '<p class="st-k">This week&rsquo;s room &middot; ' + LV[s.lv].name + '</p><div class="es-emo" aria-hidden="true">' + esc(R.e) + '</div><h2 class="st-h">' + esc(R.title) + '</h2><p class="es-ref">' + esc(R.ref) + '</p><p class="es-intro">' + esc(R.intro) + '</p>' + esLocks(s) +
+    L.frame('<div class="st-card ng es ' + kidsCls(s.lv) + '">' + L.helpBtn('escape') + '<p class="st-k">' + (s.lvl ? '' : 'This week&rsquo;s room &middot; ') + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p><div class="es-emo" aria-hidden="true">' + esc(R.e) + '</div><h2 class="st-h">' + esc(R.title) + '</h2><p class="es-ref">' + esc(R.ref) + '</p><p class="es-intro">' + esc(R.intro) + '</p>' + esLocks(s) +
       (s.replay ? '<p class="st-fine">You escaped this room already this week. Play again for fun; the first escape is the one that counts. A new room opens Monday.</p>' : '') +
       '<button type="button" class="pg-btn gold wide xl es-go" data-focus>Enter the room</button></div>');
     L.bind('.es-go', function () { s.t0 = Date.now(); esLock(); });
@@ -483,7 +510,7 @@
     if (s.open) X.sheet('.es .wa-ans, .es-v, .es-next', true, 'pop');
     L.bindAll('.es-o', function (b) { esTry(b.getAttribute('data-o'), b); });
     var f = document.querySelector('#play-app .es-form'); if (f) { f.addEventListener('submit', function (e) { e.preventDefault(); esTry(f.a.value, f.a); }); setTimeout(function () { try { f.a.focus(); } catch (e) {} }, 80); }
-    L.bind('.es-hint', function () { if (s.hints < 2) { s.hints++; esFrame(); } });
+    L.bind('.es-hint', function () { if (s.hints < 2) { s.hints++; s.miss++; esFrame(); } });
     L.bind('.es-next', function () { if (s.i < s.n - 1) { s.i++; esLock(); } else esWin(); });
   }
   function esNorm(x) { return String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
@@ -498,12 +525,20 @@
       var raw = s.lv === 'k' ? (s.wrong ? 150 : 250) : Math.max(50, 250 - s.hints * 50 - s.wrong * (s.lv === 'c' ? 50 : 30));
       s.gain = pts(s.lv, raw); s.pts += s.gain; L.topPts(); esFrame(); return;
     }
-    s.wrong++; if (s.mode === 'pick' || s.mode === 'pick3') s.tried.push(v);
+    s.wrong++; s.miss++; if (s.mode === 'pick' || s.mode === 'pick3') s.tried.push(v);
     L.shake(el); esFrame(s.mode === 'num' || s.mode === 'word' ? 'The lock did not open. Read the clue again.' : 'Not that one. Try again.');
     var f = document.querySelector('#play-app .es-form input'); if (f) f.value = '';
   }
   function esWin() {
     var s = L.S(), secs = (Date.now() - s.t0) / 1000; s.score = s.right; s.n = s.R.locks.length;
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl;
+      window.PGL.card({ id: 'escape', n: lvl, frac: 1, stars: s.miss === 0 ? 3 : s.miss <= 2 ? 2 : 1, big: '<span class="gx-num">' + esTime(secs * 1000) + '</span><span class="gx-cap">to escape</span>',
+        line: s.miss === 0 ? 'No hints and no wrong tries.' : 'Escape with no hints and no wrong tries for 3 stars.', verse: { r: s.R.ref },
+        shareLine: 'I escaped ' + s.R.title + ' in ' + esTime(secs * 1000), grid: '🔓🔓🔓🔓🚪', gotw: X.gotwId() === 'escape',
+        next: function (m) { esStart(window.PGL.cfg('escape', m).lv, m); }, retry: function () { esStart(s.lv, lvl); } });
+      return;
+    }
     var key = W.monday() + '|' + s.R.id, dn = ls('mfm-es-done') || {}; dn[key] = 1; ls('mfm-es-done', dn);
     L.result({ id: 'escape', lb: s.replay ? null : 'escape', win: true, big: '<span class="gx-num">' + esTime(secs * 1000) + '</span><span class="gx-cap">to escape</span>',
       rank: 'You escaped!', msg: s.R.out, extra: '<p class="st-fine">A new room opens every Monday at 9:00 AM Central.</p>',
@@ -522,33 +557,33 @@
     n: { good: 9, bad: 6, gap: 820, fall: 0.3, hearts: 3 },
     c: { good: 10, bad: 8, gap: 680, fall: 0.38, hearts: 3 }
   };
-  X.games.catch = function () { intro('catch', function (lv) { ctStart(lv, null); }, function (o) { ctStart(o.T.opt.lv, o); }, 'Play 3 rounds', { perLabel: 'Rounds per team', pers: [1, 2, 3] }); };
+  X.games.catch = function () { intro('catch', function (lv) { ctStart(lv, null); }, function (o) { ctStart(o.T.opt.lv, o); }, 'Play 3 rounds', { perLabel: 'Rounds per team', pers: [1, 2, 3] }, function (n) { ctStart(window.PGL.cfg('catch', n).lv, null, n); }); };
   function ctPickRounds(d, lv, n) {
     var ok = d.rounds.filter(function (r) { return r.lv.indexOf(lv) >= 0; });
     return L.seenPick('mfm-ct-' + lv, ok.length, Math.min(n, ok.length), Math.random).map(function (i) { return ok[i]; });
   }
-  function ctStart(lv, team) {
+  function ctStart(lv, team, lvn) {
     L.loadingCard();
     L.load('catch').then(function (d) {
-      var list;
+      var list, c = lvn && window.PGL ? window.PGL.cfg('catch', lvn) : null;   /* levels (Dec 9 2026): faster words, fewer hearts */
       if (team) { var T = team.T; if (!T.ctList || T.turn === 0) T.ctList = ctPickRounds(d, lv, T.per * T.teams.length); list = [T.ctList[T.turn % T.ctList.length]]; }
-      else list = ctPickRounds(d, lv, CT_ROUND);
-      L.setS({ title: 'Bible Catch · ' + LV[lv].name, today: L.today(), lv: lv, list: list, i: 0, team: team, right: 0, n: 0, marks: [], grid: [] });
+      else list = ctPickRounds(d, lv, c ? c.rounds : CT_ROUND);
+      L.setS({ lvl: lvn || 0, c: c, ctc: c ? Object.assign({}, CT[lv], { fall: CT[lv].fall * c.speed, hearts: c.lives }) : null, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Bible Catch · ' + LV[lv].name, today: L.today(), lv: lv, list: list, i: 0, team: team, right: 0, n: 0, marks: [], grid: [] });
       ctReady();
     }, L.loadFail);
   }
   function ctReady() {
     var s = L.S(), r = s.list[s.i];
     L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ct-ready ' + kidsCls(s.lv) + '">' + L.helpBtn('catch') +
-      '<p class="st-k">' + (s.list.length > 1 ? 'Round ' + (s.i + 1) + ' of ' + s.list.length : 'Your round') + ' &middot; ' + LV[s.lv].name + '</p>' +
+      '<p class="st-k">' + (s.list.length > 1 ? 'Round ' + (s.i + 1) + ' of ' + s.list.length : 'Your round') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p>' +
       '<div class="gx-ico c-catch">' + ICON.catch + '</div><h2 class="st-h">' + esc(r.t) + '</h2>' +
       (r.ref ? '<p class="ct-ref">' + esc(r.mfm ? 'From the ministry' : r.ref) + '</p>' : '') +
-      '<p class="st-fine">' + (CT[s.lv].hearts ? 'Let the others fall. A wrong catch costs a heart.' : 'Let the others fall. Take your time.') + '</p>' +
+      '<p class="st-fine">' + ((s.ctc || CT[s.lv]).hearts ? 'Let the others fall. A wrong catch costs a heart.' : 'Let the others fall. Take your time.') + '</p>' +
       '<button type="button" class="pg-btn gold wide ct-go" data-focus>Start</button></div>', s.team ? 'team' : '');
     L.bind('.ct-go', ctPlay);
   }
   function ctQueue(r, lv) {
-    var c = CT[lv], good = L.shuffle(r.good.slice()), bad = L.shuffle(r.bad.slice()), g = [], b = [];
+    var c = typeof lv === 'string' ? CT[lv] : lv, good = L.shuffle(r.good.slice()), bad = L.shuffle(r.bad.slice()), g = [], b = [];
     var ng = Math.min(c.good, r.good.length < 6 ? r.good.length * 2 : r.good.length);
     while (g.length < ng) g = g.concat(L.shuffle(good.slice())).slice(0, ng);
     while (b.length < c.bad) b = b.concat(L.shuffle(bad.slice())).slice(0, c.bad);
@@ -562,8 +597,8 @@
     return q;
   }
   function ctPlay() {
-    var s = L.S(), r = s.list[s.i], c = CT[s.lv];
-    s.round = { q: ctQueue(r, s.lv), got: [], wrong: [], missed: 0, pts: 0, combo: 0, hearts: c.hearts, nGood: 0, fell: {} };
+    var s = L.S(), r = s.list[s.i], c = s.ctc || CT[s.lv];
+    s.round = { q: ctQueue(r, c), got: [], wrong: [], missed: 0, pts: 0, combo: 0, hearts: c.hearts, nGood: 0, fell: {} };
     s.round.nGood = s.round.q.filter(function (x) { return x.ok; }).length;
     s.phase = 'ct';
     var hearts = c.hearts ? '<span class="ct-hearts" aria-label="' + c.hearts + ' hearts left">' + new Array(c.hearts + 1).join('<i aria-hidden="true"></i>') + '</span>' : '';
@@ -576,7 +611,7 @@
     ctLoop();
   }
   function ctLoop() {
-    var s = L.S(), r = s.list[s.i], R = s.round, c = CT[s.lv];
+    var s = L.S(), r = s.list[s.i], R = s.round, c = s.ctc || CT[s.lv];
     var area = document.querySelector('#play-app .ct-area'), bk = area.querySelector('.ct-bk'), bar = document.querySelector('#play-app .ct-bar i'), sr = document.querySelector('#play-app .ct-sr');
     var W = area.clientWidth, H = area.clientHeight, bkW = bk.offsetWidth, x = (W - bkW) / 2, want = x, keys = 0, drops = [], qi = 0, last = 0, nextAt = 600, t0 = 0, run = true, done = false, paused = false;
     var speed = H * c.fall * (W < 560 ? 1.08 : 1);   /* px per second */
@@ -670,6 +705,14 @@
   }
   function ctEnd() {
     var s = L.S(), score = s.right, n = s.n; s.score = Math.min(score, n); s.n = Math.min(n, 30);
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, r0 = s.list[0];
+      window.PGL.card({ id: 'catch', n: lvl, frac: n ? Math.min(1, score / n) : 0, lb: 'catch', big: '<span class="gx-num">' + score + '<small>/' + n + '</small></span><span class="gx-cap">caught</span>',
+        line: score >= n ? 'A perfect basket!' : score + ' of ' + n + ' caught.', verse: r0.ref && !r0.mfm ? { r: r0.ref } : null,
+        shareLine: score + '/' + n + ' caught', grid: s.grid.join(''), gotw: X.gotwId() === 'catch',
+        next: function (m) { ctStart(window.PGL.cfg('catch', m).lv, null, m); }, retry: function () { ctStart(s.lv, null, lvl); } });
+      return;
+    }
     L.result({ id: 'catch', lb: 'catch', win: score >= n * 0.8, big: '<span class="gx-num">' + score + '<small>/' + n + '</small></span><span class="gx-cap">caught</span>',
       rank: score >= n ? 'Perfect basket!' : score >= n * 0.8 ? 'Great catching!' : score >= n * 0.5 ? 'Well done!' : 'Keep practising!',
       msg: 'Every list comes from the Bible or the ministry. The more you play, the more of them you will know by heart.',

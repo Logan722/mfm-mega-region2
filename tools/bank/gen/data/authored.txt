@@ -71,7 +71,6 @@ a|To which prophet did God say, "Before I formed thee in the belly I knew thee"?
 k|In which town was Jesus born?|Bethlehem|Nazareth|Jerusalem|Capernaum|Matthew 2:1|Bethlehem,Jesus
 k|In which town did Jesus grow up?|Nazareth|Bethlehem|Capernaum|Bethany|Luke 2:51|Nazareth
 k|What was the name of Jesus' mother?|Mary|Martha|Elisabeth|Anna|Matthew 1:18|Mary,Jesus
-a|Which angel was sent to Mary?|Gabriel|Michael|Raphael|Uriel|Luke 1:26-27|Gabriel,Mary
 k|Who baptized Jesus?|John the Baptist|Peter|Andrew|Philip|Matthew 3:13|John,baptized
 a|In which river was Jesus baptized?|The Jordan|The Nile|The Euphrates|The Kidron|Matthew 3:13|Jordan
 k|How many days did Jesus fast in the wilderness?|Forty|Seven|Twelve|Three|Matthew 4:2|forty
@@ -157,10 +156,6 @@ a|How often did Jesus tell Peter to forgive?|Seventy times seven|Seven times|Thr
 a|Who was the father of John the Baptist?|Zacharias|Joseph|Simeon|Zebedee|Luke 1:13|Zacharias,John
 a|Which old man took baby Jesus in his arms and blessed God?|Simeon|Zacharias|Eli|Joseph|Luke 2:25-28|Simeon,arms
 a|Which aged prophetess gave thanks when she saw baby Jesus?|Anna|Elisabeth|Huldah|Deborah|Luke 2:36-38|Anna,prophetess
-k|Who came from the east to worship baby Jesus?|Wise men|Fishermen|Soldiers|Priests|Matthew 2:1|wise,east
-k|What gifts did the wise men bring?|Gold, frankincense and myrrh|Gold, silver and bronze|Bread, wine and oil|Lambs, doves and incense|Matthew 2:11|gold,frankincense,myrrh
-k|Who told the shepherds that Jesus was born?|An angel|A star|The wise men|Mary|Luke 2:8-10|shepherds,angel
-k|Where was baby Jesus laid?|In a manger|In a cradle|In a basket|In the temple|Luke 2:7|manger
 a|Which king had the children of Bethlehem killed?|Herod|Pilate|Caesar Augustus|Archelaus|Matthew 2:16|Herod,slew
 a|Who was Caesar when Jesus was born?|Caesar Augustus|Tiberius|Nero|Claudius|Luke 2:1|Augustus
 a|On which day did God make man?|The sixth day|The first day|The seventh day|The third day|Genesis 1:26-31|man,sixth

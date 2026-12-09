@@ -63,15 +63,15 @@
       case 'pairs':
         c.pairs = n <= 5 ? 6 : n <= 10 ? 8 : 10; c.flips = n <= 5 ? 0 : c.pairs * 2 + lerp(10, 4, n, 6, 15); c.secs = n > 10 ? lerp(90, 60, n, 11, 15) : 0; break;
       case 'catch':
-        c.speed = M ? 1.9 : 1 + (n - 1) * 0.065; c.lives = n <= 5 ? 5 : n <= 10 ? 4 : 3; c.bad = n <= 5 ? 0.3 : n <= 10 ? 0.4 : 0.5; break;
+        c.lv = n <= 3 ? 'k' : n <= 5 ? 'e' : n <= 10 ? 'n' : 'c'; c.speed = M ? 1.15 : 1 + ((n - 1) % 5) * 0.04; c.lives = c.lv === 'k' ? 0 : n <= 10 ? 3 : 2; c.rounds = 2; break;   /* lives 0 = no hearts lost on the first levels */
       case 'cross':
         c.pool = n <= 10 ? 'k' : n <= 20 ? 'e' : n <= 25 ? 'n' : 'c'; c.hints = n <= 10 ? 3 : n <= 20 ? 1 : 0; break;
       case 'tline':
-        c.events = n <= 7 ? 4 : n <= 14 ? 6 : 8; c.lives = n <= 7 ? 3 : n <= 14 ? 2 : 1; break;
+        c.lv = n <= 3 ? 'k' : n <= 7 ? 'e' : n <= 14 ? 'n' : 'c'; c.events = n <= 3 ? 4 : n <= 7 ? 5 : n <= 14 ? 6 : 7; c.checks = n <= 3 ? 99 : n <= 7 ? 4 : n <= 14 ? 3 : 2; c.rounds = 2; break;   /* checks = tries at "Check the order" */
       case 'emoji':
-        c.mode = n <= 8 ? 4 : n <= 16 ? 6 : 0; c.items = n <= 8 ? 5 : n <= 16 ? 8 : 6; c.pool = n <= 4 ? 'k' : n <= 8 ? 'e' : n <= 16 ? 'n' : 'c'; break;
+        c.lv = n <= 4 ? 'k' : n <= 8 ? 'e' : n <= 16 ? 'n' : 'c'; c.items = n <= 4 ? 4 : n <= 16 ? 5 : 6; break;   /* choices and the clock come from the pool: 3, 4, 4, 6 choices */
       case 'escape':
-        c.room = M ? ((n - 1) % t) + 1 : n; c.timed = M; break;
+        c.room = M ? ((n - 1) % t) + 1 : n; c.lv = M ? 'c' : n === 1 ? 'k' : n <= 3 ? 'e' : n <= 5 ? 'n' : 'c'; break;   /* one room a level; the room's locks get harder with the band */
     }
     return c;
   }
@@ -197,10 +197,10 @@
     return info;
   }
   function starTxt(n) { return n ? new Array(n + 1).join('⭐') : 'not yet'; }
-  function review(html) {
+  function review(html, title) {
     var st = document.getElementById('play-app'), box = document.createElement('div');
-    box.className = 'gx-howbox lv-revbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'The answers');
-    box.innerHTML = '<div class="gx-howin lv-revin"><h3>The answers</h3><div class="lv-revbody">' + html + '</div><button type="button" class="pg-btn gold gx-howok">Close</button></div>';
+    box.className = 'gx-howbox lv-revbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', title || 'The answers');
+    box.innerHTML = '<div class="gx-howin lv-revin"><h3>' + esc(title || 'The answers') + '</h3><div class="lv-revbody">' + html + '</div><button type="button" class="pg-btn gold gx-howok">Close</button></div>';
     st.appendChild(box); var ok = box.querySelector('.gx-howok'); setTimeout(function () { try { ok.focus(); } catch (e) {} }, 30);
     ok.addEventListener('click', function () { box.remove(); }); box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
   }
@@ -263,7 +263,11 @@
       .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.st) throw j; var o = merge(null, j.st); o.code = j.code; put(o); sync(); return o; });
   }
   /* the "Your rank" card on /play + the save-code sheet */
+  function storyXp() {   /* Bible Stories chapters (their own pages) leave a note; the first finish of each chapter earns Rank XP here */
+    try { var q = JSON.parse(localStorage.getItem('mfm-story-xp') || '[]'); localStorage.removeItem('mfm-story-xp'); q.slice(0, 10).forEach(function () { award({ id: 'story', kind: 'story', frac: 1 }); }); } catch (e) {}
+  }
   function hub() {
+    storyXp();
     var s0 = get();
     document.querySelectorAll('.pg-games .pg-tile[data-game]').forEach(function (t) {
       var id = t.getAttribute('data-game'); if (!N[id]) return; var u = cur(id), art = t.querySelector('.pg-art'), tag = t.querySelector('.lv-tag'); if (!art) return;

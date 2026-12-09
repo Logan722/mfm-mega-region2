@@ -19,7 +19,7 @@
     escape: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="4" class="w"/><rect x="20" y="12" width="24" height="40" rx="2" class="w2"/><circle cx="38" cy="33" r="3" class="d"/><rect x="40" y="38" width="16" height="14" rx="3" class="f"/><path d="M44 38v-4a4 4 0 0 1 8 0v4" class="s2"/></svg>'
   };
   var G = {
-    bquiz: { name: 'Quiz', line: 'Pick Easy, Normal or Challenge, then play Quick 10 or the 60-second Blitz. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
+    bquiz: { name: 'Quiz', line: 'Climb 30 levels in Quiz Climb, or race the 60-second Blitz. Questions from the Bible, MFM and our pastors\u2019 books.', badges: ['Daily', 'Solo', 'Team'], lb: 1 },
     word: { name: 'Word of the Day', line: 'Guess the Bible word in six tries, then read the verse it comes from.', badges: ['Daily', 'Solo'], lb: 1, gone: 1 },   /* removed Dec 2 2026 (Dawn): kept only so old scores in a profile still have a name */
     connect: { name: 'Connections', line: '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },
     wheel: { name: 'Word Connect', line: 'Swipe the letters to make words and unlock a verse.', badges: ['Daily', 'Solo', 'Team'], lb: 1, team: 1 },

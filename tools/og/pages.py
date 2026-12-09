@@ -91,7 +91,7 @@ PAGES = {
 
 # Play & Grow: every game gets its own address /play/<id> (a small page with that game's preview that opens the game)
 GAMES = {
-    'bquiz': ('Quiz', 'Pick Easy, Normal or Challenge, then play Quick 10 or the 60-second Blitz. Questions from the Bible, MFM and our pastors’ books.'),
+    'bquiz': ('Quiz', 'Climb 30 levels in Quiz Climb, or race the 60-second Blitz. Questions from the Bible, MFM and our pastors’ books.'),
     'connect': ('Connections', '16 words, 4 hidden groups from the Bible and the ministry. Find them with 4 mistakes or fewer.'),
     'wheel': ('Word Connect', 'Swipe the letters to make words and unlock a verse.'),
     'whoami': ('Who Am I?', 'Clues about a Bible person, one at a time. The fewer you need, the more you score.'),

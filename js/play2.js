@@ -171,9 +171,9 @@
     var n = stage.querySelector('.st-top .st-name'); if (!n) return;
     n.style.fontSize = ''; n.style.letterSpacing = ''; n.classList.remove('two');
     var fs = parseFloat(getComputedStyle(n).fontSize) || 14, k = 0;
-    if (n.scrollWidth > n.clientWidth + 1) n.style.letterSpacing = '.04em';
-    while (n.scrollWidth > n.clientWidth + 1 && fs > 10.5 && k++ < 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
-    if (n.scrollWidth > n.clientWidth + 1) { n.style.fontSize = ''; n.classList.add('two'); }
+    if (n.scrollWidth > n.clientWidth) n.style.letterSpacing = '.04em';
+    while (n.scrollWidth > n.clientWidth && fs > 10.5 && k++ < 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
+    if (n.scrollWidth > n.clientWidth) { n.style.fontSize = ''; n.classList.add('two'); }
   }
   X.fitName = fitName;
   function frame(inner, extra) {
@@ -181,7 +181,7 @@
       '<div class="st-name">' + (S ? esc(titleOf()) : 'Play &amp; Grow') + '</div><div class="st-pts"><b>' + (S ? fmt(S.pts) : 0) + '</b><small>pts</small></div></div>';
     stage.className = 'pg-stage on' + (S && S.mode === 'kids' ? ' kids' : '') + (extra ? ' ' + extra : '');
     stage.innerHTML = '<div class="st-glow" aria-hidden="true"></div>' + top + '<div class="st-body">' + inner + '</div>';
-    stage.scrollTop = 0; fitName(); if (window.requestAnimationFrame) requestAnimationFrame(fitName);
+    stage.scrollTop = 0; fitName(); if (window.requestAnimationFrame) requestAnimationFrame(fitName); setTimeout(fitName, 350); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);   /* late fonts or a late title change must never leave "DAY 3 O…" */
     splitRes(stage.querySelector('.st-body>.st-res'));
     splitIntro(stage.querySelector('.st-body>.st-card:not(.st-res)'));
     stage.querySelector('.st-x').addEventListener('click', close);
@@ -456,7 +456,7 @@
     if (!m.c) return null;
     return { c: m.c, ids: m.q ? m.q.split(',').slice(0, 20) : null, seed: m.seed || '', d: m.d || '', lv: m.lv || '', n: (m.n || 'A friend').slice(0, 20), s: +m.s || 0, p: +m.p || 0, t: +m.t || 0, g: m.g || '' };
   }
-  function gameName(c) { return c === 'quiz' ? 'Quick 10' : c === 'daily' ? 'Daily 10' : c === 'kids' ? 'Kids Mode' : c === 'blitz' ? '60-second Blitz' : c === 'word' ? 'Word of the Day' : (BANK.packs[c] ? BANK.packs[c].label : 'Play & Grow'); }
+  function gameName(c) { return c === 'quiz' ? 'Quiz Climb' : c === 'daily' ? 'Daily 10' : c === 'kids' ? 'Kids Mode' : c === 'blitz' ? '60-second Blitz' : c === 'word' ? 'Word of the Day' : (BANK.packs[c] ? BANK.packs[c].label : 'Play & Grow'); }
   function challengeIntro(ch) {
     open(); S = null;
     var what = ch.c === 'word' ? (ch.g && ch.g !== 'X' ? 'got it in ' + ch.g + '/6' : 'played today&rsquo;s word') : ch.c === 'blitz' ? ch.s + ' right in 60 seconds' : ch.s + '/' + (ch.t || 10) + ' &middot; ' + fmt(ch.p) + ' pts';

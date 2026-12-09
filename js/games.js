@@ -153,15 +153,19 @@
     var isG = X.gotwId() === id;
     var lb = !o.lb ? '' : p.guest ? '<div class="st-lb"><b>Want your points on the leaderboard?</b><button type="button" class="pg-btn light gx-join">Add my name and branch</button></div>'
       : '<div class="st-lb"><span class="st-mini big">' + esc(X.initials(p.nick)) + '</span><span><b>+' + fmt(s.pts) + ' pts for ' + esc(X.placeOf(p)) + '</b><small>' + (isG ? 'Game of the Week: counts double. Adding&hellip;' : 'Adding to this week&rsquo;s leaderboard&hellip;') + '</small></span></div>';
+    /* phones: a long list under the result (verses, groups) opens in a sheet, so the result fits one screen (Dawn's QC rule) */
+    var nV = o.extra ? (o.extra.match(/<blockquote|class="cn-found/g) || []).length : 0, sheetExtra = !!(o.extra && window.PGL && window.innerWidth < 700 && (nV > 1 || o.extra.length > 420));
+    var extraLabel = o.extraLabel || (/<blockquote/.test(o.extra || '') ? (nV > 1 ? 'Read the ' + nV + ' verses' : 'Read the verse') : 'See the answers');
     var link = X.SITE + '/' + id; // /play/<game>: a link with that game's own preview (tools/share_meta.py)
     var share = 'MFM Play & Grow — ' + (o.shareTitle || g.name) + ': ' + o.shareLine + (o.grid ? '\n' + o.grid : '') + '\n' + (o.daily ? 'Same puzzle for everyone today. ' : '') + 'Can you beat me? ' + link;
     frame('<div class="st-confetti" aria-hidden="true"></div><div class="st-card st-res gx-res"><p class="st-k">' + esc(o.k || g.name) + '</p>' +
-      '<div class="gx-big">' + o.big + '</div><h2 class="st-rank">' + esc(o.rank) + '</h2><p class="st-msg">' + esc(o.msg) + '</p>' + (o.extra || '') +
+      '<div class="gx-big">' + o.big + '</div><h2 class="st-rank">' + esc(o.rank) + '</h2><p class="st-msg">' + esc(o.msg) + '</p>' + (o.extra ? (sheetExtra ? '<button type="button" class="pg-btn ghost gx-extra">' + extraLabel + '</button>' : o.extra) : '') +
       '<div class="st-tally"><div><b>' + fmt(s.pts) + '</b><small>points</small></div>' + (o.tally || '') + '</div>' + (window.PGL && !(o.daily && !o.lb) ? window.PGL.strip(window.PGL.award({ id: id, frac: o.frac != null ? o.frac : o.win ? 1 : 0.5, kind: 'play', replay: !!(o.daily && s.replay), gotw: isG })) : '') + lb +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>Challenge a friend</a>' + (o.againLabel ? '<button type="button" class="pg-btn light gx-again">' + o.againLabel + '</button>' : '') + '</div>' +
       (o.daily ? '<p class="st-fine">A new puzzle every day at midnight Central time.</p>' : '') +
-      '<div class="st-acts two"><button type="button" class="pg-btn ghost gx-more">Play another game</button><button type="button" class="pg-btn ghost gx-board">See the leaderboard</button></div></div>', 'done');
+      '<div class="st-acts two"><button type="button" class="pg-btn ghost gx-more">More games</button><button type="button" class="pg-btn ghost gx-board">Leaderboard</button></div></div>', 'done');
     if (o.win) X.confetti();
+    if (sheetExtra) bind('.gx-extra', function () { window.PGL.review(o.extra, /<blockquote/.test(o.extra) ? (nV > 1 ? 'The verses' : 'The verse') : 'The answers'); });
     if (o.again) bind('.gx-again', o.again);
     bind('.gx-more', function () { X.close(); X.scrollToId('games'); });
     bind('.gx-board', function () { X.close(); X.scrollToId('leaderboard'); });
@@ -261,7 +265,7 @@
       return;
     }
     result({ id: 'connect', k: s.title, lb: again || s.practice ? null : 'connect', daily: !s.practice, win: won, big: '<span class="gx-num">' + s.found.length + '<small>/4</small></span><span class="gx-cap">groups found</span>', rank: won ? (s.miss === 0 ? 'Perfect!' : 'Well done!') : 'So close!', msg: won ? 'You found every group' + (s.miss ? ' with ' + s.miss + (s.miss === 1 ? ' mistake.' : ' mistakes.') : ' with no mistakes.') : 'Here are the four groups.',
-      extra: '<div class="cn-all">' + all + '</div>', tally: '<div><b>' + s.miss + '</b><small>mistakes</small></div>', shareLine: s.found.length + '/4', grid: grid, shareTitle: s.title, againLabel: 'Play a practice puzzle', again: function () { cnStart(null, true); } });
+      extra: '<div class="cn-all">' + all + '</div>', extraLabel: 'See the groups', tally: '<div><b>' + s.miss + '</b><small>mistakes</small></div>', shareLine: s.found.length + '/4', grid: grid, shareTitle: s.title, againLabel: 'Play a practice puzzle', again: function () { cnStart(null, true); } });
   }
 
   /* ================================================================ Bible Word Connect */

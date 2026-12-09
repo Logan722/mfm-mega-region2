@@ -477,6 +477,9 @@ def build_sitemap(live_pages):
     return len(urls)
 
 def main():
+    # Dawn, Dec 7 2026 (firm): no Christmas or nativity content in any game or quiz; a regenerated bank can't bring it back
+    import subprocess, sys as _sys
+    subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bank', 'strip_nativity.py')], check=False)
     # Media library <- YouTube channel (new uploads get a card + message page; skip with MFM_NO_FEED=1)
     if not os.environ.get('MFM_NO_FEED'):
         subprocess.run([sys.executable, str(ROOT / 'tools' / 'sync_media.py')], check=False)

@@ -18,9 +18,6 @@ BREAD|Jesus is the ___ of life|Man shall not live by ___ alone|Matthew 4:4|k
 WINE|Jesus turned water into ___|The first miracle, at Cana: water made ___|John 2:9|k
 WATER|Jesus walked on it|Jesus offered living ___ at the well|John 4:10|k
 SEA|Moses parted the Red ___|The LORD caused the ___ to go back by a strong east wind|Exodus 14:21|k
-STAR|The wise men followed it|We have seen his ___ in the east|Matthew 2:2|k
-GOLD|A gift of the wise men|___, frankincense and myrrh|Matthew 2:11|k
-MYRRH|A gift of the wise men|Gold, frankincense and ___|Matthew 2:11|n
 KING|David became one|___ of kings, and Lord of lords|Revelation 19:16|k
 CROWN|A king wears one|The ___ of life, for him that endureth|James 1:12|k
 SHEEP|A shepherd looks after them|Rejoice with me; I have found my ___ which was lost|Luke 15:6|k
@@ -153,8 +150,6 @@ KEYS|The ___ of the kingdom of heaven|Given to Peter: the ___ of the kingdom|Mat
 ROCK|The wise man built on it|The wise man built his house upon a ___|Matthew 7:24|k
 SAND|The foolish man built on it|The foolish man built his house upon the ___|Matthew 7:26|k
 HOUSE|In my Father's ___ are many mansions|In my Father's ___ are many mansions|John 14:2|n
-BABE|Baby Jesus wrapped in swaddling clothes|Ye shall find the ___ wrapped in swaddling clothes|Luke 2:12|n
-MANGER|Baby Jesus was laid in one|There was no room for them in the inn|Luke 2:7|k
 CAMEL|It cannot go through the eye of a needle|Easier for it to go through the eye of a needle|Matthew 19:24|k
 COLT|Jesus rode one into Jerusalem|They brought it to Jesus and cast their garments on it|Mark 11:7|n
 FROGS|They covered the land of Egypt|They came up and covered the land of Egypt|Exodus 8:6|k

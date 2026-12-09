@@ -172,6 +172,8 @@ Every new game, and every change to an old one, is checked against this list bef
 
 **Content**
 - Nothing about Christmas or the nativity, clues included (manger, swaddling clothes, the wise men's star, gold and myrrh, "unto you is born").
+  That covers the annunciation (Gabriel to Mary), the shepherds and angels of Luke 2, Simeon and Anna with baby Jesus, and Herod and the children too. tools/bank/strip_nativity.py runs on every build and drops such items from js/games and js/quiz (crossword clues are only flagged; rewrite them, because grids use the words).
+- Every level of a game, including its hardest, fits a 320x568 phone: long verses, many timeline cards and long MFM titles must take fewer pieces or cards (Dec 9 2026).
 - Clues are exact and fair for their level (not "the state of Akure" for ONDO, not a vague "A sycomore ___").
 - Never bring back Word of the Day (removed Dec 2) or Daily Verse (banned Dec 8): not as Game of the Week, on the shelf or as a carry-over.
 - Easy / Normal / Challenge only. No Kids mode and no age labels.
