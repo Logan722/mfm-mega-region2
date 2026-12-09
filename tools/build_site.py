@@ -515,6 +515,8 @@ def main():
     games += quiz_pages.build(ROOT, write, share_meta.set_share)
     import story_text_pages                        # /bible-stories + /bible-stories/<character>: the stories in text (Dec 9 discoverability step 6)
     games += story_text_pages.build(ROOT, write, share_meta.set_share)
+    import branch_local                            # branch pages: local text + nearest branches + FAQ; /churches/<state|metro> hubs (Dec 9 growth plan)
+    games += branch_local.build(ROOT, write, share_meta.set_share)
     import prayer_pages                            # /prayer-points + /prayer-points/<night> + /tonight: prayer points per HD/OHE night (Dec 9 growth plan)
     games += prayer_pages.build(ROOT, write, share_meta.set_share)
     sys.path.insert(0, str(ROOT / 'tools' / 'yearend'))
