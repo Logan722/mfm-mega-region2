@@ -270,6 +270,33 @@
     }, function () { frame('<div class="st-card st-load"><p>Sorry &mdash; the questions didn&rsquo;t load. Check your connection and try again.</p></div>'); });
   }
 
+  /* ---------- Quiz Climb: the Quiz as levels (Dawn, Dec 9 2026; Quick 10 renamed). js/levels.js sets each level's length,
+     difficulty and time; every fifth level is a theme level. */
+  function beginClimb(n) {
+    var c = window.PGL.cfg('bquiz', n), packs = c.pack ? [c.pack] : topicPacks(ALLT);
+    loading();
+    need(packs).then(function () {
+      var r = rng('climb' + n + Math.random()), qs;
+      if (c.pack) { var plan = planFor(c.q, c.diff), taken = {}; qs = []; for (var i = 0; i < c.q; i++) { var q = pickLv([c.pack], plan[i], r, taken); if (q) { taken[q.id] = 1; qs.push(q); } } qs = byLevel(qs); if (qs.length < c.q) qs = qs.concat(mixAll(c.q - qs.length, r, c.diff)); }
+      else qs = mixAll(c.q, r, c.diff);
+      markSeen(qs);
+      S = { diff: c.diff, base: DIFF[c.diff].base, mode: 'quiz', lvl: n, theme: c.theme || '', title: 'Climb ' + (c.mastery ? 'Mastery' : 'Level ' + n), pack: 'quiz', today: ctToday(), ch: null,
+            qs: qs.map(function (q) { return { q: q, order: shuffle(q.options.map(function (o, i) { return i; }), r) }; }), i: 0, score: 0, pts: 0, combo: 0, best: 0, marks: [], T: c.T };
+      showQ();
+    }, function () { frame('<div class="st-card st-load"><p>Sorry &mdash; the questions didn&rsquo;t load. Check your connection and try again.</p></div>'); });
+  }
+  function climbResults() {
+    S.phase = 'r'; addScore();
+    var n = S.qs.length, lvl = S.lvl, firstOk = null;
+    S.qs.forEach(function (x, k) { if (!firstOk && S.marks[k] && x.q.source && /biblegateway/.test(x.q.source.url || '')) firstOk = x.q; });
+    var v = firstOk ? { r: firstOk.source.label.replace(/\s*\(KJV\)\s*$/, ''), u: firstOk.source.url, v: (firstOk.explain || '').replace(/^[^—]*—\s*/, '') } : null;
+    var rev = '<ol class="lv-rv">' + S.qs.map(function (x, k) { var q = x.q; return '<li class="' + (S.marks[k] ? 'ok' : 'no') + '"><b>' + (S.marks[k] ? '✓ ' : '✗ ') + esc(q.q) + '</b><span>' + esc(q.options[q.answer]) + (q.source ? ' · <a href="' + esc(q.source.url) + '" target="_blank" rel="noopener">' + esc(q.source.label) + '</a>' : '') + '</span></li>'; }).join('') + '</ol>';
+    window.PGL.card({ id: 'bquiz', n: lvl, frac: S.score / n, big: '<span class="gx-num">' + S.score + '<small>/' + n + '</small></span><span class="gx-cap">' + (S.theme ? esc(S.theme) : 'right') + '</span>',
+      line: S.score + ' of ' + n + ' right · ' + fmt(S.pts) + ' points.', verse: v, review: rev, shareLine: S.score + '/' + n, grid: S.marks.map(function (m) { return m ? '🔥' : '⬜'; }).join(''),
+      gotw: X.gotwId && X.gotwId() === 'bquiz', next: function (m) { beginClimb(m); }, retry: function () { beginClimb(lvl); } });
+  }
+  X.climb = function (n) { var go = function () { beginClimb(n); }; if (!player()) showWho(go); else go(); };
+
   /* ---------- question ---------- */
   function progress() {
     return '<div class="st-prog" aria-hidden="true" style="grid-template-columns:repeat(' + S.qs.length + ',1fr)">' + S.qs.map(function (x, k) { return '<i class="' + (k < S.i ? (S.marks[k] ? 'ok' : 'no') : k === S.i ? 'now' : '') + '"></i>'; }).join('') + '</div>';
@@ -352,7 +379,7 @@
     var qr = S.qs && S.marks ? S.qs.slice(0, S.marks.length).map(function (x, k) { return x.q.id + (S.marks[k] ? '1' : '0'); }) : S.list && S.marks ? S.list.slice(0, S.marks.length).map(function (x, k) { return x.id + (S.marks[k] ? '1' : '0'); }) : [];
     var qs = qr.length && /^(daily|quiz|kids|blitz)$/.test(mode) ? qr.slice(0, 100).join(',') : '';
     var mine = ls('mfm-quiz-local') || []; mine.push(rec); ls('mfm-quiz-local', mine.slice(-60));   /* this device's history (also the preview fallback) */
-    var body = { dev: devId(), nick: p.nick, branch: p.branch, place: placeOf(p), mode: mode, pts: S.pts, score: S.score, n: rec.n, day: S.today }; if (qs) body.q = qs;
+    var body = { dev: devId(), nick: p.nick, branch: p.branch, place: placeOf(p), mode: mode, pts: S.pts, score: S.score, n: rec.n, day: S.today }; if (qs) body.q = qs; if (window.PGL) body.xp = window.PGL.xp();   /* Rank beside the name on the leaderboard (Dec 9 2026) */
     fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (d) { LB_LIVE = true; if (d && d.error === 'name taken') { var me = ls('mfm-quiz-me'); if (me) { me.taken = true; ls('mfm-quiz-me', me); } lbNote('\u201c' + p.nick + '\u201d is already used by another player, so this score could not be added. Next time you play, add something to your name to make it yours.'); return; } if (d && d.h) { myH = d.h; ls('mfm-quiz-h', d.h); } lbResult(d); loadBoard(true); })
@@ -386,6 +413,7 @@
   (function () { var el = document.getElementById('leaderboard'); if (!el || !window.IntersectionObserver) return; new IntersectionObserver(function (es) { lbVisible = es[0].isIntersecting; if (lbVisible) lbPoll(); else clearTimeout(lbTimer); }, { rootMargin: '200px' }).observe(el); document.addEventListener('visibilitychange', function () { if (!document.hidden) lbPoll(); }); })();
 
   function results() {
+    if (S.lvl && window.PGL) { climbResults(); return; }
     S.phase = 'r';
     var n = S.qs.length, rk = rank(S.score, n), C = 2 * Math.PI * 70;
     var streak = ls('mfm-quiz-streak') || { last: null, n: 0 };
@@ -407,7 +435,7 @@
       '<div class="st-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" class="bg"/><circle cx="80" cy="80" r="70" class="fg" style="stroke-dasharray:' + C + ';stroke-dashoffset:' + C + '" data-to="' + (C * (1 - S.score / n)).toFixed(2) + '"/></svg><div><b>' + S.score + '<small>/' + n + '</small></b><span>correct</span></div></div>' +
       '<h2 class="st-rank">' + esc(rk[0]) + '</h2><p class="st-msg">' + esc(rk[1]) + '</p>' + versus(S.score, S.pts, n) +
       '<div class="st-marks">' + S.marks.map(function (m, k) { return '<span class="' + (m ? 'ok' : 'no') + '" style="--d:' + (k * 90) + 'ms"><svg viewBox="0 0 24 24" aria-hidden="true">' + (m ? SHAPES[0] : '<path d="M7 7l10 10M17 7 7 17"/>') + '</svg></span>'; }).join('') + '</div>' +
-      '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + S.best + '</b><small>best combo</small></div>' + (S.mode === 'daily' || S.mode === 'quiz' ? '<div><b>' + streak.n + '</b><small>day streak</small></div>' : '') + '</div>' + lb +
+      '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + S.best + '</b><small>best combo</small></div></div>' + (window.PGL ? window.PGL.strip(window.PGL.award({ id: 'bquiz', frac: S.score / n, kind: S.mode === 'team' ? 'team' : 'play', diff: S.diff, gotw: X.gotwId && X.gotwId() === 'bquiz' })) : '') + lb +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>' + (S.ch ? 'Challenge them back' : 'Challenge a friend') + '</a><button type="button" class="pg-btn light st-copy">Copy challenge link</button></div>' + previewTry(link) +
       '<div class="st-acts two"><button type="button" class="pg-btn ghost st-more">Play another game</button><button type="button" class="pg-btn ghost st-board">See the leaderboard</button></div></div>', 'done');
     var fg = stage.querySelector('.st-ring .fg'); setTimeout(function () { if (fg) fg.style.strokeDashoffset = fg.getAttribute('data-to'); }, 120);
@@ -472,17 +500,19 @@
     loading();
     need(['blitz']).then(function () {
       var all = BANK.questions.filter(function (q) { return q.pack === 'blitz'; }), seed = ch && ch.seed ? ch.seed : Math.random().toString(36).slice(2, 9);
-      var lv = ch ? (DIFF[ch.lv] ? ch.lv : '') : (X.diffChosen || ls('mfm-quiz-diff') || 'normal'); X.diffChosen = null;
+      var lvc = X.blitzLevel && window.PGL ? window.PGL.cfg('blitz', X.blitzLevel) : null, lvn = X.blitzLevel || 0; X.blitzLevel = 0;   /* Blitz levels (Dec 9 2026) */
+      var lv = lvc ? lvc.lv : ch ? (DIFF[ch.lv] ? ch.lv : '') : (X.diffChosen || ls('mfm-quiz-diff') || 'normal'); X.diffChosen = null;
       var inLv = function (q) { return lv === 'easy' ? lvOf(q) !== 'hard' : lv === 'challenge' ? lvOf(q) !== 'easy' : true; };   /* Dec 7: the Blitz follows the level picked */
       var r = rng('blitz-' + seed), list = byLevel((ch && ch.seed ? shuffle(all, r) : fresh('blitz', all.length, r)).filter(inLv), r);   /* easier statements first */
-      S = { lv: lv, mode: 'blitz', pack: 'blitz', today: ctToday(), ch: ch || null, seed: seed, list: list, i: 0, score: 0, pts: 0, combo: 0, best: 0, marks: [], miss: [], T: 60, end: Date.now() + 60000 };
+      S = { lv: lv, mode: 'blitz', pack: 'blitz', today: ctToday(), ch: ch || null, seed: seed, list: list, i: 0, score: 0, pts: 0, combo: 0, best: 0, marks: [], miss: [], T: 60, end: Date.now() + 60000,
+            lvl: lvn, target: lvc ? lvc.target : 0, penalty: lvc ? lvc.penalty : 0, title: lvn ? 'Blitz ' + (lvc.mastery ? 'Mastery' : 'Level ' + lvn) : null };
       blitzFrame(); blitzTick();
     });
   }
   function blitzFrame() {
     frame('<div class="bz-clock"><i style="--p:1"></i><b>60</b></div><div class="st-card bz-card"><p class="bz-k">True or false?</p><p class="bz-s" aria-live="polite"></p>' +
       '<div class="bz-btns"><button type="button" class="bz-t" data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>True</button><button type="button" class="bz-f" data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>False</button></div>' +
-      '<p class="bz-meta"><span><b class="bz-n">0</b> right</span><span class="bz-combo"></span></p><p class="st-fine bz-keys">Keys: T / &larr; for true, F / &rarr; for false</p></div>', 'blitz');
+      '<p class="bz-meta"><span><b class="bz-n">0</b> right' + (S.target ? ' of ' + S.target : '') + '</span><span class="bz-combo"></span></p>' + (S.penalty ? '<p class="st-fine bz-pen">A wrong answer costs ' + S.penalty + ' seconds.</p>' : '') + '<p class="st-fine bz-keys">Keys: T / &larr; for true, F / &rarr; for false</p></div>', 'blitz');
     stage.querySelectorAll('.bz-btns button').forEach(function (b) { b.addEventListener('click', function () { blitzAnswer(b.dataset.v === '1'); }); });
     blitzShow();
   }
@@ -491,7 +521,7 @@
     if (!S || S.phase !== 'bz') return;
     var it = S.list[S.i % S.list.length], ok = v === it.t, card = stage.querySelector('.bz-card');
     S.marks.push(ok);
-    if (ok) { S.score++; S.combo++; S.best = Math.max(S.best, S.combo); S.pts += 100 + Math.min(50, (S.combo - 1) * 10); } else { S.combo = 0; S.miss.push(it); }
+    if (ok) { S.score++; S.combo++; S.best = Math.max(S.best, S.combo); S.pts += 100 + Math.min(50, (S.combo - 1) * 10); } else { S.combo = 0; S.miss.push(it); if (S.penalty) S.end -= S.penalty * 1000; }
     card.classList.remove('good', 'bad'); void card.offsetWidth; card.classList.add(ok ? 'good' : 'bad');
     stage.querySelector('.bz-n').textContent = S.score; stage.querySelector('.st-pts b').textContent = fmt(S.pts);
     stage.querySelector('.bz-combo').textContent = S.combo >= 3 ? S.combo + ' in a row!' : '';
@@ -509,10 +539,18 @@
   function blitzEnd() {
     S.phase = 'r'; markSeen(S.list.slice(0, S.i)); addScore();
     var n = S.marks.length, acc = n ? Math.round(S.score / n * 100) : 0;
+    if (S.lvl && window.PGL) {   /* Blitz levels: reach the target to pass; accuracy gives the stars */
+      var lvl = S.lvl, hit = S.score >= S.target, a = n ? S.score / n : 0;
+      window.PGL.card({ id: 'blitz', n: lvl, frac: Math.min(1, S.score / S.target), stars: hit ? (a >= 0.9 ? 3 : a >= 0.75 ? 2 : 1) : 0,
+        big: '<span class="gx-num">' + S.score + '<small>/' + S.target + '</small></span><span class="gx-cap">right (goal ' + S.target + ')</span>',
+        line: (hit ? 'Goal reached with ' : 'The goal was ' + S.target + ' right. ') + acc + '% accuracy' + (hit ? '.' : ', keep going!'), shareLine: S.score + ' right (' + acc + '%)',
+        gotw: X.gotwId && X.gotwId() === 'bquiz', next: function (m) { X.blitzLevel = m; beginBlitz('blitz'); }, retry: function () { X.blitzLevel = lvl; beginBlitz('blitz'); } });
+      return;
+    }
     var link = challengeLink({ c: 'blitz', lv: S.lv || '', seed: S.seed, s: S.score, p: S.pts }), share = 'MFM Play & Grow — 60-second Blitz: ' + S.score + ' right (' + acc + '%)\nI challenge you to beat me — same statements: ' + link;
     frame('<div class="st-confetti" aria-hidden="true"></div><div class="st-card st-res"><p class="st-k">60-second Blitz</p><div class="bz-big"><b>' + S.score + '</b><span>right in 60 seconds</span></div>' + versus(S.score, S.pts, n) +
       '<div class="st-tally"><div><b>' + fmt(S.pts) + '</b><small>points</small></div><div><b>' + acc + '%</b><small>accuracy</small></div><div><b>' + S.best + '</b><small>best streak</small></div></div>' +
-      bzReview() +
+      (window.PGL ? window.PGL.strip(window.PGL.award({ id: 'blitz', frac: Math.min(1, S.score / 20), kind: 'play', diff: S.lv })) : '') + bzReview() +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '">' + (S.ch ? 'Challenge them back' : 'Challenge a friend') + '</a><button type="button" class="pg-btn light st-again">Play again</button></div>' + previewTry(link) +
       '<div class="st-acts two"><button type="button" class="pg-btn ghost st-more">Play another game</button><button type="button" class="pg-btn ghost st-board">See the leaderboard</button></div></div>', 'done');
     if (S.score >= 15) confetti();
@@ -692,8 +730,9 @@
   function rows(tab) {
     if (LB_OK && LB) {
       var src = GT !== 'all' && LB.games && LB.games[GT] ? LB.games[GT] : LB;
-      if (tab === 'branches') return (src.branches || []).map(function (b) { return { name: b.name, sub: b.players + (b.players === 1 ? ' player' : ' players'), pts: b.pts }; });
-      return (src.players || []).map(function (x) { return { name: x.name + (myH && x.h === myH ? ' (you)' : ''), sub: x.sub, pts: x.pts, me: !!(myH && x.h === myH) }; });
+      if (tab === 'branches') return (src.branches || []).map(function (b) { return { name: b.name, sub: b.players + (b.players === 1 ? ' member played this week' : ' members played this week'), pts: b.pts }; });
+      if ((src.players || []).length < 3) return [];   /* growth plan (Dec 9): a player board shows once 3 people are on it */
+      return (src.players || []).map(function (x) { return { name: x.name + (myH && x.h === myH ? ' (you)' : ''), sub: x.sub, rk: x.rk, pts: x.pts, me: !!(myH && x.h === myH) }; });
     }
     /* no server (private preview / offline): only this device's own scores, this week */
     var wk = mondayCT(), mine = (ls('mfm-quiz-local') || []).filter(function (s) { return s.day >= wk && (GT === 'all' || (s.game || X.gameOf(s.mode)) === GT); });
@@ -712,7 +751,7 @@
   function trend(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0; var v = Math.abs(h) % 5; return v === 0 ? 0 : v < 3 ? v : -(v - 2); }
   function trendTag(x) { var t = trend(x.name); return t > 0 ? '<span class="tr up" title="Up ' + t + ' this week">&#9650; ' + t + '</span>' : t < 0 ? '<span class="tr dn" title="Down ' + (-t) + ' this week">&#9660; ' + (-t) + '</span>' : '<span class="tr eq">&ndash;</span>'; }
   function av(x) { return TAB === 'branches' ? CHURCH : esc(initials(x.name)); }
-  function sub(x) { return x.sub ? '<small>' + esc(x.sub) + '</small>' : ''; }
+  function sub(x) { var t = [x.rk, x.sub].filter(Boolean).join(' \u00b7 '); return t ? '<small>' + esc(t) + '</small>' : ''; }   /* Rank beside the name (Dec 9 2026) */
   var VIEWS = {
     1: function (r, top) {  /* podium + list */
       var pod = [1, 0, 2].map(function (i) { var x = r[i]; if (!x) return ''; return '<div class="pod p' + (i + 1) + (x.me ? ' me' : '') + '"><span class="pod-av">' + av(x) + '</span><b class="pod-n">' + esc(x.name) + '</b>' + sub(x) + '<span class="pod-pts">' + fmt(x.pts) + ' pts</span><span class="pod-block"><i>' + (i + 1) + '</i></span></div>'; }).join('');
@@ -773,6 +812,7 @@
   }
   function refreshHub() {
     var st = ls('mfm-quiz-streak'), n = st && st.n ? st.n : 0;
+    if (window.PGL) { var lv = window.PGL.get(), T = ctToday(), y = new Date(Date.parse(T + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10), y2 = new Date(Date.parse(T + 'T12:00:00Z') - 2 * 864e5).toISOString().slice(0, 10); n = lv.d.last === T || lv.d.last === y || (lv.d.last === y2 && !(lv.d.rest && lv.d.rest >= new Date(Date.parse(T + 'T12:00:00Z') - 7 * 864e5).toISOString().slice(0, 10))) ? lv.d.n : 0; window.PGL.hub(); }   /* Dec 9: one streak for every game (any game keeps it) */
     document.querySelectorAll('[data-streak]').forEach(function (x) { x.textContent = n + (n === 1 ? ' day' : ' days'); });
     document.querySelectorAll('[data-streak-line]').forEach(function (x) { x.textContent = n ? n + '-day streak — keep the fire burning' : 'start your streak today'; });
     var b = ls('mfm-pg-best'); document.querySelectorAll('[data-best]').forEach(function (x) { x.textContent = b && b.day === ctToday() ? fmt(b.pts) + ' pts' : '—'; });

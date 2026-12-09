@@ -13,7 +13,7 @@
   'use strict';
   var X = window.PG; if (!X) return;
   var esc = X.esc, ls = X.ls;
-  var KEY = 'mfm-lv';
+  var KEY = 'mfm-levels';   /* not 'mfm-lv': games2.js keeps each game's last Easy/Normal/Challenge there */
   /* number of levels per game (the path); n > N = Mastery rounds */
   var N = { bquiz: 30, blitz: 15, connect: 30, wheel: 30, whoami: 20, build: 30, pairs: 15, catch: 15, cross: 30, tline: 20, emoji: 25, escape: 8 };
   var NAME = { bquiz: 'Quiz Climb', blitz: '60-second Blitz' };
@@ -53,9 +53,9 @@
       case 'blitz':   /* still 60 s; the target rises; a wrong answer costs 3 s from Level 6; hard statements only from 11 */
         c.target = M ? 25 : lerp(8, 25, n, 1, 15); c.penalty = n >= 6 ? 3 : 0; c.lv = n <= 5 ? 'easy' : n <= 10 ? 'normal' : 'challenge'; break;
       case 'connect':
-        c.groups = n <= 5 ? 3 : 4; c.miss = n <= 5 ? 5 : n <= 12 ? 4 : 3; c.maxL = n <= 5 ? 2 : n <= 12 ? 3 : 4; c.hard = n > 20 ? 2 : 0; break;
+        c.groups = n <= 5 ? 3 : 4; c.miss = n <= 5 ? 5 : n <= 12 ? 4 : 3; c.hint = n <= 20; break;   /* Challenge: no "One away" hint */
       case 'wheel':
-        c.small = n <= 5; c.wheels = n <= 5 ? 1 : n <= 20 ? 2 : 1; c.bonus = n <= 15 ? 0 : n <= 20 ? 2 : lerp(3, 4, n, 21, 30); c.hints = n <= 15 ? 3 : n <= 20 ? 2 : n <= 25 ? 1 : 0; break;
+        c.starter = n <= 5; c.wheels = n <= 5 ? 1 : n <= 20 ? 2 : 1; c.bonus = n <= 15 ? 0 : n <= 20 ? 2 : lerp(3, 4, n, 21, 30); c.hints = n <= 15 ? 3 : n <= 20 ? 2 : n <= 25 ? 1 : 0; break;
       case 'whoami':
         c.people = n <= 5 ? 3 : n <= 12 ? 4 : 3; c.choices = n <= 5 ? 4 : n <= 12 ? 6 : 0; c.type = n > 12; c.clues3 = n <= 5 ? 5 : n <= 12 ? 4 : 3; break;
       case 'build':
@@ -167,6 +167,7 @@
           retry(), next(n), lbHtml?, gotw } */
   function card(o) {
     var info = award({ id: o.id, n: o.n, frac: o.frac, stars: o.stars, revealed: o.revealed, kind: 'level', gotw: o.gotw });
+    if (o.lb && X.get()) { var gs0 = X.get(); gs0.lb = o.lb; gs0.added = false; X.addScore(); }   /* non-daily games: a level counts on the weekly board too */
     var t = total(o.id), M = o.n > t, nm = nameOf(o.id), lvl = M ? 'Mastery round' : 'Level ' + o.n;
     var head = info.passed ? (M ? 'Mastery round done!' : info.unlocked ? 'Level ' + o.n + ' passed!' : 'Level ' + o.n + ' done!') : o.revealed ? 'Answer shown, so this one doesn’t count' : 'Not yet. Try again!';
     var sub = o.line || '';

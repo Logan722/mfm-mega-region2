@@ -22,7 +22,7 @@
   var ICON = window.GOTW.ICON;
   var G = window.GOTW.G;
   var HOW = {
-    bquiz: ['Choose your level (Easy, Normal or Challenge), then Quick 10 or the 60-second Blitz. You can also play a team battle.', 'Answer before the timer runs out. Faster answers earn bonus points.', 'Every answer shows its scripture or source, so you learn as you play.'],
+    bquiz: ['Quiz Climb: pass a level to open the next. Level 1 has 5 questions; the levels get longer and harder as you climb.', 'Answer before the timer runs out. Faster answers earn bonus points.', 'Every answer shows its scripture or source, so you learn as you play.'],
     word: ['Type a 5-letter Bible word and press Enter.', 'Green means the right letter in the right place; yellow means the letter is in the word but somewhere else.', 'You have six tries. Then read the verse the word comes from.'],
     connect: ['16 words hide 4 groups of 4, like four of Jacob\u2019s sons or four mountains.', 'Tap four words you think belong together, then press Submit.', 'Find all four groups. Four wrong guesses and the game ends. Yellow is the easiest group, purple the hardest.'],
     wheel: ['Swipe across the letters to spell a word, or tap them one by one and press Enter.', 'Every wheel has a Bible theme, and every word you need fits it. Fill all the spaces to clear the wheel.', 'Stuck? Shuffle the letters or use a hint (it costs 10 points). Extra words earn bonus points.'],
@@ -79,13 +79,15 @@
   function ensureOpen() { X.open(); }
 
   /* solo or teams */
-  function chooser(id, solo, team, soloLabel) {
+  function chooser(id, solo, team, soloLabel, lvl) {
     var g = G[id]; ensureOpen(); setS({ title: g.name });
+    var L = window.PGL, lvBtn = lvl && L ? '<button type="button" class="gx-mode lvm" data-m="lvl" data-focus><b>Levels</b><small>' + esc(L.label(id)) + ' &middot; each level a little harder</small></button>' : '';
     frame('<div class="st-card gx-choose"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + (X.gotwId() === id ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">' + esc(g.name) + '</h2><p class="st-fine">' + esc(g.line) + '</p>' + '' + howList(id) +
-      '<div class="gx-modes"><button type="button" class="gx-mode" data-m="solo"><b>Solo</b><small>' + (soloLabel ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you') + '</small></button>' +
+      '<div class="gx-modes">' + lvBtn + '<button type="button" class="gx-mode" data-m="solo"><b>' + (soloLabel && lvl ? soloLabel : 'Solo') + '</b><small>' + (soloLabel && !lvl ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you') + '</small></button>' +
       '<button type="button" class="gx-mode team" data-m="team"><b>Team</b><small>2 to 4 teams pass the phone or play on the TV</small></button></div></div>');
     bind('[data-m=solo]', function () { withPlayer(solo); });
     bind('[data-m=team]', function () { teamSetup(id, team); });
+    bind('[data-m=lvl]', function () { L.path(id, function (n) { withPlayer(function () { lvl(n); }); }, { back: function () { X.games[id](); } }); });
     var seen = ls('mfm-how') || {}; seen[id] = 1; ls('mfm-how', seen);
   }
 
@@ -131,6 +133,7 @@
     });
   }
   function teamEnd(T, again) {
+    if (window.PGL) window.PGL.award({ id: T.id, kind: 'team' });   /* Rank: everyone who plays earns XP */
     var t = T.teams.slice().sort(function (a, b) { return b.pts - a.pts; }), tie = t[1] && t[0].pts === t[1].pts, top = t[0].pts || 1, g = G[T.id];
     setS({ title: g.name + ' · Teams', pts: t[0].pts });
     var share = 'MFM Play & Grow — ' + g.name + ' (teams)\n' + t.map(function (x, k) { return (k + 1) + '. ' + x.name + ' — ' + fmt(x.pts) + ' pts'; }).join('\n') + '\nPlay with your family: ' + X.SITE + '/' + T.id;
@@ -154,7 +157,7 @@
     var share = 'MFM Play & Grow — ' + (o.shareTitle || g.name) + ': ' + o.shareLine + (o.grid ? '\n' + o.grid : '') + '\n' + (o.daily ? 'Same puzzle for everyone today. ' : '') + 'Can you beat me? ' + link;
     frame('<div class="st-confetti" aria-hidden="true"></div><div class="st-card st-res gx-res"><p class="st-k">' + esc(o.k || g.name) + '</p>' +
       '<div class="gx-big">' + o.big + '</div><h2 class="st-rank">' + esc(o.rank) + '</h2><p class="st-msg">' + esc(o.msg) + '</p>' + (o.extra || '') +
-      '<div class="st-tally"><div><b>' + fmt(s.pts) + '</b><small>points</small></div>' + (o.tally || '') + '</div>' + lb +
+      '<div class="st-tally"><div><b>' + fmt(s.pts) + '</b><small>points</small></div>' + (o.tally || '') + '</div>' + (window.PGL && !(o.daily && !o.lb) ? window.PGL.strip(window.PGL.award({ id: id, frac: o.frac != null ? o.frac : o.win ? 1 : 0.5, kind: 'play', replay: !!(o.daily && s.replay), gotw: isG })) : '') + lb +
       '<div class="st-acts"><a class="pg-btn green" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>Challenge a friend</a>' + (o.againLabel ? '<button type="button" class="pg-btn light gx-again">' + o.againLabel + '</button>' : '') + '</div>' +
       (o.daily ? '<p class="st-fine">A new puzzle every day at midnight Central time.</p>' : '') +
       '<div class="st-acts two"><button type="button" class="pg-btn ghost gx-more">Play another game</button><button type="button" class="pg-btn ghost gx-board">See the leaderboard</button></div></div>', 'done');
@@ -177,48 +180,47 @@
 
   /* ================================================================ Bible Quiz (hub for the quiz modes in play2.js) */
   X.games.bquiz = function () {
-    /* Dawn, Dec 7 2026: one streamlined Quiz. No Kids mode (that is what Easy is for). Daily 10 and the fresh quiz are one mode,
-       Quick 10. Press Quiz -> choose the level -> Quick 10 or the 60-second Blitz (a team battle stays as a small extra). */
+    /* Dawn, Dec 9 2026: the Quiz is played as levels. Quick 10 became Quiz Climb (30 levels: 5 questions at Level 1, more and
+       harder as you climb; Easy, Normal and Challenge are the thirds of the path). The 60-second Blitz has its own 15 levels.
+       A team battle stays as a small extra. */
     ensureOpen(); setS({ title: 'Quiz' });
-    var LVQ = [['easy', 'Easy', 'Well-known stories and verses'], ['normal', 'Normal', 'Mostly easy, harder at the end'], ['challenge', 'Challenge', 'For people who know their Bible well']];
-    var last = ls('mfm-quiz-diff'); if (!/^(easy|normal|challenge)$/.test(last || '')) last = 'normal';
-    frame('<div class="st-card gx-choose lv-pick"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Quiz') + '</p><h2 class="st-h">Choose your level</h2>' + howList('bquiz') +
-      '<div class="lv-grid n3">' + LVQ.map(function (l) { return '<button type="button" class="lv-b lv-' + l[0].charAt(0) + (l[0] === last ? ' on' : '') + '" data-qlv="' + l[0] + '"' + (l[0] === last ? ' data-focus' : '') + '><b>' + l[1] + '</b><small>' + l[2] + '</small></button>'; }).join('') + '</div>' +
-      '<p class="st-fine">Every answer shows its scripture or source.</p></div>');
-    bindAll('[data-qlv]', function (b) { var lv = b.getAttribute('data-qlv'); ls('mfm-quiz-diff', lv); quizWay(lv, LVQ.filter(function (l) { return l[0] === lv; })[0][1]); });
+    var L = window.PGL;
+    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Quiz') + '</p><h2 class="st-h">How do you want to play?</h2>' + howList('bquiz') +
+      '<div class="gx-modes two"><button type="button" class="gx-mode" data-qw="climb" data-focus><b>Quiz Climb</b><small>' + esc(L.label('bquiz')) + ' &middot; questions from the Bible, MFM and our pastors&rsquo; books</small></button>' +
+      '<button type="button" class="gx-mode" data-qw="blitz"><b>60-second Blitz</b><small>' + esc(L.label('blitz')) + ' &middot; true or false, as many as you can in a minute</small></button></div>' +
+      '<div class="gx-row qw-foot"><button type="button" class="pg-btn ghost" data-qw="team">Team battle</button></div></div>');
+    bindAll('[data-qw]', function (b) {
+      var m = b.getAttribute('data-qw'); X.set(null);
+      if (m === 'team') { X.start('team'); return; }
+      if (m === 'climb') L.path('bquiz', function (n) { X.climb(n); }, { back: X.games.bquiz });
+      else L.path('blitz', function (n) { withPlayer(function () { X.blitzLevel = n; X.diffChosen = null; X.start('blitz'); }); }, { back: X.games.bquiz });
+    });
   };
-  function quizWay(lv, name) {
-    setS({ title: 'Quiz \u00b7 ' + name });
-    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">Quiz &middot; ' + esc(name) + '</p><h2 class="st-h">How do you want to play?</h2>' +
-      '<div class="gx-modes two"><button type="button" class="gx-mode" data-qw="quiz" data-focus><b>Quick 10</b><small>10 new questions every time, from the Bible, MFM and our pastors&rsquo; books</small></button>' +
-      '<button type="button" class="gx-mode" data-qw="blitz"><b>60-second Blitz</b><small>True or false, as many as you can in a minute</small></button></div>' +
-      '<div class="gx-row qw-foot"><button type="button" class="pg-btn ghost qw-back">Change level</button><button type="button" class="pg-btn ghost" data-qw="team">Team battle</button></div></div>');
-    bindAll('[data-qw]', function (b) { var m = b.getAttribute('data-qw'); X.set(null); if (m !== 'team') X.diffChosen = lv; X.start(m); });
-    bind('.qw-back', function () { X.games.bquiz(); });
-  }
 
   /* ================================================================ Bible Connections */
   var CN_COL = ['', 'l1', 'l2', 'l3', 'l4'], CN_EMO = ['', '🟨', '🟩', '🟦', '🟪'];
-  X.games.connect = function () { chooser('connect', function () { cnStart(null); }, function (o) { cnStart(o); }, 'Today&rsquo;s puzzle'); };
-  function cnStart(team, practice) {
+  X.games.connect = function () { chooser('connect', function () { cnStart(null); }, function (o) { cnStart(o); }, 'Today&rsquo;s puzzle', function (n) { cnStart(null, true, n); }); };
+  function cnStart(team, practice, lvn) {
     loadingCard();
     load('connect').then(function (d) {
-      var day = today(), daily = !team && !practice, idx = daily ? (X.dayNo(day) - 1) % d.p.length : Math.floor(Math.random() * d.p.length), P = d.p[idx];
+      var day = today(), daily = !team && !practice, idx = daily ? (X.dayNo(day) - 1) % d.p.length : lvn ? seenPick('mfm-cn-lv', d.p.length, 1, Math.random)[0] : Math.floor(Math.random() * d.p.length), P = d.p[idx];
+      var c = lvn && window.PGL ? window.PGL.cfg('connect', lvn) : null;   /* levels (Dec 9 2026): 3 groups and 5 mistakes at first, then 4 groups, fewer mistakes, no "One away" hint */
+      if (c) { P = P.slice().sort(function (a, b) { return d.cats[a[0]].l - d.cats[b[0]].l; }).slice(0, c.groups); }
       var key = 'mfm-cn2-' + day, sv = daily ? ls(key) : null, r = rnd('cn' + day + idx);
       var words = []; P.forEach(function (g, gi) { g[1].forEach(function (w) { words.push({ w: w, g: gi }); }); });
-      setS({ title: daily ? 'Connections · Day ' + X.weekDay() + ' of 7' : practice ? 'Connections practice' : 'Connections', today: day, practice: !!practice, d: d, P: P, words: shuffle(words, r), found: sv ? sv.found : [], miss: sv ? sv.miss : 0, hist: sv ? sv.hist : [], tried: sv ? sv.tried || [] : [], sel: [], team: team, daily: daily, key: key, n: 4 });
+      setS({ title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : daily ? 'Connections · Day ' + X.weekDay() + ' of 7' : practice ? 'Connections practice' : 'Connections', today: day, practice: !!practice, d: d, P: P, words: shuffle(words, r), found: sv ? sv.found : [], miss: sv ? sv.miss : 0, hist: sv ? sv.hist : [], tried: sv ? sv.tried || [] : [], sel: [], team: team, daily: daily, key: key, n: P.length, maxMiss: c ? c.miss : 4, hint: c ? c.hint : true, lvl: lvn || 0 });
       var s = S(); s.pts = cnPts(s);
       if (sv && sv.done) cnEnd(true); else cnFrame();
     }, loadFail);
   }
-  function cnPts(s) { return s.found.length * 150 + (s.found.length === 4 ? (4 - s.miss) * 50 : 0); }
+  function cnPts(s) { return s.found.length * 150 + (s.found.length === s.n ? Math.max(0, 4 - s.miss) * 50 : 0); }
   function cnFrame() {
     var s = S(), d = s.d; s.phase = 'cn';
     var rows = s.found.map(function (gi) { var g = s.P[gi], c = d.cats[g[0]]; return '<div class="cn-found ' + CN_COL[gi + 1] + '"><b>' + esc(c.n) + '</b><span>' + g[1].map(esc).join(', ') + '</span><a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + '</a></div>'; }).join('');
     var left = s.words.filter(function (x) { return s.found.indexOf(x.g) < 0; });
     frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card cn">' + helpBtn('connect') + '<p class="st-k">Find four groups of four</p>' + rows +
       '<div class="cn-grid">' + left.map(function (x) { var on = s.sel.indexOf(x.w) >= 0; return '<button type="button" class="cn-w' + (on ? ' on' : '') + (x.w.length > 9 ? ' long' : '') + '" aria-pressed="' + on + '" data-w="' + esc(x.w) + '">' + esc(x.w) + '</button>'; }).join('') + '</div>' +
-      '<p class="cn-miss">Mistakes left: ' + [0, 1, 2, 3].map(function (k) { return '<i class="' + (k < 4 - s.miss ? 'on' : '') + '"></i>'; }).join('') + '</p><p class="gx-msg" aria-live="polite"></p>' +
+      '<p class="cn-miss">Mistakes left: ' + Array.apply(null, Array(s.maxMiss || 4)).map(function (x, k) { return '<i class="' + (k < (s.maxMiss || 4) - s.miss ? 'on' : '') + '"></i>'; }).join('') + '</p><p class="gx-msg" aria-live="polite"></p>' +
       '<div class="gx-row"><button type="button" class="pg-btn ghost cn-shuf">Shuffle</button><button type="button" class="pg-btn ghost cn-clear"' + (s.sel.length ? '' : ' disabled') + '>Deselect</button><button type="button" class="pg-btn gold cn-go"' + (s.sel.length === 4 ? '' : ' disabled') + '>Submit</button></div></div>', s.team ? 'team' : '');
     fitWords();
     bindAll('.cn-w', function (b) { var w = b.getAttribute('data-w'), i = s.sel.indexOf(w); if (i >= 0) s.sel.splice(i, 1); else if (s.sel.length < 4) s.sel.push(w); cnFrame(); });
@@ -239,45 +241,57 @@
     if (mx === 4) { s.found.push(gs[0]); s.sel = []; s.pts = cnPts(s); topPts(); }
     else { s.miss++; shake(document.querySelector('#play-app .cn-grid')); }
     if (s.daily) ls(s.key, { found: s.found, miss: s.miss, hist: s.hist, tried: s.tried, done: s.found.length === 4 || s.miss >= 4 });
-    if (s.found.length === 4 || s.miss >= 4) { later(function () { cnEnd(false); }, reduce ? 0 : 700); return; }
+    if (s.found.length === s.n || s.miss >= (s.maxMiss || 4)) { later(function () { cnEnd(false); }, reduce ? 0 : 700); return; }
     cnFrame();
-    if (mx === 3) msg('One away…'); else if (mx !== 4) msg('Not a group');
+    if (mx === 3 && s.hint !== false) msg('One away…'); else if (mx !== 4) msg('Not a group');
   }
   function cnEnd(again) {
-    var s = S(), won = s.found.length === 4, d = s.d;
+    var s = S(), won = s.found.length === s.n, d = s.d;
     s.score = s.found.length; s.pts = cnPts(s);
     var all = s.P.map(function (g, gi) { var c = d.cats[g[0]]; return '<div class="cn-found ' + CN_COL[gi + 1] + (s.found.indexOf(gi) < 0 ? ' missed' : '') + '"><b>' + esc(c.n) + '</b><span>' + g[1].map(esc).join(', ') + '</span><a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + (/biblegateway/.test(c.u) ? ' (KJV)' : '') + '</a></div>'; }).join('');
     var grid = s.hist.map(function (r) { return r.map(function (l) { return CN_EMO[l]; }).join(''); }).join('\n');
     if (s.team) { s.team.done(s.pts, won, '<div class="cn-all">' + all + '</div>'); return; }
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, c0 = d.cats[s.P[0][0]];
+      window.PGL.card({ id: 'connect', n: lvl, frac: s.found.length / s.n, stars: won ? (s.miss === 0 ? 3 : s.miss <= 1 ? 2 : 1) : 0,
+        big: '<span class="gx-num">' + s.found.length + '<small>/' + s.n + '</small></span><span class="gx-cap">groups found</span>',
+        line: won ? 'Every group found' + (s.miss ? ' with ' + s.miss + (s.miss === 1 ? ' mistake.' : ' mistakes.') : ' with no mistakes.') : 'Find every group to pass.', verse: { r: c0.r, u: c0.u },
+        review: '<div class="cn-all">' + all + '</div>', shareLine: s.found.length + '/' + s.n, grid: grid, gotw: X.gotwId() === 'connect',
+        next: function (m) { cnStart(null, true, m); }, retry: function () { cnStart(null, true, lvl); } });
+      return;
+    }
     result({ id: 'connect', k: s.title, lb: again || s.practice ? null : 'connect', daily: !s.practice, win: won, big: '<span class="gx-num">' + s.found.length + '<small>/4</small></span><span class="gx-cap">groups found</span>', rank: won ? (s.miss === 0 ? 'Perfect!' : 'Well done!') : 'So close!', msg: won ? 'You found every group' + (s.miss ? ' with ' + s.miss + (s.miss === 1 ? ' mistake.' : ' mistakes.') : ' with no mistakes.') : 'Here are the four groups.',
       extra: '<div class="cn-all">' + all + '</div>', tally: '<div><b>' + s.miss + '</b><small>mistakes</small></div>', shareLine: s.found.length + '/4', grid: grid, shareTitle: s.title, againLabel: 'Play a practice puzzle', again: function () { cnStart(null, true); } });
   }
 
   /* ================================================================ Bible Word Connect */
-  X.games.wheel = function () { chooser('wheel', function () { whStart(null); }, function (o) { whStart(o); }, 'Today&rsquo;s 3 wheels'); };
-  function whStart(team, practice) {
+  X.games.wheel = function () { chooser('wheel', function () { whStart(null); }, function (o) { whStart(o); }, 'Today&rsquo;s 3 wheels', function (n) { whStart(null, true, n); }); };
+  function whStart(team, practice, lvn) {
     loadingCard();
     load('wheel').then(function (d) {
       var day = today(), base = (X.dayNo(day) - 1) * 3, list; d = d.filter(function (w) { return w.k.length <= 7; });   /* Dec 1: themed wheels, 5-7 letters (the theme is the hint) */
-      if (team || practice) list = [d[Math.floor(Math.random() * d.length)]];
+      var c = lvn && window.PGL ? window.PGL.cfg('wheel', lvn) : null;   /* levels (Dec 9 2026): first letters shown at first; later bonus words too and fewer hints */
+      if (c) { d = d.filter(function (w) { return w.b.length >= c.bonus + 2; }); list = seenPick('mfm-wh-lv', d.length, c.wheels, Math.random).map(function (i) { return d[i]; }); }
+      else if (team || practice) list = [d[Math.floor(Math.random() * d.length)]];
       else list = [0, 1, 2].map(function (j) { return d[(base + j) % d.length]; });
-      setS({ title: team ? 'Word Connect' : practice ? 'Word Connect practice' : 'Word Connect · Day ' + X.weekDay() + ' of 7', today: day, list: list, w: 0, team: team, practice: !!practice, totalT: 0, foundT: 0, bonusN: 0, hints: 0 });
+      setS({ title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : team ? 'Word Connect' : practice ? 'Word Connect practice' : 'Word Connect · Day ' + X.weekDay() + ' of 7', today: day, list: list, w: 0, team: team, practice: !!practice, totalT: 0, foundT: 0, bonusN: 0, hints: 0, lvl: lvn || 0, c: c, bonusT: 0 });
       whLevel();
     }, loadFail);
   }
   function whLevel() {
     var s = S(), P = s.list[s.w];
     s.P = P; s.found = []; s.bonus = []; s.cur = []; s.letters = shuffle(P.k.split('')); s.revealed = {}; s.phase = 'wh';
+    if (s.c && s.c.starter) P.t.forEach(function (w) { s.revealed[w] = 1; });
     whFrame();
   }
   function whFrame() {
     var s = S(), P = s.P, n = s.letters.length, R = 38;
     var slots = P.t.map(function (w) { var f = s.found.indexOf(w) >= 0, rv = s.revealed[w] || 0; return '<div class="wh-slot' + (f ? ' f' : '') + '">' + w.split('').map(function (L, i) { return '<span>' + (f || i < rv ? L : '') + '</span>'; }).join('') + '</div>'; }).join('');
     var letters = s.letters.map(function (L, i) { var a = (i / n) * 2 * Math.PI - Math.PI / 2; return '<button type="button" class="wh-l" data-i="' + i + '" style="left:' + (50 + R * Math.cos(a)).toFixed(1) + '%;top:' + (50 + R * Math.sin(a)).toFixed(1) + '%">' + L + '</button>'; }).join('');
-    frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card wh">' + helpBtn('wheel') + '<p class="st-k">' + (P.th ? '<span class="wh-th">' + esc(P.th) + '</span>' : '') + (s.list.length > 1 ? 'Wheel ' + (s.w + 1) + ' of ' + s.list.length : 'Make Bible words') + ' &middot; ' + s.found.length + '/' + P.t.length + ' found' + (s.bonus.length ? ' &middot; ' + s.bonus.length + ' bonus' : '') + '</p>' +
+    frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card wh">' + helpBtn('wheel') + '<p class="st-k">' + (P.th ? '<span class="wh-th">' + esc(P.th) + '</span>' : '') + (s.list.length > 1 ? 'Wheel ' + (s.w + 1) + ' of ' + s.list.length : 'Make Bible words') + ' &middot; ' + s.found.length + '/' + P.t.length + ' found' + (s.c && s.c.bonus ? ' &middot; ' + Math.min(s.bonus.length, s.c.bonus) + '/' + s.c.bonus + ' bonus' : s.bonus.length ? ' &middot; ' + s.bonus.length + ' bonus' : '') + '</p>' +
       '<div class="wh-slots">' + slots + '</div><div class="wh-cur" aria-live="polite">' + (s.cur.map(function (i) { return s.letters[i]; }).join('') || '<small>Swipe or tap the letters</small>') + '</div>' +
       '<div class="wh-wheel" aria-label="Letter wheel">' + letters + '<svg class="wh-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div><p class="gx-msg" aria-live="polite"></p>' +
-      '<div class="gx-row"><button type="button" class="pg-btn ghost wh-shuf">Shuffle</button><button type="button" class="pg-btn ghost wh-hint">Hint</button><button type="button" class="pg-btn ghost wh-del">Clear</button><button type="button" class="pg-btn gold wh-go">Enter</button></div>' +
+      '<div class="gx-row"><button type="button" class="pg-btn ghost wh-shuf">Shuffle</button><button type="button" class="pg-btn ghost wh-hint"' + (s.c && s.hints >= s.c.hints ? ' disabled' : '') + '>Hint' + (s.c ? ' (' + Math.max(0, s.c.hints - s.hints) + ')' : '') + '</button><button type="button" class="pg-btn ghost wh-del">Clear</button><button type="button" class="pg-btn gold wh-go">Enter</button></div>' +
       '<button type="button" class="st-skip wh-skip">' + (s.list.length > 1 && s.w < s.list.length - 1 ? 'Skip to the next wheel' : 'Finish') + '</button></div>', s.team ? 'team' : '');
     var wheel = document.querySelector('#play-app .wh-wheel'), drag = false, moved = false;
     function line() { var pl = wheel.querySelector('polyline'); pl.setAttribute('points', s.cur.map(function (i) { var b = wheel.querySelector('[data-i="' + i + '"]'); return parseFloat(b.style.left) + ',' + parseFloat(b.style.top); }).join(' ')); wheel.querySelectorAll('.wh-l').forEach(function (b) { b.classList.toggle('on', s.cur.indexOf(+b.dataset.i) >= 0); }); var c = document.querySelector('#play-app .wh-cur'); c.innerHTML = s.cur.map(function (i) { return s.letters[i]; }).join('') || '<small>Swipe or tap the letters</small>'; }
@@ -289,22 +303,31 @@
     bind('.wh-shuf', function () { var w = s.cur.map(function (i) { return s.letters[i]; }); s.letters = shuffle(s.letters); s.cur = []; whFrame(); });
     bind('.wh-del', function () { s.cur = []; line(); });
     bind('.wh-go', function () { if (s.cur.length >= 3) whSubmit(); else msg('Use at least 3 letters'); });
-    bind('.wh-hint', function () { var w = s.P.t.filter(function (x) { return s.found.indexOf(x) < 0; })[0]; if (!w) return; var rv = s.revealed[w] || 0; if (rv >= w.length - 1) { msg('No more hints for that word'); return; } s.revealed[w] = rv + 1; s.hints++; s.pts = Math.max(0, s.pts - 10); whFrame(); });
+    bind('.wh-hint', function () { if (s.c && s.hints >= s.c.hints) { msg('No hints left on this level'); return; } var w = s.P.t.filter(function (x) { return s.found.indexOf(x) < 0; })[0]; if (!w) return; var rv = s.revealed[w] || 0; if (rv >= w.length - 1) { msg('No more hints for that word'); return; } s.revealed[w] = rv + 1; s.hints++; s.pts = Math.max(0, s.pts - 10); whFrame(); });
     bind('.wh-skip', function () { whNext(); });
   }
   function whSubmit() {
     var s = S(), w = s.cur.map(function (i) { return s.letters[i]; }).join(''), el = document.querySelector('#play-app .wh-cur');
     s.cur = [];
-    if (s.P.t.indexOf(w) >= 0) { if (s.found.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.found.push(w); s.pts += w.length * 20; s.foundT++; whFrame(); popAt(document.querySelector('#play-app .wh-cur'), '+' + (w.length * 20)); topPts(); if (s.found.length === s.P.t.length) later(whNext, reduce ? 0 : 700); return; }
-    if (s.P.b.indexOf(w) >= 0) { if (s.bonus.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.bonus.push(w); if (s.bonusN < 10) { s.pts += 10; s.bonusN++; } whFrame(); msg('Bonus word: ' + w + ' +10', 'good'); topPts(); return; }
+    if (s.P.t.indexOf(w) >= 0) { if (s.found.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.found.push(w); s.pts += w.length * 20; s.foundT++; whFrame(); popAt(document.querySelector('#play-app .wh-cur'), '+' + (w.length * 20)); topPts(); if (s.found.length === s.P.t.length && (!s.c || s.bonus.length >= s.c.bonus)) later(whNext, reduce ? 0 : 700); return; }
+    if (s.P.b.indexOf(w) >= 0) { if (s.bonus.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.bonus.push(w); if (s.bonusN < 10) { s.pts += 10; s.bonusN++; } whFrame(); msg('Bonus word: ' + w + ' +10', 'good'); topPts(); if (s.c && s.found.length === s.P.t.length && s.bonus.length >= s.c.bonus) later(whNext, reduce ? 0 : 700); return; }
     whFrame(); shake(document.querySelector('#play-app .wh-wheel')); msg('Not in the list');   /* only the wheel shakes (Dawn, Dec 2 2026) */
   }
   function whNext() {
-    var s = S(); s.totalT += s.P.t.length; s.done = s.done || []; s.done.push({ P: s.P, found: s.found.length });
+    var s = S(); s.totalT += s.P.t.length; s.done = s.done || []; s.done.push({ P: s.P, found: s.found.length, bonus: s.bonus.length });
     if (s.team) { s.team.done(s.pts, s.found.length === s.P.t.length, whVerse(s.P)); return; }
     if (s.w < s.list.length - 1) { s.w++; whLevel(); return; }
     s.score = s.foundT; s.n = s.totalT;
     var all = s.done.every(function (x) { return x.found === x.P.t.length; });
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, c = s.c, ok = s.done.every(function (x) { return x.found === x.P.t.length && x.bonus >= c.bonus; }), P0 = s.done[0].P;
+      window.PGL.card({ id: 'wheel', n: lvl, frac: s.foundT / s.totalT, stars: ok ? (s.hints === 0 ? 3 : s.hints <= 1 ? 2 : 1) : 0,
+        big: '<span class="gx-num">' + s.foundT + '<small>/' + s.totalT + '</small></span><span class="gx-cap">words found</span>',
+        line: ok ? (s.hints ? 'Cleared with ' + s.hints + (s.hints === 1 ? ' hint.' : ' hints.') : 'Cleared with no hints!') : c.bonus ? 'Find every word and ' + c.bonus + ' bonus words on each wheel to pass.' : 'Find every word to pass.',
+        verse: { r: P0.v[0], v: P0.v[1] }, review: s.done.map(function (x) { return '<p class="lv-wh"><b>' + esc(x.P.th || '') + ':</b> ' + x.P.t.map(esc).join(', ') + '</p>' + whVerse(x.P); }).join(''),
+        shareLine: s.foundT + '/' + s.totalT + ' words', gotw: X.gotwId() === 'wheel', next: function (m) { whStart(null, true, m); }, retry: function () { whStart(null, true, lvl); } });
+      return;
+    }
     result({ id: 'wheel', k: s.title, lb: s.practice ? null : 'wheel', daily: !s.practice, win: all, big: '<span class="gx-num">' + s.foundT + '<small>/' + s.totalT + '</small></span><span class="gx-cap">words found</span>', rank: all ? 'Every word!' : s.foundT >= s.totalT * .7 ? 'Well done!' : 'Good effort!', msg: all ? 'You cleared every wheel.' : 'Here are the verses behind today’s words.',
       extra: s.done.map(function (x) { return whVerse(x.P); }).join(''), tally: '<div><b>' + s.bonus.length + '</b><small>bonus words</small></div>', shareLine: s.foundT + '/' + s.totalT + ' words', againLabel: 'Play another wheel', again: function () { whStart(null, true); } });
   }
