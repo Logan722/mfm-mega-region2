@@ -80,31 +80,31 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.evaluate(() => window.PG.start('dverse')); await p.waitForTimeout(500); ok('Daily Verse link opens no game', !(await p.$('#play-app .dv-form')));
 
     // Who Am I? solo: get first after 1 clue, second after a wrong guess, rest straight
-    await play('whoami'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .wa-opts', { timeout: 8000 }); await shot('whoami-1');
-    for (let i = 0; i < 5; i++) {
+    await play('whoami'); ok('whoami: no practice round, levels only', !(await p.$('#play-app [data-m=solo]'))); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { whoami: { u: 6, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .wa-opts', { timeout: 8000 }); await shot('whoami-1');
+    for (let i = 0, N = (await S()).n; i < N; i++) {
       s = await S();
       if (i === 1) { const wrong = s.opts.find(o => o !== s.p.n); await p.click(`#play-app .wa-o[data-o="${wrong}"]`); await p.waitForTimeout(200); }
       await p.click(`#play-app .wa-o[data-o="${(await S()).p.n}"]`); await p.waitForTimeout(200); if (i === 0) await shot('whoami-2');
       await p.click('#play-app .wa-next'); await p.waitForTimeout(250);
     }
-    await p.waitForSelector('#play-app .gx-res'); s = await S(); ok('whoami 5/5 2400', s.right === 5 && s.pts === 2400, s.pts); await shot('whoami-result'); await close();
+    await p.waitForSelector('#play-app .lv-res'); s = await S(); ok('whoami level: all right', s.right === s.n && s.pts > 0, s.right + '/' + s.n + ' ' + s.pts); await shot('whoami-result'); await close();
 
     // Verse Builder solo: one mistake on verse 1
-    await play('build'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .vb-pool', { timeout: 8000 }); await shot('build-1');
-    for (let i = 0; i < 5; i++) {
+    await play('build'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { build: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .vb-pool', { timeout: 8000 }); await shot('build-1');
+    for (let i = 0, N = (await S()).n; i < N; i++) {
       s = await S(); const n = s.v[1].length;
       if (i === 0) { await p.click(`#play-app .vb-p[data-k="${n - 1}"]`); await p.waitForTimeout(100); }
       for (let k = 0; k < n; k++) { await p.click(`#play-app .vb-p[data-k="${k}"]`); await p.waitForTimeout(40); if (i === 0 && k === 1) await shot('build-2'); }
       await p.click('#play-app .vb-next'); await p.waitForTimeout(200);
     }
-    await p.waitForSelector('#play-app .gx-res'); s = await S(); ok('build 5 verses', s.score === 5 && s.miss === 1, s.pts); await shot('build-result'); await close();
+    await p.waitForSelector('#play-app .lv-res'); s = await S(); ok('build level: one mistake', s.miss === 1, s.pts); await shot('build-result'); await close();
 
     // Noah's Pairs solo easy, perfect
-    await play('pairs'); await shot('pairs-choose'); await p.click('#play-app [data-lv="6"]'); await p.waitForSelector('#play-app .pr-grid', { timeout: 8000 }); await shot('pairs-1');
+    await play('pairs'); await shot('pairs-choose'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { pairs: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .pr-grid', { timeout: 8000 }); await shot('pairs-1');
     s = await S(); const byName = {}; s.cards.forEach((c, i) => (byName[c.a[1]] = byName[c.a[1]] || []).push(i));
     let first = true;
     for (const nm of Object.keys(byName)) { await p.click(`#play-app .pr-c[data-i="${byName[nm][0]}"]`); await p.waitForTimeout(80); await p.click(`#play-app .pr-c[data-i="${byName[nm][1]}"]`); await p.waitForTimeout(150); if (first) { await shot('pairs-2'); first = false; } }
-    await p.waitForSelector('#play-app .gx-res', { timeout: 5000 }); s = await S(); ok('pairs 600', s.pts === 600 && s.moves === 6, s.pts + ' ' + s.moves); await shot('pairs-result'); await close();
+    await p.waitForSelector('#play-app .lv-res', { timeout: 5000 }); s = await S(); ok('pairs 600', s.pts === 600 && s.moves === 6, s.pts + ' ' + s.moves); await shot('pairs-result'); await close();
 
     // Imposter: 3 players
     await play('imposter'); await p.waitForSelector('#play-app .imp'); await p.click('#play-app .gx-step button[data-d="-1"]'); await shot('imposter-setup');

@@ -83,9 +83,9 @@
     var g = G[id]; ensureOpen(); setS({ title: g.name });
     var L = window.PGL, lvBtn = lvl && L ? '<button type="button" class="gx-mode lvm" data-m="lvl" data-focus><b>Levels</b><small>' + esc(L.label(id)) + ' &middot; each level a little harder</small></button>' : '';
     frame('<div class="st-card gx-choose"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + (X.gotwId() === id ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">' + esc(g.name) + '</h2><p class="st-fine">' + esc(g.line) + '</p>' + '' + howList(id) +
-      '<div class="gx-modes">' + lvBtn + '<button type="button" class="gx-mode" data-m="solo"><b>' + (soloLabel && lvl ? soloLabel : 'Solo') + '</b><small>' + (soloLabel && !lvl ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you') + '</small></button>' +
+      '<div class="gx-modes">' + lvBtn + (!solo ? '' : '<button type="button" class="gx-mode" data-m="solo"><b>' + (soloLabel && lvl ? soloLabel : 'Solo') + '</b><small>' + (soloLabel && !lvl ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you') + '</small></button>') +   /* Dawn, Dec 9: solo play is the level path (plus a game's daily puzzle); no separate difficulty or practice round */
       '<button type="button" class="gx-mode team" data-m="team"><b>Team</b><small>2 to 4 teams pass the phone or play on the TV</small></button></div></div>');
-    bind('[data-m=solo]', function () { withPlayer(solo); });
+    if (solo) bind('[data-m=solo]', function () { withPlayer(solo); });
     bind('[data-m=team]', function () { teamSetup(id, team); });
     bind('[data-m=lvl]', function () { L.path(id, function (n) { withPlayer(function () { lvl(n); }); }, { back: function () { X.games[id](); } }); });
     var seen = ls('mfm-how') || {}; seen[id] = 1; ls('mfm-how', seen);
@@ -392,7 +392,7 @@
   }
 
   /* ================================================================ Who Am I? */
-  X.games.whoami = function () { chooser('whoami', function () { waStart(null); }, function (o) { waStart(o); }, 'Play 5 people', function (n) { waStart(null, n); }); };
+  X.games.whoami = function () { chooser('whoami', null, function (o) { waStart(o); }, 'Play 5 people', function (n) { waStart(null, n); }); };
   function waStart(team, lvn) {
     loadingCard();
     load('whoami').then(function (d) {
@@ -450,7 +450,7 @@
   }
 
   /* ================================================================ Verse Builder */
-  X.games.build = function () { chooser('build', function () { vbStart(null); }, function (o) { vbStart(o); }, 'Build 5 verses', function (n) { vbStart(null, n); }); };
+  X.games.build = function () { chooser('build', null, function (o) { vbStart(o); }, 'Build 5 verses', function (n) { vbStart(null, n); }); };
   function vbStart(team, lvn) {
     loadingCard();
     load('build').then(function (d) {
@@ -507,9 +507,7 @@
     ensureOpen(); setS({ title: 'Noah’s Pairs' });
     frame('<div class="st-card gx-choose"><div class="gx-ico c-pairs">' + ICON.pairs + '</div><p class="st-k">' + (X.gotwId() === 'pairs' ? 'Game of the Week' : 'For children, fun for everyone') + '</p><h2 class="st-h">Noah&rsquo;s Pairs</h2><p class="st-fine">&ldquo;There went in two and two unto Noah into the ark.&rdquo; Genesis 7:9</p>' + howList('pairs') +
       (window.PGL ? '<button type="button" class="gx-mode lvm wide" data-m="lvl" data-focus><b>Levels</b><small>' + esc(window.PGL.label('pairs')) + ' &middot; the ark fills up as you climb</small></button>' : '') +
-      '<p class="gx-lab">Solo &middot; choose a board</p><div class="gx-modes three"><button type="button" class="gx-mode" data-lv="6"><b>Easy</b><small>6 pairs</small></button><button type="button" class="gx-mode" data-lv="8"><b>Medium</b><small>8 pairs</small></button><button type="button" class="gx-mode" data-lv="10"><b>Hard</b><small>10 pairs</small></button></div>' +
       '<button type="button" class="gx-mode team wide" data-m="team"><b>Team</b><small>Take turns on one board. Find a pair and go again.</small></button></div>');
-    bindAll('[data-lv]', function (b) { var n = +b.getAttribute('data-lv'); withPlayer(function () { prStart(n, null); }); });
     bind('[data-m=lvl]', function () { window.PGL.path('pairs', function (m) { withPlayer(function () { var c = window.PGL.cfg('pairs', m); prStart(c.pairs, null, m); }); }, { back: X.games.pairs }); });
     bind('[data-m=team]', function () { teamSetup('pairs', null, { perLabel: 'Board size (pairs)', pers: [6, 8, 10], note: 'Teams take turns turning over two cards. Find a pair and you go again.', custom: function (T) { T.custom = function (TT) { prStart(TT.per, TT); }; prStart(T.per, T); } }); });
   };

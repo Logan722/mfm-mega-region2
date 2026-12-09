@@ -98,13 +98,21 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
       ok(tag, `${id}: tile shows after release`, await p.$(`.gg .gt[data-game="${id}"]`));
       ok(tag, `${id}: is Game of the Week in its first week`, await p.evaluate(() => window.PG.gotwId()) === id, await p.evaluate(() => window.PG.gotwId()));
       ok(tag, `${id}: "New this week" tag`, await p.$(`.gg .gt[data-game="${id}"] .gt-new`));
-      for (const lv of ['e', 'n', 'c']) {
+      /* Dawn, Dec 9 2026: solo play is the level path (start, middle, end of it); the crossword and the escape room also keep one daily/weekly puzzle */
+      const DAILY = { cross: 1, escape: 1 }[id];
+      for (const lv of DAILY ? ['n', 'e', 'c'] : ['e', 'n', 'c']) {
         await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400); await closeHelp(p);
-        if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
-        await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(p);
-        await p.waitForSelector('#play-app .lv-grid', { timeout: 6000 });
-        if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
-        await p.click(`#play-app [data-lv=${lv}]`); await p.waitForTimeout(700); await closeHelp(p);
+        if (lv === 'e' || (DAILY && lv === 'n')) await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
+        ok(tag, `${id}: no difficulty pick for solo`, !(await p.$('#play-app .lv-pick')) && (DAILY ? true : !(await p.$('#play-app [data-m=solo]'))));
+        if (DAILY && lv === 'n') { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(p); }
+        else {
+          await p.evaluate(([id, lv]) => { const t = window.PGL.total(id), u = lv === 'e' ? 1 : lv === 'n' ? Math.ceil(t / 2) : t; const k = 'mfm-levels', st = JSON.parse(localStorage.getItem(k) || 'null') || { v: 1, g: {}, xp: 0, d: {}, td: {} }; st.g[id] = { u: u, s: {}, f: {}, m: 0 }; localStorage.setItem(k, JSON.stringify(st)); }, [id, lv]);
+          await p.click('#play-app [data-m=lvl]'); await p.waitForTimeout(300);
+          await p.waitForSelector('#play-app .lv-go', { timeout: 6000 });
+          if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
+          await p.click('#play-app .lv-go'); await p.waitForTimeout(300); await who(p);
+        }
+        await p.waitForTimeout(700); await closeHelp(p);
         await p.screenshot({ path: `${OUT}/${tag}-${id}-${lv}-play.png` });
         const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         const wide = await p.evaluate(() => { const s = document.getElementById('play-app'), W = s.clientWidth, bad = []; s.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && r.right > W + 2 && !e.closest('.st-confetti')) bad.push(e.className || e.tagName); }); return bad.slice(0, 3); });
@@ -112,7 +120,7 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
         await PLAY[id](p, lv);
         await p.waitForTimeout(500);
         await p.screenshot({ path: `${OUT}/${tag}-${id}-${lv}-result.png` });
-        const st = await p.evaluate(() => { const s = window.PG.get(); return { pts: s.pts, score: s.score, n: s.n, res: !!document.querySelector('#play-app .gx-res') }; });
+        const st = await p.evaluate(() => { const s = window.PG.get(); return { pts: s.pts, score: s.score, n: s.n, res: !!document.querySelector('#play-app .gx-res, #play-app .lv-res') }; });
         ok(tag, `${id} ${lv}: result screen`, st.res, JSON.stringify(st));
         ok(tag, `${id} ${lv}: all right`, st.score === st.n, JSON.stringify(st));
         ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000 })[id], st.pts);

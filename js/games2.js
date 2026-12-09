@@ -38,7 +38,8 @@
   /* the game's intro: Solo -> level -> play; Team -> teams + level -> play */
   function intro(id, solo, team, soloLabel, teamOpts, lvl) {
     if (W.out(id)) { soon(id); return; }
-    L.chooser(id, function () { pickLevel(id, function (lv) { solo(lv); }); }, team, soloLabel, lvl);   /* lvl: the game's level path (Dec 9 2026) */
+    var daily = { cross: 1, escape: 1 }[id];   /* Dawn, Dec 9: solo play is the level path; a daily or weekly puzzle stays, one for everyone (Normal). Teams keep Easy / Normal / Challenge */
+    L.chooser(id, daily ? function () { solo('n'); } : null, team, soloLabel, lvl);   /* lvl: the game's level path (Dec 9 2026) */
     if (!team) { var t = document.querySelector('#play-app [data-m=team]'); if (t) t.remove(); }
     else { var tb = document.querySelector('#play-app [data-m=team]'); if (tb) { var nb = tb.cloneNode(true); tb.parentNode.replaceChild(nb, tb); nb.addEventListener('click', function () { L.teamSetup(id, team, Object.assign({ extra: lvRadios(id), read: lvRead(id) }, teamOpts || {})); }); } }
     L.firstHelp(id);
