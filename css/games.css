@@ -543,3 +543,14 @@
 .lv-rv li span{display:block;color:#c3cce0;font-size:13px;margin-top:2px}
 .lv-rv li.no b{color:#ffd0b0}
 .lv-rv a{color:#f6d27a}
+@media(min-width:561px){.wa-opts:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wa-type{display:flex;gap:8px;max-width:440px;margin:6px auto 0}
+.wa-type input{flex:1;min-width:0;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#fff;color:#14213d;font:800 18px 'Inter Tight',sans-serif}
+.wa-type input:focus{outline:none;border-color:#e0ad45;box-shadow:0 0 0 4px rgba(224,173,69,.3)}
+.wa-type .pg-btn{min-height:52px;padding:0 20px}
+.wa-tried{margin:8px 0 0;font-size:13.5px;color:#ffd0b0;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lv-wh{margin:0 0 10px;color:#e9eefb;font-size:14px;line-height:1.45}.lv-wh b{color:#fff}.lv-wh a{color:#f6d27a}
+/* Verse Builder levels (Dec 9 2026): longer verses and a decoy piece must still fit one phone screen */
+@media(max-width:560px){.vb .vb-built{min-height:68px;padding:10px 14px;font-size:17px;line-height:1.45;margin-bottom:10px}.vb .vb-p{padding:9px 12px;font-size:15px}.vb .vb-pool{gap:7px}}
+@media(max-width:560px) and (max-height:620px){.vb .vb-ref{font-size:26px;margin:2px 0 8px}.vb .vb-built{min-height:50px;padding:8px 12px;font-size:16px;margin-bottom:8px}.vb .vb-p{padding:7px 10px;font-size:14px}.vb .vb-pool{gap:5px}.vb>.st-k{margin-top:26px}}

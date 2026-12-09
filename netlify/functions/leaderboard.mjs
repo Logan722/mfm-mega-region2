@@ -35,7 +35,7 @@ export const RENAMED = { "MFM Revival & Solution Center": "MFM Breakthrough and 
 const RN = (x) => RENAMED[x] || x;
 export const BRANCHES = ["MFM USA Prayer City","MFM Rehoboth","MFM Revival Chapel","MFM Houston 2","MFM Houston 3 — City of Refuge","MFM Houston 5 — New Glory","MFM 7 North Houston","MFM Greater Grace","MFM Northwest Houston","MFM Dallas","MFM House of His Glory","MFM Arlington","MFM Arlington — Matlock","MFM Grand Prairie","MFM Irving","MFM Mansfield","MFM The Lord Has Spoken","MFM San Antonio","MFM Pearland — Shadow of God","MFM Sugar Land","MFM Huntsville","MFM Tampa","MFM Broward","MFM Miami — Mount Zion","MFM Orlando — Citadel of Solution","MFM Tallahassee","MFM Revival Center","MFM Riverdale","MFM Citadel of Signs & Wonders","MFM Georgia Oasis of Grace","MFM Breakthrough and Solution Center","MFM Tulsa","MFM Nashville","MFM Resurgence Center"];
 export const VISITORS = 'Visitors & friends';
-const CAP = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 900 };
+const CAP = { daily: 1500, word: 400, quiz: 3000, kids: 1500, blitz: 9000, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 900 };
 // full marks: a score this high is 100 board points (Blitz has no ceiling, so a very strong run counts as full marks)
 export const FULL = { daily: 1500, word: 400, quiz: 2000, kids: 1500, blitz: 4500, connect: 800, wheel: 2600, dverse: 600, whoami: 2500, build: 2500, pairs: 1000, story: 600, emoji: 1200, tline: 1500, cross: 1000, escape: 1000, catch: 700 };
 export const STORIES = ['joseph-1', 'joseph-2', 'joseph-3', 'christmas-1', 'joseph-4', 'joseph-5', 'david-1', 'david-2', 'david-3', 'david-4', 'noah-1', 'daniel-1', 'daniel-2', 'daniel-3', 'daniel-4', 'maid-1', 'redsea-1', 'elijah-1', 'elijah-2', 'jericho-1', 'ebedmelech-1'];
@@ -210,13 +210,17 @@ export function tally(p, gw) {
   return { lp: Object.values(best).reduce((s, x) => s + x.v, 0), raw, by, rawBy };
 }
 const byPts = (x, y) => y.pts - x.pts || String(x.name).localeCompare(String(y.name));
+// Rank beside each name (levels plan, Dawn Dec 9 2026; same steps as js/levels.js)
+const RANKS = ['Seeker', 'Learner', 'Disciple', 'Servant', 'Steward', 'Watchman', 'Warrior', 'Overcomer', 'Pillar', 'Elder'];
+const cumXp = (k) => 100 * (k - 1) + 10 * (k - 1) * (k - 2);
+export function rankLabel(xp) { if (!(xp > 0)) return ''; let k = 1; while (k < 50 && cumXp(k + 1) <= xp) k++; const i = k < 5 ? 0 : Math.min(9, Math.floor(k / 5)); return RANKS[i] + ' ' + (k - (i === 0 ? 1 : i * 5) + 1); }
 function ranked(agg) {
   const ps = Object.values(agg.players).map((p) => Object.assign({ h: p.h, nick: p.nick, branch: RN(p.branch), place: RN(p.place) }, tally(p, agg.gotw)));
-  const all = ps.filter((p) => p.lp > 0).map((p) => ({ name: p.nick, sub: p.place, pts: p.lp, h: p.h, branch: p.branch })).sort(byPts);
+  const all = ps.filter((p) => p.lp > 0).map((p) => ({ name: p.nick, sub: p.place, pts: p.lp, h: p.h, branch: p.branch, rk: rankLabel((agg.players[p.h] || {}).xp) })).sort(byPts);
   const br = {}; ps.forEach((p) => { for (const [bn, v] of Object.entries(p.by || {})) { if (!v) continue; const b = br[bn] || (br[bn] = { name: bn, pts: 0, players: 0 }); b.pts += v; b.players += 1; } });
   const games = {};
   for (const g of GAMES_LB) {
-    const pl = ps.filter((p) => p.raw[g] > 0).map((p) => ({ name: p.nick, sub: p.place, pts: p.raw[g], h: p.h, branch: p.branch })).sort(byPts);
+    const pl = ps.filter((p) => p.raw[g] > 0).map((p) => ({ name: p.nick, sub: p.place, pts: p.raw[g], h: p.h, branch: p.branch, rk: rankLabel((agg.players[p.h] || {}).xp) })).sort(byPts);
     const gb = {}; ps.forEach((p) => { for (const [bn, v] of Object.entries((p.rawBy || {})[g] || {})) { if (!v) continue; const b = gb[bn] || (gb[bn] = { name: bn, pts: 0, players: 0 }); b.pts += v; b.players += 1; } });
     games[g] = { players: pl, branches: Object.values(gb).sort(byPts) };
   }
@@ -252,6 +256,7 @@ async function rebuild(store, week) {
     const s = await store.get(b.key, { type: 'json' }); if (!s || !(baseMode(s.mode) in FULL)) continue;
     const p = agg.players[s.h] || (agg.players[s.h] = { h: s.h, nick: s.nick, branch: s.branch, place: s.place, r: {} });
     p.r[s.day + '|' + s.mode] = { mode: s.mode, day: s.day, pts: s.pts, b: RN(s.branch) };
+    if (s.xp > (p.xp || 0)) p.xp = s.xp;
     if (!p.ts || s.ts > p.ts) { p.nick = s.nick; p.branch = s.branch; p.place = s.place; p.ts = s.ts; }
   }
   agg.built = Date.now(); agg.updated = Date.now();
@@ -353,10 +358,11 @@ export async function handle(req, store, ip = '') {
   if (!(await claimName(store, nick, h, agg))) return json({ ok: false, error: 'name taken', taken: nick }, 409, origin);
   const ng = await nameGate(store, h, nick);
   const p = agg.players[h] || (agg.players[h] = { h, nick, branch, place, r: {} }); p.r = p.r || {};
+  const xp = Math.round(Number(b.xp)); if (Number.isFinite(xp) && xp > 0 && xp < 1e8 && xp > (p.xp || 0)) { p.xp = xp; agg.updated = Date.now(); await store.setJSON(`agg/${week}`, agg); }   // Rank (levels plan, Dec 9 2026)
   const before = tally(p, agg.gotw).lp;
   let counted = false;
   if (!prev || (!FIRST_ONLY[baseMode(mode)] && pts > prev.pts)) {
-    const rec = { h, nick, branch, place, mode, pts, day, ts: Date.now() }; if (q) rec.q = q;
+    const rec = { h, nick, branch, place, mode, pts, day, ts: Date.now() }; if (q) rec.q = q; if (p.xp) rec.xp = p.xp;
     await store.setJSON(key, rec);          // source of truth (the play stats use it too)
     p.r[day + '|' + mode] = { mode, day, pts, b: branch }; p.nick = nick; p.branch = branch; p.place = place; p.ts = rec.ts;
     agg.updated = Date.now();

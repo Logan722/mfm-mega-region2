@@ -388,17 +388,18 @@
   }
 
   /* ================================================================ Who Am I? */
-  X.games.whoami = function () { chooser('whoami', function () { waStart(null); }, function (o) { waStart(o); }, 'Play 5 people'); };
-  function waStart(team) {
+  X.games.whoami = function () { chooser('whoami', function () { waStart(null); }, function (o) { waStart(o); }, 'Play 5 people', function (n) { waStart(null, n); }); };
+  function waStart(team, lvn) {
     loadingCard();
     load('whoami').then(function (d) {
-      var r = Math.random, pick = seenPick('mfm-wa-seen', d.length, team ? 1 : 5, r);
-      setS({ title: 'Who Am I?', today: today(), d: d, list: pick, i: 0, team: team, right: 0, n: pick.length, marks: [] });
+      var c = lvn && window.PGL ? window.PGL.cfg('whoami', lvn) : null;   /* levels (Dec 9 2026): 4 names to pick from, then 6, then type the name */
+      var r = Math.random, pick = seenPick('mfm-wa-seen', d.length, team ? 1 : c ? c.people : 5, r);
+      setS({ title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Who Am I?', today: today(), d: d, list: pick, i: 0, team: team, right: 0, n: pick.length, marks: [], lvl: lvn || 0, c: c, maxShown: 0 });
       waNext();
     }, loadFail);
   }
   function waNext() {
-    var s = S(), p = s.d[s.list[s.i]], others = shuffle(s.d.filter(function (x) { return x.n !== p.n; })).slice(0, 7).map(function (x) { return x.n; });
+    var s = S(), p = s.d[s.list[s.i]], others = shuffle(s.d.filter(function (x) { return x.n !== p.n; })).slice(0, s.c ? Math.max(0, s.c.choices - 1) : 7).map(function (x) { return x.n; });
     s.p = p; s.shown = Math.min(2, p.c.length); s.opts = shuffle(others.concat([p.n])); s.wrong = []; s.over = false; s.phase = 'wa';
     waFrame();
   }
@@ -408,15 +409,22 @@
     frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card wa">' + helpBtn('whoami') + '<p class="st-k">' + (s.list.length > 1 ? 'Person ' + (s.i + 1) + ' of ' + s.list.length : 'Who am I?') + (s.over ? '' : ' &middot; worth <b>' + waStake(s) + '</b>') + '</p>' +
       '<ol class="wa-clues">' + p.c.slice(0, s.shown).map(function (c, k) { return '<li class="' + (k === s.shown - 1 && !s.over ? 'new' : '') + '"><span>' + esc(c[0]) + '</span>' + (s.over ? '<a href="' + esc(c[2]) + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>' : '') + '</li>'; }).join('') + '</ol>' +
       (s.over ? '<div class="wa-ans ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : 'It was ') + esc(p.n) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' + (s.over && !s.got ? '<ol class="wa-clues rest">' + p.c.slice(s.shown).map(function (c) { return '<li><span>' + esc(c[0]) + '</span><a href="' + esc(c[2]) + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a></li>'; }).join('') + '</ol>' : '') : '') +
-      '<div class="wa-opts">' + s.opts.map(function (o) { var bad = s.wrong.indexOf(o) >= 0, good = s.over && o === p.n; return '<button type="button" class="wa-o' + (bad ? ' bad' : '') + (good ? ' good' : '') + '" data-o="' + esc(o) + '"' + (bad || s.over ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div><p class="gx-msg" aria-live="polite"></p>' +
+      (s.c && s.c.type ? (s.over ? '' : '<form class="wa-type"><label class="sr" for="wa-in">Type the name</label><input id="wa-in" name="g" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type the name"><button type="submit" class="pg-btn gold">Guess</button></form>' + (s.wrong.length ? '<p class="wa-tried">Not: ' + s.wrong.map(esc).join(', ') + '</p>' : '')) :
+      '<div class="wa-opts">' + s.opts.map(function (o) { var bad = s.wrong.indexOf(o) >= 0, good = s.over && o === p.n; return '<button type="button" class="wa-o' + (bad ? ' bad' : '') + (good ? ' good' : '') + '" data-o="' + esc(o) + '"' + (bad || s.over ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>') + '<p class="gx-msg" aria-live="polite"></p>' +
       (s.over ? '<button type="button" class="pg-btn gold wide wa-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next person' : 'See my score') + '</button>' : '<button type="button" class="pg-btn ghost wa-more"' + (s.shown >= p.c.length ? ' disabled' : '') + '>Next clue (&minus;100)</button>') + '</div>', s.team ? 'team' : '');
     if (s.over) X.sheet('.wa-ans, .wa-clues.rest, .wa-next', s.got, 'pop');
     bindAll('.wa-o', function (b) { waGuess(b.getAttribute('data-o')); });
+    var tf = document.querySelector('#play-app .wa-type'); if (tf) { tf.addEventListener('submit', function (e) { e.preventDefault(); var v = tf.g.value.trim(); if (!v) return; waGuess(waMatch(v, p.n) ? p.n : v); }); }
     bind('.wa-more', function () { if (s.shown < p.c.length) { s.shown++; waFrame(); } });
     bind('.wa-next', function () { if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">It was ' + esc(p.n) + '.</p>'); return; } if (s.i < s.list.length - 1) { s.i++; waNext(); } else waEnd(); });
   }
+  /* typed names: spelling forgiven (1 letter off for short names, 2 for longer) */
+  function waNorm(x) { return String(x).toLowerCase().replace(/[^a-z]/g, ''); }
+  function waDist(a, b) { var m = a.length, n = b.length, d = []; for (var i = 0; i <= m; i++) { d[i] = [i]; } for (var j = 1; j <= n; j++) d[0][j] = j; for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+  function waMatch(v, name) { var a = waNorm(v), b = waNorm(name); if (!a) return false; if (a === b) return true; var alts = name.split(/\s*(?:\(|\/|,| or )\s*/).map(waNorm).filter(Boolean); return alts.concat([b]).some(function (t) { return a === t || waDist(a, t) <= (t.length <= 5 ? 1 : 2); }); }
   function waGuess(o) {
     var s = S();
+    if (o === s.p.n) s.maxShown = Math.max(s.maxShown || 0, s.shown);
     if (o === s.p.n) { s.got = true; s.gain = waStake(s); s.pts += s.gain; s.right++; s.marks.push(1); s.over = true; topPts(); waFrame(); return; }
     s.wrong.push(o);
     if (s.shown >= s.p.c.length) { s.got = false; s.gain = 0; s.over = true; s.marks.push(0); waFrame(); return; }
@@ -424,42 +432,67 @@
   }
   function waEnd() {
     var s = S(); s.score = s.right; s.n = s.list.length;
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, frac = s.right / s.n, st = window.PGL.starsFor('whoami', lvl, frac); if (st === 3 && s.maxShown > s.c.clues3) st = 2;
+      var p0 = s.d[s.list[0]];
+      window.PGL.card({ id: 'whoami', n: lvl, frac: frac, stars: st, lb: 'whoami', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">people guessed</span>',
+        line: st === 2 && frac === 1 ? 'All right! Guess with ' + s.c.clues3 + ' clues or fewer for 3 stars.' : s.right + ' of ' + s.n + ' right.', verse: { r: p0.c[0][1], u: p0.c[0][2] },
+        review: s.list.map(function (i) { var p = s.d[i]; return '<p class="lv-wh"><b>' + esc(p.n) + '</b> ' + p.c.map(function (c) { return esc(c[0]) + ' <a href="' + esc(c[2]) + '" target="_blank" rel="noopener">' + esc(c[1]) + '</a>'; }).join(' ') + '</p>'; }).join(''),
+        shareLine: s.right + '/' + s.n, gotw: X.gotwId() === 'whoami', next: function (m) { waStart(null, m); }, retry: function () { waStart(null, lvl); } });
+      return;
+    }
     result({ id: 'whoami', lb: 'whoami', win: s.right >= 4, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">people guessed</span>', rank: s.right === s.n ? 'Bible detective!' : s.right >= 3 ? 'Well done!' : 'Keep reading!', msg: 'Every clue links to its scripture, so you can read the whole story.',
       tally: '', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', againLabel: 'Play again', again: function () { waStart(null); } });
   }
 
   /* ================================================================ Verse Builder */
-  X.games.build = function () { chooser('build', function () { vbStart(null); }, function (o) { vbStart(o); }, 'Build 5 verses'); };
-  function vbStart(team) {
+  X.games.build = function () { chooser('build', function () { vbStart(null); }, function (o) { vbStart(o); }, 'Build 5 verses', function (n) { vbStart(null, n); }); };
+  function vbStart(team, lvn) {
     loadingCard();
     load('build').then(function (d) {
-      var pick = seenPick('mfm-vb-seen', d.length, team ? 1 : 5, Math.random);
-      setS({ title: 'Verse Builder', today: today(), d: d, list: pick, i: 0, team: team, n: pick.length, score: 0, miss: 0 });
+      var c = lvn && window.PGL ? window.PGL.cfg('build', lvn) : null, pick;   /* levels (Dec 9 2026): 4 pieces, then 5-6 pieces + a decoy, then small pieces against the clock */
+      if (c) { var ok = d.map(function (v, i) { return i; }).filter(function (i) { var k = d[i][1].length; return c.split === 0 ? k === 4 : c.split === 1 ? k >= 5 : d[i][1].join(' ').split(' ').length <= 28;   /* short pieces: keep the verse short enough for one phone screen */ }); pick = shuffle(ok).slice(0, c.verses); }
+      else pick = seenPick('mfm-vb-seen', d.length, team ? 1 : 5, Math.random);
+      setS({ title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Verse Builder', today: today(), d: d, list: pick, i: 0, team: team, n: pick.length, score: 0, miss: 0, lvl: lvn || 0, c: c });
       vbNext();
     }, loadFail);
   }
   function vbNext() {
-    var s = S(), v = s.d[s.list[s.i]]; s.v = v; s.at = 0; s.mist = 0; s.t0 = Date.now(); s.order = shuffle(v[1].map(function (x, k) { return k; })); s.phase = 'vb';
+    var s = S(), v = s.d[s.list[s.i]]; s.v = v; s.at = 0; s.mist = 0; s.t0 = Date.now(); s.phase = 'vb'; s.late = false;
+    s.pc = v[1];
+    if (s.c && s.c.split === 2) { var w = v[1].join(' ').split(' '), k = Math.min(10, Math.max(8, Math.ceil(w.length / 2))), per = w.length / k; s.pc = []; for (var j = 0; j < k; j++) { var part = w.slice(Math.round(j * per), Math.round((j + 1) * per)).join(' '); if (part) s.pc.push(part); } }
+    if (s.c && s.c.decoy) { var o = s.d[(s.list[s.i] + 17) % s.d.length][1]; s.decoy = o[Math.floor(o.length / 2)]; } else s.decoy = null;
+    s.order = shuffle(s.pc.map(function (x, k) { return k; }).concat(s.decoy ? [s.pc.length] : []));
     if (s.order.every(function (k, i) { return k === i; }) && s.order.length > 1) s.order.reverse();
     vbFrame();
-    clearAll(); every(function () { var t = document.querySelector('#play-app .vb-t'); if (t) t.textContent = Math.floor((Date.now() - s.t0) / 1000) + 's'; }, 500);
+    clearAll(); every(function () { var t = document.querySelector('#play-app .vb-t'), el = (Date.now() - s.t0) / 1000; if (s.c && s.c.timer && !s.late && s.at < s.pc.length) { if (t) t.textContent = Math.max(0, Math.ceil(s.c.timer - el)) + 's left'; if (el >= s.c.timer) { s.late = true; s.at = s.pc.length; clearAll(); vbFrame(-1); } return; } if (t) t.textContent = Math.floor(el) + 's'; }, 500);
   }
   function vbFrame(gain) {
     var s = S(), v = s.v;
     frame((s.team ? teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card vb">' + helpBtn('build') + '<p class="st-k">' + (s.list.length > 1 ? 'Verse ' + (s.i + 1) + ' of ' + s.list.length : 'Build the verse') + ' &middot; <span class="vb-t">' + Math.floor((Date.now() - s.t0) / 1000) + 's</span></p><h2 class="st-h vb-ref">' + esc(v[0]) + '</h2>' +
-      '<div class="vb-built">' + (s.at ? v[1].slice(0, s.at).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join(' ') : '<small>Tap the pieces in order</small>') + '</div>' +
-      '<div class="vb-pool">' + s.order.map(function (k) { return k < s.at ? '' : '<button type="button" class="vb-p" data-k="' + k + '">' + esc(v[1][k]) + '</button>'; }).join('') + '</div><p class="gx-msg" aria-live="polite"></p>' +
-      (s.at >= v[1].length ? '<div class="wa-ans ok"><b>Built!</b><span>+' + gain + '</span></div><button type="button" class="pg-btn gold wide vb-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next verse' : s.team ? 'Done' : 'See my score') + '</button>' : '') + '</div>', s.team ? 'team' : '');
-    if (s.at >= v[1].length) X.sheet('.vb .wa-ans, .vb-next', true, 'pop');
+      '<div class="vb-built">' + (s.at ? s.pc.slice(0, s.at).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join(' ') : '<small>Tap the pieces in order' + (s.decoy ? ' (one piece is not in this verse)' : '') + '</small>') + '</div>' +
+      '<div class="vb-pool">' + s.order.map(function (k) { return k < s.at || (k === s.pc.length && s.at >= s.pc.length) ? '' : '<button type="button" class="vb-p" data-k="' + k + '">' + esc(k === s.pc.length ? s.decoy : s.pc[k]) + '</button>'; }).join('') + '</div><p class="gx-msg" aria-live="polite"></p>' +
+      (s.at >= s.pc.length ? (gain === -1 ? '<div class="wa-ans no"><b>Time&rsquo;s up!</b></div>' : '<div class="wa-ans ok"><b>Built!</b><span>+' + gain + '</span></div>') + '<button type="button" class="pg-btn gold wide vb-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next verse' : s.team ? 'Done' : 'See my score') + '</button>' : '') + '</div>', s.team ? 'team' : '');
+    if (s.at >= s.pc.length) X.sheet('.vb .wa-ans, .vb-next', gain !== -1, 'pop');
     bindAll('.vb-p', function (b) {
       var k = +b.getAttribute('data-k');
-      if (k === s.at) { s.at++; if (s.at >= v[1].length) { clearAll(); var secs = (Date.now() - s.t0) / 1000, g = Math.round(Math.max(100, 500 - secs * 10 - s.mist * 40)); s.pts += g; s.score++; s.miss += s.mist; topPts(); vbFrame(g); } else vbFrame(); }
+      if (k !== s.at && k < s.pc.length && s.pc[k] === s.pc[s.at]) { var x = s.order.indexOf(k), y = s.order.indexOf(s.at); s.order[x] = s.at; s.order[y] = k; k = s.at; }   /* the same words twice: either piece is right */
+      if (k === s.at) { s.at++; if (s.at >= s.pc.length) { clearAll(); var secs = (Date.now() - s.t0) / 1000, g = Math.round(Math.max(100, 500 - secs * 10 - s.mist * 40)); s.pts += g; s.score++; s.miss += s.mist; topPts(); vbFrame(g); } else vbFrame(); }
       else { s.mist++; shake(b); msg('Not that one yet'); }
     });
     bind('.vb-next', function () { if (s.team) { s.team.done(s.pts, true, '<blockquote class="wd-verse gx-v">&ldquo;' + esc(v[1].join(' ')) + '&rdquo;<cite>' + esc(v[0]) + ' (KJV)</cite></blockquote>'); return; } if (s.i < s.list.length - 1) { s.i++; vbNext(); } else vbEnd(); });
   }
   function vbEnd() {
     var s = S();
+    if (s.lvl && window.PGL) {
+      var lvl = s.lvl, frac = s.score / s.n, st = window.PGL.starsFor('build', lvl, frac); if (st === 3 && s.miss > 0) st = 2;
+      var v0 = s.d[s.list[0]];
+      window.PGL.card({ id: 'build', n: lvl, frac: frac, stars: st, lb: 'build', big: '<span class="gx-num">' + s.score + '<small>/' + s.n + '</small></span><span class="gx-cap">verses built</span>',
+        line: (s.miss ? s.miss + (s.miss === 1 ? ' piece' : ' pieces') + ' out of order.' : 'No mistakes at all.') + (st === 2 && frac === 1 ? ' No mistakes for 3 stars.' : ''), verse: { r: v0[0], v: v0[1].join(' ') },
+        review: s.list.map(function (i) { var v = s.d[i]; return '<blockquote class="wd-verse gx-v">&ldquo;' + esc(v[1].join(' ')) + '&rdquo;<cite>' + esc(v[0]) + ' (KJV)</cite></blockquote>'; }).join(''),
+        shareLine: s.score + '/' + s.n + ' verses', gotw: X.gotwId() === 'build', next: function (m) { vbStart(null, m); }, retry: function () { vbStart(null, lvl); } });
+      return;
+    }
     result({ id: 'build', lb: 'build', win: s.miss <= 2, big: '<span class="gx-num">' + s.score + '<small>/' + s.n + '</small></span><span class="gx-cap">verses built</span>', rank: s.miss === 0 ? 'Flawless!' : s.miss <= 3 ? 'Well done!' : 'Keep practising!', msg: s.miss ? s.miss + (s.miss === 1 ? ' piece' : ' pieces') + ' out of order. Faster and cleaner means more points.' : 'No mistakes at all.',
       tally: '<div><b>' + s.miss + '</b><small>mistakes</small></div>', shareLine: fmt(s.pts) + ' pts', againLabel: 'Play again', again: function () { vbStart(null); } });
   }
@@ -469,22 +502,26 @@
   X.games.pairs = function () {
     ensureOpen(); setS({ title: 'Noah’s Pairs' });
     frame('<div class="st-card gx-choose"><div class="gx-ico c-pairs">' + ICON.pairs + '</div><p class="st-k">' + (X.gotwId() === 'pairs' ? 'Game of the Week' : 'For children, fun for everyone') + '</p><h2 class="st-h">Noah&rsquo;s Pairs</h2><p class="st-fine">&ldquo;There went in two and two unto Noah into the ark.&rdquo; Genesis 7:9</p>' + howList('pairs') +
+      (window.PGL ? '<button type="button" class="gx-mode lvm wide" data-m="lvl" data-focus><b>Levels</b><small>' + esc(window.PGL.label('pairs')) + ' &middot; the ark fills up as you climb</small></button>' : '') +
       '<p class="gx-lab">Solo &middot; choose a board</p><div class="gx-modes three"><button type="button" class="gx-mode" data-lv="6"><b>Easy</b><small>6 pairs</small></button><button type="button" class="gx-mode" data-lv="8"><b>Medium</b><small>8 pairs</small></button><button type="button" class="gx-mode" data-lv="10"><b>Hard</b><small>10 pairs</small></button></div>' +
       '<button type="button" class="gx-mode team wide" data-m="team"><b>Team</b><small>Take turns on one board. Find a pair and go again.</small></button></div>');
     bindAll('[data-lv]', function (b) { var n = +b.getAttribute('data-lv'); withPlayer(function () { prStart(n, null); }); });
+    bind('[data-m=lvl]', function () { window.PGL.path('pairs', function (m) { withPlayer(function () { var c = window.PGL.cfg('pairs', m); prStart(c.pairs, null, m); }); }, { back: X.games.pairs }); });
     bind('[data-m=team]', function () { teamSetup('pairs', null, { perLabel: 'Board size (pairs)', pers: [6, 8, 10], note: 'Teams take turns turning over two cards. Find a pair and you go again.', custom: function (T) { T.custom = function (TT) { prStart(TT.per, TT); }; prStart(T.per, T); } }); });
   };
-  function prStart(n, T) {
+  function prStart(n, T, lvn) {
     var deck = shuffle(ANIMALS).slice(0, n), cards = shuffle(deck.concat(deck).map(function (a, i) { return { a: a, id: i }; }));
     load('pairs').then(null, function () { return null; });
-    setS({ title: 'Noah’s Pairs', today: today(), cards: cards, open: [], got: {}, moves: 0, pairs: n, n: n, T: T, cur: 0, lock: false, phase: 'pr' });
+    var c = lvn && window.PGL ? window.PGL.cfg('pairs', lvn) : null;   /* levels (Dec 9 2026): more pairs, then a move limit, then a time limit */
+    setS({ title: c ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Noah’s Pairs', today: today(), cards: cards, open: [], got: {}, moves: 0, pairs: n, n: n, T: T, cur: 0, lock: false, phase: 'pr', lvl: lvn || 0, c: c, t0: Date.now() });
+    if (c && c.secs) { clearAll(); every(function () { var s = S(), el = document.querySelector('#play-app .pr-clock'); if (!s || s.phase !== 'pr') return; var left = Math.max(0, Math.ceil(c.secs - (Date.now() - s.t0) / 1000)); if (el) el.textContent = left + 's'; if (left <= 0) { clearAll(); s.out = true; prEnd(); } }, 250); }
     if (T) T.teams.forEach(function (t) { t.pts = 0; t.ok = 0; });
     prFrame();
   }
   function prFrame() {
     var s = S(), n = s.pairs, cols = n <= 6 ? 4 : n <= 8 ? 4 : 5;
     var T = s.T;
-    frame((T ? teamBar(T, s.cur) : '') + '<div class="st-card pr">' + helpBtn('pairs') + '<p class="st-k">' + (T ? esc(T.teams[s.cur].name) + '&rsquo;s turn' : 'Find the pairs') + ' &middot; ' + Object.keys(s.got).length + '/' + n + ' pairs &middot; ' + s.moves + ' moves</p>' +
+    frame((T ? teamBar(T, s.cur) : '') + '<div class="st-card pr">' + helpBtn('pairs') + '<p class="st-k">' + (T ? esc(T.teams[s.cur].name) + '&rsquo;s turn &middot; ' : s.c ? '' : 'Find the pairs &middot; ') + Object.keys(s.got).length + '/' + n + ' pairs &middot; ' + (s.c && s.c.flips ? Math.max(0, s.c.flips - s.moves) + ' moves left' : s.moves + ' moves') + (s.c && s.c.secs ? ' &middot; <span class="pr-clock">' + Math.max(0, Math.ceil(s.c.secs - (Date.now() - s.t0) / 1000)) + 's</span>' : '') + '</p>' +
       '<div class="pr-grid" style="--cols:' + cols + ';--rows:' + Math.ceil(s.cards.length / cols) + '">' + s.cards.map(function (c, i) { var up = s.open.indexOf(i) >= 0 || s.got[c.a[1]]; return '<button type="button" class="pr-c' + (up ? ' up' : '') + (s.got[c.a[1]] ? ' got' : '') + '" data-i="' + i + '" aria-label="' + (up ? c.a[1] : 'Card ' + (i + 1)) + '"' + (s.got[c.a[1]] ? ' disabled' : '') + '><span class="pr-f">' + c.a[0] + '<small>' + c.a[1] + '</small></span><span class="pr-b" aria-hidden="true"></span></button>'; }).join('') + '</div></div>', T ? 'team' : '');
     bindAll('.pr-c', function (b) { prFlip(+b.getAttribute('data-i')); });
   }
@@ -498,11 +535,20 @@
       if (s.T) { s.T.teams[s.cur].pts += 100; s.T.teams[s.cur].ok++; }
       prFrame();
       if (Object.keys(s.got).length === s.pairs) later(prEnd, reduce ? 0 : 600);
-    } else { s.lock = true; later(function () { s.open = []; s.lock = false; if (s.T) s.cur = (s.cur + 1) % s.T.teams.length; prFrame(); }, 900); }
+    } else { s.lock = true; later(function () { s.open = []; s.lock = false; if (s.T) s.cur = (s.cur + 1) % s.T.teams.length; if (s.c && s.c.flips && s.moves >= s.c.flips) { s.out = true; prEnd(); return; } prFrame(); }, 900); }
   }
   function prEnd() {
     var s = S(), n = s.pairs;
     if (s.T) { teamEnd(s.T, null); return; }
+    if (s.lvl && window.PGL) {
+      clearAll(); s.phase = 'r';
+      var lvl = s.lvl, got = Object.keys(s.got).length, won = got === n && !s.out, st = won ? (s.moves <= n * 1.5 ? 3 : s.moves <= n * 2.2 ? 2 : 1) : 0, v = D.pairs && D.pairs[(lvl - 1) % D.pairs.length];
+      s.pts = won ? Math.max(n * 30, n * 100 - Math.max(0, s.moves - n) * 10) : got * 30; s.score = got;
+      window.PGL.card({ id: 'pairs', n: lvl, frac: got / n, stars: st, lb: won ? 'pairs' : null, big: '<span class="gx-num">' + got + '<small>/' + n + '</small></span><span class="gx-cap">pairs in ' + s.moves + ' moves</span>',
+        line: won ? 'All ' + n + ' pairs are safe in the ark.' : s.c.secs && s.out && s.moves < (s.c.flips || 1e9) ? 'The time ran out. Try again!' : 'Out of moves. Find every pair within ' + s.c.flips + ' moves.', verse: v ? { r: v[0], v: v[1] } : null,
+        shareLine: n + ' pairs in ' + s.moves + ' moves', gotw: X.gotwId() === 'pairs', next: function (m) { prStart(window.PGL.cfg('pairs', m).pairs, null, m); }, retry: function () { prStart(n, null, lvl); } });
+      return;
+    }
     s.pts = Math.max(n * 30, n * 100 - Math.max(0, s.moves - n) * 10); s.score = n;
     var stars = s.moves <= n * 1.5 ? 3 : s.moves <= n * 2.2 ? 2 : 1, v = D.pairs && D.pairs[0];
     result({ id: 'pairs', lb: 'pairs', win: true, big: '<span class="gx-stars">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= stars ? 'on' : '') + '">★</i>'; }).join('') + '</span>', rank: stars === 3 ? 'Super memory!' : stars === 2 ? 'Well done!' : 'You did it!', msg: 'All ' + n + ' pairs are safe in the ark, in ' + s.moves + ' moves.',
