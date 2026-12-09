@@ -1684,3 +1684,6 @@ html.pg-lock #play-app{overscroll-behavior:none}
 /* QC Dec 8 2026: carousel dots keep their look but get a finger-sized tap area */
 button[aria-label^="Slide "]::after,button[aria-label^="Item "]::after,button[aria-label^="Testimony "]::after{content:"";position:absolute;inset:-9px}
 .sw-dots>button,.tsa-dots>button{position:relative}
+
+/* Next-service bar centred (Dawn, Dec 9 2026) */
+.broadcast-status>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:8px 18px}.broadcast-status small{grid-column:auto}@media(max-width:600px){.broadcast-status>div{flex-direction:column;gap:6px}.broadcast-status a{margin-top:2px}}
