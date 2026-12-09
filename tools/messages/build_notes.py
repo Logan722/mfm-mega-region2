@@ -35,9 +35,9 @@ CSS = START.replace('msg-notes', 'msg-notes-css') + ('<style>.msg-notes{max-widt
 def apply(slug, n):
     p = ROOT / 'messages' / (slug + '.html')
     t = p.read_text()
-    t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
+    t = re.sub(re.escape(START) + '.*?' + re.escape(END) + r'\n[ \t]*', '', t, flags=re.S)
     cs, ce = START.replace('msg-notes', 'msg-notes-css'), END.replace('msg-notes', 'msg-notes-css')
-    t = re.sub(re.escape(cs) + '.*?' + re.escape(ce), '', t, flags=re.S)
+    t = re.sub(r'\n?' + re.escape(cs) + '.*?' + re.escape(ce), '', t, flags=re.S)
     i = t.index('<h2 class="msg-related-h">')
     t = t[:i] + block(n) + '\n        ' + t[i:]
     t = t.replace('</head>', CSS + '\n</head>', 1)
