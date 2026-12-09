@@ -10,8 +10,8 @@ import webpush from 'web-push';
 
 const PLAN = [
   { kind: 'games', topic: 'games', day: 'Mon', hour: 10, title: 'New on Play & Grow', body: 'This week’s Game of the Week is ready. Tap to play.', url: '/play' },
-  { kind: 'hd', topic: 'prayer', day: 'Tue', hour: 18, title: 'Healing & Deliverance Hour', body: 'We go live at 7 PM Central, in one hour. Tap to join us in prayer.', url: '/live' },
-  { kind: 'ohe', topic: 'prayer', day: 'Thu', hour: 17, title: 'Open Heaven Encounter', body: 'We go live at 6 PM Central, in one hour. Tap to join us in prayer.', url: '/live' },
+  { kind: 'hd', topic: 'prayer', day: 'Tue', hour: 18, title: 'Healing & Deliverance Hour', body: 'We go live at 7 PM Central, in one hour. Tap for tonight’s prayer points.', url: '/tonight' },
+  { kind: 'ohe', topic: 'prayer', day: 'Thu', hour: 17, title: 'Open Heaven Encounter', body: 'We go live at 6 PM Central, in one hour. Tap for tonight’s prayer points.', url: '/tonight' },
 ];
 
 function central(now = new Date()) {
