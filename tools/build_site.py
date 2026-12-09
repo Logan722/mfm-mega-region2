@@ -447,14 +447,19 @@ def build_sitemap(live_pages):
     import hashlib
     old = (ROOT / 'sitemap.xml').read_text()
     prev = dict(re.findall(r'<loc>https://mfmmegaregion2usa\.org([^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>', old))
-    base_file = ROOT / 'tools' / 'published-shas.json'
+    # Each page's content hash (asset ?v= stamps ignored) from the last build: lastmod moves only when a page really
+    # changes, so IndexNow (pages with lastmod in the last 2 days) stops resending every page on every publish (Dec 9 2026).
+    base_file = ROOT / 'tools' / 'sitemap-hashes.json'
     base = json.loads(base_file.read_text()) if base_file.exists() else {}
+    seen = {}
     today = (NOW or datetime.date.today().isoformat())[:10]
-    def gitsha(b):
-        return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
     def lastmod(loc, rel):
-        data = (ROOT / rel).read_bytes()
-        if base.get(rel) == gitsha(data) and loc in prev:
+        data = re.sub(rb'\?v=[0-9a-f]{6,}', b'', (ROOT / rel).read_bytes())
+        h = hashlib.sha1(data).hexdigest()
+        seen[rel] = h
+        if base.get(rel) == h and loc in prev:
+            return prev[loc]
+        if not base and loc in prev:       # first run: keep the dates we have
             return prev[loc]
         return today
     urls = list(SITEMAP_TOP)
@@ -474,6 +479,7 @@ def build_sitemap(live_pages):
         out.append('  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>' % (ORIGIN, loc, lastmod(loc, rel), freq, pri))
     out.append('</urlset>')
     write('sitemap.xml', '\n'.join(out) + '\n')
+    base_file.write_text(json.dumps(seen, sort_keys=True, indent=0) + '\n')
     return len(urls)
 
 def main():
