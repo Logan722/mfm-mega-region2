@@ -180,6 +180,8 @@ def message_page(tpl, it, related):
           "thumbnailUrl": ["https://img.youtube.com/vi/%s/hqdefault.jpg" % it['id']], "uploadDate": it['published'],
           "embedUrl": "https://www.youtube.com/embed/" + it['id'], "contentUrl": "https://www.youtube.com/watch?v=" + it['id'],
           "url": ORIGIN + '/messages/' + it['slug'], "publisher": {"@type": "Organization", "name": "MFM Mega Region 2 USA", "url": ORIGIN + '/'}}
+    if it.get('speaker'):   # the named speaker (Dec 9 2026, discoverability step 7)
+        vo["creator"] = {"@type": "Person", "name": it['speaker']}
     t = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "VideoObject".*?</script>',
                lambda m: '<script type="application/ld+json">%s</script>' % json.dumps(vo, ensure_ascii=False), t, count=1, flags=re.S)
     t = t.replace('"name": %s, "item": "%s/messages/%s"' % (json.dumps(old_title, ensure_ascii=False), ORIGIN, old_slug),
