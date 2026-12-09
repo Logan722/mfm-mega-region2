@@ -166,6 +166,7 @@ def build(root, write, GAMES, set_share, today=None):
     body += ('<section%s><div class="gm-in ctr"><span class="k">Bible Quiz</span><h2>Bible quiz questions by book</h2>'
              '<p class="gm-lead">Practise with Bible quiz questions and answers from Genesis to Revelation, each with the King James verse it comes from.</p>'
              '<div class="acts gm-cta"><a class="btn" href="/bible-quiz">Browse the questions</a></div></div></section>') % ('' if stories else ' class="gm-cream"')
+    body += '<div data-push-optin="games" class="po-host"></div><script src="/js/push-optin.js" defer></script>'   # opt-in alerts (Dec 9 2026)
     lds = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Free Bible Games', 'url': ORIGIN + '/games', 'description': desc,
             'inLanguage': 'en', 'isAccessibleForFree': True, 'publisher': PUB,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [

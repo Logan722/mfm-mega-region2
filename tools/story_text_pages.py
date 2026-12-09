@@ -91,7 +91,8 @@ def build(root, write, set_share, today=None):
             'what you remember and an animated version to play.</p><div class="acts"><a class="btn" href="/play?play=story">Play the stories</a></div></div></section>'
             '<section><div class="gm-in ctr"><span class="k">Stories</span><h2>Choose a story</h2><ul class="gm-list">' +
             ''.join('<li><a href="/bible-stories/%s">%s</a></li>' % (it['id'], e(it['name'])) for it in items) +
-            '</ul><p class="gm-lead" style="margin-top:26px">New chapters are added most Mondays. ' + e(G.WHY) + '</p></div></section>')
+            '</ul><p class="gm-lead" style="margin-top:26px">New chapters are added most Mondays. ' + e(G.WHY) + '</p></div></section>'
+            + '<div data-push-optin="games" class="po-host"></div><script src="/js/push-optin.js" defer></script>')
     lds = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Bible Stories to Read and Play', 'url': ORIGIN + '/bible-stories',
             'description': desc, 'inLanguage': 'en', 'isAccessibleForFree': True, 'publisher': G.PUB,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': ORIGIN + '/bible-stories/' + it['id'],

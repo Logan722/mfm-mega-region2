@@ -4,7 +4,7 @@
      answered with HTML (that used to make a missing image/video receive the home page).
    - Never caches query-string requests, cross-origin requests, non-GET or non-OK responses.
    - Bump CACHE when releasing so old caches are dropped on activate. */
-var CACHE = 'mfm-v3-2026-10';
+var CACHE = 'mfm-v4-2026-12';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.add(new Request('/', { cache: 'reload' })); }).catch(function () {}));
   self.skipWaiting();
@@ -39,4 +39,23 @@ self.addEventListener('fetch', function (e) {
       });
     })
   );
+});
+
+/* Phone and browser alerts (discoverability step 4, Dec 2026): opt-in only (js/push-optin.js), sent by
+   netlify/functions/push-send.mjs. A tap opens the page the alert names. */
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'MFM Mega Region 2 USA', {
+    body: d.body || '', icon: '/img/apple-touch-icon.png', badge: '/img/apple-touch-icon.png',
+    tag: d.tag || 'mr2', data: { url: d.url || '/' }
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) { if (list[i].url === url && 'focus' in list[i]) return list[i].focus(); }
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
 });

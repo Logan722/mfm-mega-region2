@@ -1,8 +1,9 @@
 {
   "name": "mfm-mega-region2",
   "private": true,
-  "description": "Static site. This file only exists so Netlify installs the Blobs client for netlify/functions/leaderboard.mjs.",
+  "description": "Static site. This file only exists so Netlify installs the packages used by netlify/functions (Blobs for the leaderboard and alerts, web-push for phone alerts).",
   "dependencies": {
-    "@netlify/blobs": "^8.2.0"
+    "@netlify/blobs": "^8.2.0",
+    "web-push": "^3.6.7"
   }
 }
