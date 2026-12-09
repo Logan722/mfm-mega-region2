@@ -161,7 +161,8 @@ def build(root, write, GAMES, set_share, today=None):
     if stories:
         body += ('<section class="gm-cream"><div class="gm-in ctr"><span class="k">Bible Stories</span><h2>Animated Bible stories for kids</h2>'
                  '<p class="gm-lead">Play a Bible story as an animated storybook, told from the King James Bible. Answer as it unfolds, and the story keeps going.</p>'
-                 '<ul class="gm-list">' + ''.join('<li><a href="/stories/%s">%s</a></li>' % (s, e(n)) for s, n in stories) + '</ul></div></section>')
+                 '<ul class="gm-list">' + ''.join('<li><a href="/stories/%s">%s</a></li>' % (s, e(n)) for s, n in stories) + '</ul>'
+                 '<div class="acts gm-cta"><a class="btn" href="/bible-stories">Read the stories</a></div></div></section>')
     body += ('<section%s><div class="gm-in ctr"><span class="k">Bible Quiz</span><h2>Bible quiz questions by book</h2>'
              '<p class="gm-lead">Practise with Bible quiz questions and answers from Genesis to Revelation, each with the King James verse it comes from.</p>'
              '<div class="acts gm-cta"><a class="btn" href="/bible-quiz">Browse the questions</a></div></div></section>') % ('' if stories else ' class="gm-cream"')
@@ -196,6 +197,7 @@ def build(root, write, GAMES, set_share, today=None):
             body += '<div class="acts gm-cta"><a class="btn" href="/bible-quiz">Bible quiz questions by book</a></div>'
         if gid == 'story' and stories:
             body += '<ul class="gm-list">' + ''.join('<li><a href="/stories/%s">%s</a></li>' % (s, e(n)) for s, n in stories) + '</ul>'
+            body += '<div class="acts gm-cta"><a class="btn" href="/bible-stories">Read the stories</a></div>'
         body += ('<h2 style="margin-top:44px">More Bible games</h2><ul class="gm-list">%s</ul></div></section>') % ''.join(
             '<li><a href="/games/%s">%s</a></li>' % (SLUG[g][0], e(GAMES[g][0])) for g in others)
         game = {'@type': 'Game', 'name': name, 'description': line, 'url': ORIGIN + play, 'genre': kind, 'inLanguage': 'en',
