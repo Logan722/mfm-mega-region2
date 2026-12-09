@@ -162,6 +162,9 @@ def build(root, write, GAMES, set_share, today=None):
         body += ('<section class="gm-cream"><div class="gm-in ctr"><span class="k">Bible Stories</span><h2>Animated Bible stories for kids</h2>'
                  '<p class="gm-lead">Play a Bible story as an animated storybook, told from the King James Bible. Answer as it unfolds, and the story keeps going.</p>'
                  '<ul class="gm-list">' + ''.join('<li><a href="/stories/%s">%s</a></li>' % (s, e(n)) for s, n in stories) + '</ul></div></section>')
+    body += ('<section%s><div class="gm-in ctr"><span class="k">Bible Quiz</span><h2>Bible quiz questions by book</h2>'
+             '<p class="gm-lead">Practise with Bible quiz questions and answers from Genesis to Revelation, each with the King James verse it comes from.</p>'
+             '<div class="acts gm-cta"><a class="btn" href="/bible-quiz">Browse the questions</a></div></div></section>') % ('' if stories else ' class="gm-cream"')
     lds = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Free Bible Games', 'url': ORIGIN + '/games', 'description': desc,
             'inLanguage': 'en', 'isAccessibleForFree': True, 'publisher': PUB,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [
@@ -189,6 +192,8 @@ def build(root, write, GAMES, set_share, today=None):
                 e(name), ''.join('<li>%s</li>' % e(s) for s in steps), play)
         body += ('<section><div class="gm-in ctr"><span class="k">Play &amp; Grow</span><h2>Learn as you play</h2><p class="gm-lead">%s '
                  'Free to play on your phone or computer, with no download.</p>') % e(WHY)
+        if gid == 'bquiz':
+            body += '<div class="acts gm-cta"><a class="btn" href="/bible-quiz">Bible quiz questions by book</a></div>'
         if gid == 'story' and stories:
             body += '<ul class="gm-list">' + ''.join('<li><a href="/stories/%s">%s</a></li>' % (s, e(n)) for s, n in stories) + '</ul>'
         body += ('<h2 style="margin-top:44px">More Bible games</h2><ul class="gm-list">%s</ul></div></section>') % ''.join(
