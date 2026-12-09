@@ -35,7 +35,7 @@
   function total(id) { return N[id] || 0; }
   function band(id, n) { var t = total(id); if (!t || n > t) return 'challenge'; return n <= Math.ceil(t / 3) ? 'easy' : n <= Math.ceil(2 * t / 3) ? 'normal' : 'challenge'; }
   function bandStart(id, b) { var t = total(id); return b === 'easy' ? 1 : b === 'normal' ? Math.ceil(t / 3) + 1 : Math.ceil(2 * t / 3) + 1; }
-  function passMark(id, n) { return n <= 3 ? 0.4 : band(id, n) === 'easy' ? 0.6 : 0.7; }   /* the first levels: nearly everyone passes */
+  function passMark(id, n) { return n <= 3 ? 0.4 : Math.min(0.7, 0.4 + 0.03 * (n - 3)); }   /* rises a little every level (Dawn, Dec 9: harder level by level, not by sections) */   /* the first levels: nearly everyone passes */
   function starsFor(id, n, frac) { return frac >= 0.999 ? 3 : frac >= 0.8 ? 2 : frac >= passMark(id, n) - 1e-9 ? 1 : 0; }
   function cur(id) { var g = get().g[id]; return g ? g.u : 0; }   /* 0 = never started the path */
   function lerp(a, b, n, n0, n1) { return Math.round(a + (b - a) * Math.min(1, Math.max(0, (n - n0) / Math.max(1, n1 - n0)))); }
@@ -46,26 +46,26 @@
     var b = band(id, n), t = total(id), M = n > t, c = { n: n, band: b, mastery: M };
     switch (id) {
       case 'bquiz':   /* 5 questions at Level 1 -> 10 by Level 10 -> 12 by 20; Challenge: 10 hard questions, less time */
-        c.q = b === 'easy' ? lerp(5, 10, n, 1, 10) : b === 'normal' ? lerp(10, 12, n, 11, 20) : 10;
-        c.diff = b; c.T = b === 'easy' ? 25 : b === 'normal' ? 20 : 15;
+        c.q = lerp(5, 12, n, 1, 18);
+        c.diff = b; c.T = M ? 15 : lerp(25, 15, n, 1, t);   /* one more question every few levels, a second less time every few levels */
         if (!M && n % 5 === 0) { var th = QTHEME[(n / 5 - 1) % QTHEME.length]; c.pack = th[0]; c.theme = th[1]; }
         break;
       case 'blitz':   /* still 60 s; the target rises; a wrong answer costs 3 s from Level 6; hard statements only from 11 */
         c.target = M ? 25 : lerp(8, 25, n, 1, 15); c.penalty = n >= 6 ? 3 : 0; c.lv = n <= 5 ? 'easy' : n <= 10 ? 'normal' : 'challenge'; break;
       case 'connect':
-        c.groups = n <= 5 ? 3 : 4; c.miss = n <= 5 ? 5 : n <= 12 ? 4 : 3; c.hint = n <= 20; break;   /* Challenge: no "One away" hint */
+        c.groups = n <= 4 ? 3 : 4; c.miss = M ? 3 : lerp(5, 3, n, 1, t); c.hint = n <= 20; break;   /* Challenge: no "One away" hint */
       case 'wheel':
-        c.starter = n <= 5; c.wheels = n <= 5 ? 1 : n <= 20 ? 2 : 1; c.bonus = n <= 15 ? 0 : n <= 20 ? 2 : lerp(3, 4, n, 21, 30); c.hints = n <= 15 ? 3 : n <= 20 ? 2 : n <= 25 ? 1 : 0; break;
+        c.starter = n <= 5; c.wheels = n <= 5 ? 1 : n <= 20 ? 2 : 1; c.bonus = n <= 8 ? 0 : lerp(1, 4, n, 9, 30); c.hints = M ? 0 : lerp(3, 0, n, 1, t); break;
       case 'whoami':
-        c.people = n <= 5 ? 3 : n <= 12 ? 4 : 3; c.choices = n <= 5 ? 4 : n <= 12 ? 6 : 0; c.type = n > 12; c.clues3 = n <= 5 ? 5 : n <= 12 ? 4 : 3; break;
+        c.people = n <= 3 ? 3 : n <= 12 ? 4 : 3; c.choices = n <= 12 ? lerp(3, 6, n, 1, 10) : 0; c.type = n > 12; c.clues3 = M ? 3 : lerp(5, 3, n, 1, t); break;
       case 'build':
-        c.verses = n <= 10 ? 3 : n <= 20 ? 4 : 3; c.split = n <= 10 ? 0 : n <= 20 ? 1 : 2; c.decoy = n > 10 ? 1 : 0; c.timer = n > 20 ? 75 : 0; break;
+        c.verses = n <= 10 ? 3 : n <= 20 ? 4 : 3; c.split = n <= 10 ? 0 : n <= 20 ? 1 : 2; c.decoy = n > 7 ? 1 : 0; c.timer = n > 20 ? lerp(90, 60, n, 21, 30) : 0; break;
       case 'pairs':
-        c.pairs = n <= 5 ? 6 : n <= 10 ? 8 : 10; c.flips = n <= 5 ? 0 : c.pairs * 2 + lerp(10, 4, n, 6, 15); c.secs = n > 10 ? lerp(90, 60, n, 11, 15) : 0; break;
+        c.pairs = n <= 4 ? 6 : n <= 9 ? 8 : 10; c.flips = n <= 2 ? 0 : c.pairs * 2 + lerp(12, 4, n, 3, 15); c.secs = n > 9 ? lerp(100, 60, n, 10, 15) : 0; break;
       case 'catch':
-        c.lv = n <= 3 ? 'k' : n <= 5 ? 'e' : n <= 10 ? 'n' : 'c'; c.speed = M ? 1.15 : 1 + ((n - 1) % 5) * 0.04; c.lives = c.lv === 'k' ? 0 : n <= 10 ? 3 : 2; c.rounds = 2; break;   /* lives 0 = no hearts lost on the first levels */
+        c.lv = n <= 3 ? 'k' : n <= 5 ? 'e' : n <= 10 ? 'n' : 'c'; c.speed = (0.17 + 0.23 * Math.min(1, (n - 1) / Math.max(1, t - 1))) / ({ k: 0.17, e: 0.24, n: 0.3, c: 0.38 })[c.lv];   /* the words fall a little faster every level */ c.lives = c.lv === 'k' ? 0 : n <= 10 ? 3 : 2; c.rounds = 2; break;   /* lives 0 = no hearts lost on the first levels */
       case 'cross':
-        c.pool = n <= 10 ? 'k' : n <= 20 ? 'e' : n <= 25 ? 'n' : 'c'; c.hints = n <= 10 ? 3 : n <= 20 ? 1 : 0; break;
+        c.pool = n <= 10 ? 'k' : n <= 20 ? 'e' : n <= 25 ? 'n' : 'c'; c.hints = M ? 0 : lerp(3, 0, n, 1, 26); break;
       case 'tline':
         c.lv = n <= 3 ? 'k' : n <= 7 ? 'e' : n <= 14 ? 'n' : 'c'; c.events = n <= 3 ? 4 : n <= 7 ? 5 : n <= 14 ? 6 : 7; c.checks = n <= 3 ? 99 : n <= 7 ? 4 : n <= 14 ? 3 : 2; c.rounds = 2; break;   /* checks = tries at "Check the order" */
       case 'emoji':
@@ -212,21 +212,14 @@
     opt = opt || {};
     var s = get(), g = s.g[id], t = total(id), nm = nameOf(id);
     X.set({ title: nm, pts: 0, ext: true }); X.open();
-    if (!g) {
-      X.frame('<div class="st-card gx-choose lv-start"><p class="st-k">' + esc(nm) + '</p><h2 class="st-h">Where would you like to start?</h2><p class="st-fine">' + t + ' levels. Each one gets a little harder, and you can go back to any level you have opened.</p>' +
-        '<div class="lv-grid n3">' + ['easy', 'normal', 'challenge'].map(function (b, k) { return '<button type="button" class="lv-b lv-' + b.charAt(0) + '" data-band="' + b + '"' + (k === 0 ? ' data-focus' : '') + '><b>' + BANDS[b] + '</b><small>From Level ' + bandStart(id, b) + '</small></button>'; }).join('') + '</div>' +
-        (opt.back ? '<div class="gx-row"><button type="button" class="pg-btn ghost lv-back">Back</button></div>' : '') + '</div>');
-      document.querySelectorAll('#play-app [data-band]').forEach(function (b) { b.addEventListener('click', function () { var s2 = get(), g2 = gs(s2, id); g2.u = bandStart(id, b.getAttribute('data-band')); put(s2); play(g2.u); }); });
-      var bk = document.querySelector('#play-app .lv-back'); if (bk) bk.addEventListener('click', opt.back);
-      return;
-    }
+    if (!g) { g = gs(s, id); put(s); }   /* Dawn, Dec 9 2026: no Easy/Normal/Challenge start choice; everyone starts at Level 1 and climbs */
     var u = g.u, cols = t > 20 ? 6 : 5, starsAll = Object.keys(g.s).reduce(function (a, k) { return a + g.s[k]; }, 0);
-    var cells = ''; for (var n = 1; n <= t; n++) { var open = n <= u, ss = g.s[n] || 0; cells += '<button type="button" class="lv-cell b-' + band(id, n).charAt(0) + (n === Math.min(u, t) ? ' now' : '') + (ss ? ' done' : '') + '" data-lv="' + n + '"' + (open ? '' : ' disabled') + ' aria-label="Level ' + n + (open ? (ss ? ', ' + ss + ' stars' : '') : ', locked') + '"><b>' + n + '</b>' + (ss ? '<small>' + new Array(ss + 1).join('★') + '</small>' : '') + '</button>'; }
+    var cells = ''; for (var n = 1; n <= t; n++) { var open = n <= u, ss = g.s[n] || 0; cells += '<button type="button" class="lv-cell' + (n === Math.min(u, t) ? ' now' : '') + (ss ? ' done' : '') + '" data-lv="' + n + '"' + (open ? '' : ' disabled') + ' aria-label="Level ' + n + (open ? (ss ? ', ' + ss + ' stars' : '') : ', locked') + '"><b>' + n + '</b>' + (ss ? '<small>' + new Array(ss + 1).join('★') + '</small>' : '') + '</button>'; }
     var nextN = u > t ? t + 1 : u;
     X.frame('<div class="st-card gx-choose lv-path"><p class="st-k">' + esc(nm) + ' · ' + starsAll + ' ★</p><h2 class="st-h">' + (u > t ? 'All ' + t + ' levels passed!' : 'Level ' + u + ' of ' + t) + '</h2>' +
       '<button type="button" class="pg-btn gold lv-go" data-lv="' + nextN + '" data-focus>' + (u > t ? 'Play a Mastery round' : 'Play Level ' + u) + '</button>' +
       '<div class="lv-cells" style="grid-template-columns:repeat(' + cols + ',1fr)">' + cells + '</div>' +
-      '<p class="lv-key"><span class="b-e">Easy</span><span class="b-n">Normal</span><span class="b-c">Challenge</span></p>' +
+      '<p class="lv-key">Each level is a little harder than the one before.</p>' +
       (opt.back ? '<div class="gx-row"><button type="button" class="pg-btn ghost lv-back">Back</button></div>' : '') + '</div>');
     document.querySelectorAll('#play-app [data-lv]').forEach(function (b) { b.addEventListener('click', function () { play(+b.getAttribute('data-lv')); }); });
     var bk2 = document.querySelector('#play-app .lv-back'); if (bk2) bk2.addEventListener('click', opt.back);

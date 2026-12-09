@@ -129,13 +129,12 @@ require('fs').mkdirSync(OUT, { recursive: true });
     const ways = await p.$$eval('#play-app .gx-mode', b => b.map(x => x.querySelector('b').textContent));
     ok('bquiz: Quiz Climb and Blitz', ways.join('|') === 'Quiz Climb|60-second Blitz', ways.join('|'));
     ok('bquiz: no Kids, no Quick 10', !/kid|quick 10/i.test(await p.$eval('#play-app', e => e.innerText)));
-    await p.click('#play-app [data-qw=climb]'); await p.waitForSelector('#play-app [data-band]');
-    const bands = await p.$$eval('#play-app [data-band] b', b => b.map(x => x.textContent));
-    ok('bquiz: start at Easy, Normal or Challenge', bands.join('|') === 'Easy|Normal|Challenge', bands.join('|')); await shot('bquiz-bands');
-    await p.click('#play-app [data-band=easy]'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 });
+    await p.click('#play-app [data-qw=climb]'); await p.waitForSelector('#play-app .lv-go');
+    ok('bquiz: everyone starts at Level 1, no difficulty sections (Dawn, Dec 9)', !(await p.$('#play-app [data-band]')) && !/easy|normal|challenge/i.test(await p.$eval('#play-app', e => e.innerText))); await shot('bquiz-path');
+    await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 });
     ok('bquiz Quiz Climb opens at Level 1', /Climb Level 1/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await shot('bquiz-climb'); await close();
-    await play('bquiz'); await p.click('#play-app [data-qw=blitz]'); await p.waitForSelector('#play-app [data-band]'); await p.click('#play-app [data-band=challenge]'); await p.waitForSelector('#play-app .bz-btns', { timeout: 8000 });
-    ok('bquiz Blitz opens at its Challenge level', /Blitz Level 11/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await close();
+    await play('bquiz'); await p.click('#play-app [data-qw=blitz]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .bz-btns', { timeout: 8000 });
+    ok('bquiz Blitz opens at Level 1', /Blitz Level 1\b/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await close();
     // Word of the Day was removed on Dec 2 2026: its tile must be gone
     ok('word of the day removed', !(await p.$('.gt[data-game="word"]')));
 
