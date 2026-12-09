@@ -24,9 +24,12 @@ require('fs').mkdirSync(OUT, { recursive: true });
         return { over: s.scrollHeight - s.clientHeight, x: r('.st-x'), pts: r('.st-pts'), card: r('.st-body>.st-card') || r('.st-body>*'), w: innerWidth }; });
       if (f) console.log('FIT', `${tag}-${n}`, JSON.stringify(f)); };
     // page
-    const tiles = await p.$$eval('.gg .gt', a => a.filter(t => getComputedStyle(t).display !== 'none').length);
-    // the shelf (Dawn, Nov 28): 7 at a time = 6 tiles + the live room (on phones the Game of the Week is the banner, so 5 tiles)
-    ok('shelf shows 7 with the live room', tiles === (mob ? 5 : 6) && !!(await p.$('section#live')), tiles);
+    const shown = await p.$$eval('.gg .gt', a => a.filter(t => getComputedStyle(t).display !== 'none').map(t => t.getAttribute('data-game')));
+    const tiles = shown.length;
+    // the shelf (Dawn, Nov 28): at most 7 = 6 tiles + the live room (on phones the Game of the Week is the banner, so 5 tiles).
+    // Dawn, Dec 8: never pad with last week's games, so a week with few fresh games has a SHORTER shelf; the fixed tiles always show.
+    ok('shelf: at most 7 with the live room, fixed tiles shown', tiles <= (mob ? 5 : 6) && shown.includes('story') && !!(await p.$('section#live')), shown.join(','));
+    ok('shelf: no removed game (Word of the Day, Daily Verse)', !shown.some(x => x === 'word' || x === 'dverse'), shown.join(','));
     const gname = await p.$eval('.gw [data-gotw-name]', e => e.textContent); ok('gotw painted', gname && gname !== 'Game of the Week', gname);
     ok('page no overflow', (await over()) <= 0);
     await p.$eval('#games', e => e.scrollIntoView()); await p.waitForTimeout(400); await p.screenshot({ path: `${OUT}/${tag}-page-games.png`, fullPage: false });
