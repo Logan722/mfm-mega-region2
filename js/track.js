@@ -42,15 +42,17 @@
   }
 
   /* ---- shares ---- */
+  var lastWa = 0; // a game's share button opens the share sheet on phones: count that tap once
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"],[data-lv="copy"],[data-share="copy"]');
     if (!a) return;
+    lastWa = Date.now();
     track('Share', { via: a.tagName === 'A' ? 'WhatsApp' : 'Copy link', page: path });
   }, true);
   if (navigator.share) {
     var realShare = navigator.share.bind(navigator);
     try {
-      navigator.share = function (data) { track('Share', { via: 'Share sheet', page: path }); return realShare(data); };
+      navigator.share = function (data) { if (Date.now() - lastWa > 1500) track('Share', { via: 'Share sheet', page: path }); return realShare(data); };
     } catch (e) {}
   }
 

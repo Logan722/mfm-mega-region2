@@ -984,3 +984,18 @@
     else { var pq = /[?&#]play=([a-z]+)/.exec(location.search + location.hash), go = function () { if (pq && X.games[pq[1]]) start(pq[1]); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
   });
 })();
+
+/* Discoverability plan step 3 (Dec 9 2026): on phones, "Challenge a friend" / "Share the result" opens the phone's own
+   share sheet (WhatsApp, Instagram, Facebook, Messages...) with the same text; elsewhere, or if the sheet fails, the WhatsApp link stays. */
+(function () {
+  if (!navigator.share || !window.matchMedia || !matchMedia('(pointer:coarse)').matches) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('.st-acts a[href^="https://wa.me/?text="], .qz-share a[href^="https://wa.me/?text="]');
+    if (!a) return;
+    var text; try { text = decodeURIComponent(a.getAttribute('href').split('?text=')[1] || ''); } catch (x) { return; }
+    if (!text) return;
+    e.preventDefault();
+    var href = a.href;
+    navigator.share({ text: text }).catch(function (err) { if (!err || err.name !== 'AbortError') window.open(href, '_blank', 'noopener'); });
+  });
+})();
