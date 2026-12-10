@@ -399,7 +399,7 @@
     wrong.forEach(function (e) { cwCells(e).forEach(function (x) { if (s.fill[x[0]][x[1]] !== s.P.g[x[0]][x[1]]) s.wrongs[x[0] + ',' + x[1]] = 1; }); });
     if (wrong.length && cur.d === wrong[0].d) { var w0 = cwCells(wrong[0])[0]; s.cur = { r: w0[0], c: w0[1] }; s.dir = wrong[0].d; var fx = cwCells(wrong[0]).filter(function (x) { return s.wrongs[x[0] + ',' + x[1]]; })[0]; if (fx) s.cur = { r: fx[0], c: fx[1] }; }
     cwFrame();
-    if (wrong.length) { L.msg('Not quite. ' + wrong[0].n + ' ' + (wrong[0].d === 'a' ? 'Across' : 'Down') + ' has a wrong letter', 'bad'); document.querySelectorAll('#play-app .cw-c.bad').forEach(function (b) { L.shake(b); }); }
+    if (wrong.length) { L.msg('Not quite. ' + wrong[0].n + ' ' + (wrong[0].d === 'a' ? 'Across' : 'Down') + ' has a wrong letter', 'bad'); document.querySelectorAll('#play-app .cw-c.bad').forEach(function (b) { b.classList.add('pulse'); }); }
     else if (right.length) { L.msg('Yes! ' + right.map(function (e) { return e.a; }).join(' and ') + (right.length > 1 ? ' are' : ' is') + ' right', 'ok'); var gc = cwCells(right[0]), mid = gc[Math.floor(gc.length / 2)], el = document.querySelector('#play-app .cw-c[data-r="' + mid[0] + '"][data-c="' + mid[1] + '"]'); if (el && X.puff) X.puff(el); }
   }
   /* 1 = filled and right, -1 = filled with a wrong letter, 0 = not finished */

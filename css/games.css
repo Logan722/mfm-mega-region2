@@ -609,3 +609,7 @@
 .cw-c.bad{background:#fde2df;box-shadow:0 2px 0 #c0392b}
 .cw-c.ok{background:#ffd36b;color:#14213d;box-shadow:0 2px 0 #c9952c}.cw-c.ok i{color:#4a5670}
 .cw .gx-msg.ok{color:#ffd36b}.cw .gx-msg.bad{color:#ff9b8f}
+/* Dawn's rule: no shake in games. A wrong letter glows red twice instead (nothing moves). */
+@keyframes cwPulse{0%,100%{box-shadow:0 2px 0 #c0392b}50%{box-shadow:0 2px 0 #c0392b,0 0 0 4px rgba(226,85,85,.55)}}
+.cw-c.bad.pulse{animation:cwPulse .5s 2}
+@media (prefers-reduced-motion:reduce){.cw-c.bad.pulse{animation:none}}
