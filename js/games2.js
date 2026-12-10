@@ -39,9 +39,8 @@
   function intro(id, solo, team, soloLabel, teamOpts, lvl) {
     if (W.out(id)) { soon(id); return; }
     var daily = { cross: 1, escape: 1 }[id];   /* Dawn, Dec 9: solo play is the level path; a daily or weekly puzzle stays, one for everyone (Normal). Teams keep Easy / Normal / Challenge */
-    L.chooser(id, daily ? function () { solo('n'); } : null, team, soloLabel, lvl);   /* lvl: the game's level path (Dec 9 2026) */
-    if (!team) { var t = document.querySelector('#play-app [data-m=team]'); if (t) t.remove(); }
-    else { var tb = document.querySelector('#play-app [data-m=team]'); if (tb) { var nb = tb.cloneNode(true); tb.parentNode.replaceChild(nb, tb); nb.addEventListener('click', function () { L.teamSetup(id, team, Object.assign({ extra: lvRadios(id), read: lvRead(id) }, teamOpts || {})); }); } }
+    L.chooser(id, daily ? function () { solo('n'); } : null, team, soloLabel, lvl,   /* lvl: the game's level path (Dec 9 2026) */
+      team ? function () { L.teamSetup(id, team, Object.assign({ extra: lvRadios(id), read: lvRead(id) }, teamOpts || {})); } : false);   /* Solo / Team first (Dawn, Dec 9) */
     L.firstHelp(id);
   }
   function soon(id) {
@@ -178,7 +177,7 @@
     var secs = (Date.now() - s.t0) / 1000;
     if (ok) { s.gain = emWorth(s); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(EM_T[s.lv] && secs < 6 ? '⚡' : '✅'); }
     else { s.gain = 0; s.marks.push(0); s.grid.push('❌'); }
-    L.topPts(); emFrame(); if (why) L.msg(why);
+    L.topPts(); emFrame(); if (why) L.msg(why); if (ok) X.puff('.wa-ans');
   }
   function emEnd() {
     var s = L.S(); s.score = s.right; s.n = s.list.length;
@@ -276,7 +275,7 @@
       L.clearAll(); s.over = true; s.got = true;
       var raw = s.lv === 'c' ? Math.round((TL_BASE[Math.min(s.tries, 4) - 1] * 0.8) + Math.max(0, 100 - (Date.now() - s.t0) / 600)) : TL_BASE[Math.min(s.tries, 4) - 1];
       s.gain = pts(s.lv, raw); s.pts += s.gain; s.right++; s.cred = (s.cred || 0) + Math.max(0.5, 1 - 0.2 * (s.tries - 1)); s.marks.push(1); s.grid.push(['🟩', '🟨', '🟧', '🟧'][Math.min(s.tries, 4) - 1]);
-      L.topPts(); tlFrame(); if (!s.team) X.confetti(); return;
+      L.topPts(); tlFrame(); if (!s.team) X.confetti(); else X.puff(); return;
     }
     if (s.tries >= (s.c ? s.c.checks : TL_TRIES[s.lv])) {
       L.clearAll(); s.over = true; s.got = false; s.gain = 0; s.marks.push(0); s.grid.push('🟥');
@@ -524,7 +523,7 @@
     if (ok) {
       L.clearAll(); s.open = true; s.right++; s.marks.push(1);
       var raw = s.lv === 'k' ? (s.wrong ? 150 : 250) : Math.max(50, 250 - s.hints * 50 - s.wrong * (s.lv === 'c' ? 50 : 30));
-      s.gain = pts(s.lv, raw); s.pts += s.gain; L.topPts(); esFrame(); return;
+      s.gain = pts(s.lv, raw); s.pts += s.gain; L.topPts(); esFrame(); X.puff('.wa-ans'); return;
     }
     s.wrong++; s.miss++; if (s.mode === 'pick' || s.mode === 'pick3') s.tried.push(v);
     L.shake(el); esFrame(s.mode === 'num' || s.mode === 'word' ? 'The lock did not open. Read the clue again.' : 'Not that one. Try again.');
@@ -641,7 +640,7 @@
       if (d.it.ok) {
         R.combo++; var gain = pts(s.lv, 10 + Math.min(20, (R.combo - 1) * 4)); R.pts += gain; s.pts += gain; if (R.got.indexOf(d.it.t) < 0) R.got.push(d.it.t); R.gotN = (R.gotN || 0) + 1;
         pop('+' + gain, true, x + bkW / 2, H - bk.offsetHeight - 10); L.topPts(); sr.textContent = 'Caught ' + d.it.t + '.';
-        bk.classList.remove('yes', 'no'); void bk.offsetWidth; bk.classList.add('yes');
+        bk.classList.remove('yes', 'no'); void bk.offsetWidth; bk.classList.add('yes'); X.puff(bk);
       } else {
         R.combo = 0; if (R.wrong.indexOf(d.it.t) < 0) R.wrong.push(d.it.t);
         pop(c.hearts ? 'Not that one' : 'Not that one', false, x + bkW / 2, H - bk.offsetHeight - 10); sr.textContent = d.it.t + ' is not on the list.';

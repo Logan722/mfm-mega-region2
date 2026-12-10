@@ -1214,3 +1214,8 @@ html body.fftw-on .back-to-top{right:20px;bottom:24px}html body.fftw-on .site-fo
 
 /* QC Dec 8 2026: keep the Game of the Week art glow inside its panel (it sat over the note on 320px phones) */
 .gw>.pg-art.gw-art{overflow:hidden}
+/* confetti puff on a correct answer (Dec 9 2026): sits over everything, takes no space, can't be tapped */
+.st-puff{position:fixed;width:0;height:0;z-index:2150;pointer-events:none}
+.st-puff i{position:absolute;left:-4px;top:-3px;width:8px;height:6px;border-radius:2px;opacity:0;animation:stPuff .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes stPuff{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 26px)) rotate(var(--r)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.st-puff{display:none}}

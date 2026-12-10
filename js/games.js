@@ -78,16 +78,32 @@
   function withPlayer(go) { if (!X.player()) X.showWho(go); else go(); }
   function ensureOpen() { X.open(); }
 
-  /* solo or teams */
-  function chooser(id, solo, team, soloLabel, lvl) {
+  /* solo or teams. Dawn, Dec 9 2026: every game opens on two choices, Solo and Team. Solo then shows that game's own ways
+     to play (its level path, a daily puzzle, Quiz Climb / Blitz); with only one way, Solo goes straight to it.
+     teamFn: a custom Team action; false = this game has no team play (the solo choices show straight away). */
+  function soloOpts(id, solo, soloLabel, lvl) {
+    var g = G[id], L = window.PGL, o = [];
+    if (lvl && L) o.push({ k: 'lvl', b: 'Levels', s: esc(L.label(id)) + ' &middot; each level a little harder', go: function () { L.path(id, function (n) { withPlayer(function () { lvl(n); }); }, { back: function () { X.games[id](); } }); } });
+    if (solo) o.push({ k: 'solo', b: soloLabel && lvl ? soloLabel : 'Solo', s: (soloLabel && !lvl ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you'), go: function () { withPlayer(solo); } });
+    return o;
+  }
+  function modeBtns(o, attr) { return '<div class="gx-modes' + (o.length === 2 ? ' two' : '') + '">' + o.map(function (m, i) { return '<button type="button" class="gx-mode' + (m.cls ? ' ' + m.cls : '') + '" ' + attr + '="' + m.k + '"' + (i ? '' : ' data-focus') + '><b>' + m.b + '</b><small>' + m.s + '</small></button>'; }).join('') + '</div>'; }
+  function bindModes(o, attr) { o.forEach(function (m) { bind('[' + attr + '="' + m.k + '"]', m.go); }); }
+  /* the second screen after Solo: that game's solo ways to play, with Back */
+  function soloPick(id, o, back, title) {
+    ensureOpen(); setS({ title: G[id] ? G[id].name : title });
+    frame('<div class="st-card gx-choose gx-solo"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + esc(G[id] ? G[id].name : title) + ' &middot; Solo</p><h2 class="st-h">How do you want to play?</h2>' + modeBtns(o, 'data-s') +
+      '<div class="gx-row qw-foot"><button type="button" class="pg-btn ghost gx-back">Back</button></div></div>');
+    bindModes(o, 'data-s'); bind('.gx-back', back);
+  }
+  function soloLine(o) { return o.length > 1 ? o.map(function (m) { return m.b; }).join(' or ') : o[0].s; }
+  function chooser(id, solo, team, soloLabel, lvl, teamFn) {
     var g = G[id]; ensureOpen(); setS({ title: g.name });
-    var L = window.PGL, lvBtn = lvl && L ? '<button type="button" class="gx-mode lvm" data-m="lvl" data-focus><b>Levels</b><small>' + esc(L.label(id)) + ' &middot; each level a little harder</small></button>' : '';
-    frame('<div class="st-card gx-choose"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + (X.gotwId() === id ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">' + esc(g.name) + '</h2><p class="st-fine">' + esc(g.line) + '</p>' + '' + howList(id) +
-      '<div class="gx-modes">' + lvBtn + (!solo ? '' : '<button type="button" class="gx-mode" data-m="solo"><b>' + (soloLabel && lvl ? soloLabel : 'Solo') + '</b><small>' + (soloLabel && !lvl ? soloLabel + ' &middot; ' : '') + (g.lb ? (X.gotwId() === id ? 'counts double for your branch this week' : 'your score counts for your branch') : 'just you') + '</small></button>') +   /* Dawn, Dec 9: solo play is the level path (plus a game's daily puzzle); no separate difficulty or practice round */
-      '<button type="button" class="gx-mode team" data-m="team"><b>Team</b><small>2 to 4 teams pass the phone or play on the TV</small></button></div></div>');
-    if (solo) bind('[data-m=solo]', function () { withPlayer(solo); });
-    bind('[data-m=team]', function () { teamSetup(id, team); });
-    bind('[data-m=lvl]', function () { L.path(id, function (n) { withPlayer(function () { lvl(n); }); }, { back: function () { X.games[id](); } }); });
+    var o = soloOpts(id, solo, soloLabel, lvl), hasTeam = teamFn !== false;
+    var top = !hasTeam ? o : [{ k: 'solo', b: 'Solo', s: soloLine(o), go: function () { if (o.length === 1) o[0].go(); else soloPick(id, o, function () { X.games[id](); }); } },
+      { k: 'team', cls: 'team', b: 'Team', s: '2 to 4 teams pass the phone or play on the TV', go: teamFn || function () { teamSetup(id, team); } }];
+    frame('<div class="st-card gx-choose"><div class="gx-ico c-' + id + '">' + ICON[id] + '</div><p class="st-k">' + (X.gotwId() === id ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">' + esc(g.name) + '</h2><p class="st-fine">' + esc(g.line) + '</p>' + howList(id) + modeBtns(top, 'data-m') + '</div>');
+    bindModes(top, 'data-m');
     var seen = ls('mfm-how') || {}; seen[id] = 1; ls('mfm-how', seen);
   }
 
@@ -189,16 +205,12 @@
        A team battle stays as a small extra. */
     ensureOpen(); setS({ title: 'Quiz' });
     var L = window.PGL;
-    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Quiz') + '</p><h2 class="st-h">How do you want to play?</h2>' + howList('bquiz') +
-      '<div class="gx-modes two"><button type="button" class="gx-mode" data-qw="climb" data-focus><b>Quiz Climb</b><small>' + esc(L.label('bquiz')) + ' &middot; questions from the Bible, MFM and our pastors&rsquo; books</small></button>' +
-      '<button type="button" class="gx-mode" data-qw="blitz"><b>60-second Blitz</b><small>' + esc(L.label('blitz')) + ' &middot; true or false, as many as you can in a minute</small></button></div>' +
-      '<div class="gx-row qw-foot"><button type="button" class="pg-btn ghost" data-qw="team">Team battle</button></div></div>');
-    bindAll('[data-qw]', function (b) {
-      var m = b.getAttribute('data-qw'); X.set(null);
-      if (m === 'team') { X.start('team'); return; }
-      if (m === 'climb') L.path('bquiz', function (n) { X.climb(n); }, { back: X.games.bquiz });
-      else L.path('blitz', function (n) { withPlayer(function () { X.blitzLevel = n; X.diffChosen = null; X.start('blitz'); }); }, { back: X.games.bquiz });
-    });
+    var qo = [{ k: 'climb', b: 'Quiz Climb', s: esc(L.label('bquiz')) + ' &middot; questions from the Bible, MFM and our pastors&rsquo; books', go: function () { X.set(null); L.path('bquiz', function (n) { X.climb(n); }, { back: function () { soloPick('bquiz', qo, X.games.bquiz); } }); } },
+      { k: 'blitz', b: '60-second Blitz', s: esc(L.label('blitz')) + ' &middot; true or false, as many as you can in a minute', go: function () { X.set(null); L.path('blitz', function (n) { withPlayer(function () { X.blitzLevel = n; X.diffChosen = null; X.start('blitz'); }); }, { back: function () { soloPick('bquiz', qo, X.games.bquiz); } }); } }];
+    var top = [{ k: 'solo', b: 'Solo', s: 'Quiz Climb or 60-second Blitz', go: function () { soloPick('bquiz', qo, X.games.bquiz); } },
+      { k: 'team', cls: 'team', b: 'Team battle', s: '2 to 4 teams pass the phone or play on the TV', go: function () { X.set(null); X.start('team'); } }];
+    frame('<div class="st-card gx-choose"><div class="gx-ico c-bquiz">' + ICON.bquiz + '</div><p class="st-k">' + (X.gotwId() === 'bquiz' ? 'Game of the Week' : 'Play &amp; Grow') + '</p><h2 class="st-h">Bible Quiz</h2>' + howList('bquiz') + modeBtns(top, 'data-m') + '</div>');
+    bindModes(top, 'data-m');
   };
 
   /* ================================================================ Bible Connections */
@@ -242,7 +254,7 @@
     var gs = s.sel.map(function (w) { return s.words.filter(function (x) { return x.w === w; })[0].g; });
     s.hist.push(gs.map(function (g) { return g + 1; }));
     var cnt = {}; gs.forEach(function (g) { cnt[g] = (cnt[g] || 0) + 1; }); var mx = Math.max.apply(null, Object.keys(cnt).map(function (k) { return cnt[k]; }));
-    if (mx === 4) { s.found.push(gs[0]); s.sel = []; s.pts = cnPts(s); topPts(); }
+    if (mx === 4) { s.found.push(gs[0]); s.sel = []; s.pts = cnPts(s); topPts(); X.puff(document.querySelector('#play-app .cn-grid')); }
     else { s.miss++; shake(document.querySelector('#play-app .cn-grid')); }
     if (s.daily) ls(s.key, { found: s.found, miss: s.miss, hist: s.hist, tried: s.tried, done: s.found.length === 4 || s.miss >= 4 });
     if (s.found.length === s.n || s.miss >= (s.maxMiss || 4)) { later(function () { cnEnd(false); }, reduce ? 0 : 700); return; }
@@ -313,7 +325,7 @@
   function whSubmit() {
     var s = S(), w = s.cur.map(function (i) { return s.letters[i]; }).join(''), el = document.querySelector('#play-app .wh-cur');
     s.cur = [];
-    if (s.P.t.indexOf(w) >= 0) { if (s.found.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.found.push(w); s.pts += w.length * 20; s.foundT++; whFrame(); popAt(document.querySelector('#play-app .wh-cur'), '+' + (w.length * 20)); topPts(); if (s.found.length === s.P.t.length && (!s.c || s.bonus.length >= s.c.bonus)) later(whNext, reduce ? 0 : 700); return; }
+    if (s.P.t.indexOf(w) >= 0) { if (s.found.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.found.push(w); s.pts += w.length * 20; s.foundT++; whFrame(); popAt(document.querySelector('#play-app .wh-cur'), '+' + (w.length * 20)); X.puff('.wh-cur'); topPts(); if (s.found.length === s.P.t.length && (!s.c || s.bonus.length >= s.c.bonus)) later(whNext, reduce ? 0 : 700); return; }
     if (s.P.b.indexOf(w) >= 0) { if (s.bonus.indexOf(w) >= 0) { whFrame(); msg('Already found'); return; } s.bonus.push(w); if (s.bonusN < 10) { s.pts += 10; s.bonusN++; } whFrame(); msg('Bonus word: ' + w + ' +10', 'good'); topPts(); if (s.c && s.found.length === s.P.t.length && s.bonus.length >= s.c.bonus) later(whNext, reduce ? 0 : 700); return; }
     whFrame(); shake(document.querySelector('#play-app .wh-wheel')); msg('Not in the list');   /* only the wheel shakes (Dawn, Dec 2 2026) */
   }
@@ -429,7 +441,7 @@
   function waGuess(o) {
     var s = S();
     if (o === s.p.n) s.maxShown = Math.max(s.maxShown || 0, s.shown);
-    if (o === s.p.n) { s.got = true; s.gain = waStake(s); s.pts += s.gain; s.right++; s.marks.push(1); s.over = true; topPts(); waFrame(); return; }
+    if (o === s.p.n) { s.got = true; s.gain = waStake(s); s.pts += s.gain; s.right++; s.marks.push(1); s.over = true; topPts(); waFrame(); X.puff('.wa-ans'); return; }
     s.wrong.push(o);
     if (s.shown >= s.p.c.length) { s.got = false; s.gain = 0; s.over = true; s.marks.push(0); waFrame(); return; }
     s.shown++; waFrame(); msg('Not ' + o + '. Here is another clue.');
@@ -481,7 +493,7 @@
     bindAll('.vb-p', function (b) {
       var k = +b.getAttribute('data-k');
       if (k !== s.at && k < s.pc.length && s.pc[k] === s.pc[s.at]) { var x = s.order.indexOf(k), y = s.order.indexOf(s.at); s.order[x] = s.at; s.order[y] = k; k = s.at; }   /* the same words twice: either piece is right */
-      if (k === s.at) { s.at++; if (s.at >= s.pc.length) { clearAll(); var secs = (Date.now() - s.t0) / 1000, g = Math.round(Math.max(100, 500 - secs * 10 - s.mist * 40)); s.pts += g; s.score++; s.miss += s.mist; topPts(); vbFrame(g); } else vbFrame(); }
+      if (k === s.at) { s.at++; if (s.at >= s.pc.length) { clearAll(); var secs = (Date.now() - s.t0) / 1000, g = Math.round(Math.max(100, 500 - secs * 10 - s.mist * 40)); s.pts += g; s.score++; s.miss += s.mist; topPts(); vbFrame(g); X.puff('.wa-ans'); } else vbFrame(); }
       else { s.mist++; shake(b); msg('Not that one yet'); }
     });
     bind('.vb-next', function () { if (s.team) { s.team.done(s.pts, true, '<blockquote class="wd-verse gx-v">&ldquo;' + esc(v[1].join(' ')) + '&rdquo;<cite>' + esc(v[0]) + ' (KJV)</cite></blockquote>'); return; } if (s.i < s.list.length - 1) { s.i++; vbNext(); } else vbEnd(); });
@@ -504,12 +516,12 @@
   /* ================================================================ Noah's Pairs */
   var ANIMALS = [['🦁', 'Lion'], ['🐘', 'Elephant'], ['🦒', 'Giraffe'], ['🐑', 'Sheep'], ['🐫', 'Camel'], ['🐢', 'Tortoise'], ['🐇', 'Rabbit'], ['🐻', 'Bear'], ['🦓', 'Zebra'], ['🐒', 'Monkey'], ['🐄', 'Cow'], ['🐎', 'Horse'], ['🐓', 'Rooster'], ['🕊️', 'Dove'], ['🦊', 'Fox'], ['🐐', 'Goat']];
   X.games.pairs = function () {
+    var top = [{ k: 'solo', b: 'Solo', s: (window.PGL ? esc(window.PGL.label('pairs')) + ' &middot; ' : '') + 'the ark fills up as you climb', go: function () { window.PGL.path('pairs', function (m) { withPlayer(function () { var c = window.PGL.cfg('pairs', m); prStart(c.pairs, null, m); }); }, { back: X.games.pairs }); } },
+      { k: 'team', cls: 'team', b: 'Team', s: 'Take turns on one board. Find a pair and go again.', go: function () { teamSetup('pairs', null, { perLabel: 'Board size (pairs)', pers: [6, 8, 10], note: 'Teams take turns turning over two cards. Find a pair and you go again.', custom: function (T) { T.custom = function (TT) { prStart(TT.per, TT); }; prStart(T.per, T); } }); } }];
     ensureOpen(); setS({ title: 'Noah’s Pairs' });
     frame('<div class="st-card gx-choose"><div class="gx-ico c-pairs">' + ICON.pairs + '</div><p class="st-k">' + (X.gotwId() === 'pairs' ? 'Game of the Week' : 'For children, fun for everyone') + '</p><h2 class="st-h">Noah&rsquo;s Pairs</h2><p class="st-fine">&ldquo;There went in two and two unto Noah into the ark.&rdquo; Genesis 7:9</p>' + howList('pairs') +
-      (window.PGL ? '<button type="button" class="gx-mode lvm wide" data-m="lvl" data-focus><b>Levels</b><small>' + esc(window.PGL.label('pairs')) + ' &middot; the ark fills up as you climb</small></button>' : '') +
-      '<button type="button" class="gx-mode team wide" data-m="team"><b>Team</b><small>Take turns on one board. Find a pair and go again.</small></button></div>');
-    bind('[data-m=lvl]', function () { window.PGL.path('pairs', function (m) { withPlayer(function () { var c = window.PGL.cfg('pairs', m); prStart(c.pairs, null, m); }); }, { back: X.games.pairs }); });
-    bind('[data-m=team]', function () { teamSetup('pairs', null, { perLabel: 'Board size (pairs)', pers: [6, 8, 10], note: 'Teams take turns turning over two cards. Find a pair and you go again.', custom: function (T) { T.custom = function (TT) { prStart(TT.per, TT); }; prStart(T.per, T); } }); });
+      modeBtns(top, 'data-m') + '</div>');
+    bindModes(top, 'data-m');
   };
   function prStart(n, T, lvn) {
     var deck = shuffle(ANIMALS).slice(0, n), cards = shuffle(deck.concat(deck).map(function (a, i) { return { a: a, id: i }; }));
@@ -527,17 +539,25 @@
       '<div class="pr-grid" style="--cols:' + cols + ';--rows:' + Math.ceil(s.cards.length / cols) + '">' + s.cards.map(function (c, i) { var up = s.open.indexOf(i) >= 0 || s.got[c.a[1]]; return '<button type="button" class="pr-c' + (up ? ' up' : '') + (s.got[c.a[1]] ? ' got' : '') + '" data-i="' + i + '" aria-label="' + (up ? c.a[1] : 'Card ' + (i + 1)) + '"' + (s.got[c.a[1]] ? ' disabled' : '') + '><span class="pr-f">' + c.a[0] + '<small>' + c.a[1] + '</small></span><span class="pr-b" aria-hidden="true"></span></button>'; }).join('') + '</div></div>', T ? 'team' : '');
     bindAll('.pr-c', function (b) { prFlip(+b.getAttribute('data-i')); });
   }
+  /* the cards turn over in place so the 3D flip shows (Dawn, Dec 9 2026); a full redraw would swap them without the turn */
+  function prSync() {
+    var s = S(), g = document.querySelector('#play-app .pr-grid'); if (!g) { prFrame(); return; }
+    g.querySelectorAll('.pr-c').forEach(function (b) { var i = +b.getAttribute('data-i'), c = s.cards[i], got = !!s.got[c.a[1]], up = got || s.open.indexOf(i) >= 0;
+      b.classList.toggle('up', up); b.classList.toggle('got', got); b.disabled = got; b.setAttribute('aria-label', up ? c.a[1] : 'Card ' + (i + 1)); });
+    var k = document.querySelector('#play-app .st-card.pr .st-k'), n = s.pairs, T = s.T;
+    if (k) k.innerHTML = (T ? esc(T.teams[s.cur].name) + '&rsquo;s turn &middot; ' : s.c ? '' : 'Find the pairs &middot; ') + Object.keys(s.got).length + '/' + n + ' pairs &middot; ' + (s.c && s.c.flips ? Math.max(0, s.c.flips - s.moves) + ' moves left' : s.moves + ' moves') + (s.c && s.c.secs ? ' &middot; <span class="pr-clock">' + Math.max(0, Math.ceil(s.c.secs - (Date.now() - s.t0) / 1000)) + 's</span>' : '');
+  }
   function prFlip(i) {
     var s = S(); if (s.lock || s.open.indexOf(i) >= 0 || s.got[s.cards[i].a[1]]) return;
-    s.open.push(i); prFrame();
+    s.open.push(i); prSync();
     if (s.open.length < 2) return;
     s.moves++; var a = s.cards[s.open[0]], b = s.cards[s.open[1]];
     if (a.a[1] === b.a[1]) {
       s.got[a.a[1]] = 1; s.open = [];
       if (s.T) { s.T.teams[s.cur].pts += 100; s.T.teams[s.cur].ok++; }
-      prFrame();
+      prSync(); if (s.T) later(prFrame, reduce ? 0 : 400); X.puff(document.querySelector('#play-app .pr-c[data-i="' + i + '"]'));
       if (Object.keys(s.got).length === s.pairs) later(prEnd, reduce ? 0 : 600);
-    } else { s.lock = true; later(function () { s.open = []; s.lock = false; if (s.T) s.cur = (s.cur + 1) % s.T.teams.length; if (s.c && s.c.flips && s.moves >= s.c.flips) { s.out = true; prEnd(); return; } prFrame(); }, 900); }
+    } else { s.lock = true; later(function () { s.open = []; s.lock = false; if (s.T) s.cur = (s.cur + 1) % s.T.teams.length; if (s.c && s.c.flips && s.moves >= s.c.flips) { s.out = true; prEnd(); return; } prSync(); if (s.T) later(prFrame, reduce ? 0 : 400); }, 1000); }
   }
   function prEnd() {
     var s = S(), n = s.pairs;
@@ -625,7 +645,7 @@
     function paint() {
       var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
       frame('<div class="st-card ch">' + helpBtn('charades') + '<div class="ch-time" style="--p:' + (left / T.opt.secs * 100).toFixed(1) + '%"><b>' + left + '</b></div><h2 class="ch-w">' + esc(w) + '</h2><div class="ch-btns"><button type="button" class="ch-pass">Pass</button><button type="button" class="ch-got">Got it</button></div><p class="ch-tally">' + got.length + ' got &middot; ' + pass.length + ' passed</p></div>', 'team ch-on');
-      bind('.ch-got', function () { got.push(w); w = word(); paint(); });
+      bind('.ch-got', function () { got.push(w); w = word(); paint(); X.puff('.ch-got'); });
       bind('.ch-pass', function () { pass.push(w); w = word(); paint(); });
     }
     paint();

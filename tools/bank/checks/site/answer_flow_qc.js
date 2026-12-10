@@ -96,7 +96,7 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
 
     // 3. Who Am I? (pop-up after the reveal)
     await p.evaluate(() => window.PG.start('whoami')); await p.waitForTimeout(600);
-    const startBtn = await p.$('#play-app [data-m=solo]'); if (startBtn) await startBtn.click(); await p.waitForSelector('#play-app .wa-o', { timeout: 10000 }).catch(() => {});
+    const startBtn = await p.$('#play-app [data-m=solo]'); if (startBtn) { await startBtn.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); } await p.waitForSelector('#play-app .wa-o', { timeout: 10000 }).catch(() => {});
     if (await p.$('#play-app .wa-o')) {
       await p.evaluate(() => { const S = window.PG.get(); [...document.querySelectorAll('.wa-o')].find(b => b.dataset.o === S.p.n).click(); });
       await p.waitForTimeout(450); await checkPop('who am i', null);
@@ -108,7 +108,7 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
     const now = AT ? new Date(AT) : new Date();
     if (now >= new Date('2026-12-21T06:00:00Z')) {
       await p.evaluate(() => window.PG.start('emoji')); await p.waitForTimeout(700);
-      const solo = await p.$('#play-app [data-m=solo]'); if (solo) await solo.click(); await p.waitForTimeout(400);
+      const solo = await p.$('#play-app [data-m=solo]'); if (solo) { await solo.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); } await p.waitForTimeout(400);
       const lv = await p.$('#play-app [data-lv="e"], #play-app [data-lv]'); if (lv) await lv.click(); await p.waitForTimeout(300);
       const go = await p.$('#play-app .st-body .pg-btn.gold'); if (go && !(await p.$('#play-app .em-o'))) await go.click();
       await p.waitForSelector('#play-app .em-o', { timeout: 10000 }).catch(() => {});

@@ -45,7 +45,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     const cards = async (n) => { const r = await p.evaluate(() => { const c = document.querySelector('#play-app .st-card'); if (!c) return null; const s = document.getElementById('play-app').getBoundingClientRect(); const r = c.getBoundingClientRect(); return { w: r.width, l: r.left, right: s.width - r.right }; }); return r; };
 
     // Bible Connections solo
-    await play('connect'); await shot('connect-choose'); await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(); await p.waitForSelector('#play-app .cn-grid', { timeout: 8000 });
+    await play('connect'); await shot('connect-choose'); await (async () => { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); })(); await p.waitForTimeout(300); await who(); await p.waitForSelector('#play-app .cn-grid', { timeout: 8000 });
     await shot('connect-1');
     let s = await S();
     for (let gi = 0; gi < 4; gi++) {
@@ -60,7 +60,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await close();
 
     // Word Connect solo (3 wheels) by keyboard
-    await play('wheel'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .wh-wheel', { timeout: 8000 }); await shot('wheel-1');
+    await play('wheel'); await (async () => { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .wh-wheel', { timeout: 8000 }); await shot('wheel-1');
     for (let w = 0; w < 3; w++) {
       s = await S();
       for (const word of s.P.t) { await p.keyboard.type(word.toLowerCase()); await p.keyboard.press('Enter'); await p.waitForTimeout(120); }
@@ -68,7 +68,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     }
     await p.waitForSelector('#play-app .gx-res', { timeout: 5000 }); s = await S(); ok('wheel all words', s.foundT === s.totalT, s.foundT + '/' + s.totalT); await shot('wheel-result'); await close();
     // swipe test on one wheel (practice via team-free path): open wheel solo again shows today's (already played isn't locked for wheel) -> just test drag on first word
-    await play('wheel'); await p.click('#play-app [data-m=solo]'); await p.waitForSelector('#play-app .wh-wheel');
+    await play('wheel'); await (async () => { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .wh-wheel');
     s = await S(); const target = s.P.t[0]; const used = [];
     const pts = [];
     for (const L of target) { const i = s.letters.findIndex((x, k) => x === L && !used.includes(k)); used.push(i); const bb = await p.$eval(`#play-app .wh-l[data-i="${i}"]`, e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); pts.push(bb); }
@@ -80,7 +80,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.evaluate(() => window.PG.start('dverse')); await p.waitForTimeout(500); ok('Daily Verse link opens no game', !(await p.$('#play-app .dv-form')));
 
     // Who Am I? solo: get first after 1 clue, second after a wrong guess, rest straight
-    await play('whoami'); ok('whoami: no practice round, levels only', !(await p.$('#play-app [data-m=solo]'))); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { whoami: { u: 6, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .wa-opts', { timeout: 8000 }); await shot('whoami-1');
+    await play('whoami'); ok('whoami: Solo / Team first', !!(await p.$('#play-app [data-m=solo]')) && !!(await p.$('#play-app [data-m=team]'))); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { whoami: { u: 6, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await (async () => { const d = await p.$('#play-app [data-m=lvl]'); if (d) { await d.click(); return; } await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=lvl]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .wa-opts', { timeout: 8000 }); await shot('whoami-1');
     for (let i = 0, N = (await S()).n; i < N; i++) {
       s = await S();
       if (i === 1) { const wrong = s.opts.find(o => o !== s.p.n); await p.click(`#play-app .wa-o[data-o="${wrong}"]`); await p.waitForTimeout(200); }
@@ -90,7 +90,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.waitForSelector('#play-app .lv-res'); s = await S(); ok('whoami level: all right', s.right === s.n && s.pts > 0, s.right + '/' + s.n + ' ' + s.pts); await shot('whoami-result'); await close();
 
     // Verse Builder solo: one mistake on verse 1
-    await play('build'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { build: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .vb-pool', { timeout: 8000 }); await shot('build-1');
+    await play('build'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { build: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await (async () => { const d = await p.$('#play-app [data-m=lvl]'); if (d) { await d.click(); return; } await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=lvl]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .vb-pool', { timeout: 8000 }); await shot('build-1');
     for (let i = 0, N = (await S()).n; i < N; i++) {
       s = await S(); const n = s.v[1].length;
       if (i === 0) { await p.click(`#play-app .vb-p[data-k="${n - 1}"]`); await p.waitForTimeout(100); }
@@ -100,7 +100,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await p.waitForSelector('#play-app .lv-res'); s = await S(); ok('build level: one mistake', s.miss === 1, s.pts); await shot('build-result'); await close();
 
     // Noah's Pairs solo easy, perfect
-    await play('pairs'); await shot('pairs-choose'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { pairs: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await p.click('#play-app [data-m=lvl]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .pr-grid', { timeout: 8000 }); await shot('pairs-1');
+    await play('pairs'); await shot('pairs-choose'); await p.evaluate(() => localStorage.setItem('mfm-levels', JSON.stringify({ v: 1, g: { pairs: { u: 1, s: {}, f: {}, m: 0 } }, xp: 0, d: {}, td: {} }))); await (async () => { const d = await p.$('#play-app [data-m=lvl]'); if (d) { await d.click(); return; } await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=lvl]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .pr-grid', { timeout: 8000 }); await shot('pairs-1');
     s = await S(); const byName = {}; s.cards.forEach((c, i) => (byName[c.a[1]] = byName[c.a[1]] || []).push(i));
     let first = true;
     for (const nm of Object.keys(byName)) { await p.click(`#play-app .pr-c[data-i="${byName[nm][0]}"]`); await p.waitForTimeout(80); await p.click(`#play-app .pr-c[data-i="${byName[nm][1]}"]`); await p.waitForTimeout(150); if (first) { await shot('pairs-2'); first = false; } }
@@ -130,13 +130,16 @@ require('fs').mkdirSync(OUT, { recursive: true });
     // Quiz (Dawn, Dec 9 2026): Quiz Climb (Quick 10 renamed, 30 levels) and the 60-second Blitz (15 levels); Easy / Normal / Challenge are the thirds of each path, no Kids
     await play('bquiz'); await shot('bquiz-hub');
     const ways = await p.$$eval('#play-app .gx-mode', b => b.map(x => x.querySelector('b').textContent));
-    ok('bquiz: Quiz Climb and Blitz', ways.join('|') === 'Quiz Climb|60-second Blitz', ways.join('|'));
+    ok('bquiz: Solo / Team battle first (Dawn, Dec 9)', ways.join('|') === 'Solo|Team battle', ways.join('|'));
+    await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(200); await shot('bquiz-solo');
+    const ways2 = await p.$$eval('#play-app .gx-mode', b => b.map(x => x.querySelector('b').textContent));
+    ok('bquiz: Solo shows Quiz Climb and Blitz', ways2.join('|') === 'Quiz Climb|60-second Blitz', ways2.join('|'));
     ok('bquiz: no Kids, no Quick 10', !/kid|quick 10/i.test(await p.$eval('#play-app', e => e.innerText)));
-    await p.click('#play-app [data-qw=climb]'); await p.waitForSelector('#play-app .lv-go');
+    await p.click('#play-app [data-s=climb]'); await p.waitForSelector('#play-app .lv-go');
     ok('bquiz: everyone starts at Level 1, no difficulty sections (Dawn, Dec 9)', !(await p.$('#play-app [data-band]')) && !/easy|normal|challenge/i.test(await p.$eval('#play-app', e => e.innerText))); await shot('bquiz-path');
     await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .st-question', { timeout: 8000 });
     ok('bquiz Quiz Climb opens at Level 1', /Climb Level 1/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await shot('bquiz-climb'); await close();
-    await play('bquiz'); await p.click('#play-app [data-qw=blitz]'); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .bz-btns', { timeout: 8000 });
+    await play('bquiz'); await (async () => { const d = await p.$('#play-app [data-m=blitz]'); if (d) { await d.click(); return; } await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=blitz]'); if (s2) await s2.click(); })(); await p.waitForSelector('#play-app .lv-go'); await p.click('#play-app .lv-go'); await p.waitForSelector('#play-app .bz-btns', { timeout: 8000 });
     ok('bquiz Blitz opens at Level 1', /Blitz Level 1\b/.test(await p.$eval('#play-app .st-name', e => e.textContent))); await close();
     // Word of the Day was removed on Dec 2 2026: its tile must be gone
     ok('word of the day removed', !(await p.$('.gt[data-game="word"]')));

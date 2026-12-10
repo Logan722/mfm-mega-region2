@@ -342,6 +342,7 @@
     var pts = stage.querySelector('.st-pts b'); if (pts) { pts.textContent = fmt(S.pts); if (ok) { pts.parentNode.classList.remove('bump'); void pts.offsetWidth; pts.parentNode.classList.add('bump'); } }
     /* the points show in the pop-up's title ("Correct! +149 pts"), so no floating +points behind it */
     if (!ok && btn) btn.classList.add('shake');
+    if (ok) puff(stage.querySelector('.ans.right') || btn);
     var sheet = stage.querySelector('.st-sheet'); sheet.hidden = false;
     var scrim = document.createElement('div'); scrim.className = 'st-scrim'; scrim.setAttribute('aria-hidden', 'true'); sheet.parentNode.insertBefore(scrim, sheet);
     var src = q.source ? '<a class="st-src" href="' + esc(q.source.url) + '"' + (/^https?:/.test(q.source.url) ? ' target="_blank" rel="noopener"' : '') + '>Source: ' + esc(q.source.label) + ' &rarr;</a>' : '';
@@ -522,7 +523,7 @@
     var it = S.list[S.i % S.list.length], ok = v === it.t, card = stage.querySelector('.bz-card');
     S.marks.push(ok);
     if (ok) { S.score++; S.combo++; S.best = Math.max(S.best, S.combo); S.pts += 100 + Math.min(50, (S.combo - 1) * 10); } else { S.combo = 0; S.miss.push(it); if (S.penalty) S.end -= S.penalty * 1000; }
-    card.classList.remove('good', 'bad'); void card.offsetWidth; card.classList.add(ok ? 'good' : 'bad');
+    card.classList.remove('good', 'bad'); void card.offsetWidth; card.classList.add(ok ? 'good' : 'bad'); if (ok) puff(card);
     stage.querySelector('.bz-n').textContent = S.score; stage.querySelector('.st-pts b').textContent = fmt(S.pts);
     stage.querySelector('.bz-combo').textContent = S.combo >= 3 ? S.combo + ' in a row!' : '';
     S.i++; blitzShow();
@@ -723,6 +724,20 @@
     var cols = ['#e0ad45', '#ff8a3d', '#e2451d', '#2c63d6', '#1f9d63', '#fff3d6'], h = '';
     for (var i = 0; i < 70; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';--r:' + Math.round(Math.random() * 720 - 360) + 'deg;--x:' + Math.round(Math.random() * 120 - 60) + 'px;animation-delay:' + (Math.random() * .6).toFixed(2) + 's;animation-duration:' + (2.2 + Math.random() * 1.6).toFixed(2) + 's;width:' + (6 + Math.round(Math.random() * 6)) + 'px"></i>';
     box.innerHTML = h;
+  }
+
+  /* a small confetti puff on a correct answer (Dawn, Dec 9 2026). Fixed-position pieces over the stage: no layout change,
+     no shake, nothing to tap; gone in under a second; none when the device asks for less motion. */
+  function puff(el) {
+    if (reduce) return; var app = document.getElementById('play-app'); if (!app) return;
+    if (typeof el === 'string') el = app.querySelector(el);
+    if (!el || !el.getBoundingClientRect) el = app.querySelector('.st-body>.st-card') || app.querySelector('.st-card'); if (!el) return;
+    var r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+    var box = document.createElement('span'), cols = ['#e0ad45', '#ff8a3d', '#e2451d', '#2c63d6', '#fff3d6', '#ffd36b'], h = '';
+    box.className = 'st-puff'; box.setAttribute('aria-hidden', 'true');
+    box.style.left = Math.round(r.left + r.width / 2) + 'px'; box.style.top = Math.round(r.top + Math.min(r.height / 2, 60)) + 'px';
+    for (var i = 0; i < 18; i++) { var a = (i / 18) * Math.PI * 2 + Math.random() * 0.35, d = 38 + Math.random() * 46; h += '<i style="background:' + cols[i % cols.length] + ';--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d - 18) + 'px;--r:' + Math.round(Math.random() * 540 - 270) + 'deg"></i>'; }
+    box.innerHTML = h; app.appendChild(box); setTimeout(function () { box.remove(); }, 900);
   }
 
   /* ---------- hub: leaderboard, stats, countdowns ---------- */
@@ -991,7 +1006,7 @@
   /* a name saved before Nov 30 (or on a new phone): check once that it is this player's; if not, they are asked to add something next time */
   (function () { var me = ls('mfm-quiz-me'); if (!me || me.guest || !me.nick || me.taken || me.ok === nameKey(me.nick)) return;
     nameFree(me.nick).then(function (free) { var m = ls('mfm-quiz-me'); if (!m || m.nick !== me.nick || free === null) return; if (free) m.ok = nameKey(m.nick); else m.taken = true; ls('mfm-quiz-me', m); }); })();
-  X.dayNo = function (d) { return BANK ? dayNo(d) : 1; }; X.weekDay = weekDay; X.player = player; X.placeOf = placeOf; X.showWho = showWho; X.confetti = confetti; X.scrollToId = scrollToId;
+  X.dayNo = function (d) { return BANK ? dayNo(d) : 1; }; X.weekDay = weekDay; X.player = player; X.placeOf = placeOf; X.showWho = showWho; X.confetti = confetti; X.puff = puff; X.scrollToId = scrollToId;
   X.set = function (o) { S = o; }; X.get = function () { return S; }; X.addScore = addScore; X.start = start; X.initials = initials; X.SITE = SITE; X.mondayCT = mondayCT; X.ctParts = ctParts;
   X.TEAM_NAMES = TEAM_NAMES; X.TEAM_COL = TEAM_COL; X.renderBoard = renderBoard; X.loading = loading;
   X.lbNote = lbNote;

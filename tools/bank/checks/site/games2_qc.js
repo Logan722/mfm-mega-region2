@@ -103,11 +103,11 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
       for (const lv of DAILY ? ['n', 'e', 'c'] : ['e', 'n', 'c']) {
         await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(400); await closeHelp(p);
         if (lv === 'e' || (DAILY && lv === 'n')) await p.screenshot({ path: `${OUT}/${tag}-${id}-intro.png` });
-        ok(tag, `${id}: no difficulty pick for solo`, !(await p.$('#play-app .lv-pick')) && (DAILY ? true : !(await p.$('#play-app [data-m=solo]'))));
-        if (DAILY && lv === 'n') { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300); await who(p); }
+        ok(tag, `${id}: no difficulty pick for solo`, !(await p.$('#play-app .lv-pick')));
+        if (DAILY && lv === 'n') { await (async () => { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); })(); await p.waitForTimeout(300); await who(p); }
         else {
           await p.evaluate(([id, lv]) => { const t = window.PGL.total(id), u = lv === 'e' ? 1 : lv === 'n' ? Math.ceil(t / 2) : t; const k = 'mfm-levels', st = JSON.parse(localStorage.getItem(k) || 'null') || { v: 1, g: {}, xp: 0, d: {}, td: {} }; st.g[id] = { u: u, s: {}, f: {}, m: 0 }; localStorage.setItem(k, JSON.stringify(st)); }, [id, lv]);
-          await p.click('#play-app [data-m=lvl]'); await p.waitForTimeout(300);
+          await (async () => { const d = await p.$('#play-app [data-m=lvl]'); if (d) { await d.click(); return; } await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=lvl]'); if (s2) await s2.click(); })(); await p.waitForTimeout(300);
           await p.waitForSelector('#play-app .lv-go', { timeout: 6000 });
           if (lv === 'e') await p.screenshot({ path: `${OUT}/${tag}-${id}-levels.png` });
           await p.click('#play-app .lv-go'); await p.waitForTimeout(300); await who(p);

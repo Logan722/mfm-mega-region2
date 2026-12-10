@@ -10,7 +10,7 @@ async function begin(p, id, lv) {
   await p.evaluate((id) => { window.PG.set(null); window.PG.start(id); }, id); await p.waitForTimeout(500);
   if (!(await p.$('#play-app [data-m=solo]'))) { await p.screenshot({ path: OUT + '/begin-fail-' + id + '.png' }); console.log('begin: no chooser', id, await p.evaluate(() => (document.getElementById('play-app') || {}).innerText.slice(0, 200))); }
   const hb = await p.$('#play-app .gx-howok'); if (hb) await hb.click();
-  await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(300);
+  await (async () => { await p.click('#play-app [data-m=solo]'); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); })(); await p.waitForTimeout(300);
   if (await p.$('#play-app .st-who')) { await p.fill('#play-app input[name=nick]', 'Grace QC ' + Math.random().toString(36).slice(2, 6)); await p.selectOption('#play-app select[name=branch]', { index: 1 }); await p.click('#play-app .st-who button[type=submit]'); await p.waitForTimeout(300); }
   await p.click(`#play-app [data-lv=${lv}]`); await p.waitForTimeout(600);
   const hb2 = await p.$('#play-app .gx-howok'); if (hb2) await hb2.click();
