@@ -12,7 +12,7 @@
   /* ---------------------------------------------------------------- how to play */
   X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book.'];
   X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows where it comes from.'];
-  X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Finish fast for more points. One new puzzle a day for each level.'];
+  X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Every word you get right adds points straight away; longer words are worth more. Letters you show earn nothing. One new puzzle a day for each level.'];
   X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
 
   /* ---------------------------------------------------------------- levels (same four in every new game) */
@@ -311,7 +311,7 @@
       var sv = practice ? null : ls(cwKey(lv, day));
       if (sv && sv.fill && !cwFits(sv.fill, P)) sv = null;
       var fill = sv && sv.fill ? sv.fill : P.g.map(function (row) { return row.replace(/[A-Z]/g, ' '); });
-      L.setS({ title: 'Mini Crossword', today: day, d: d, lv: lv, P: P, fill: fill.map(function (r) { return r.split(''); }), practice: !!practice, daily: !practice, cwDrawn: 0, cs: 0, hints: sv ? sv.hints || 0 : 0, shown: sv ? sv.shown || sv.hints || 0 : 0, wrongs: {}, t0: Date.now() - (sv ? sv.ms || 0 : 0), phase: 'cw', marks: [], lvl: lvn || 0, c: lvn && window.PGL ? window.PGL.cfg('cross', lvn) : null });
+      L.setS({ title: 'Mini Crossword', today: day, d: d, lv: lv, P: P, fill: fill.map(function (r) { return r.split(''); }), practice: !!practice, daily: !practice, cwDrawn: 0, cs: 0, hints: sv ? sv.hints || 0 : 0, shown: sv ? sv.shown || sv.hints || 0 : 0, got: sv && sv.got ? sv.got : {}, rv: sv && sv.rv ? sv.rv : {}, pts: sv && sv.wp ? sv.wp : 0, wrongs: {}, t0: Date.now() - (sv ? sv.ms || 0 : 0), phase: 'cw', marks: [], lvl: lvn || 0, c: lvn && window.PGL ? window.PGL.cfg('cross', lvn) : null });
       if (lvn) L.S().title = (L.S().c.mastery ? 'Mastery round' : 'Level ' + lvn);
       var s = L.S(); var e0 = P.e.slice().sort(function (a, b) { return a.n - b.n || (a.d === 'a' ? -1 : 1); })[0]; s.cur = { r: e0.r, c: e0.c }; s.dir = e0.d;
       if (sv && sv.done) { s.pts = sv.pts || 0; s.done = true; cwEnd(true); return; }
@@ -321,7 +321,7 @@
   }
   function cwFits(fill, P) { return fill.length === P.g.length && fill.every(function (row, r) { return row.length === P.w && row.split('').every(function (ch, c) { return (P.g[r][c] === '.') === (ch === '.'); }); }); }
   function cwTime(ms) { var t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-  function cwSave() { var s = L.S(); if (!s || s.phase !== 'cw' || s.practice) return; ls(cwKey(s.lv, s.today), { fill: s.fill.map(function (r) { return r.join(''); }), hints: s.hints, shown: s.shown, ms: Date.now() - s.t0, done: !!s.done, pts: s.done ? s.pts : 0 }); }
+  function cwSave() { var s = L.S(); if (!s || s.phase !== 'cw' || s.practice) return; ls(cwKey(s.lv, s.today), { fill: s.fill.map(function (r) { return r.join(''); }), hints: s.hints, shown: s.shown, ms: Date.now() - s.t0, done: !!s.done, pts: s.done ? s.pts : 0, got: s.got, rv: s.rv, wp: s.pts }); }
   function cwEntry(s, r, c, d) { return s.P.e.filter(function (e) { return e.d === d && (d === 'a' ? e.r === r && c >= e.c && c < e.c + e.a.length : e.c === c && r >= e.r && r < e.r + e.a.length); })[0]; }
   function cwCells(e) { var out = []; for (var i = 0; i < e.a.length; i++) out.push(e.d === 'a' ? [e.r, e.c + i] : [e.r + i, e.c]); return out; }
   function cwClue(s, e) { var c = s.d.clues[e.id]; return (s.lv === 'k' || s.lv === 'e') ? c[0] : c[1]; }
@@ -346,7 +346,7 @@
       '<p class="st-k">' + (s.lvl ? 'Level ' + s.lvl : (s.practice ? 'Practice' : 'Today&rsquo;s puzzle') + ' &middot; ' + LV[s.lv].name) + ' &middot; <span class="cw-clock">' + cwTime(Date.now() - s.t0) + '</span></p>' +
       (cur ? '<div class="cw-bar"><button type="button" class="cw-arr" data-mv="-1" aria-label="Previous clue">&#8249;</button><button type="button" class="cw-clue" aria-label="Switch across and down"><b>' + cur.n + ' ' + (cur.d === 'a' ? 'Across' : 'Down') + '</b><span>' + esc(cwClue(s, cur)) + '</span></button><button type="button" class="cw-arr" data-mv="1" aria-label="Next clue">&#8250;</button></div>' : '') +
       grid + '<p class="gx-msg" aria-live="polite"></p>' + kb +
-      '<div class="cw-acts"><button type="button" class="pg-btn ghost cw-reveal"' + (s.c && (s.shown || 0) >= s.c.hints ? ' disabled' : '') + '>' + (s.c ? 'Show a letter (' + Math.max(0, s.c.hints - (s.shown || 0)) + ' left)' : s.lv === 'k' ? 'Show a letter' : 'Show a letter (&minus;50)') + '</button><button type="button" class="pg-btn ghost cw-check">Check</button></div>';
+      '<div class="cw-acts"><button type="button" class="pg-btn ghost cw-reveal"' + (s.c && (s.shown || 0) >= s.c.hints ? ' disabled' : '') + '>' + (s.c ? 'Show a letter (' + Math.max(0, s.c.hints - (s.shown || 0)) + ' left)' : 'Show a letter') + '</button><button type="button" class="pg-btn ghost cw-check">Check</button></div>';
     /* Dawn, Dec 7: tapping a letter made the game jump. Redraw only the card's contents, never the whole screen. */
     var card = document.querySelector('#play-app .st-card.cw');
     if (card && s.cwDrawn) card.innerHTML = body;
@@ -398,9 +398,21 @@
     var right = done.filter(function (e) { return cwWordState(s, e) === 1; }), wrong = done.filter(function (e) { return cwWordState(s, e) === -1; });
     wrong.forEach(function (e) { cwCells(e).forEach(function (x) { if (s.fill[x[0]][x[1]] !== s.P.g[x[0]][x[1]]) s.wrongs[x[0] + ',' + x[1]] = 1; }); });
     if (wrong.length && cur.d === wrong[0].d) { var w0 = cwCells(wrong[0])[0]; s.cur = { r: w0[0], c: w0[1] }; s.dir = wrong[0].d; var fx = cwCells(wrong[0]).filter(function (x) { return s.wrongs[x[0] + ',' + x[1]]; })[0]; if (fx) s.cur = { r: fx[0], c: fx[1] }; }
-    cwFrame();
+    cwFrame(); cwAward(false);
     if (wrong.length) { L.msg('Not quite. ' + wrong[0].n + ' ' + (wrong[0].d === 'a' ? 'Across' : 'Down') + ' has a wrong letter', 'bad'); document.querySelectorAll('#play-app .cw-c.bad').forEach(function (b) { b.classList.add('pulse'); }); }
     else if (right.length) { L.msg('Yes! ' + right.map(function (e) { return e.a; }).join(' and ') + (right.length > 1 ? ' are' : ' is') + ' right', 'ok'); var gc = cwCells(right[0]), mid = gc[Math.floor(gc.length / 2)], el = document.querySelector('#play-app .cw-c[data-r="' + mid[0] + '"][data-c="' + mid[1] + '"]'); if (el && X.puff) X.puff(el); }
+  }
+  /* Dawn, Dec 10: points per word only. The puzzle is worth 1000 (times the level), shared out by word length.
+     Each word pays once, when it is first right; letters shown with "Show a letter" earn nothing. No time bonus. */
+  function cwAward(quiet) {
+    var s = L.S(), es = s.P.e, tot = 0, got = 0, last = null; es.forEach(function (e) { tot += e.a.length; });
+    es.forEach(function (e) {
+      var k = e.n + e.d; if (s.got[k] != null || cwWordState(s, e) !== 1) return;
+      var cells = cwCells(e), own = cells.filter(function (x) { return !s.rv[x[0] + ',' + x[1]]; }).length;
+      var g = pts(s.lv, Math.round(1000 * e.a.length / tot * own / e.a.length)); s.got[k] = g; s.pts += g; got += g; last = e;
+    });
+    if (got) { L.topPts(); if (!quiet && last) { var c = cwCells(last), m = c[Math.floor(c.length / 2)]; L.popAt(document.querySelector('#play-app .cw-c[data-r="' + m[0] + '"][data-c="' + m[1] + '"]'), '+' + got); } }
+    return got;
   }
   /* 1 = filled and right, -1 = filled with a wrong letter, 0 = not finished */
   function cwWordState(s, e) { var c = cwCells(e), full = c.every(function (x) { return s.fill[x[0]][x[1]] !== ' '; }); if (!full) return 0; return c.every(function (x) { return s.fill[x[0]][x[1]] === s.P.g[x[0]][x[1]]; }) ? 1 : -1; }
@@ -416,15 +428,15 @@
     var s = L.S(), cur = cwEntry(s, s.cur.r, s.cur.c, s.dir); if (!cur || s.done) return;
     if (s.c && (s.shown || 0) >= s.c.hints) return;   /* levels: a set number of letters to show */
     var cells = cwCells(cur), x = cells.filter(function (y) { return s.fill[y[0]][y[1]] !== s.P.g[y[0]][y[1]]; })[0]; if (!x) { cwMove(1); return; }
-    s.fill[x[0]][x[1]] = s.P.g[x[0]][x[1]]; delete s.wrongs[x[0] + ',' + x[1]]; s.shown = (s.shown || 0) + 1; if (s.lv !== 'k') s.hints++;
-    if (cwFull(s)) { cwCheck(false); return; } cwFrame();
+    s.fill[x[0]][x[1]] = s.P.g[x[0]][x[1]]; delete s.wrongs[x[0] + ',' + x[1]]; s.rv[x[0] + ',' + x[1]] = 1; s.shown = (s.shown || 0) + 1; if (s.lv !== 'k') s.hints++;
+    if (cwFull(s)) { cwCheck(false); return; } cwFrame(); cwAward(true);
   }
   function cwWin() {
     var s = L.S(); L.clearAll(); s.done = true;
     /* Dawn, Dec 7: points follow how much the player solved; a puzzle filled only with "Show a letter" scores nothing */
     var secs = (Date.now() - s.t0) / 1000, total = 0; s.P.g.forEach(function (row) { total += row.replace(/\./g, '').length; });
-    var own = Math.max(0, 1 - (s.shown || 0) / total), raw = own >= 1 ? 600 + 400 * Math.max(0, 1 - secs / CW_LIMIT[s.lv]) : Math.max(0, (600 + 400 * Math.max(0, 1 - secs / CW_LIMIT[s.lv])) * own - s.hints * 50);
-    s.allShown = (s.shown || 0) >= total; s.pts = s.allShown ? 0 : pts(s.lv, Math.min(1000, Math.round(raw))); s.secs = secs; cwSave(); cwEnd(false);
+    cwAward(true);   /* Dec 10: the score is the words' points, earned as each word was solved */
+    s.allShown = (s.shown || 0) >= total; if (s.allShown) s.pts = 0; s.pts = Math.min(s.pts, pts(s.lv, 1000)); s.secs = secs; cwSave(); cwEnd(false);
   }
   function cwEnd(again) {
     var s = L.S(), P = s.P; s.score = P.e.length; s.n = P.e.length;

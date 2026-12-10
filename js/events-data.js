@@ -322,7 +322,7 @@ window.MFM_EVENTS = [
     "theme": "The God That Astonishes His People (Mark 7:37)",
     "time": "8:00 AM ET",
     "venue": "MFM Riverdale — Bombay Plaza, 6989 GA-85, Suite D1, Riverdale, GA 30274",
-    "ministering": "Dr. D.K. Olukoya (G.O., MFM Worldwide) · Pastor Olumide Oni (Mega Region 2 USA PRO) · anointed men and women of God",
+    "ministering": "Anointed men and women of God",
     "host": "Pastor Francis Benede",
     "image": "img/announcements/riverdale-grand-finale-2026.jpg",
     "cardPos": "50% 25%",
@@ -483,17 +483,16 @@ window.MFM_EVENTS = [
     "theme": "Let Everything That Hath Breath Praise the LORD (Psalm 150:6)",
     "time": "9:30 AM – 12 noon ET",
     "venue": "MFM Burlington — 511 James Street, Burlington, NC 27217",
-    "ministering": "Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide · Pst. Olumide Oni, P.R.O, MFM Mega Region 2",
     "host": "Pst. Ebenezer Afolabi, Area Overseer (Host Pastor) — Mountain of Fire and Miracles Ministries, Burlington, North Carolina",
     "image": "img/announcements/thanksgiving-sunday-burlington-2026.jpg",
     "cardPos": "50% 50%",
     "alt": "Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Thanksgiving Sunday 2026. Theme: Let everything that hath breath praise the LORD, Psalm 150:6. Sunday 20th December 2026, 9:30 AM to 12 noon. Pastor Ebenezer Afolabi, Area Overseer (host pastor); Dr. D. K. Olukoya, General Overseer, MFM Ministries Worldwide; Pastor Olumide Oni, P.R.O, MFM Mega Region 2. 511 James Street, Burlington, North Carolina.",
     "anchor": "thanksgiving-sunday-burlington-2026",
     "dateDisplay": "Sunday, December 20, 2026",
-    "description": "A Sunday service of praise and thanksgiving to God at MFM Burlington, with Dr. D. K. Olukoya and Pastor Olumide Oni ministering.",
+    "description": "A Sunday service of praise and thanksgiving to God at MFM Burlington, hosted by Pst. Ebenezer Afolabi, Area Overseer.",
     "features": [
       "Thanksgiving Sunday service",
-      "Dr. D. K. Olukoya & Pst. Olumide Oni",
+      "Praise and thanksgiving",
       "Host: Pst. Ebenezer Afolabi"
     ],
     "badgeStyle": "gold"
