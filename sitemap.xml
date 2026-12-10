@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://mfmmegaregion2usa.org/events</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1120,6 +1120,12 @@
   <url>
     <loc>https://mfmmegaregion2usa.org/events/praise-night-atlanta</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mfmmegaregion2usa.org/events/praise-night-kadosh-rehoboth-2026</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

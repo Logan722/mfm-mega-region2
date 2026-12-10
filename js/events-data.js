@@ -425,6 +425,30 @@ window.MFM_EVENTS = [
   },
   {
     "date": "2026-12-18",
+    "start": "2026-12-18T18:00",
+    "end": "2026-12-18T22:00",
+    "tz": "America/Chicago",
+    "page": "/events/praise-night-kadosh-rehoboth-2026",
+    "title": "Praise Night: Kadosh — MFM Rehoboth Center, Houston",
+    "theme": "Kadosh — Holy",
+    "time": "6:00 – 10:00 PM CT",
+    "venue": "MFM Rehoboth Center — 12142 Bissonnet Street, Houston, TX 77099",
+    "host": "MFM Rehoboth Center (Region 4 Headquarters), Houston",
+    "image": "img/announcements/praise-night-kadosh-rehoboth-2026.jpg",
+    "cardPos": "50% 35%",
+    "alt": "Mountain of Fire and Miracles Ministries, Rehoboth Center, Region 4 Headquarters presents Praise Night. Theme: Kadosh 2026. Friday, 18th December 2026, 6:00 PM to 10:00 PM, 12142 Bissonnet St, Houston, TX 77099. Pastor Olumide Oni, PRO, Mega Region 2; Dr. D. K. Olukoya, General Overseer; Pastor Kola Oloko, Senior Regional Overseer.",
+    "anchor": "praise-night-kadosh-rehoboth-2026",
+    "dateDisplay": "Friday, December 18, 2026",
+    "description": "A night of praise at MFM Rehoboth Center, the Region 4 headquarters in Houston. Theme: Kadosh, the Hebrew word for holy. Come and lift up the name of the Holy One in songs of praise and thanksgiving.",
+    "features": [
+      "A night of praise",
+      "Theme: Kadosh (Holy)",
+      "6:00 – 10:00 PM"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
+    "date": "2026-12-18",
     "endDate": "2026-12-19",
     "start": "2026-12-18T22:00",
     "end": "2026-12-19T05:00",
