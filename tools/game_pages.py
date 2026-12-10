@@ -201,6 +201,7 @@ def build(root, write, GAMES, set_share, today=None):
             body += '<div class="acts gm-cta"><a class="btn" href="/bible-stories">Read the stories</a></div>'
         body += ('<h2 style="margin-top:44px">More Bible games</h2><ul class="gm-list">%s</ul></div></section>') % ''.join(
             '<li><a href="/games/%s">%s</a></li>' % (SLUG[g][0], e(GAMES[g][0])) for g in others)
+        body += '<div data-push-optin="games" class="po-host"></div><script src="/js/push-optin.js" defer></script>'   # folded reminder line, so ad visitors can opt to come back (Dec 10 2026)
         game = {'@type': 'Game', 'name': name, 'description': line, 'url': ORIGIN + play, 'genre': kind, 'inLanguage': 'en',
                 'isAccessibleForFree': True, 'publisher': PUB, 'audience': {'@type': 'PeopleAudience', 'audienceType': 'Children, families and churches'}}
         if gid in ('imposter', 'charades'):
