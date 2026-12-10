@@ -157,6 +157,7 @@ Every new game, and every change to an old one, is checked against this list bef
 - Grids sit centred inside their card and never cross its edge. Short rows and half-empty grid rows are centred.
 - A pair of buttons sits side by side, not stacked.
 - The game title in the header shows in full (never "MINI CROSSWORD · NOR…").
+- Dec 10: test every screen at 375x667 and 320x568, results included. A 7x7 crossword ran 68px past 320x568, the title showed "MINI CROSSWO…" (scrollWidth rounds; measure the real text), and results with the XP strip + leaderboard prompt ran past 375x667.
 - No text out of its box or pill ("Join with a code" on phones), no text over text, nothing covered (the floating flame over buttons and the footer).
 - Desktop has arrows wherever phones swipe (event date cards).
 - Explanations come up in a pop-up, never below the options.
