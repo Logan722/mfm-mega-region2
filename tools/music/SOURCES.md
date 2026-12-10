@@ -51,3 +51,12 @@ Now one seamless loop per kind of game (`tools/music/make_loops.py`, sources in 
 | Bible Stories | loop-soaking-prayer-piano.mp3 | Christian Instrumental Piano Worship (soaking, no melody of a hymn) | 150 s |
 
 Each loop is cut on whole bars, with the bar after the cut blended into the start, and plays through Web Audio, so it repeats with no gap and stays in time.
+
+## Dec 9 2026 (Dawn): a new track for each game and every 4 levels
+
+Dawn: each game and every 4 levels should get a new track, and reopening a game must not play the same track again.
+Five beat tracks came back from the Nov 29 set as seamless loops (all with drums, percussive share 11-54%; none of the
+hymn-like organ/piano ones): loop-ebenezer-afro, loop-dance-from-your-throne (wordless chants), loop-firelight-praise,
+loop-praise-revival-dance, loop-gospel-band-praise. With the three existing beat loops that makes 8 (`LIST` in js/music.js).
+Their source files are the Nov 29 site files (git `f0c6f18c^:audio/play/<name>.mp3`); copy them into tools/music/src/ to
+remake a loop with `python3 tools/music/make_loops.py <name>`.

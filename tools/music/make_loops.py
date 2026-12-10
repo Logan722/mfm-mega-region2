@@ -19,6 +19,13 @@ TRACKS = {  # name: (beat-based?, target loop seconds)
     'hope-praise-dance': (True, 80),       # steady: quizzes
     'afrobeat-instrumental': (True, 75),   # lively: party and team games
     'soaking-prayer-piano': (False, 150),  # Bible Stories: soft ambient piano
+    # Dec 9 2026 (Dawn): a different track for each game and every 4 levels, never the same one twice in a row.
+    # Brought back from the Nov 29 set: only tracks with drums (percussive share 10-54%), none of the hymn-like ones.
+    'ebenezer-afro': (True, 75),
+    'dance-from-your-throne': (True, 75),
+    'firelight-praise': (True, 75),
+    'praise-revival-dance': (True, 75),
+    'gospel-band-praise': (True, 75),
 }
 
 
@@ -66,6 +73,9 @@ def make(name, beaty, target):
 
 
 if __name__ == '__main__':
-    res = {n: make(n, b, t) for n, (b, t) in TRACKS.items()}
-    (ROOT / 'tools/music/loops.json').write_text(json.dumps(res, indent=1))
+    only = sys.argv[1:] or list(TRACKS)   # python3 tools/music/make_loops.py name1 name2: remake only those
+    f = ROOT / 'tools/music/loops.json'
+    res = json.loads(f.read_text()) if f.exists() else {}
+    res.update({n: make(n, *TRACKS[n]) for n in only})
+    f.write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))

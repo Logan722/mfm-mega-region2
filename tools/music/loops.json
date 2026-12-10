@@ -26,5 +26,40 @@
   "tempo": 0.0,
   "from": 4.0,
   "of": 226.6
+ },
+ "ebenezer-afro": {
+  "seconds": 72.817778,
+  "samples": 3211264,
+  "tempo": 103.4,
+  "from": 6.22,
+  "of": 198.6
+ },
+ "dance-from-your-throne": {
+  "seconds": 73.560816,
+  "samples": 3244032,
+  "tempo": 117.5,
+  "from": 6.41,
+  "of": 150.4
+ },
+ "firelight-praise": {
+  "seconds": 71.88898,
+  "samples": 3170304,
+  "tempo": 120.2,
+  "from": 6.3,
+  "of": 269.8
+ },
+ "praise-revival-dance": {
+  "seconds": 70.217143,
+  "samples": 3096576,
+  "tempo": 123.0,
+  "from": 6.44,
+  "of": 251.8
+ },
+ "gospel-band-praise": {
+  "seconds": 74.118095,
+  "samples": 3268608,
+  "tempo": 90.7,
+  "from": 6.06,
+  "of": 122.5
  }
 }

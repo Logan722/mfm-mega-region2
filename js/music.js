@@ -21,7 +21,32 @@
      so the music carries straight on in time when it repeats. Tracks with no drums (church-organ/piano styles that
      can sound like hymns) are no longer used. */
   var TRACK = { focus: 'loop-from-who-to-me', steady: 'loop-hope-praise-dance', lively: 'loop-afrobeat-instrumental', story: 'loop-soaking-prayer-piano' };
-  var LEN = { 'loop-from-who-to-me': 67.988027, 'loop-hope-praise-dance': 76.90449, 'loop-afrobeat-instrumental': 73.560816, 'loop-soaking-prayer-piano': 150 };
+  var LEN = { 'loop-from-who-to-me': 67.988027, 'loop-hope-praise-dance': 76.90449, 'loop-afrobeat-instrumental': 73.560816, 'loop-soaking-prayer-piano': 150,
+              'loop-ebenezer-afro': 72.817778, 'loop-dance-from-your-throne': 73.560816, 'loop-firelight-praise': 71.88898, 'loop-praise-revival-dance': 70.217143, 'loop-gospel-band-praise': 74.118095 };
+  /* Dawn (Dec 9 2026): a different track for each game and for every 4 levels, and opening a game again never plays the
+     track it played last time. Eight seamless beat loops (no hymns, all with drums), still one track looping at a time.
+     Each game remembers where it is in the list ("mfm-mu"); a new open, a new game or a new block of 4 levels moves on
+     to the next track, never the one that just played. The Bible Stories keep the soft piano. */
+  var LIST = ['loop-from-who-to-me', 'loop-ebenezer-afro', 'loop-hope-praise-dance', 'loop-dance-from-your-throne', 'loop-afrobeat-instrumental', 'loop-gospel-band-praise', 'loop-firelight-praise', 'loop-praise-revival-dance'];
+  var MU = 'mfm-mu', ctxKey = null, curName = null, wasOn = false;
+  function muGet() { try { return JSON.parse(localStorage.getItem(MU)) || { g: {} }; } catch (e) { return { g: {} }; } }
+  function muPut(m) { try { localStorage.setItem(MU, JSON.stringify(m)); } catch (e) {} }
+  function hashOf(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; }
+  function stageEl() { return document.getElementById('play-app'); }
+  function pick() {
+    if (isStory) return TRACK.story;
+    var a = stageEl(), g = (a && a.getAttribute('data-g')) || 'play', lv = +((a && a.getAttribute('data-lv')) || 0), blk = lv ? Math.floor((lv - 1) / 4) : 0, key = g + '|' + blk;
+    if (key === ctxKey && curName) return curName;
+    ctxKey = key;
+    var m = muGet(); m.g = m.g || {}; var i = m.g[g]; if (typeof i !== 'number') i = hashOf(g);
+    var n = LIST[i % LIST.length]; if (n === m.last || n === curName) { i++; n = LIST[i % LIST.length]; }
+    m.g[g] = (i + 1) % LIST.length; m.last = n; muPut(m); curName = n; return n;
+  }
+  function stageOpen() {   /* a fresh open of the game stage: forget the old level and pick the next track */
+    var a = stageEl(), o = !!(a && a.classList.contains('on'));
+    if (o && !wasOn) { if (a) a.removeAttribute('data-lv'); ctxKey = null; }
+    wasOn = o;
+  }
   var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady',
                blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', catch: 'lively', live: 'lively' };   /* every other game: focus */
   var VOLS = { focus: 0.2, steady: 0.24, lively: 0.28, story: 0.3 };
@@ -64,7 +89,7 @@
   function fallback() {   /* no Web Audio: one <audio loop> */
     ctx = null;
     if (!el) { el = new Audio(); el.loop = true; el.preload = 'auto'; el.volume = 0; }
-    var n = TRACK[pool]; if (elName !== n) { el.src = url(n); elName = n; }
+    var n = pick(); if (elName !== n) { el.src = url(n); elName = n; }
   }
   function ready() {   /* inside a tap: start the audio context (browsers only allow sound after a tap) */
     if (ctx || el) return;
@@ -74,7 +99,7 @@
       ctx = new AC(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
     } catch (e) { fallback(); }
   }
-  function unlock() { ready(); if (ctx && ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } if (ctx) load(TRACK[pool]); }
+  function unlock() { ready(); if (ctx && ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } if (ctx) load(pick()); }
   function apply() { if (ctx && out) out.gain.value = Math.max(0, Math.min(1, master)); else if (el) el.volume = Math.max(0, Math.min(1, master)); }
   function fade(to, ms, done) {
     clearInterval(mT); var from = master, t0 = Date.now(); mTo = to;
@@ -88,10 +113,12 @@
     var st = document.getElementById('play-app'); return !!(st && st.classList.contains('on'));
   }
   function sync() {
-    var m = moodNow(); if (m !== pool) { pool = m; VOL = VOLS[m]; if (el && !ctx) fallback(); }
+    stageOpen();
+    var m = moodNow(); if (m !== pool) { pool = m; VOL = VOLS[m]; }
+    if (el && !ctx) fallback();
     if (on && active()) {
       ready();
-      if (ctx) { if (ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } switchTo(TRACK[pool], 2.5); }
+      if (ctx) { if (ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } switchTo(pick(), 2.5); }
       else if (el) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
       fade(VOL, 1400);
     } else if (ctx || el) fade(0, 450, function () { if (!(on && active())) pauseAll(); });
@@ -121,7 +148,7 @@
     if (t && !t.querySelector('.mu-btn')) { var p = t.querySelector('.st-pts'); if (p) { t.insertBefore(btn(), p); paint(); } }
   }
   var st = document.getElementById('play-app');
-  if (st && window.MutationObserver) new MutationObserver(function () { place(); sync(); }).observe(st, { childList: true, attributes: true, attributeFilter: ['class', 'data-g'] });
+  if (st && window.MutationObserver) new MutationObserver(function () { place(); sync(); }).observe(st, { childList: true, attributes: true, attributeFilter: ['class', 'data-g', 'data-lv'] });
   if (isStory) {
     var s = document.getElementById('start'); if (s) s.addEventListener('click', function () { started = true; unlock(); sync(); });
     var r = document.getElementById('restart'); if (r) r.addEventListener('click', function () { started = true; unlock(); sync(); });

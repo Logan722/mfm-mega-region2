@@ -221,7 +221,7 @@
       '<div class="lv-cells" style="grid-template-columns:repeat(' + cols + ',1fr)">' + cells + '</div>' +
       '<p class="lv-key">Each level is a little harder than the one before.</p>' +
       (opt.back ? '<div class="gx-row"><button type="button" class="pg-btn ghost lv-back">Back</button></div>' : '') + '</div>');
-    document.querySelectorAll('#play-app [data-lv]').forEach(function (b) { b.addEventListener('click', function () { play(+b.getAttribute('data-lv')); }); });
+    document.querySelectorAll('#play-app [data-lv]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-lv'), a = document.getElementById('play-app'); if (a) a.setAttribute('data-lv', n); play(n); }); });   /* data-lv: the music changes track every 4 levels (js/music.js) */
     var bk2 = document.querySelector('#play-app .lv-back'); if (bk2) bk2.addEventListener('click', opt.back);
   }
   /* small label for buttons and tiles: "Level 7" (or "Start at Level 1") */
