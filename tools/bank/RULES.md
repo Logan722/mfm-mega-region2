@@ -178,3 +178,6 @@ Every new game, and every change to an old one, is checked against this list bef
 - Never bring back Word of the Day (removed Dec 2) or Daily Verse (banned Dec 8): not as Game of the Week, on the shelf or as a carry-over.
 - Easy / Normal / Challenge only. No Kids mode and no age labels.
 - Every word must be readable on what is really behind it (photos and gradients too): 4.5:1 for normal text, 3:1 for large text, checked with `checks/site/readability_qc.js`. Watch site-wide `-webkit-text-fill-color` rules, which can turn a label navy on a navy card (Dec 8).
+- Every game opens on two choices, Solo and Team (Dawn, Dec 9 2026). Solo then shows that game's own ways to play (level path, daily puzzle, Quiz Climb / Blitz); with only one way, Solo goes straight to it. A game with no team play shows its solo ways directly. Use `chooser()` / `soloPick()` in js/games.js.
+- A correct answer gets a small confetti puff (`X.puff(el)`, Dec 9 2026): fixed-position, no layout change, no shake, none with reduced motion. Add it to every new game's correct-answer branch.
+- Cards that turn over (Noah's Pairs) must flip in place with the 3D turn and flip back on a miss; never redraw the whole grid per tap (Dec 9 2026).
