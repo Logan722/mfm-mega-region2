@@ -579,3 +579,28 @@
 /* odd number of choices: the last one sits centred (Dawn: short rows centred) */
 @media(max-width:560px){.wa .wa-opts .wa-o:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}}
 @media(min-width:561px){.wa .wa-opts.c3,.wa .wa-opts.c5{display:flex;flex-wrap:wrap;justify-content:center}.wa .wa-opts.c3 .wa-o,.wa .wa-opts.c5 .wa-o{flex:0 0 calc(33.333% - 6px)}}
+/* Dec 10 (Dawn: "something is wrong with the crossword"): a 7x7 puzzle on a 320x568 phone ran 68px past the screen.
+   Tight mode now packs the card: "?" help button only, clock line beside it, smaller clue bar, keys and buttons. */
+.cw-tight.st-card{padding-top:10px;padding-bottom:10px}
+.cw-tight .gx-help{top:8px;right:8px;width:30px;padding:0;justify-content:center}.cw-tight .gx-help span{display:none}
+.cw-tight .st-k{margin:4px 0 6px;padding:0 34px;font-size:11px;line-height:24px}
+.cw-tight .cw-bar{margin:0 auto 6px}.cw-tight .cw-arr{min-width:30px;width:30px}.cw-tight .cw-clue{min-height:44px;padding:5px 8px;font-size:13px;line-height:1.25}.cw-tight .cw-clue b{font-size:11px}
+.cw-tight .cw-grid{margin-bottom:6px}.cw-tight.cw .gx-msg{margin:0 0 4px;font-size:13px}
+.cw-tight .cw-k{height:32px}.cw-tight .cw-kb{gap:4px;margin:2px auto 6px}
+.cw-tight .cw-acts .pg-btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+#play-app .cw-tight.st-card{padding-top:10px;padding-bottom:10px}
+.cw-tight .st-k{white-space:nowrap;letter-spacing:.06em;overflow:hidden}
+.cw-tight .cw-clue{display:block;text-align:center}.cw-tight .cw-clue b{margin-right:6px}.cw-tight .cw-clue b,.cw-tight .cw-clue span{display:inline}
+/* Dec 10: with the XP strip and leaderboard prompt, results ran 40-50px past 375x667 and 320x568 phones. Pack them on short screens. */
+@media (max-height:740px){
+ .st-res.gx-res .st-rank{font-size:26px;line-height:1.1}
+ .st-res.gx-res .st-msg{font-size:13.5px;line-height:1.35;margin-bottom:6px}
+ .st-res.gx-res .lv-strip{margin-top:4px;margin-bottom:4px}
+ .st-res.gx-res .st-lb{margin-bottom:8px}
+ .st-res.gx-res .st-fine{margin-top:6px}
+ .st-res.gx-res .st-acts:not(.two){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .st-res.gx-res .st-acts:not(.two) .pg-btn{font-size:14px;padding-left:8px;padding-right:8px;white-space:nowrap;min-width:0}
+}
+@media (max-height:740px){.st-res.gx-res .st-acts:not(.two) .pg-btn{white-space:normal;line-height:1.15;text-wrap:balance}}
+@media (max-height:740px) and (max-width:400px){.st-res.gx-res .st-acts:not(.two) .pg-btn svg{display:none}}
+@media (max-width:360px){.cw-tight .cw-acts .pg-btn,.cw-acts .pg-btn{font-size:13px;padding-left:6px;padding-right:6px}}

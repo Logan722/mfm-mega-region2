@@ -360,12 +360,12 @@
   /* Dawn, Dec 7: the whole puzzle (clue, grid, letters, buttons) fits on one screen, grid centred inside the card */
   function cwFit(pass) {
     var s = L.S(), card = document.querySelector('#play-app .st-card.cw'); if (!card) return;
-    if (!pass) { var vh0 = window.visualViewport ? window.visualViewport.height : window.innerHeight; card.classList.toggle('cw-tight', card.getBoundingClientRect().bottom + 10 > vh0); }
+    if (!pass) { var vh0 = window.visualViewport ? window.visualViewport.height : window.innerHeight; card.classList.toggle('cw-tight', card.getBoundingClientRect().bottom + 18 > vh0); }
     var g = card.querySelector('.cw-grid'), P = s.P, rows = P.g.length, cs0 = parseFloat(getComputedStyle(g).getPropertyValue('--cs')) || 40;
     var cst = getComputedStyle(card), inner = card.clientWidth - parseFloat(cst.paddingLeft) - parseFloat(cst.paddingRight);
     var cs = Math.min(52, Math.floor((inner - 3 * (P.w - 1)) / P.w));
     var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var over = card.getBoundingClientRect().bottom + 10 - vh + (cs0 - cs) * 0;
+    var over = card.getBoundingClientRect().bottom + 18 - vh + (cs0 - cs) * 0;
     var gridH = rows * cs0 + 3 * (rows - 1), freeH = gridH - Math.max(0, over);
     cs = Math.max(24, Math.min(cs, Math.floor((freeH - 3 * (rows - 1)) / rows)));
     s.cs = cs; g.style.setProperty('--cs', cs + 'px');

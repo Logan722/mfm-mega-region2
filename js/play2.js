@@ -171,9 +171,11 @@
     var n = stage.querySelector('.st-top .st-name'); if (!n) return;
     n.style.fontSize = ''; n.style.letterSpacing = ''; n.classList.remove('two');
     var fs = parseFloat(getComputedStyle(n).fontSize) || 14, k = 0;
-    if (n.scrollWidth > n.clientWidth) n.style.letterSpacing = '.04em';
-    while (n.scrollWidth > n.clientWidth && fs > 10.5 && k++ < 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
-    if (n.scrollWidth > n.clientWidth) { n.style.fontSize = ''; n.classList.add('two'); }
+    /* Dec 10: scrollWidth rounds, so a title 0.4px too wide still got "MINI CROSSWO…"; measure the real text width instead */
+    var over = function () { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.clientWidth - 1; };
+    if (over()) n.style.letterSpacing = '.04em';
+    while (over() && fs > 10.5 && k++ < 12) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
+    if (over()) { n.style.fontSize = ''; n.classList.add('two'); }
   }
   X.fitName = fitName;
   function frame(inner, extra) {
