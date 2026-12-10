@@ -613,3 +613,7 @@
 @keyframes cwPulse{0%,100%{box-shadow:0 2px 0 #c0392b}50%{box-shadow:0 2px 0 #c0392b,0 0 0 4px rgba(226,85,85,.55)}}
 .cw-c.bad.pulse{animation:cwPulse .5s 2}
 @media (prefers-reduced-motion:reduce){.cw-c.bad.pulse{animation:none}}
+/* Dec 10 (Dawn): the "?" sat off-centre in its round button, and the clock ran under it on 320px phones */
+.cw-tight .gx-help{display:inline-flex;justify-content:center;align-items:center;gap:0;line-height:0}.cw-tight .gx-help::before{margin:0}
+.cw-tight .st-k{padding:0 42px}
+@media (max-width:360px){.cw-tight .st-k{padding:0 38px 0 2px;text-align:left;letter-spacing:.04em}}
