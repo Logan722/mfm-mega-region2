@@ -108,5 +108,15 @@
   "from": "/contact",
   "to": "/reach-out/contact",
   "why": "Dec 6 2026: 404s in the Netlify log"
+ },
+ {
+  "from": "/messages/nashville-deliverance-crusade-highlights-dry-bones-shall-live-again",
+  "to": "/media",
+  "why": "Video deleted or made private on YouTube"
+ },
+ {
+  "from": "/messages/prayer-for-divine-favor-announce-my-seasons-of-favor",
+  "to": "/media",
+  "why": "Video deleted or made private on YouTube"
  }
 ]
