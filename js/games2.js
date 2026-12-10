@@ -330,12 +330,14 @@
     if (cur) s.dir = cur.d;
     var on = {}; if (cur) cwCells(cur).forEach(function (x) { on[x[0] + ',' + x[1]] = 1; });
     var nums = {}; P.e.forEach(function (e) { nums[e.r + ',' + e.c] = e.n; });
+    /* Dawn, Dec 10: show right and wrong as you go. A finished word that is right stays gold. */
+    var good = {}; P.e.forEach(function (e) { if (cwWordState(s, e) === 1) cwCells(e).forEach(function (x) { good[x[0] + ',' + x[1]] = 1; }); });
     var cell = s.cs || Math.min(52, Math.floor(Math.min(window.innerWidth - 80, 420) / P.w));
     var grid = '<div class="cw-grid" style="--n:' + P.w + ';--cs:' + cell + 'px" role="group" aria-label="Crossword">' + P.g.map(function (row, r) {
       return row.split('').map(function (ch, c) {
         if (ch === '.') return '<span class="cw-b" aria-hidden="true"></span>';
         var k = r + ',' + c, v = s.fill[r][c] === ' ' ? '' : s.fill[r][c], isCur = s.cur.r === r && s.cur.c === c;
-        return '<button type="button" class="cw-c' + (on[k] ? ' on' : '') + (isCur ? ' cur' : '') + (s.wrongs[k] ? ' bad' : '') + (s.done ? ' ok' : '') + '" data-r="' + r + '" data-c="' + c + '" aria-label="Row ' + (r + 1) + ' column ' + (c + 1) + (v ? ', ' + v : ', empty') + '">' + (nums[k] ? '<i>' + nums[k] + '</i>' : '') + '<b>' + esc(v) + '</b></button>';
+        return '<button type="button" class="cw-c' + (on[k] ? ' on' : '') + (isCur ? ' cur' : '') + (s.wrongs[k] ? ' bad' : '') + (good[k] && !s.wrongs[k] ? ' good' : '') + (s.done ? ' ok' : '') + '" data-r="' + r + '" data-c="' + c + '" aria-label="Row ' + (r + 1) + ' column ' + (c + 1) + (v ? ', ' + v : ', empty') + '">' + (nums[k] ? '<i>' + nums[k] + '</i>' : '') + '<b>' + esc(v) + '</b></button>';
       }).join('');
     }).join('') + '</div>';
     var letters = s.lv === 'k' ? cwBank(s) : 'QWERTYUIOP|ASDFGHJKL|ZXCVBNM';
@@ -391,8 +393,17 @@
     var nx = cells.slice(at + 1).filter(function (x) { return s.fill[x[0]][x[1]] === ' '; })[0] || cells[Math.min(at + 1, cells.length - 1)];
     s.cur = { r: nx[0], c: nx[1] };
     if (cwFull(s)) { cwCheck(false); return; }
+    /* Dawn, Dec 10: when a word is finished, say at once whether it is right or wrong */
+    var done = ['a', 'd'].map(function (d) { return cwEntry(s, r, c, d); }).filter(function (e) { return e && cwWordState(s, e) !== 0; });
+    var right = done.filter(function (e) { return cwWordState(s, e) === 1; }), wrong = done.filter(function (e) { return cwWordState(s, e) === -1; });
+    wrong.forEach(function (e) { cwCells(e).forEach(function (x) { if (s.fill[x[0]][x[1]] !== s.P.g[x[0]][x[1]]) s.wrongs[x[0] + ',' + x[1]] = 1; }); });
+    if (wrong.length && cur.d === wrong[0].d) { var w0 = cwCells(wrong[0])[0]; s.cur = { r: w0[0], c: w0[1] }; s.dir = wrong[0].d; var fx = cwCells(wrong[0]).filter(function (x) { return s.wrongs[x[0] + ',' + x[1]]; })[0]; if (fx) s.cur = { r: fx[0], c: fx[1] }; }
     cwFrame();
+    if (wrong.length) { L.msg('Not quite. ' + wrong[0].n + ' ' + (wrong[0].d === 'a' ? 'Across' : 'Down') + ' has a wrong letter', 'bad'); document.querySelectorAll('#play-app .cw-c.bad').forEach(function (b) { L.shake(b); }); }
+    else if (right.length) { L.msg('Yes! ' + right.map(function (e) { return e.a; }).join(' and ') + (right.length > 1 ? ' are' : ' is') + ' right', 'ok'); var gc = cwCells(right[0]), mid = gc[Math.floor(gc.length / 2)], el = document.querySelector('#play-app .cw-c[data-r="' + mid[0] + '"][data-c="' + mid[1] + '"]'); if (el && X.puff) X.puff(el); }
   }
+  /* 1 = filled and right, -1 = filled with a wrong letter, 0 = not finished */
+  function cwWordState(s, e) { var c = cwCells(e), full = c.every(function (x) { return s.fill[x[0]][x[1]] !== ' '; }); if (!full) return 0; return c.every(function (x) { return s.fill[x[0]][x[1]] === s.P.g[x[0]][x[1]]; }) ? 1 : -1; }
   function cwFull(s) { return s.P.g.every(function (row, r) { return row.split('').every(function (ch, c) { return ch === '.' || s.fill[r][c] !== ' '; }); }); }
   function cwCheck(shown) {
     var s = L.S(), bad = 0; s.wrongs = {};
