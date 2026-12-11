@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://mfmmegaregion2usa.org/media</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -760,6 +760,12 @@
   <url>
     <loc>https://mfmmegaregion2usa.org/messages/word-of-exhortation-thanksgiving-service-2024</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mfmmegaregion2usa.org/messages/your-condition-is-not-above-god</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
