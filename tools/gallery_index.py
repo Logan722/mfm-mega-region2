@@ -51,7 +51,7 @@ FIT_JS = ("<script>(function(){function fit(i){var f=i.dataset.face;if(!f||!i.na
           "var W=i.naturalWidth,H=i.naturalHeight,w=i.clientWidth,h=i.clientHeight;if(!w||!h)return;var s=Math.max(w/W,h/H),vw=w/s,vh=h/s;"
           "var X=f[0]*W,Y=f[1]*H,X2=f[2]*W,Y2=f[3]*H,x0=(X+X2)/2-vw/2,y0=(Y2-Y<=vh)?(Y+Y2)/2-vh/2:Y;"
           "var q=i.parentNode,p=q.tagName==='PICTURE'?q.parentNode:q,bg=p.querySelector('.gi-bgb');if(X2-X>vw*1.02){i.style.objectFit='contain';i.style.objectPosition='50% 50%';"
-          "if(!bg){bg=document.createElement('img');bg.className='gi-bgb';bg.alt='';bg.setAttribute('aria-hidden','true');bg.style.cssText=\'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.85);transform:scale(1.12)\';bg.src=i.currentSrc||i.src;p.style.overflow=\'hidden\';if(getComputedStyle(p).position===\'static\')p.style.position=\'relative\';p.insertBefore(bg,p.firstChild);}return;}"
+          "if(!bg){bg=document.createElement('img');bg.className='gi-bgb';bg.alt='';bg.setAttribute('aria-hidden','true');bg.style.cssText=\'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.85);transform:scale(1.12);z-index:-1\';p.style.isolation=\'isolate\';bg.src=i.currentSrc||i.src;p.style.overflow=\'hidden\';if(getComputedStyle(p).position===\'static\')p.style.position=\'relative\';p.insertBefore(bg,p.firstChild);}return;}"
           "i.style.objectFit='';if(bg)bg.remove();"
           "x0=Math.max(0,Math.min(W-vw,x0));y0=Math.max(0,Math.min(H-vh,y0));"
           "i.style.objectPosition=(W-vw>1?x0/(W-vw)*100:50)+'% '+(H-vh>1?y0/(H-vh)*100:50)+'%';}"
