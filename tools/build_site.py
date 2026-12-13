@@ -505,6 +505,9 @@ def main():
     build_latest_video()
     import newsletter_hub                          # /newsletter: latest issue + archive from Brevo sends
     newsletter_hub.build(ROOT, write)
+    import gallery_index                           # /gallery: bento (desktop) + album cards (phone) <- tools/gallery-albums.json
+    gallery_index.build(ROOT, write)
+    gallery_index.album_pages(ROOT, write)
     import home_gallery                            # homepage gallery section <- /gallery albums (newest first)
     home_gallery.build(ROOT, write)
     build_grids(ev)

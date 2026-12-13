@@ -1,6 +1,6 @@
 """Homepage gallery section (option B, approved by Dawn 2026-11-23).
 
-Reads the albums on /gallery (gallery.html, in page order: the first album is the
+Reads the albums from tools/gallery-albums.json (the list /gallery is built from; the first album is the
 newest) and writes the homepage section between <!-- home-gallery --> markers:
 a large featured card for the newest album (cover, place, title, description,
 three small photos, "See the photos" + "All albums") and a row of the other
@@ -15,6 +15,8 @@ import html as H
 import json
 import re
 
+import gallery_index   # face boxes + the script that frames thumbnails on faces
+
 START, END = '<!-- home-gallery -->', '<!-- /home-gallery -->'
 ARROW = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -22,19 +24,16 @@ ARROW = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="cu
 
 
 def _albums(root):
-    t = (root / 'gallery.html').read_text()
+    """Albums from tools/gallery-albums.json (newest first), the same list /gallery uses."""
     out = []
-    for sec in re.findall(r'<section class="gl-album.*?</section>', t, re.S):
-        k = re.search(r'class="gl-k">(.*?)</p>', sec, re.S)
-        h = re.search(r'<h2>(.*?)</h2>', sec, re.S)
-        sub = re.search(r'class="gl-sub">(.*?)</p>', sec, re.S)
-        link = re.search(r'href="(/gallery-[^"#?]+)"', sec)
-        tiles = re.findall(r'aria-label="View photo: ([^"]*)".*?<img src="(/img/gallery/[^"]+?)-800\.jpg"', sec, re.S)
-        if not (h and link and tiles):
-            continue
-        out.append({'k': (k.group(1).strip() if k else ''), 'title': h.group(1).strip(),
-                    'sub': (sub.group(1).strip() if sub else ''), 'href': link.group(1),
-                    'photos': [{'alt': a, 'stem': s} for a, s in tiles]})
+    for n, a in enumerate(json.loads((root / 'tools' / 'gallery-albums.json').read_text())):
+        stems = []
+        # the wide cover is a crowd shot: fine as a small card cover, too busy for the newest album's square thumbs
+        for s in a['card'] + [a['cover_tall']] + ([a['cover_wide']] if n else []):
+            if s not in stems:
+                stems.append(s)
+        out.append({'k': a['kicker'], 'title': a['title'], 'sub': a['sub'], 'href': a['href'],
+                    'photos': [{'alt': a['title'], 'stem': s} for s in stems]})
     return out
 
 
@@ -46,11 +45,12 @@ def _pic(root, stem, alt, sizes, cls='', eager=False):
     c = f' class="{cls}"' if cls else ''
     lz = 'eager' if eager else 'lazy'
     return (f'<picture>{srcset}<img{c} src="{stem}-800.jpg" alt="{alt}" loading="{lz}" '
-            f'decoding="async" width="800" height="533"></picture>')
+            f'decoding="async" width="800" height="533"{gallery_index.face_attr(stem)}></picture>')
 
 
 def section(root):
     albums = _albums(root)
+    gallery_index._faces(root)
     if not albums:
         return None
     try:
@@ -84,7 +84,7 @@ def section(root):
         f'<p class="hg-sub">{f["sub"]}</p><div class="hg-th" aria-hidden="true">{thumbs}</div>'
         f'<div class="hg-btns"><a class="hg-btn" href="{f["href"]}">See the photos {ARROW}</a>'
         '<a class="hg-link" href="/gallery">All albums</a></div></div></div>'
-        f'<div class="hg-more">{cards}</div></section>{END}')
+        f'<div class="hg-more">{cards}</div>{gallery_index.FIT_JS}</section>{END}')
 
 
 def build(root, write):

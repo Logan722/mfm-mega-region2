@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build an event photo gallery page (gallery-<slug>.html) from a list of finished photos, and add its
-preview card to gallery.html (Dec 2026: Couples Night + Thanksgiving Service).
+entry to tools/gallery-albums.json, which /gallery is built from (Dec 2026).
+After it: python3 tools/gallery_focus.py <yunet.onnx> (face-aware thumbnails), then build_site.py.
 
 Usage: event_gallery.py SPEC.json
 SPEC = {"slug", "al" (2-letter album key), "dir" (img/gallery/<dir>), "eyebrow", "title", "intro",
         "card_k", "card_title", "card_sub", "share_text", "og_alt",
-        "photos": [[source_path, caption], ...]   (first 10 = gallery.html preview, in that order)}
+        "photos": [[source_path, caption], ...],
+        optional: "type" (Services | Fellowship | Crusades & Dedications | Conferences & Retreats), "date", "year",
+        "place", "cover_wide", "cover_tall", "card" (3 photo stems for the phone card)}
 Images: <n>.jpg (1080 wide), -1080.webp, -800.webp, -800.jpg, -480.webp, like the other galleries.
 The page is cloned from gallery-women-retreat-2026.html (same viewer, footer and scripts).
-Re-running replaces the page, its images and its gallery.html card.
+Re-running replaces the page, its images and its album entry.
 """
 import html, json, os, re, sys
 from PIL import Image, ImageOps
@@ -83,26 +86,24 @@ rest = re.sub(r'var DATA=\{.*?\};var SHARE=\{.*?\};', lambda m: 'var DATA=%s;var
 assert 'var DATA={"%s"' % al in rest
 open(os.path.join(ROOT, 'gallery-%s.html' % slug), 'w').write(head + main + rest)
 
-# ---- gallery.html card
+# ---- album entry for /gallery (tools/gallery-albums.json, newest first; tools/gallery_index.py draws the page)
+ap = os.path.join(ROOT, 'tools', 'gallery-albums.json')
+albums = [a for a in json.load(open(ap)) if a['href'] != '/gallery-%s' % slug]
+stems = [d['src'][:-4] for d in data]
+wide = next((d['src'][:-4] for d in data if d.get('fw', 1) > d.get('fh', 1) * 1.2), stems[0])
+tall = next((d['src'][:-4] for d in data if d.get('fw', 1) <= d.get('fh', 1)), stems[0])
+entry = {'id': al, 'href': '/gallery-%s' % slug, 'title': spec['card_title'], 'kicker': spec['card_k'],
+         'place': spec.get('place', spec['card_k'].split(' \u00b7 ')[0]), 'sub': spec['card_sub'],
+         'type': spec.get('type', 'Services'), 'date': spec.get('date', ''), 'year': spec.get('year', 2026),
+         'cover_wide': spec.get('cover_wide', wide), 'cover_tall': spec.get('cover_tall', tall),
+         'card': spec.get('card', stems[:3])}
+anchor = spec.get('after')  # slug of an album to place this one after; default = newest (first)
+pos = next((n + 1 for n, a in enumerate(albums) if a['href'] == '/gallery-%s' % anchor), 0) if anchor else 0
+albums.insert(pos, entry)
+json.dump(albums, open(ap, 'w'), indent=1, ensure_ascii=False)
+
+# DATA / SHARE in gallery.html: other builders read album photos from it (branch pages, Gen218 strip)
 g = open(os.path.join(ROOT, 'gallery.html')).read()
-g = re.sub(r'<section class="gl-album \w+" data-ev="%s">.*?</section>' % slug, '', g, flags=re.S)
-card = ('<section class="gl-album white" data-ev="%s"><div class="wrap"><div class="gl-head"><div><p class="gl-k">%s</p><h2>%s</h2><p class="gl-sub">%s</p></div></div>'
-        '<div class="gl-grid gl-prev">%s</div><div class="gl-seeall-wrap"><a class="gl-seeall" href="/gallery-%s">See all photos &#8594;</a></div></div></section>'
-        % (slug, esc(spec['card_k']), esc(spec['card_title']), esc(spec['card_sub']),
-           ''.join(tile(i, it, i < 4) for i, it in enumerate(items[:10])), slug))
-anchor = spec.get('after')  # slug of a card to insert after; default = right after the hero
-if anchor and ('data-ev="%s"' % anchor) in g:
-    i = g.index('data-ev="%s"' % anchor); i = g.index('</section>', i) + len('</section>')
-else:
-    i = g.index('</section>', g.index('<section class="gl-hero"')) + len('</section>')
-g = g[:i] + card + g[i:]
-# alternate white / cream across all album cards
-n = [0]
-def alt(m):
-    n[0] += 1
-    return '<section class="gl-album %s"' % ('cream' if n[0] % 2 else 'white')
-g = re.sub(r'<section class="gl-album \w+"', alt, g)
-# DATA / SHARE entries
 j = g.index('var DATA=') + len('var DATA=')
 k = g.index(';var SHARE=', j)
 D = json.loads(g[j:k]); D[al] = data
