@@ -85,7 +85,7 @@ a.btn{{display:inline-block;background:#c9952c;color:#142240;font-weight:700;tex
 <main>
 <img src="{photo}" alt="{alt}" width="{pw}" height="{ph}">
 <h1>{album_title}</h1>
-<a class="btn" href="{album_path}#p{n}">See all {count} photos</a>
+<a class="btn" href="{album_path}#p{n}">See all the photos</a>
 </main>
 <script>location.replace({album_js});</script>
 </body>
@@ -111,7 +111,7 @@ def build(root, write):
             e = lambda s: H.escape(s, quote=True)
             page = PAGE.format(
                 title=e(title + ' | MFM Mega Region 2 USA'),
-                desc=e('A photo from %s. See all %d photos from MFM Mega Region 2 USA.' % (album_title, len(items))),
+                desc=e('A photo from %s. See all the photos from MFM Mega Region 2 USA.' % album_title),
                 album_url=ORIGIN + album_path, url='%s/photo/%s/%d' % (ORIGIN, slug, i),
                 img='%s/img/share/%s/%d.jpg' % (ORIGIN, slug, i), w=W, h=HH,
                 alt=e(cap or album_title), photo=e(it.get('jpg') or it['src']),

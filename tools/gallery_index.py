@@ -50,6 +50,9 @@ def face_attr(stem):
 FIT_JS = ("<script>(function(){function fit(i){var f=i.dataset.face;if(!f||!i.naturalWidth)return;f=f.split(',').map(Number);"
           "var W=i.naturalWidth,H=i.naturalHeight,w=i.clientWidth,h=i.clientHeight;if(!w||!h)return;var s=Math.max(w/W,h/H),vw=w/s,vh=h/s;"
           "var X=f[0]*W,Y=f[1]*H,X2=f[2]*W,Y2=f[3]*H,x0=(X+X2)/2-vw/2,y0=(Y2-Y<=vh)?(Y+Y2)/2-vh/2:Y;"
+          "var q=i.parentNode,p=q.tagName==='PICTURE'?q.parentNode:q,bg=p.querySelector('.gi-bgb');if(X2-X>vw*1.02){i.style.objectFit='contain';i.style.objectPosition='50% 50%';"
+          "if(!bg){bg=document.createElement('img');bg.className='gi-bgb';bg.alt='';bg.setAttribute('aria-hidden','true');bg.style.cssText=\'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.85);transform:scale(1.12)\';bg.src=i.currentSrc||i.src;p.style.overflow=\'hidden\';if(getComputedStyle(p).position===\'static\')p.style.position=\'relative\';p.insertBefore(bg,p.firstChild);}return;}"
+          "i.style.objectFit='';if(bg)bg.remove();"
           "x0=Math.max(0,Math.min(W-vw,x0));y0=Math.max(0,Math.min(H-vh,y0));"
           "i.style.objectPosition=(W-vw>1?x0/(W-vw)*100:50)+'% '+(H-vh>1?y0/(H-vh)*100:50)+'%';}"
           "function all(){document.querySelectorAll('img[data-face]').forEach(function(i){if(i.complete)fit(i);else i.addEventListener('load',function(){fit(i)},{once:true});});}"
@@ -64,6 +67,16 @@ def _img(stem, focus, sizes, eager=False, root=None):
     s = f'<source type="image/webp" srcset="{src}" sizes="{sizes}">' if ws else ''
     return (f'<picture>{s}<img src="{stem}-800.jpg" alt="" loading="{"eager" if eager else "lazy"}" '
             f'decoding="async"{face_attr(stem)} style="object-position:{x}% {y}%"></picture>')
+
+
+def _wide(root, stem):
+    """Card leads with a landscape photo -> wide layout (whole width on top, two below), so nobody is cut."""
+    try:
+        from PIL import Image
+        w, h = Image.open(root / (stem.lstrip('/') + '-800.jpg')).size
+        return w > h * 1.2
+    except Exception:
+        return False
 
 
 def section(root):
@@ -86,14 +99,14 @@ def section(root):
         sz = _size(i)
         cov = a['cover_tall'] if sz == 'tall' else a['cover_wide']
         bento.append(
-            f'<a class="gi-t gi-{sz}" href="{a["href"]}" {attrs} aria-label="{esc}: {n} photos">'
+            f'<a class="gi-t gi-{sz}" href="{a["href"]}" {attrs} aria-label="{esc}: see the photos">'
             f'{_img(cov, focus, "(max-width: 1100px) 50vw, 600px" if sz in ("xl", "wide") else "300px", i < 3, root)}'
-            f'<div class="gi-o"><p class="gi-k">{a["date"]}</p><h2>{t}</h2><span>{n} photos &rarr;</span></div></a>')
+            f'<div class="gi-o"><p class="gi-k">{a["date"]}</p><h2>{t}</h2><span>See the photos &rarr;</span></div></a>')
         trio = ''.join(_img(s, focus, "(max-width: 600px) 66vw, 300px", i == 0 and k == 0, root) for k, s in enumerate(a['card'][:3]))
         new = '<span class="gi-new">NEWEST</span>' if i == 0 else ''
         cards.append(
             f'<a class="gi-c{" gi-feat" if i == 0 else ""}" href="{a["href"]}" {attrs}>'
-            f'<div class="gi-cv">{trio}<span class="gi-n">{n} photos</span></div>'
+            f'<div class="gi-cv{" gi-cvw" if _wide(root, a["card"][0]) else ""}">{trio}</div>'
             f'<div class="gi-tx">{new}<p class="gi-ty">{H.escape(a["type"])}</p><h3>{t}</h3>'
             f'<p class="gi-d">{a["date"]} &middot; {a["place"]}</p></div></a>')
     return (f'{START}<section class="gi" aria-label="Photo albums">'
@@ -131,6 +144,7 @@ CSS = '''<style id="gi-css">
 .gi-c{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#142240;box-shadow:0 8px 26px rgba(20,34,64,.1);outline:1px solid #e8e4da}
 .gi-cv{position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3;background:#142240}
 .gi-cv picture{position:relative;overflow:hidden}.gi-cv picture:first-child{grid-row:1/3}
+.gi-cv.gi-cvw{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}.gi-cvw picture:first-child{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.gi-cvw picture:not(:first-child){aspect-ratio:4/3}
 .gi-n{position:absolute;left:12px;top:12px;background:rgba(20,34,64,.85);color:#fff;font:700 13px 'Inter Tight',sans-serif;padding:6px 11px;border-radius:999px}
 .gi-tx{padding:16px 18px 20px}.gi-tx p{margin:0}
 .gi-ty{font:700 12px 'Inter Tight',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a1f}
