@@ -135,9 +135,9 @@ function prep(){var k=n(),src=im&&(im.getAttribute('src')||'').replace(/-800\.jp
  fetch(src).then(function(r){return r.ok?r.blob():null;}).then(function(b){if(!b||fileFor!==src)return;var f=new File([b],SLUG+'-'+k+'.jpg',{type:b.type||'image/jpeg'});
  try{if(navigator.canShare({files:[f]}))file=f;}catch(e){}}).catch(function(){});}
 if(im)im.addEventListener('load',prep);
-if(btn){btn.setAttribute('aria-label','Share this photo');btn.onclick=function(){var u=link(),title=document.title.split(' | ')[0],txt='A photo from '+(document.querySelector('h1')||{}).textContent+' (MFM Mega Region 2 USA)';
- if(navigator.share){var d={title:title,text:txt,url:u};if(file&&fileFor===(im&&(im.getAttribute('src')||'').replace(/-800\.jpg$/,'.jpg'))){d.files=[file];d.text=txt+'\n'+u;}
-  navigator.share(d).catch(function(err){if(d.files&&err&&err.name!=='AbortError'){delete d.files;d.text=txt;navigator.share(d).catch(function(){});}});return;}
+if(btn){btn.setAttribute('aria-label','Share this photo');btn.onclick=function(){var u=link(),title=document.title.split(' | ')[0],alb=((document.querySelector('h1')||{}).textContent||'').trim(),cp=((document.getElementById('glCap')||{}).textContent||'').trim(),txt=(cp&&cp!==alb?cp+' \uD83D\uDE4C\n':'')+alb+' \u00B7 MFM Mega Region 2 USA\nAre you in this photo? Send it to family \uD83D\uDE4C';
+ if(navigator.share){var d={title:title,text:txt,url:u};if(file&&fileFor===(im&&(im.getAttribute('src')||'').replace(/-800\.jpg$/,'.jpg'))){d.files=[file];d.text=txt+'\n'+u;delete d.url;}
+  navigator.share(d).catch(function(err){if(d.files&&err&&err.name!=='AbortError'){delete d.files;d.text=txt;d.url=u;navigator.share(d).catch(function(){});}});return;}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('Photo link copied. Paste it anywhere to share');},function(){window.prompt('Copy this link to share:',u);});}
  else{window.prompt('Copy this link to share:',u);}};}
 function arrive(){var m=location.hash.match(/^#p(\d+)$/);if(!m)return;var t=document.querySelector('.gl-tile[data-i="'+(+m[1]-1)+'"]');if(t){t.click();}
