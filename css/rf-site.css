@@ -1687,3 +1687,4 @@ button[aria-label^="Slide "]::after,button[aria-label^="Item "]::after,button[ar
 
 /* Next-service bar centred (Dawn, Dec 9 2026) */
 .broadcast-status>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:8px 18px}.broadcast-status small{grid-column:auto}@media(max-width:600px){.broadcast-status>div{flex-direction:column;gap:6px}.broadcast-status a{margin-top:2px}}
+.connect-tile.tiktok>b{background:#000!important;color:#fff}
