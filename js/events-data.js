@@ -613,6 +613,29 @@ window.MFM_EVENTS = [
     "badgeStyle": "fire"
   },
   {
+    "date": "2026-12-27",
+    "start": "2026-12-27T12:00",
+    "tz": "America/Chicago",
+    "page": "/events/christmas-celebration-resurgence-2026",
+    "title": "Christmas Celebration — MFM Resurgence Center",
+    "theme": "Games, food and a gift exchange",
+    "time": "12:00 PM CT",
+    "venue": "MFM Resurgence Center — 6910 N Eldridge Pkwy, Back Suite, Houston, TX 77041",
+    "host": "MFM Resurgence Center · Mega Region 2 Youth & Young Adult Church",
+    "image": "img/announcements/christmas-celebration-resurgence-2026.jpg",
+    "cardPos": "50% 25%",
+    "alt": "You are invited: Christmas Celebration. Games and food. December 27, 12:00 PM, 6910 N Eldridge Pkwy Back Suite, Houston, TX 77041. Wear a Christmas sweater. Gift exchange, $25 max.",
+    "anchor": "christmas-celebration-resurgence-2026",
+    "dateDisplay": "Sunday, December 27, 2026",
+    "description": "You are invited to the Christmas Celebration at MFM Resurgence Center, the Youth & Young Adult Church of MFM Mega Region 2: an afternoon of games and food, with a gift exchange ($25 max). Wear a Christmas sweater.",
+    "features": [
+      "Games & food",
+      "Gift exchange ($25 max)",
+      "Wear a Christmas sweater"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
     "date": "2027-01-06",
     "endDate": "2027-01-15",
     "tz": "America/Chicago",
@@ -924,6 +947,26 @@ window.MFM_EVT = (function () {
     linkLabel: tampaRsvp ? 'RSVP' : '',
     description: 'Whatever you are carrying, you do not have to carry it alone. Every Thursday night: prayer, worship and the Word, with prayers for finances, health and family, and pastoral help on site. Open to all' + (tampaRsvp ? '; reserve your spot on Eventbrite.' : '.'),
     scripture: 'Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.|Psalm 55:22',
+    recurring: true
+  });
+
+  /* 2c) MFM Dallas — "Breakthrough Service", every Thursday 7 PM CT, in person
+         (branch weekly programme). Source: IG @mfmdallastexas flyer, Dec 10 2026
+         (added Dec 13 2026 at Dawn's request). The flyer gives no end time. */
+  var thuD = ymdU(nextDow(4, '21:00'));
+  A.push({
+    date: thuD, endDate: thuD, start: thuD + 'T19:00', tz: 'America/Chicago',
+    title: 'Breakthrough Service — MFM Dallas',
+    theme: 'Every Thursday',
+    time: '7:00 PM CT',
+    venue: 'MFM Dallas — 306 N Greenville Avenue, Richardson, TX 75081',
+    dateDisplay: 'Every Thursday',
+    image: 'img/announcements/dallas-breakthrough-service.jpg',
+    cardPos: '50% 45%',
+    alt: 'MFM Dallas Texas presents: Every Thursday Breakthrough Service, 7 PM CST, 306 N Greenville Ave, Richardson, TX 75081. We hope to see you there.',
+    anchor: 'dallas-breakthrough-service',
+    host: 'MFM Dallas, Texas',
+    description: 'MFM Dallas holds its Breakthrough Service every Thursday at 7:00 PM Central at 306 N Greenville Avenue, Richardson. Everyone is welcome.',
     recurring: true
   });
 
