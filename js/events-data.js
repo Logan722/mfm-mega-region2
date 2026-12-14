@@ -522,6 +522,49 @@ window.MFM_EVENTS = [
     "badgeStyle": "gold"
   },
   {
+    "date": "2026-12-20",
+    "tz": "America/Chicago",
+    "page": "/events/family-deliverance-rehoboth-2026",
+    "title": "Family End of the Year Deliverance — MFM Rehoboth Centre, Houston",
+    "theme": "Breaking Every Yoke",
+    "venue": "MFM Rehoboth Centre — 12142 Bissonnet Street, Houston, TX 77099",
+    "host": "MFM Rehoboth Centre, Houston",
+    "image": "img/announcements/family-deliverance-rehoboth-2026.jpg",
+    "cardPos": "50% 18%",
+    "alt": "Mountain of Fire and Miracles Ministries invites you to our Family End of the Year Deliverance. Theme: Breaking Every Yoke. So shall ye know the truth, and the truth shall make you free (John 8:32). Sunday, December 20, 2026, MFM Rehoboth Centre, 12142 Bissonnet Street, Houston, TX 77099. You are warmly welcomed.",
+    "anchor": "family-deliverance-rehoboth-2026",
+    "dateDisplay": "Sunday, December 20, 2026",
+    "description": "MFM Rehoboth Centre invites you to its Family End of the Year Deliverance, on the theme Breaking Every Yoke. Come with your family and experience God's deliverance, restoration and abundant blessings. You are warmly welcomed.",
+    "features": [
+      "Family deliverance service",
+      "Theme: Breaking Every Yoke",
+      "Come with your family"
+    ],
+    "scripture": "And ye shall know the truth, and the truth shall make you free.|John 8:32",
+    "badgeStyle": "fire"
+  },
+  {
+    "date": "2026-12-20",
+    "tz": "America/New_York",
+    "page": "/events/gift-exchange-sunday-tampa-2026",
+    "title": "Gift Exchange Sunday & Children's Church Get-Together — MFM Tampa",
+    "theme": "Bring a gift to church for someone",
+    "venue": "MFM Tampa (church hall) — 4618 North Florida Avenue, Tampa, FL 33603",
+    "host": "MFM Tampa, Florida",
+    "image": "img/announcements/gift-exchange-sunday-tampa-2026.jpg",
+    "cardPos": "50% 80%",
+    "alt": "Mountain of Fire and Miracles Ministries, Tampa Florida: Gift Exchange Sunday, bring a gift to church for someone. Children's Church End of Year Get Together, kids will be given gifts. Sunday, 20th December, in the church hall.",
+    "anchor": "gift-exchange-sunday-tampa-2026",
+    "dateDisplay": "Sunday, December 20, 2026",
+    "description": "MFM Tampa holds its Gift Exchange Sunday in the church hall: bring a gift to church for someone. The Children's Church has its End of Year Get-Together the same day, and the kids will be given gifts.",
+    "features": [
+      "Gift Exchange Sunday",
+      "Children's Church End of Year Get-Together",
+      "Gifts for the kids"
+    ],
+    "badgeStyle": "gold"
+  },
+  {
     "date": "2026-12-24",
     "endDate": "2026-12-31",
     "tz": "America/New_York",

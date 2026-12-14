@@ -107,7 +107,7 @@ def section(b, all_b, near):
         n['slug'], e(n['name']), e(n['city']), e(n['st']), _dist(d)) for d, n in near)
     faqs = ''.join('<details><summary>%s</summary><div class="bl-a">%s</div></details>' % (e(q), e(a)) for q, a in faq(b, near))
     links = []
-    if m:
+    if m and sum(1 for x in all_b if metro(x) == m) >= 3:   # a metro hub page exists only for 3+ branches (see build)
         links.append('<a href="/churches/%s">MFM churches in %s</a>' % (m[0], e(m[1])))
     if sum(1 for x in all_b if x['st'] == b['st']) >= 2:
         links.append('<a href="/churches/%s">All MFM churches in %s</a>' % (_sslug(b['st']), e(st)))
