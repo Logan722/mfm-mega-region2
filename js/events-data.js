@@ -950,26 +950,6 @@ window.MFM_EVT = (function () {
     recurring: true
   });
 
-  /* 2c) MFM Dallas — "Breakthrough Service", every Thursday 7 PM CT, in person
-         (branch weekly programme). Source: IG @mfmdallastexas flyer, Dec 10 2026
-         (added Dec 13 2026 at Dawn's request). The flyer gives no end time. */
-  var thuD = ymdU(nextDow(4, '21:00'));
-  A.push({
-    date: thuD, endDate: thuD, start: thuD + 'T19:00', tz: 'America/Chicago',
-    title: 'Breakthrough Service — MFM Dallas',
-    theme: 'Every Thursday',
-    time: '7:00 PM CT',
-    venue: 'MFM Dallas — 306 N Greenville Avenue, Richardson, TX 75081',
-    dateDisplay: 'Every Thursday',
-    image: 'img/announcements/dallas-breakthrough-service.jpg',
-    cardPos: '50% 45%',
-    alt: 'MFM Dallas Texas presents: Every Thursday Breakthrough Service, 7 PM CST, 306 N Greenville Ave, Richardson, TX 75081. We hope to see you there.',
-    anchor: 'dallas-breakthrough-service',
-    host: 'MFM Dallas, Texas',
-    description: 'MFM Dallas holds its Breakthrough Service every Thursday at 7:00 PM Central at 306 N Greenville Avenue, Richardson. Everyone is welcome.',
-    recurring: true
-  });
-
   /* 3) Weekend Deliverance at Prayer City — every weekend EXCEPT the first of
         the month (first Saturday = PMCH). Fri 7:00 PM – Sun 2:00 PM CT. */
   (function () {
