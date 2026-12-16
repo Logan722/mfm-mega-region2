@@ -771,6 +771,18 @@
   ]
  },
  {
+  "img": "game-more",
+  "game": "more",
+  "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",
+  "k": "Play & Grow",
+  "h": "More or Less",
+  "h1": 96,
+  "sub": "Two Bible numbers, one tap: which is more? Methuselah’s years or Gideon’s men? Every card comes with its verse.",
+  "chips": [
+   "Can you beat me?"
+  ]
+ },
+ {
   "img": "game-escape",
   "game": "escape",
   "icon": "<svg viewBox=\"0 0 64 64\"><path d=\"M20 10h24v12a12 12 0 0 1-24 0Z\" fill=\"#d9a948\"/><path d=\"M20 14h-8a8 8 0 0 0 8 10M44 14h8a8 8 0 0 1-8 10\" fill=\"none\" stroke=\"#d9a948\" stroke-width=\"3.4\"/><path d=\"M28 34h8v8h-8z\" fill=\"#d9a948\"/><rect x=\"21\" y=\"42\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d9a948\"/><path d=\"M32 13c2.6 2.6 4 4.6 4 6.8a4 4 0 0 1-8 0c0-2.2 1.4-4.2 4-6.8Z\" fill=\"#e85d26\"/></svg>",

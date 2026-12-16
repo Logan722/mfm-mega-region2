@@ -25,6 +25,7 @@ SLUG = {
     'emoji':    ('emoji-bible', 'Quiz', 'Emoji Bible: Guess the Bible Story from Emojis'),
     'tline':    ('bible-timeline', 'Quiz', 'Bible Timeline: Put the Story in Order'),
     'cross':    ('bible-crossword', 'Puzzle', 'Bible Mini Crossword: A Daily Bible Crossword'),
+    'more':     ('bible-more-or-less', 'Quiz', 'More or Less: A Bible Numbers Game'),
     'escape':   ('bible-escape-room', 'Puzzle', 'Bible Escape Room: Solve the Locks with Scripture'),
     'catch':    ('bible-catch', 'Arcade', 'Bible Catch: Catch the Fruit of the Spirit and More'),
 }

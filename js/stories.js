@@ -48,6 +48,11 @@
         { id: 'elijah-2', title: 'Fire on Mount Carmel', ref: '1 Kings 18', ready: 1, added: '2026-12-21' }] },
       { id: 'ebedmelech', name: 'Ebed-melech', ref: 'Jeremiah 38–39', tag: 'He spoke up and pulled the prophet out', ico: 'rope', col: '#2f6fd0', chapters: [
         { id: 'ebedmelech-1', title: 'Out of the Pit', ref: 'Jeremiah 38–39', ready: 1, added: '2026-12-21' }] },
+      { id: 'esther', name: 'Esther', ref: 'Esther 1–4', tag: 'For such a time as this', ico: 'crown', col: '#8a2f6a', more: 1, chapters: [
+        { id: 'esther-1', title: 'The Orphan Who Became Queen', ref: 'Esther 1–2', ready: 1, added: '2026-12-28' },
+        { id: 'esther-2', title: 'For Such a Time as This', ref: 'Esther 3–4', ready: 1, added: '2026-12-28' }] },
+      { id: 'caleb', name: 'Caleb', ref: 'Numbers 13–14 · Joshua 14', tag: 'He followed the LORD fully', ico: 'mount', col: '#3f6f8f', chapters: [
+        { id: 'caleb-1', title: 'Give Me This Mountain', ref: 'Numbers 13–14 · Joshua 14', ready: 1, added: '2026-12-28' }] },
       { id: 'maid', name: 'The Little Maid', ref: '2 Kings 5', tag: 'She spoke up for God', ico: 'river', col: '#2f8fd0', chapters: [
         { id: 'maid-1', title: 'The Little Maid', ref: '2 Kings 5:1–15', ready: 1, added: '2026-12-14' }] }] },
     { id: 'events', title: 'Great Events', line: 'The great moments of the Bible, each one a story you can play in one go.', items: [
@@ -58,7 +63,9 @@
       { id: 'redsea', name: 'Through the Sea', ref: 'Exodus 14–15', tag: 'Stand still and see', ico: 'sea', col: '#1f4f86', chapters: [
         { id: 'redsea-1', title: 'Through the Sea', ref: 'Exodus 14–15', ready: 1, added: '2026-12-14' }] },
       { id: 'jericho', name: 'The Walls of Jericho', ref: 'Joshua 6', tag: 'Shout, and the walls fall', ico: 'wall', col: '#a0602a', chapters: [
-        { id: 'jericho-1', title: 'The Walls Fall Down', ref: 'Joshua 6', ready: 1, added: '2026-12-21' }] }] }
+        { id: 'jericho-1', title: 'The Walls Fall Down', ref: 'Joshua 6', ready: 1, added: '2026-12-21' }] },
+      { id: 'furnace', name: 'The Fiery Furnace', ref: 'Daniel 3', tag: 'Four men in the fire', ico: 'fire', col: '#b3541e', chapters: [
+        { id: 'furnace-1', title: 'Four Men in the Fire', ref: 'Daniel 3', ready: 1, added: '2026-12-28' }] }] }
   ];
   var MAX = 600;
   function prog() { return ls('mfm-story') || {}; }

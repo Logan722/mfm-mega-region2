@@ -48,7 +48,7 @@
     wasOn = o;
   }
   var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady',
-               blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', catch: 'lively', live: 'lively' };   /* every other game: focus */
+               blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', catch: 'lively', more: 'lively', live: 'lively' };   /* every other game: focus */
   var VOLS = { focus: 0.2, steady: 0.24, lively: 0.28, story: 0.3 };
   function moodNow() { if (isStory) return 'story'; var a = document.getElementById('play-app'), g = a && a.getAttribute('data-g'); return MOOD[g] || 'focus'; }
   var pool = moodNow(), VOL = VOLS[pool], on = true, started = false;

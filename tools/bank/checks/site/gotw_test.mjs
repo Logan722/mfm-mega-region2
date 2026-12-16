@@ -7,16 +7,17 @@ const get = async () => { const r = await handle(new Request('http://localhost/'
 const wk = weekOf();
 // rotation
 ok('launch week = wheel', await gotw(store, '2026-11-30') === 'wheel');
-ok('connections gets its turn on Jan 4', await gotw(store, '2027-01-04') === 'connect');
-ok('Feb 1 = pairs (Word of the Day removed Dec 2, Daily Verse Dec 8)', await gotw(store, '2027-02-01') === 'pairs');
+ok('More or Less Jan 4', await gotw(store, '2027-01-04') === 'more');
+ok('connections gets its turn on Jan 11, the first Monday without a new game', await gotw(store, '2027-01-11') === 'connect');
+ok('Feb 8 = pairs (Word of the Day removed Dec 2, Daily Verse Dec 8)', await gotw(store, '2027-02-08') === 'pairs');
 ok('new game debuts: crossword Dec 7', await gotw(store, '2026-12-07') === 'cross');
 ok('tline Dec 14', await gotw(store, '2026-12-14') === 'tline');
 ok('emoji Dec 21', await gotw(store, '2026-12-21') === 'emoji');
 ok('escape Dec 28', await gotw(store, '2026-12-28') === 'escape');
-ok('turns carry on: bquiz Jan 11', await gotw(store, '2027-01-11') === 'bquiz');
-ok('Feb 8 = story', await gotw(store, '2027-02-08') === 'story');
-ok('Daily Verse never Game of the Week again', await gotw(store, '2027-01-18') === 'whoami');
-ok('Feb 15 = Bible Catch', await gotw(store, '2027-02-15') === 'catch');
+ok('turns carry on: bquiz Jan 18', await gotw(store, '2027-01-18') === 'bquiz');
+ok('Feb 15 = story', await gotw(store, '2027-02-15') === 'story');
+ok('Daily Verse never Game of the Week again', await gotw(store, '2027-01-25') === 'whoami');
+ok('Feb 22 = Bible Catch', await gotw(store, '2027-02-22') === 'catch');
 ok('saved pick sticks', JSON.parse(mem.get('gotw/2026-11-30')).g === 'wheel');
 const g = await gotw(store, wk);
 const B = { dev: 'abcdefghijkl0001', nick: 'Grace', branch: 'MFM Dallas', place: 'MFM Dallas', day: '' };

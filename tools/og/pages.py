@@ -103,6 +103,7 @@ GAMES = {
     'emoji': ('Emoji Bible', 'Guess the Bible story, person, verse or ministry book from the emojis, then read where it comes from.'),
     'tline': ('Timeline', 'Put the events of a Bible story, or the story of MFM, in the right order. Every card shows where it comes from.'),
     'cross': ('Mini Crossword', 'A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.'),
+    'more': ('More or Less', 'Two Bible numbers, one tap: which is more? Methuselah’s years or Gideon’s men? Every card comes with its verse.'),
     'escape': ('Escape Room', 'A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.'),
     'catch': ('Bible Catch', 'Words fall from the sky. Catch the ones on the list, like the fruit of the Spirit or the twelve apostles, and let the rest fall.'),
 }

@@ -174,8 +174,29 @@
    "note": "Dawn, Dec 2 2026: 'start working on more of the chapters ... as many as you can'. Built while she slept; Obadiah appears briefly in chapter 2 (his own story stays on the waiting list)."
   },
   "esther": {
-   "status": "waiting list",
-   "ref": "Esther"
+   "status": "chapters 1-2 built, on the shelf from Mon 2026-12-28 9:00 AM CT",
+   "ref": "Esther 1-4",
+   "added": "2026-12-28",
+   "chapters_done": [
+    {
+     "id": "esther-1",
+     "title": "The Orphan Who Became Queen",
+     "ref": "Esther 1-2",
+     "added": "2026-12-28",
+     "checked": "5 quotes, 0 mismatches; story traced Esther 1:1-2:23 (the hanging in 2:23 left out for children, nothing added)"
+    },
+    {
+     "id": "esther-2",
+     "title": "For Such a Time as This",
+     "ref": "Esther 3-4",
+     "added": "2026-12-28",
+     "checked": "5 quotes, 0 mismatches; story traced Esther 3:1-4:17"
+    }
+   ],
+   "next": [
+    "esther-3: The golden sceptre and the two banquets (Esther 5-7)",
+    "esther-4: The decree turned and the days of Purim (Esther 8-10)"
+   ]
   },
   "jabez": {
    "status": "waiting list",
@@ -201,8 +222,18 @@
    "ref": "1 Kings 18"
   },
   "caleb": {
-   "status": "waiting list",
-   "ref": "Joshua 14"
+   "status": "built, on the shelf from Mon 2026-12-28 9:00 AM CT",
+   "ref": "Numbers 13-14; Joshua 14",
+   "added": "2026-12-28",
+   "chapters_done": [
+    {
+     "id": "caleb-1",
+     "title": "Give Me This Mountain",
+     "ref": "Numbers 13-14; Joshua 14:6-15",
+     "added": "2026-12-28",
+     "checked": "5 quotes, 0 mismatches; story traced Numbers 13:1-14:38 and Joshua 14:6-15"
+    }
+   ]
   },
   "maid": {
    "status": "built, live Mon 2026-12-14 9:00 AM CT (approved by Dawn Nov 28)",
@@ -298,8 +329,18 @@
    ]
   },
   "furnace": {
-   "status": "waiting list",
-   "ref": "Daniel 3"
+   "status": "built, on the shelf from Mon 2026-12-28 9:00 AM CT",
+   "ref": "Daniel 3",
+   "added": "2026-12-28",
+   "chapters_done": [
+    {
+     "id": "furnace-1",
+     "title": "Four Men in the Fire",
+     "ref": "Daniel 3:1-30",
+     "added": "2026-12-28",
+     "checked": "5 quotes, 0 mismatches; story traced Daniel 3:1-30 (3:22, the soldiers slain, and 'cut in pieces' in 3:29 left out for children); the fourth man is drawn only as a form of light"
+    }
+   ]
   },
   "pentecost": {
    "status": "waiting list",
@@ -336,6 +377,16 @@
    ],
    "events": [
     "jericho (The Walls of Jericho)"
+   ]
+  },
+  "2026-12-28": {
+   "status": "built and checked Dec 16 2026; on the shelf from Mon Dec 28 9:00 AM CT (added-date gate in js/stories.js)",
+   "characters": [
+    "esther (ch 1-2, new, more to come)",
+    "caleb (1 chapter, new, lesser-known)"
+   ],
+   "events": [
+    "furnace (The Fiery Furnace)"
    ]
   }
  }
