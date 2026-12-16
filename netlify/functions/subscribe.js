@@ -214,6 +214,15 @@ function buildWelcomeEmail(to, firstName) {
 </td></tr>
 <tr><td align="center" style="padding:14px 28px 0;background:#ffffff;text-align:center;"><p style="margin:0;font-size:15px;line-height:1.5;color:#3a3f4a;">Both stream live on <a href="https://youtube.com/@mfmmegaregion2usa" style="color:#8a6a1f;text-decoration:underline;">our YouTube channel</a>.</p></td></tr>
 
+<tr><td style="padding:30px 28px 0;background:#ffffff;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf6ea;border-top:3px solid #c9952c;">
+    <tr><td align="center" style="padding:20px 16px;text-align:center;">
+      <p style="margin:0 0 14px;font-family:Georgia,serif;font-size:18px;line-height:1.45;color:#1a1f2e;"><strong>Catch up on our latest issue</strong><br>Read what the region has been praying about.</p>
+      <a href="https://www.mfmmegaregion2usa.org/newsletter?utm_source=newsletter&utm_medium=email&utm_campaign=welcome" style="display:inline-block;background:#142240;color:#ffffff;font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none;padding:12px 24px;border-radius:2px;">READ THE LATEST ISSUE &rarr;</a>
+    </td></tr>
+  </table>
+</td></tr>
+
 <tr><td style="padding:26px 28px 0;background:#ffffff;">
   <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7079;"><strong style="color:#142240;">One quick favor:</strong> add newsletter@mfmmegaregion2usa.org to your contacts so our letters land in your inbox, not Promotions or Spam.</p>
 </td></tr>
@@ -257,6 +266,9 @@ PRAY WITH US LIVE (online):
 - Healing & Deliverance Hour: every Tuesday, 7:00 PM CT
 - Open Heaven Encounter: every Thursday, 6:00 PM CT
 Both stream live on YouTube: https://youtube.com/@mfmmegaregion2usa
+
+CATCH UP ON OUR LATEST ISSUE:
+https://www.mfmmegaregion2usa.org/newsletter
 
 One quick favor: add newsletter@mfmmegaregion2usa.org to your contacts
 so our letters land in your inbox, not Promotions or Spam.
