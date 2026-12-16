@@ -5,6 +5,10 @@ const __ctx = async (br, o) => { const c = await br.newContext(o); if (process.e
 const OUTDIR=process.env.OUT||require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'story-shots-'));
 const W=+process.env.W||1280,H=+process.env.H||900,tag=process.env.T||'d',CH=process.env.CH||'joseph-2';
 const RIGHT={
+ 'furnace-1':['Fall down and worship the golden image','Our God whom we serve','Still not serve the king’s gods or worship the image','Seven times more','Four'],
+ 'caleb-1':['The fruit of the land','Between two men on a staff','“Let us go up at once, and possess it.”','He had another spirit and followed the LORD fully','Eighty-five years old'],
+ 'esther-1':['A hundred and twenty-seven','Mordecai','Nothing but what Hegai appointed','The royal crown','In the book of the chronicles before the king'],
+ 'esther-2':['Mordecai','His ring','Sackcloth with ashes','“…for such a time as this?”','Three days, night and day'],
  'ebedmelech-1':['He sank in the mud','Ebed-melech the Ethiopian','Thirty','Old rags and worn-out clothes','Because he put his trust in the LORD'],
  'jericho-1':['“See, I have given into thine hand Jericho.”','Seven trumpets of rams’ horns','Not to shout or make any noise until he told them','Once','The wall fell down flat'],
  'elijah-2':['“How long halt ye between two opinions?”','The God who answered by fire','Twelve','The fire of the LORD fell and burned up everything, even the water','A little cloud out of the sea, like a man’s hand'],

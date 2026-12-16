@@ -283,7 +283,7 @@
 .pg-how .pg-steps:focus-visible{outline:3px solid #c9952c;outline-offset:4px;border-radius:12px}
 
 /* ===== newer games (Dawn, Nov 28 2026): Emoji Bible, Timeline, Mini Crossword, Escape Room ===== */
-.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}
+.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}.c-more{--c:#3b5b92;--c2:#243b63}
 .gt-new{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:800 10.5px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#142240;border-radius:999px;padding:5px 10px 5px 8px}
 .gt-new i{width:7px;height:7px;border-radius:50%;background:#c9952c;box-shadow:0 0 0 3px rgba(201,149,44,.28)}
 /* level picker */
@@ -312,6 +312,28 @@
 .em-v{font-size:17px;margin:4px 0 10px}
 .em-x{margin:0 auto 14px;max-width:560px;font-size:14.5px;color:#dbe2f1}.em-x b{color:#ffd36b}
 .em .em-hint{margin-top:14px}
+/* More or Less (Jan 4 2027): two number cards, tap the bigger one. Cards stay the same size before and after the answer (no jump). */
+.ml-q{text-align:center;margin:2px 0 10px;font:700 clamp(20px,3.4vw,28px)/1.2 'Fraunces',serif;color:#fff}.ml-q b{color:#ffd36b;text-transform:uppercase;letter-spacing:.04em}.ml-q b.less{text-decoration:underline;text-underline-offset:5px}
+.ml .em-time{margin-bottom:12px}
+.ml-cards{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:12px;max-width:760px;margin:0 auto}
+.ml-or{align-self:center;justify-self:center;text-align:center;font:800 13px 'Inter Tight',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9c4dc}
+.ml-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:190px;padding:16px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.16);background:#fff;color:#14213d;cursor:pointer;box-shadow:0 6px 0 #c9cfdb;text-align:center;font-family:'Inter Tight',sans-serif;transition:transform .12s ease}
+@media(hover:hover){.ml-c:not(:disabled):hover{transform:translateY(-2px)}}.ml-c:not(:disabled):active{transform:translateY(2px);box-shadow:0 3px 0 #c9cfdb}
+.ml-c:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.ml-t{font:700 16.5px/1.3 'Inter Tight',sans-serif;min-height:2.6em;display:flex;align-items:center}
+.ml-n{font:800 clamp(34px,6vw,52px)/1 'Fraunces',serif;color:#142240}
+.ml-r{font:700 12.5px/1.2 'Inter Tight',sans-serif;color:#4a5878;letter-spacing:.02em}
+.ml-c:disabled{cursor:default;color:#14213d}
+.ml-c.good{border-color:#c9952c;box-shadow:0 6px 0 #c9952c}
+.ml-c.bad{background:#f6e3e3;border-color:#b8442f;box-shadow:0 6px 0 #b8442f}.ml-c.bad .ml-n{color:#8f2f1f}
+.ml-c.rest{background:#e9edf5;box-shadow:0 6px 0 #b8c0d2}
+.ml-run{text-align:center;margin:12px 0 0;min-height:20px;font:700 14px/1.4 'Inter Tight',sans-serif;color:#dbe2f1}
+.wa-ans.ml-a.ok{background:#fff3d6;color:#142240;border:2px solid #c9952c}.wa-ans.ml-a span{color:#142240}.wa-ans.ml-a.no{background:#22345c;color:#fff}
+.ml-v{font-size:16.5px;margin:4px 0 10px}
+.ml-x{margin:0 auto 14px;max-width:560px;font-size:14.5px;line-height:1.45;color:#dbe2f1}.ml-x b{color:#ffd36b}.ml-x a{color:#fff}
+@media(max-width:560px){.ml-cards{grid-template-columns:1fr;gap:6px}.ml-or{font-size:11.5px;line-height:14px;height:14px}.ml-c{min-height:0;height:118px;box-sizing:border-box;padding:10px 12px;gap:4px;border-radius:16px}.ml-t{font-size:15px;min-height:2.6em}.ml-n{font-size:32px}.ml-r{font-size:12px}.ml-q{margin-bottom:8px}.ml-run{margin-top:8px}.ml-v{font-size:15px}.ml-x{font-size:13.5px}}
+@media(max-width:560px) and (max-height:700px){.st-sheet .ml-v{font-size:13.5px;line-height:1.4;padding:10px 12px}.st-sheet .ml-x{font-size:12.5px;line-height:1.35}}
+@media(max-width:560px) and (max-height:600px){.ml-c{height:98px;padding:8px 10px}.ml-t{font-size:14px}.ml-n{font-size:28px}.ml .em-time{margin-bottom:8px}}
 .lv-kids .em-clue{font-size:clamp(56px,11vw,96px)}
 .lv-kids .em-o{min-height:78px;font-size:18px;border-radius:18px}
 @media(max-width:560px){.lv-grid{gap:10px}.lv-b{padding:14px 8px}.lv-b b{font-size:17px}.em-opts.n3{grid-template-columns:1fr}.em-opts.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.em-o{min-height:56px;font-size:14.5px}.lv-kids .em-o{min-height:64px;font-size:17px}}
