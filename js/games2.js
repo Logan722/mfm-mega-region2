@@ -7,12 +7,13 @@
 (function () {
   var X = window.PG, W = window.GOTW; if (!X || !X.lib || !W) return;
   var L = X.lib, esc = X.esc, ls = X.ls, fmt = X.fmt, G = W.G, ICON = W.ICON;
-  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch'];
+  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch', 'more'];
 
   /* ---------------------------------------------------------------- how to play */
   X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book.'];
   X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows where it comes from.'];
   X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Every word you get right adds points straight away; longer words are worth more. Letters you show earn nothing. One new puzzle a day for each level.'];
+  X.HOW.more = ['Two cards, each with something the Bible counts: years, people, days. A few come from the ministry.', 'Tap the card with the bigger number. On Challenge, read the question: sometimes it asks which is less.', 'Then see both numbers and read the verse (KJV). Right answers in a row earn a bonus.'];
   X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
 
   /* ---------------------------------------------------------------- levels (same four in every new game) */
@@ -194,6 +195,105 @@
       rank: s.right === s.n ? 'Emoji master!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every puzzle comes from a verse you can read again. Try another level next time.',
       k: 'Emoji Bible · ' + LV[s.lv].name, shareTitle: 'Emoji Bible (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
       againLabel: 'Play again', again: function () { emStart(s.lv, null); } });
+  }
+
+  /* ================================================================ More or Less (Play & Grow Studio, Dec 16 2026; Game of the Week Jan 4 2027)
+     Two number cards from the Bible or the ministry. Tap the one that is more (on Challenge the question is sometimes "less").
+     Every card carries its KJV verse (js/games/more.json, built and checked by tools/bank/gen/gen_more.py). */
+  var ML_N = 8, ML_T = { e: 0, n: 20, c: 12 }, ML_POOL = { e: ['e'], n: ['e', 'n'], c: ['n', 'c'] };
+  var ML_GAP = { e: [2, 1e9], n: [1.2, 60], c: [1.01, 4] };   /* how far apart the two numbers are: Easy far apart, Challenge close */
+  X.games.more = function () { intro('more', function (lv) { mlStart(lv, null); }, function (o) { mlStart(o.T.opt.lv, o); }, 'Play 8 pairs', { perLabel: 'Pairs per team', pers: [2, 3, 5] }, function (n) { mlStart(window.PGL.cfg('more', n).lv, null, n); }); };
+  function mlNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function mlPairs(d, lv, n) {
+    /* each card once a round; never two equal numbers together; from Normal up one pair has a ministry card */
+    var pool = L.shuffle(d.filter(function (x) { return ML_POOL[lv].indexOf(x.l) >= 0; })), g = ML_GAP[lv], out = [];
+    if (lv !== 'e') pool.sort(function (a, b) { return (b.m ? 1 : 0) - (a.m ? 1 : 0); });   /* shuffled ministry cards first, so one is always paired */
+    function ok(a, b, loose) { var r = Math.max(a.n, b.n) / Math.min(a.n, b.n); return a.n !== b.n && !(a.m && b.m) && a.r !== b.r && (loose || (r >= g[0] && r <= g[1])); }
+    [false, true].forEach(function (loose) {
+      for (var i = 0; i < pool.length && out.length < n; i++) {
+        if (pool[i].used || (pool[i].m && out.some(function (q) { return q[0].m || q[1].m; }))) continue;   /* one ministry pair a round */
+        for (var j = i + 1; j < pool.length; j++) if (!pool[j].used && !pool[j].m && ok(pool[i], pool[j], loose)) { pool[i].used = pool[j].used = 1; out.push(Math.random() < 0.5 ? [pool[i], pool[j]] : [pool[j], pool[i]]); break; }
+      }
+    });
+    pool.forEach(function (x) { delete x.used; });
+    return L.shuffle(out);
+  }
+  function mlStart(lv, team, lvn) {
+    L.loadingCard();
+    L.load('more').then(function (d) {
+      var list, c = lvn && window.PGL ? window.PGL.cfg('more', lvn) : null;
+      if (team) { var T = team.T; if (!T.mlList || T.turn === 0) T.mlList = mlPairs(d, lv, T.per * T.teams.length); list = [T.mlList[T.turn % T.mlList.length]]; }   /* one pair a turn */
+      else list = mlPairs(d, lv, c ? c.items : ML_N);
+      L.setS({ lvl: lvn || 0, c: c, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'More or Less · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [], run: 0, best: 0 });
+      mlNext();
+    }, L.loadFail);
+  }
+  function mlNext() {
+    var s = L.S(); s.p = s.list[s.i]; s.ask = s.lv === 'c' && Math.random() < 0.4 ? 'less' : 'more'; s.over = false; s.pick = -1; s.t0 = Date.now(); s.phase = 'ml';
+    s.ans = (s.p[0].n > s.p[1].n) === (s.ask === 'more') ? 0 : 1;
+    mlFrame(); L.clearAll();
+    if (ML_T[s.lv]) L.every(function () {
+      var left = ML_T[s.lv] - (Date.now() - s.t0) / 1000, bar = document.querySelector('#play-app .ml .em-time i'), tx = document.querySelector('#play-app .ml .em-time b');
+      if (bar) bar.style.width = Math.max(0, left / ML_T[s.lv] * 100) + '%'; if (tx) tx.textContent = Math.max(0, Math.ceil(left));
+      if (left <= 0 && !s.over) { L.clearAll(); mlDone(-1); }
+    }, 200);
+  }
+  function mlWorth(s) {   /* 100 for the right card, up to 50 for speed on the timed levels, up to 50 for a run of right answers */
+    var t = ML_T[s.lv], left = t ? Math.max(0, t - (Date.now() - s.t0) / 1000) : 0;
+    return pts(s.lv, 100 + (t ? Math.round(50 * left / t) : 0) + Math.min(50, 10 * s.run));
+  }
+  function mlCard(s, k) {
+    var c = s.p[k], cls = !s.over ? '' : k === s.ans ? ' good' : k === s.pick ? ' bad' : ' rest';
+    return '<button type="button" class="ml-c' + cls + '" data-k="' + k + '"' + (s.over ? ' disabled' : '') + '><span class="ml-t">' + esc(c.t) + '</span>' +
+      '<span class="ml-n"' + (s.over ? '' : ' aria-label="hidden number"') + '>' + (s.over ? mlNum(c.n) : '?') + '</span><span class="ml-r">' + (s.over ? esc(c.r) : c.m ? 'From the ministry' : 'From the Bible') + '</span></button>';
+  }
+  function mlFrame() {
+    var s = L.S(), t = ML_T[s.lv];
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng ml">' + L.helpBtn('more') +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'More or Less') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p>' +
+      '<p class="ml-q">Which is <b class="' + s.ask + '">' + s.ask + '</b>?</p>' +
+      (t ? '<div class="em-time" aria-hidden="true"><span><i' + (s.over ? ' style="width:' + Math.round((s.leftAt || 0) / t * 100) + '%"' : '') + '></i></span><b>' + (s.over ? Math.ceil(s.leftAt || 0) : t) + '</b></div>' : '') +
+      '<div class="ml-cards">' + mlCard(s, 0) + '<span class="ml-or" aria-hidden="true">or</span>' + mlCard(s, 1) + '</div>' +
+      '<p class="ml-run" aria-live="polite">' + (s.run > 1 ? s.run + ' right in a row' : s.over ? '' : s.ask === 'more' ? 'Tap the bigger one' : 'Tap the smaller one') + '</p>' +
+      (s.over ? mlReveal(s) + '<button type="button" class="pg-btn gold wide ml-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next pair' : s.team ? 'Done' : 'See my score') + '</button>' : '') +
+      '</div>', s.team ? 'team' : '');
+    if (s.over && X.sheet) X.sheet('.ml .wa-ans, .ml-v, .ml-x, .ml-next', s.got, 'pop');
+    L.bindAll('.ml-c', function (b) { mlDone(+b.getAttribute('data-k')); });
+    L.bind('.ml-next', function () {
+      if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">' + esc(s.p[s.ans].t) + ': ' + mlNum(s.p[s.ans].n) + ' &middot; ' + esc(s.p[s.ans].r) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; mlNext(); } else mlEnd();
+    });
+  }
+  function mlReveal(s) {
+    var a = s.p[s.ans], o = s.p[1 - s.ans], word = s.ask === 'more' ? 'more' : 'less';
+    return '<div class="wa-ans ml-a ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : s.pick < 0 ? 'Time is up. ' : 'Not this time. ') + mlNum(a.n) + ' is ' + word + ' than ' + mlNum(o.n) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' +
+      (a.m ? '<blockquote class="wd-verse gx-v ml-v em-book">' + esc(a.v) + '<cite><a href="' + esc(a.u) + '" target="_blank" rel="noopener">' + esc(a.r) + '</a></cite></blockquote>'
+        : '<blockquote class="wd-verse gx-v ml-v">&ldquo;' + esc(a.v) + '&rdquo;<cite><a href="' + esc(a.u) + '" target="_blank" rel="noopener">' + esc(a.r) + ' (KJV)</a></cite></blockquote>') +
+      '<p class="ml-x"><b>The other card:</b> ' + esc(o.t) + ', ' + mlNum(o.n) + ' (<a href="' + esc(o.u) + '" target="_blank" rel="noopener">' + esc(o.r) + '</a>)</p>';
+  }
+  function mlDone(k) {
+    var s = L.S(); if (s.over) return; L.clearAll(); s.over = true; s.pick = k; s.got = k === s.ans;
+    s.leftAt = ML_T[s.lv] ? Math.max(0, ML_T[s.lv] - (Date.now() - s.t0) / 1000) : 0;
+    if (s.got) { s.gain = mlWorth(s); s.run++; s.best = Math.max(s.best, s.run); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(s.run >= 3 ? '🔥' : '✅'); }
+    else { s.gain = 0; s.run = 0; s.marks.push(0); s.grid.push('❌'); }
+    L.topPts(); mlFrame(); if (s.got) X.puff('.wa-ans');
+  }
+  function mlEnd() {
+    var s = L.S(); s.score = s.right; s.n = s.list.length;
+    var rev = function (p, k) { var a = p[0].n > p[1].n ? p[0] : p[1], b = a === p[0] ? p[1] : p[0]; return '<p class="lv-wh">' + (s.marks[k] ? '&#10003; ' : '&#10007; ') + '<b>' + mlNum(a.n) + '</b> ' + esc(a.t) + ' &middot; ' + esc(a.r) + '<br><b>' + mlNum(b.n) + '</b> ' + esc(b.t) + ' &middot; ' + esc(b.r) + '</p>'; };
+    if (s.lvl && window.PGL) {
+      var p0 = s.list[0][0].m ? s.list[0][1] : s.list[0][0], lvl = s.lvl;
+      window.PGL.card({ id: 'more', n: lvl, frac: s.right / s.n, lb: 'more', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">pairs right</span>',
+        line: s.right === s.n ? 'Every pair right.' : s.right + ' of ' + s.n + ' right.', verse: { r: p0.r, u: p0.u, v: p0.m ? '' : p0.v },
+        review: s.list.map(rev).join(''),
+        shareLine: s.right + '/' + s.n + ' number pairs', grid: s.grid.join(''), gotw: X.gotwId() === 'more',
+        next: function (m) { mlStart(window.PGL.cfg('more', m).lv, null, m); }, retry: function () { mlStart(s.lv, null, lvl); } });
+      return;
+    }
+    L.result({ id: 'more', lb: 'more', win: s.right >= s.n - 1, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">pairs right</span>',
+      rank: s.right === s.n ? 'Every one right!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every number comes from a verse you can read again. Best run: ' + s.best + ' in a row.',
+      k: 'More or Less · ' + LV[s.lv].name, shareTitle: 'More or Less (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { mlStart(s.lv, null); } });
   }
 
   /* ================================================================ Timeline */

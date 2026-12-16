@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8095/play.html';
 const OUT = process.env.OUT || require('path').join(require('os').tmpdir(), 'games2-qc');
 require('fs').mkdirSync(OUT, { recursive: true });
-const ONLY = (process.env.GAMES || 'emoji,tline,cross,escape').split(',');
-const REL = { cross: '2026-12-07', tline: '2026-12-14', emoji: '2026-12-21', escape: '2026-12-28' };
+const ONLY = (process.env.GAMES || 'emoji,tline,cross,escape,more').split(',');
+const REL = { cross: '2026-12-07', tline: '2026-12-14', emoji: '2026-12-21', escape: '2026-12-28', more: '2027-01-04' };
 const res = []; const ok = (tag, name, cond, extra) => res.push({ tag, name, ok: !!cond, extra: extra == null ? '' : String(extra) });
 const ctx = async (br, at, o) => { const c = await br.newContext(o); await c.clock.install({ time: new Date(at) }); return c; };
 const after = (d, h = 16) => new Date(Date.parse(d + 'T00:00:00Z') + (1 + 0) * 864e5 + h * 36e5).toISOString();   // the day after release, 10-11 AM CT
@@ -58,6 +58,27 @@ const PLAY = {
       }
       await p.click('#play-app .tl-next'); await p.waitForTimeout(350);
       if (st.i >= st.n - 1) break;
+    }
+  },
+  // More or Less: tap the right card of every pair; the two cards must not move when the answer shows
+  async more(p, lv) {
+    for (let k = 0; k < 10; k++) {
+      const s = await p.evaluate(() => { const s = window.PG.get(); return s && s.phase === 'ml' ? { ans: s.ans, over: s.over, i: s.i, n: s.list.length, a: s.p[0].n, b: s.p[1].n, ask: s.ask } : null; });
+      if (!s) break;
+      if (k === 0) { ok(p._tag, `more ${lv}: the two numbers differ and the right card is the ${s.ask} one`, s.a !== s.b && ((s.ask === 'more') === ((s.ans === 0 ? s.a : s.b) > (s.ans === 0 ? s.b : s.a)))); ok(p._tag, `more ${lv}: numbers hidden before the answer`, await p.evaluate(() => [...document.querySelectorAll('#play-app .ml-n')].every((e) => e.textContent === '?'))); }
+      if (k === 0) { const m = await p.evaluate(() => { const s = window.PG.get(); return { m: s.list.filter((q) => q[0].m || q[1].m).length, same: s.list.filter((q) => q[0].n === q[1].n).length, ids: s.list.reduce((o, q) => o.concat([q[0].id, q[1].id]), []) }; }); ok(p._tag, `more ${lv}: ${lv === 'e' ? 'Easy is Bible-only' : 'one ministry pair in the round'}`, m.m === (lv === 'e' ? 0 : 1), m.m); ok(p._tag, `more ${lv}: no equal pair, no card twice`, !m.same && new Set(m.ids).size === m.ids.length); }
+      const y0 = await p.evaluate(() => [...document.querySelectorAll('#play-app .ml-c')].map((e) => Math.round(e.getBoundingClientRect().top) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '));
+      if (!s.over) { await p.click(`#play-app .ml-c[data-k="${s.ans}"]`); await p.waitForTimeout(250); }
+      if (k === 0) {
+        await p.screenshot({ path: `${OUT}/${p._tag}-more-${lv}-reveal.png` });
+        const y1 = await p.evaluate(() => [...document.querySelectorAll('#play-app .ml-c')].map((e) => Math.round(e.getBoundingClientRect().top) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '));
+        ok(p._tag, `more ${lv}: cards do not jump when the answer shows`, y0 === y1, y0 + ' -> ' + y1);
+        ok(p._tag, `more ${lv}: pop-up with verse and Next`, await p.evaluate(() => { const sh = document.querySelector('#play-app .st-sheet.pop'); return !!(sh && sh.querySelector('.wa-ans') && sh.querySelector('.ml-v cite a') && sh.querySelector('.ml-x a') && sh.querySelector('.ml-next')); }));
+        ok(p._tag, `more ${lv}: pop-up fits the screen`, await p.evaluate(() => { const r = document.querySelector('#play-app .st-sheet.pop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && document.querySelector('#play-app .st-sheet.pop').scrollHeight <= document.querySelector('#play-app .st-sheet.pop').clientHeight + 1; }));
+      }
+      const last = s.i >= s.n - 1;
+      await p.click('#play-app .ml-next'); await p.waitForTimeout(350);
+      if (last) break;
     }
   },
   // answer every puzzle right; returns final state
@@ -123,7 +144,7 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
         const st = await p.evaluate(() => { const s = window.PG.get(); return { pts: s.pts, score: s.score, n: s.n, res: !!document.querySelector('#play-app .gx-res, #play-app .lv-res') }; });
         ok(tag, `${id} ${lv}: result screen`, st.res, JSON.stringify(st));
         ok(tag, `${id} ${lv}: all right`, st.score === st.n, JSON.stringify(st));
-        ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000 })[id], st.pts);
+        ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000, more: 1600 })[id], st.pts);
         await p.keyboard.press('Escape'); await p.waitForTimeout(300);
       }
       // team play (games that have it)

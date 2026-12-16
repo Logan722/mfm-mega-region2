@@ -96,7 +96,8 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
 
     // 3. Who Am I? (pop-up after the reveal)
     await p.evaluate(() => window.PG.start('whoami')); await p.waitForTimeout(600);
-    const startBtn = await p.$('#play-app [data-m=solo]'); if (startBtn) { await startBtn.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); } await p.waitForSelector('#play-app .wa-o', { timeout: 10000 }).catch(() => {});
+    /* since Dec 9 2026 solo play is the level path: Solo (or the level button), then "Play Level 1" */
+    const lvBtn = await p.$('#play-app [data-m=lvl]'), startBtn = lvBtn || await p.$('#play-app [data-m=solo]'); if (startBtn) { await startBtn.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=lvl], #play-app [data-s=solo]'); if (s2) await s2.click(); await p.waitForTimeout(300); const go = await p.$('#play-app .lv-go'); if (go) await go.click(); } await p.waitForSelector('#play-app .wa-o', { timeout: 10000 }).catch(() => {});
     if (await p.$('#play-app .wa-o')) {
       await p.evaluate(() => { const S = window.PG.get(); [...document.querySelectorAll('.wa-o')].find(b => b.dataset.o === S.p.n).click(); });
       await p.waitForTimeout(450); await checkPop('who am i', null);
@@ -114,6 +115,17 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
       await p.waitForSelector('#play-app .em-o', { timeout: 10000 }).catch(() => {});
       if (await p.$('#play-app .em-o')) { await p.evaluate(() => { const S = window.PG.get(); [...document.querySelectorAll('.em-o')].find(b => b.dataset.o === S.p.a).click(); }); await p.waitForTimeout(450); await checkPop('emoji', null); if (vw === 390) await p.screenshot({ path: `${OUT}/${vw}-emoji.png` }); }
       else ok(vw, 'emoji: opened', false, '');
+      await p.evaluate(() => window.PG.close()); await p.waitForTimeout(400);
+    }
+    // More or Less opens on its Monday (Jan 4 2027): the answer comes up as a pop-up with both numbers, the verse and Next
+    if (now >= new Date('2027-01-04T15:00:00Z')) {
+      await p.evaluate(() => window.PG.start('more')); await p.waitForTimeout(700);
+      const solo = await p.$('#play-app [data-m=solo]'); if (solo) { await solo.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); } await p.waitForTimeout(400);
+      const lv = await p.$('#play-app [data-lv="e"], #play-app [data-lv]'); if (lv) await lv.click(); await p.waitForTimeout(300);
+      const go = await p.$('#play-app .st-body .pg-btn.gold'); if (go && !(await p.$('#play-app .ml-c'))) await go.click();
+      await p.waitForSelector('#play-app .ml-c', { timeout: 10000 }).catch(() => {});
+      if (await p.$('#play-app .ml-c')) { await p.evaluate(() => { const S = window.PG.get(); document.querySelector('.ml-c[data-k="' + S.ans + '"]').click(); }); await p.waitForTimeout(450); await checkPop('more or less', null); if (vw === 390) await p.screenshot({ path: `${OUT}/${vw}-more.png` }); }
+      else ok(vw, 'more or less: opened', false, '');
       await p.evaluate(() => window.PG.close()); await p.waitForTimeout(400);
     }
     ok(vw, 'no JS errors', !errs.length, errs.slice(0, 3).join(' | '));

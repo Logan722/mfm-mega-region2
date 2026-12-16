@@ -1,0 +1,79 @@
+# More or Less (Play & Grow Studio, Dec 16 2026): number cards for the game.
+# level|what the number counts|the number|reference|the KJV words for the number (must be in the verse, and must spell the number)
+# Ministry cards point at a bank item: level|label|number|@<bank id>|the words in that item
+# Levels: e = well-known, n = a real test, c = harder. Two cards with the same number are never shown together.
+# Labels say only what the verse says. No Christmas or nativity verses.
+e|Days and nights it rained in Noah's flood|40|Genesis 7:12|forty
+e|Years Methuselah lived|969|Genesis 5:27|nine hundred sixty and nine
+e|Years Noah lived|950|Genesis 9:29|nine hundred and fifty
+e|Years Adam lived|930|Genesis 5:5|nine hundred and thirty
+e|Loaves the disciples had before Jesus fed the crowd|5|Matthew 14:17|five
+e|Fishes the disciples had before Jesus fed the crowd|2|Matthew 14:17|two
+e|Men who ate the loaves and fishes|5000|Matthew 14:21|five thousand
+e|Baskets of pieces left over after the crowd ate|12|Matthew 14:20|twelve
+e|Men Jesus chose and named apostles|12|Luke 6:13|twelve
+e|Days and nights Jesus fasted|40|Matthew 4:2|forty
+e|Smooth stones David chose from the brook|5|1 Samuel 17:40|five
+e|Men that lapped, by whom the LORD saved Israel under Gideon|300|Judges 7:7|three hundred
+e|Days and nights Jonah was in the fish|3|Jonah 1:17|three
+e|Times Naaman dipped in the Jordan|7|2 Kings 5:14|seven
+e|Lepers Jesus cleansed, when only one turned back|10|Luke 17:17|ten
+e|Days Lazarus had lain in the grave|4|John 11:17|four
+e|Pieces of silver the chief priests agreed to give Judas|30|Matthew 26:15|thirty
+e|Times Israel went round Jericho on the seventh day|7|Joshua 6:15|seven
+e|Abraham's age when Isaac was born|100|Genesis 21:5|an hundred
+e|Souls added on the day of Pentecost|3000|Acts 2:41|three thousand
+e|Tribes of Israel|12|Exodus 24:4|twelve tribes
+e|Years the children of Israel ate manna|40|Exodus 16:35|forty
+e|Souls saved in Noah's ark|8|1 Peter 3:20|eight
+e|Pieces of silver Joseph was sold for|20|Genesis 37:28|twenty
+n|Years Jacob served for Rachel|7|Genesis 29:20|seven
+n|Joseph's age when he stood before Pharaoh|30|Genesis 41:46|thirty
+n|Years Moses lived|120|Deuteronomy 34:7|an hundred and twenty
+n|Moses' age when he spoke to Pharaoh|80|Exodus 7:7|fourscore
+n|Foxes Samson caught|300|Judges 15:4|three hundred
+n|Years Israel's children sojourned in Egypt|430|Exodus 12:40|four hundred and thirty
+n|Prophets of Baal on mount Carmel|450|1 Kings 18:22|four hundred and fifty
+n|Years Solomon reigned over all Israel|40|1 Kings 11:42|forty
+n|Proverbs Solomon spoke|3000|1 Kings 4:32|three thousand
+n|Years the woman had an issue of blood|12|Mark 5:25|twelve
+n|Years the man at the pool of Bethesda had an infirmity|38|John 5:5|thirty and eight
+n|Great fishes in Peter's net|153|John 21:11|an hundred and fifty and three
+n|Others the Lord sent out two and two|70|Luke 10:1|seventy
+n|Days the spies searched the land|40|Numbers 13:25|forty
+n|Trained servants Abram armed to rescue Lot|318|Genesis 14:14|three hundred and eighteen
+n|Jehoash's age when he began to reign|7|2 Kings 11:21|seven
+n|Years added to Hezekiah's life|15|2 Kings 20:6|fifteen
+n|Years to be accomplished at Babylon before the return|70|Jeremiah 29:10|seventy
+n|Years Job lived after the LORD blessed his latter end|140|Job 42:16|an hundred and forty
+n|Sheep Job had in his latter end|14000|Job 42:12|fourteen thousand
+n|Days Goliath presented himself|40|1 Samuel 17:16|forty
+n|Waterpots of stone at the marriage in Cana|6|John 2:6|six
+n|David's age when he began to reign|30|2 Samuel 5:4|thirty
+n|Men Ebed-melech took to lift Jeremiah out|30|Jeremiah 38:10|thirty
+n|Days Daniel asked to be proved with pulse and water|10|Daniel 1:12|ten
+n|People at the first MFM prayer meeting in 1989|24|@mf0|24
+n|Days in MFM's yearly Prayer and Fasting Programme|70|@mf47|70 Days
+c|Years Jared lived|962|Genesis 5:20|nine hundred sixty and two
+c|Length of Noah's ark in cubits|300|Genesis 6:15|three hundred
+c|Days the waters prevailed upon the earth|150|Genesis 7:24|an hundred and fifty
+c|Names together when Peter stood up among the disciples|120|Acts 1:15|an hundred and twenty
+c|Souls in the ship with Paul|276|Acts 27:37|two hundred threescore and sixteen
+c|Sealed of all the tribes of Israel|144000|Revelation 7:4|an hundred and forty and four thousand
+c|Men on foot who left Egypt, beside children|600000|Exodus 12:37|six hundred thousand
+c|Chosen chariots Pharaoh took|600|Exodus 14:7|six hundred
+c|Years Solomon was building the house of the LORD|7|1 Kings 6:38|seven
+c|Years Solomon was building his own house|13|1 Kings 7:1|thirteen
+c|Provinces Ahasuerus reigned over|127|Esther 1:1|an hundred and seven and twenty
+c|Years of the life of Sarah|127|Genesis 23:1|an hundred and seven and twenty
+c|Years of Abraham's life|175|Genesis 25:7|an hundred threescore and fifteen
+c|Joseph's age when he died|110|Genesis 50:26|an hundred and ten
+c|Sons of Gideon|70|Judges 8:30|threescore and ten
+c|Days it took to finish the wall of Jerusalem|52|Nehemiah 6:15|fifty and two
+c|Isaac's age when Esau and Jacob were born|60|Genesis 25:26|threescore
+c|Eli's age when the ark was taken|98|1 Samuel 4:15|ninety and eight
+c|Left in Israel who had not bowed to Baal|7000|1 Kings 19:18|seven thousand
+c|Churches in Asia John wrote to|7|Revelation 1:4|seven
+c|Elders sitting round about the throne|24|Revelation 4:4|four and twenty
+c|Gates of the holy Jerusalem|12|Revelation 21:12|twelve
+c|Prayer points prayed in MFM's 70 Days Prayer and Fasting 2026|1960|@cm6|1,960 prayer points
