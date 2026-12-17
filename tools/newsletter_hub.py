@@ -16,7 +16,9 @@ from pathlib import Path
 
 STATUS_URL = os.environ.get('MFM_NEWSLETTER_STATUS',
                             'https://www.mfmmegaregion2usa.org/.netlify/functions/newsletter-issues')
-TITLE_TAIL = re.compile(r'\s*[—–-]\s*MFM Mega Region 2 Newsletter\s*$')
+TITLE_TAIL = re.compile(r'\s*[—–-]\s*MFM Mega Region 2(?: Newsletter| USA(?:\s*·\s*Issue\s*#\s*\d+)?)\s*$')
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+          'November', 'December']
 
 
 def _meta(t, prop):
@@ -39,6 +41,10 @@ def read_issues(root):
         em = re.search(r'class="mag-eyebrow">\s*Issue\s*#\s*0*%d\s*(?:&middot;|·)\s*([^<]+?)\s*<' % n, t)
         if em:
             month = html.unescape(em.group(1)).strip()
+        if not month:
+            pm = re.match(r'(\d{4})-(\d{2})', _meta(t, 'article:published_time'))
+            if pm:
+                month = '%s %s' % (MONTHS[int(pm.group(2)) - 1], pm.group(1))
         img = _meta(t, 'og:image')
         img = re.sub(r'^https?://[^/]+', '', img) or '/img/newsletter/issue-%d-og.jpg' % n
         out[n] = {'n': n, 'title': title, 'desc': html.unescape(_meta(t, 'og:description')), 'month': month,
