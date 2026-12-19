@@ -988,6 +988,27 @@ window.MFM_EVT = (function () {
     recurring: true
   });
 
+  /* 2d) MFM Burlington, NC — "Night of Encounter and Restoration", every Friday
+         11 PM ET (10 PM CT), in person (branch weekly programme). Source: branch
+         flyer Dawn sent Dec 18 2026 (white overlay text removed). The flyer gives no end
+         time and no "Ministering" line, so no minister is listed. */
+  var friN = ymdU(nextDow(5, '23:59'));
+  A.push({
+    date: friN, endDate: friN, start: friN + 'T23:00', tz: 'America/New_York',
+    title: 'Night of Encounter and Restoration — MFM Burlington',
+    theme: 'Every Friday',
+    time: '11:00 PM ET (10:00 PM CT)',
+    venue: 'MFM Burlington — 511 James Street, Burlington, NC 27217',
+    dateDisplay: 'Every Friday',
+    image: 'img/announcements/burlington-night-of-encounter.jpg',
+    cardPos: '50% 42%',
+    alt: 'Mountain of Fire and Miracles Ministries, Burlington, North Carolina presents Night of Encounter and Restoration, every Friday at 11 PM EST, 511 James Street, Burlington NC.',
+    anchor: 'burlington-night-of-encounter',
+    host: 'MFM Burlington, North Carolina (Breakthrough and Solution Center)',
+    description: 'A night of prayer for encounter and restoration at MFM Burlington every Friday at 11:00 PM Eastern (10:00 PM Central), 511 James Street, Burlington. Everyone is welcome.',
+    recurring: true
+  });
+
   /* 3) Weekend Deliverance at Prayer City — every weekend EXCEPT the first of
         the month (first Saturday = PMCH). Fri 7:00 PM – Sun 2:00 PM CT. */
   (function () {
