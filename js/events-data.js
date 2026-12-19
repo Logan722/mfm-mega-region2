@@ -613,6 +613,24 @@ window.MFM_EVENTS = [
     "badgeStyle": "fire"
   },
   {
+      "date": "2026-12-26",
+      "start": "2026-12-26T10:00",
+      "tz": "America/Chicago",
+      "page": "/events/austin-end-of-year-thanksgiving-2026",
+      "title": "End of the Year Thanksgiving — MFM Austin",
+      "theme": "A joyful end-of-year Thanksgiving service",
+      "time": "10:00 AM CT",
+      "venue": "Church Auditorium, MFM The Lord Has Spoken Branch — 9411 Parkfield Drive, Suite 320, Austin, TX 78758",
+      "host": "MFM Austin, Texas (The Lord Has Spoken Branch)",
+      "image": "img/announcements/austin-end-of-year-thanksgiving-2026.jpg",
+      "cardPos": "50% 28%",
+      "alt": "Mountain of Fire and Miracles Ministries, The Lord Has Spoken Branch — End of the Year Thanksgiving. 26th December, 10 AM CST. Join us for a joyful end-of-year Thanksgiving service. Church Auditorium, 9411 Parkfield Drive, Suite 320, Austin, TX 78758.",
+      "anchor": "austin-end-of-year-thanksgiving-2026",
+      "dateDisplay": "Saturday, December 26, 2026",
+      "description": "MFM Austin (The Lord Has Spoken Branch) closes the year with a joyful Thanksgiving service at 10:00 AM Central in the church auditorium, 9411 Parkfield Drive, Suite 320, Austin. Come and give God thanks for 2026.",
+      "badgeStyle": "gold"
+  },
+  {
     "date": "2026-12-27",
     "start": "2026-12-27T12:00",
     "tz": "America/Chicago",
@@ -947,6 +965,26 @@ window.MFM_EVT = (function () {
     linkLabel: tampaRsvp ? 'RSVP' : '',
     description: 'Whatever you are carrying, you do not have to carry it alone. Every Thursday night: prayer, worship and the Word, with prayers for finances, health and family, and pastoral help on site. Open to all' + (tampaRsvp ? '; reserve your spot on Eventbrite.' : '.'),
     scripture: 'Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.|Psalm 55:22',
+    recurring: true
+  });
+
+  /* 2c) MFM Dallas — "Breakthrough Service", every Thursday 7 PM CT, in person
+         (branch weekly programme). Source: IG @mfmdallastexas flyer, Dec 10 2026
+         (added Dec 13 2026 at Dawn's request). The flyer gives no end time. */
+  var thuD = ymdU(nextDow(4, '21:00'));
+  A.push({
+    date: thuD, endDate: thuD, start: thuD + 'T19:00', tz: 'America/Chicago',
+    title: 'Breakthrough Service — MFM Dallas',
+    theme: 'Every Thursday',
+    time: '7:00 PM CT',
+    venue: 'MFM Dallas — 306 N Greenville Avenue, Richardson, TX 75081',
+    dateDisplay: 'Every Thursday',
+    image: 'img/announcements/dallas-breakthrough-service.jpg',
+    cardPos: '50% 45%',
+    alt: 'MFM Dallas Texas presents: Every Thursday Breakthrough Service, 7 PM CST, 306 N Greenville Ave, Richardson, TX 75081. We hope to see you there.',
+    anchor: 'dallas-breakthrough-service',
+    host: 'MFM Dallas, Texas',
+    description: 'MFM Dallas holds its Breakthrough Service every Thursday at 7:00 PM Central at 306 N Greenville Avenue, Richardson. Everyone is welcome.',
     recurring: true
   });
 
