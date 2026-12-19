@@ -119,7 +119,7 @@
 /gallery-nashville-deliverance-crusade-2026.html  /gallery-nashville-2026  301!
 /gallery-gen218-prayer-conference-2026.html  /gallery-gen218-prayer-conference-2026  301!
 # Technical Crew training site (Dec 19 2026): served from the mfm-tc-training Netlify project
-/crew  /crew/  301!
+/crew  https://mfm-tc-training.netlify.app/  200!
 /crew/*  https://mfm-tc-training.netlify.app/:splat  200!
 # --- build_site.py: legacy .html -> clean URLs (do not edit by hand) ---
 /index.html  /  301!
