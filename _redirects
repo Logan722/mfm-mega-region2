@@ -27,6 +27,10 @@
 /events/nashville-deliverance-crusade.html  /events  301!
 /events/nc-deliverance-crusade  /events  301!
 /events/nc-deliverance-crusade.html  /events  301!
+/events/praise-night-atlanta  /events  301!
+/events/praise-night-atlanta.html  /events  301!
+/events/praise-night-kadosh-rehoboth-2026  /events  301!
+/events/praise-night-kadosh-rehoboth-2026.html  /events  301!
 /events/prayer-battle-7  /events  301!
 /events/prayer-battle-7.html  /events  301!
 /events/resurgence-praise-night  /events  301!
@@ -41,6 +45,8 @@
 /events/thanksgiving-rehoboth-2026.html  /events  301!
 /events/thanksgiving-service  /events  301!
 /events/thanksgiving-service.html  /events  301!
+/events/thanksgiving-sunday-burlington-2026  /events  301!
+/events/thanksgiving-sunday-burlington-2026.html  /events  301!
 /events/women-foundation-fl-august  /events  301!
 /events/women-foundation-fl-august.html  /events  301!
 /events/women-foundation-fl-october  /events  301!
@@ -118,6 +124,9 @@
 /gallery-nashville-deliverance-crusade-2026       /gallery-nashville-2026  301!
 /gallery-nashville-deliverance-crusade-2026.html  /gallery-nashville-2026  301!
 /gallery-gen218-prayer-conference-2026.html  /gallery-gen218-prayer-conference-2026  301!
+# Technical Crew training site (Dec 19 2026): served from the mfm-tc-training Netlify project
+/crew  https://mfm-tc-training.netlify.app/  200!
+/crew/*  https://mfm-tc-training.netlify.app/:splat  200!
 # --- build_site.py: legacy .html -> clean URLs (do not edit by hand) ---
 /index.html  /  301!
 /watch  /live  301!
@@ -176,18 +185,29 @@
 /messages/prayer-for-divine-favor-announce-my-seasons-of-favor.html  /media  301!
 /31-days.html  /31-days  301!
 /about.html  /about  301!
+/bible-quiz/1-corinthians.html  /bible-quiz/1-corinthians  301!
+/bible-quiz/2-corinthians.html  /bible-quiz/2-corinthians  301!
+/bible-quiz/acts.html  /bible-quiz/acts  301!
 /bible-quiz/books-of-the-bible.html  /bible-quiz/books-of-the-bible  301!
 /bible-quiz/deuteronomy.html  /bible-quiz/deuteronomy  301!
+/bible-quiz/ecclesiastes.html  /bible-quiz/ecclesiastes  301!
+/bible-quiz/exodus.html  /bible-quiz/exodus  301!
+/bible-quiz/galatians.html  /bible-quiz/galatians  301!
 /bible-quiz/genesis.html  /bible-quiz/genesis  301!
+/bible-quiz/hebrews.html  /bible-quiz/hebrews  301!
 /bible-quiz/isaiah.html  /bible-quiz/isaiah  301!
 /bible-quiz/jeremiah.html  /bible-quiz/jeremiah  301!
+/bible-quiz/job.html  /bible-quiz/job  301!
 /bible-quiz/john.html  /bible-quiz/john  301!
 /bible-quiz/joshua.html  /bible-quiz/joshua  301!
 /bible-quiz/luke.html  /bible-quiz/luke  301!
 /bible-quiz/mark.html  /bible-quiz/mark  301!
 /bible-quiz/matthew.html  /bible-quiz/matthew  301!
+/bible-quiz/philippians.html  /bible-quiz/philippians  301!
+/bible-quiz/proverbs.html  /bible-quiz/proverbs  301!
 /bible-quiz/psalms.html  /bible-quiz/psalms  301!
 /bible-quiz/revelation.html  /bible-quiz/revelation  301!
+/bible-quiz/romans.html  /bible-quiz/romans  301!
 /bible-quiz.html  /bible-quiz  301!
 /bible-stories/daniel.html  /bible-stories/daniel  301!
 /bible-stories/david.html  /bible-stories/david  301!
@@ -251,6 +271,7 @@
 /declaration/2026-12-04.html  /declaration/2026-12-04  301!
 /declaration/2026-12-05.html  /declaration/2026-12-05  301!
 /declaration/2026-12-06.html  /declaration/2026-12-06  301!
+/events/austin-end-of-year-thanksgiving-2026.html  /events/austin-end-of-year-thanksgiving-2026  301!
 /events/christmas-celebration-resurgence-2026.html  /events/christmas-celebration-resurgence-2026  301!
 /events/command-the-year-2027.html  /events/command-the-year-2027  301!
 /events/cultural-sunday-atlanta.html  /events/cultural-sunday-atlanta  301!
@@ -259,10 +280,7 @@
 /events/gift-exchange-sunday-tampa-2026.html  /events/gift-exchange-sunday-tampa-2026  301!
 /events/ministerial-schools-2027.html  /events/ministerial-schools-2027  301!
 /events/ministers-conference-2027.html  /events/ministers-conference-2027  301!
-/events/praise-night-atlanta.html  /events/praise-night-atlanta  301!
-/events/praise-night-kadosh-rehoboth-2026.html  /events/praise-night-kadosh-rehoboth-2026  301!
 /events/tampa-cross-over-2027.html  /events/tampa-cross-over-2027  301!
-/events/thanksgiving-sunday-burlington-2026.html  /events/thanksgiving-sunday-burlington-2026  301!
 /events.html  /events  301!
 /fire-for-the-week.html  /fire-for-the-week  301!
 /gallery-couples-night-2026.html  /gallery-couples-night-2026  301!
@@ -280,6 +298,7 @@
 /games/bible-imposter-game.html  /games/bible-imposter-game  301!
 /games/bible-quiz.html  /games/bible-quiz  301!
 /games/bible-stories.html  /games/bible-stories  301!
+/games/bible-timeline.html  /games/bible-timeline  301!
 /games/bible-verse-builder.html  /games/bible-verse-builder  301!
 /games/bible-word-connect.html  /games/bible-word-connect  301!
 /games/noahs-pairs.html  /games/noahs-pairs  301!
@@ -293,6 +312,7 @@
 /messages/2027-must-hear-your-voice.html  /messages/2027-must-hear-your-voice  301!
 /messages/a-battle-cry-for-deliverance.html  /messages/a-battle-cry-for-deliverance  301!
 /messages/becoming-a-mother-in-israel-drama-inspired-by-deborah.html  /messages/becoming-a-mother-in-israel-drama-inspired-by-deborah  301!
+/messages/breaking-limitations.html  /messages/breaking-limitations  301!
 /messages/breakthrough-alert-day-1-of-a-new-thing-women-conference.html  /messages/breakthrough-alert-day-1-of-a-new-thing-women-conference  301!
 /messages/citation-and-awards-presentation-thanksgiving-service-2024.html  /messages/citation-and-awards-presentation-thanksgiving-service-2024  301!
 /messages/come-and-see.html  /messages/come-and-see  301!
@@ -351,7 +371,9 @@
 /messages/spiritual-preparation-for-marital-glory-pastor-obatusin.html  /messages/spiritual-preparation-for-marital-glory-pastor-obatusin  301!
 /messages/the-anointing-that-breaks-the-yoke.html  /messages/the-anointing-that-breaks-the-yoke  301!
 /messages/the-invisible-prison-the-pharaoh-behind-your-affliction.html  /messages/the-invisible-prison-the-pharaoh-behind-your-affliction  301!
+/messages/the-lord-shall-fight-for-you.html  /messages/the-lord-shall-fight-for-you  301!
 /messages/the-message-pastor-olumide-oni.html  /messages/the-message-pastor-olumide-oni  301!
+/messages/the-people-the-praise-the-joy.html  /messages/the-people-the-praise-the-joy  301!
 /messages/the-pharaoh-is-not-in-egypt-he-s-in-your-father-s-house.html  /messages/the-pharaoh-is-not-in-egypt-he-s-in-your-father-s-house  301!
 /messages/the-power-to-true-prosperity.html  /messages/the-power-to-true-prosperity  301!
 /messages/the-problem-that-keeps-coming-back-ends-here.html  /messages/the-problem-that-keeps-coming-back-ends-here  301!
@@ -433,6 +455,8 @@
 /photo/couples-night-2026/70.html  /photo/couples-night-2026/70  301!
 /photo/couples-night-2026/71.html  /photo/couples-night-2026/71  301!
 /photo/couples-night-2026/72.html  /photo/couples-night-2026/72  301!
+/photo/couples-night-2026/73.html  /photo/couples-night-2026/73  301!
+/photo/couples-night-2026/74.html  /photo/couples-night-2026/74  301!
 /photo/couples-night-2026/8.html  /photo/couples-night-2026/8  301!
 /photo/couples-night-2026/9.html  /photo/couples-night-2026/9  301!
 /photo/florida/1.html  /photo/florida/1  301!
@@ -827,6 +851,7 @@
 /play/escape.html  /play/escape  301!
 /play/imposter.html  /play/imposter  301!
 /play/live.html  /play/live  301!
+/play/more.html  /play/more  301!
 /play/pairs.html  /play/pairs  301!
 /play/story.html  /play/story  301!
 /play/tline.html  /play/tline  301!
@@ -841,6 +866,7 @@
 /reach-out/prayer.html  /reach-out/prayer  301!
 /reach-out/testimony.html  /reach-out/testimony  301!
 /reach-out.html  /reach-out  301!
+/stories/caleb-1.html  /stories/caleb-1  301!
 /stories/christmas-1.html  /stories/christmas-1  301!
 /stories/daniel-1.html  /stories/daniel-1  301!
 /stories/daniel-2.html  /stories/daniel-2  301!
@@ -853,6 +879,9 @@
 /stories/ebedmelech-1.html  /stories/ebedmelech-1  301!
 /stories/elijah-1.html  /stories/elijah-1  301!
 /stories/elijah-2.html  /stories/elijah-2  301!
+/stories/esther-1.html  /stories/esther-1  301!
+/stories/esther-2.html  /stories/esther-2  301!
+/stories/furnace-1.html  /stories/furnace-1  301!
 /stories/jericho-1.html  /stories/jericho-1  301!
 /stories/joseph-1.html  /stories/joseph-1  301!
 /stories/joseph-2.html  /stories/joseph-2  301!

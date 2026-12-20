@@ -26,7 +26,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/.netlify/') === 0 || url.pathname.indexOf('/admin') === 0) return;
+  if (url.pathname.indexOf('/.netlify/') === 0 || url.pathname.indexOf('/admin') === 0 || url.pathname.indexOf('/crew') === 0) return;
   if (req.headers.has('range')) return;            /* media byte ranges: let the browser handle them */
   var isPage = req.mode === 'navigate';
   if (url.search && !isPage) return;               /* versioned assets live in the HTTP cache */
