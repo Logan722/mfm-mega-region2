@@ -590,6 +590,36 @@ window.MFM_EVENTS = [
     "badgeStyle": "gold"
   },
   {
+    "date": "2026-12-24",
+    "endDate": "2026-12-30",
+    "start": "2026-12-24T20:00",
+    "tz": "America/Chicago",
+    "page": "/events/pray-your-way-americas-youth-2027",
+    "title": "Pray Your Way into 2027 — MFM Americas & Caribbean Youths",
+    "theme": "A week of prayer, worship and renewal",
+    "time": "8:00 PM CT every evening",
+    "venue": "Online — Instagram Live @mfmamericasyouth",
+    "host": "MFM Americas and Caribbean Youths",
+    "image": "img/announcements/pray-your-way-americas-youth-2027.jpg",
+    "cardPos": "50% 22%",
+    "alt": "MFM Americas and Caribbean Youths invites you to Pray Your Way into 2027, a week of prayer, worship and renewal. Every evening: 10 PM AST, 9 PM EST, 8 PM CST, 7 PM MST, 6 PM PST. IG Live @mfmamericasyouth. December 24–30.",
+    "anchor": "pray-your-way-americas-youth-2027",
+    "link": "https://www.instagram.com/mfmamericasyouth/",
+    "linkLabel": "Join on Instagram Live",
+    "dateDisplay": "Thursday, December 24 – Wednesday, December 30, 2026",
+    "dateLines": [
+      "Dec 24–30 · every evening",
+      "8 PM CT · 9 PM ET"
+    ],
+    "description": "MFM Americas and Caribbean Youths invite youth and young adults to pray their way into 2027: a week of prayer, worship and renewal, live on Instagram every evening from December 24 to 30. It starts at 8:00 PM Central (9:00 PM Eastern, 10:00 PM Atlantic, 7:00 PM Mountain, 6:00 PM Pacific) on @mfmamericasyouth.",
+    "features": [
+      "Prayer, worship and renewal",
+      "Live on Instagram every evening",
+      "For youth and young adults"
+    ],
+    "badgeStyle": "fire"
+  },
+  {
     "date": "2026-12-26",
     "start": "2026-12-26T17:00",
     "tz": "America/Chicago",
