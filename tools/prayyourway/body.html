@@ -1,0 +1,194 @@
+<main id="content" class="pyw">
+<style>
+.pyw{--pn:#142240;--pd:#0b1328;--pg:#c9952c;--pg2:#e8b64a;--pf:#e85d26;--pc:#f7f4ee}
+.pyw-hero{background:radial-gradient(120% 90% at 50% 0%,#22355f 0%,#142240 45%,#0b1328 100%);color:#fff;text-align:center;padding:clamp(130px,14vw,170px) 20px clamp(44px,7vw,80px);position:relative;overflow:hidden}
+.pyw-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%,rgba(232,93,38,.28),transparent 70%);pointer-events:none}
+.pyw-hero>*{position:relative}
+.pyw-pill{display:inline-block;background:var(--pf);color:#fff;font-weight:700;letter-spacing:.14em;font-size:13px;padding:8px 18px;border-radius:999px;text-transform:uppercase}
+.pyw-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(44px,9vw,92px);line-height:1.02;margin:22px 0 14px}
+.pyw-hero h1 em{font-style:normal;color:var(--pg2)}
+.pyw-hero p{max-width:620px;margin:0 auto;font-size:clamp(16px,2.4vw,20px);color:#dfe5f2;line-height:1.55}
+.pyw-count{display:flex;gap:10px;justify-content:center;margin-top:28px}
+.pyw-count div{background:rgba(255,255,255,.08);border:1px solid rgba(232,182,74,.35);border-radius:14px;padding:12px 0;width:78px}
+.pyw-count b{display:block;font-family:var(--serif);font-size:30px;font-weight:700}
+.pyw-count span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c8d0e2}
+.pyw-countlab{margin-top:26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pg2);font-weight:700}
+.pyw-sec{padding:clamp(40px,7vw,80px) 20px}
+.pyw-sec.cream{background:var(--pc)}
+.pyw-in{max-width:860px;margin:0 auto}
+.pyw-eye{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pf)}
+.pyw-sec h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,5.4vw,46px);line-height:1.08;color:var(--pn);margin:10px 0 18px}
+.pyw-lead{font-size:18px;line-height:1.6;color:#3b4660;margin:0 0 22px}
+.pyw-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}
+.pyw-meta div{background:#fff;border:1px solid #dcd7ce;border-radius:14px;padding:14px 16px}
+.pyw-meta small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#667085;font-weight:700}
+.pyw-meta b{font-family:var(--serif);font-size:21px;color:var(--pn)}
+.pyw-pt{background:var(--pn);color:#fff;border-radius:18px;padding:22px 22px 24px;margin:0 0 14px;position:relative}
+.pyw-pt small{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--pg2);text-transform:uppercase}
+.pyw-pt p{font-family:var(--serif);font-size:clamp(20px,3.6vw,26px);line-height:1.35;margin:10px 0 0}
+.pyw-pt p b{color:#ff8a45;font-family:var(--sans);font-weight:800;letter-spacing:.01em}
+.pyw-btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.pyw-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:15px 24px;font-weight:700;font-size:16px;border:2px solid var(--pn);color:var(--pn);background:transparent;cursor:pointer;text-decoration:none;font-family:var(--sans);min-height:52px}
+.pyw-btn.fire{background:var(--pf);border-color:var(--pf);color:#fff}
+.pyw-btn.done{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+.pyw-btn.wa{background:#128c4b;border-color:#128c4b;color:#fff}
+.pyw-note{font-size:14px;color:#667085;margin-top:16px;line-height:1.5}
+.pyw-track{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0 6px}
+.pyw-track span{min-width:0;aspect-ratio:1;border-radius:50%;border:2px solid #cfc8ba;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#8a8474;background:#fff}
+.pyw-track span.pw-on{background:var(--pg);border-color:var(--pg);color:#fff}
+.pyw-track span.pw-today{border-color:var(--pf);color:var(--pf)}
+.pyw-video{aspect-ratio:9/16;max-width:300px;margin:0 auto;border-radius:20px;background:linear-gradient(180deg,#22355f,#0b1328);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.pyw-video{border:0;cursor:pointer;font:inherit;width:100%;overflow:hidden}.pyw-video[hidden]{display:none}.pyw-video.on{padding:0;cursor:default}.pyw-video iframe{width:100%;height:100%;border:0;display:block}.pyw-two.pw-one{grid-template-columns:1fr;max-width:640px}
+.pyw-video i{width:64px;height:64px;border-radius:50%;background:var(--pf);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;margin-bottom:14px}
+.pyw-two{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.pyw-days{display:grid;gap:10px}
+.pyw-day{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid #dcd7ce;border-radius:16px;padding:14px 16px}
+.pyw-day.pw-today{border:2px solid var(--pf)}
+.pyw-day .n{width:56px;height:56px;border-radius:14px;background:var(--pn);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:22px;line-height:1}
+.pyw-day .n small{font-family:var(--sans);font-size:9px;letter-spacing:.14em;font-weight:700;color:var(--pg2);margin-bottom:3px}
+.pyw-day h3{font-family:var(--serif);font-size:18px;line-height:1.2;color:var(--pn);margin:0 0 4px}
+.pyw-day p{margin:0;font-size:13.5px;color:#667085;line-height:1.4}
+.pyw-day .st{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8474;white-space:nowrap}
+.pyw-day.pw-today .st{color:var(--pf)}.pyw-day.pw-past .st{color:#1f7a4a}
+.pyw-card{background:#fff;border:1px solid #dcd7ce;border-radius:18px;padding:24px}
+.pyw-card h3{font-family:var(--serif);font-size:24px;color:var(--pn);margin:0 0 10px}
+.pyw-card p{font-size:16.5px;line-height:1.6;color:#3b4660;margin:0 0 12px}
+.pyw-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pyw-navy{background:var(--pn);color:#fff}
+.pyw-navy h2{color:#fff}.pyw-navy .pyw-lead{color:#dfe5f2}
+.pyw-navy .pyw-card{background:rgba(255,255,255,.06);border-color:rgba(232,182,74,.3)}
+.pyw-navy .pyw-card h3{color:#fff}.pyw-navy .pyw-card p{color:#dfe5f2}
+.pyw-navy .pyw-btn{border-color:#fff;color:#fff}.pyw-navy .pyw-btn.fire{border-color:var(--pf)}
+#pywPray{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#22355f,#0b1328 70%);color:#fff;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+#pywPray.open{display:flex}
+#pywPray small{letter-spacing:.2em;font-weight:700;color:var(--pg2);font-size:13px}
+#pywPray p{font-family:var(--serif);font-size:clamp(26px,6vw,44px);line-height:1.3;max-width:760px;margin:22px 0}
+#pywPray p b{color:#ff8a45;font-family:var(--sans);font-weight:800}
+#pywPray .ring{font-family:var(--serif);font-size:54px;font-weight:700;width:150px;height:150px;border-radius:50%;border:8px solid var(--pf);display:flex;align-items:center;justify-content:center;margin:8px 0 26px}
+#pywPray .x{position:absolute;top:18px;right:18px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;min-width:48px;min-height:48px}
+@media(max-width:720px){.pyw-two,.pyw-grid{grid-template-columns:1fr}.pyw-meta{grid-template-columns:1fr}.pyw-day{grid-template-columns:56px 1fr}.pyw-day .st{grid-column:2}.pyw-count div{width:70px}.pyw-btn{width:100%}}
+</style>
+
+<section class="pyw-hero">
+  <span class="pyw-pill">December 24 to 31</span>
+  <h1>Pray Your Way<br>into <em>2027.</em></h1>
+  <p>Eight days of prayer to close the year, then we cross over together. Pray along with us every day, wherever you are.</p>
+  <div class="pyw-countlab" id="pywCountLab">Day 1 begins in</div>
+  <div class="pyw-count" id="pywCount"><div><b id="cd">0</b><span>Days</span></div><div><b id="ch">0</b><span>Hours</span></div><div><b id="cm">0</b><span>Mins</span></div><div><b id="cs">0</b><span>Secs</span></div></div>
+</section>
+
+<section class="pyw-sec cream"><div class="pyw-in">
+  <span class="pyw-eye" id="pywTodayEye">Today · Day 1 of 8</span>
+  <h2 id="pywTheme">I Must Touch the Hem of His Garment</h2>
+  <div class="pyw-meta"><div><small>Read today</small><b id="pywRead">Luke 8</b></div><div><small>Confess today</small><b id="pywConf">Isaiah 41:13</b></div></div>
+  <div class="pyw-two">
+    <div>
+      <div id="pywPts"></div>
+      <div class="pyw-btns">
+        <button class="pyw-btn fire" id="pywStart" type="button">Pray these with a timer</button>
+        <button class="pyw-btn" id="pywDone" type="button">I prayed today</button>
+      </div>
+      <p class="pyw-note">These are 3 of today's 14 prayer points from the Pray Your Way into 2027 booklet by Dr. D. K. Olukoya. Pray all 14 from your booklet.</p>
+    </div>
+    <button class="pyw-video" id="pywVid" type="button" hidden><i>&#9654;</i><b>Today's 45 second pray-along</b><span style="font-size:13px;color:#c8d0e2;margin-top:8px">Tap to play</span></button>
+  </div>
+</div></section>
+
+<section class="pyw-sec"><div class="pyw-in">
+  <span class="pyw-eye">Your 8 days</span>
+  <h2>Don't miss a day.</h2>
+  <p class="pyw-lead" id="pywStreak">Tap "I prayed today" each day and watch your eight days fill up.</p>
+  <div class="pyw-track" id="pywTrack"></div>
+  <div class="pyw-btns"><a class="pyw-btn wa" id="pywWa" href="#">Send to someone on WhatsApp</a><a class="pyw-btn" id="pywIcs" href="#">Remind me every day</a></div>
+  <div style="height:34px"></div>
+  <div class="pyw-days" id="pywDays"></div>
+</div></section>
+
+<section class="pyw-sec cream"><div class="pyw-in">
+  <span class="pyw-eye">From today's reading</span>
+  <h2 id="pywRefT">She pressed through the crowd.</h2>
+  <p class="pyw-lead" id="pywRef">In Luke 8 a woman who had bled for twelve years, and spent all she had on doctors, pushes through a crowd to touch the edge of Jesus' garment. Many people were touching Him that day. Only one touched Him with faith, and power went out to her. As this year closes, don't just stand in the crowd. Press in. Your touch can still stop what has drained you for years.</p>
+  <div class="pyw-btns"><a class="pyw-btn" href="/play">Take today's Bible quiz</a></div>
+</div></section>
+
+<section class="pyw-sec"><div class="pyw-in"><div class="pyw-grid">
+  <div class="pyw-card"><h3>Get your booklet</h3><p>Each day has 14 prayer points, a Bible reading, a hymn and confessions. They are all in the Pray Your Way into 2027 booklet.</p><p><b>Get your copy from your branch pastor or regional pastor.</b></p><a class="pyw-btn" href="/branches">Find your branch</a></div>
+  <div class="pyw-card"><h3>Need prayer?</h3><p>Send us your prayer request and our team will stand with you. If God has answered, tell us and encourage someone else.</p><div class="pyw-btns" style="margin-top:8px"><a class="pyw-btn" href="/reach-out/prayer">Request prayer</a><a class="pyw-btn" href="/reach-out/testimony">Share a testimony</a></div></div>
+</div></div></section>
+
+<section class="pyw-sec pyw-navy"><div class="pyw-in">
+  <span class="pyw-eye" style="color:var(--pg2)">Thursday, December 31</span>
+  <h2>Cross over with us.</h2>
+  <p class="pyw-lead">On the last night of the year we gather for the Cross-Over Night Prayer Meeting and Prosperity Night. Come with your booklet.</p>
+  <div class="pyw-grid">
+    <div class="pyw-card"><h3>MFM Tampa</h3><p>Thursday, December 31 · 10:00 PM ET<br>4618 North Florida Avenue, Tampa, FL 33603</p></div>
+    <div class="pyw-card"><h3>Your branch</h3><p>Every branch holds its own Cross-Over service. Check with your branch for its time.</p><a class="pyw-btn" href="/branches">Find your branch</a></div>
+  </div>
+</div></section>
+
+<div id="pywPray" role="dialog" aria-modal="true" aria-label="Pray with a timer"><button class="x" id="pywX" type="button" aria-label="Close">&times;</button><small id="ppK">PRAYER POINT 1 OF 3</small><p id="ppT"></p><div class="ring" id="ppR">1:00</div><button class="pyw-btn fire" id="ppN" type="button" style="border-color:#e85d26">Next prayer point</button></div>
+
+<script>
+(function(){
+var J="in the name of Jesus.";
+var D=[
+{d:"2026-12-24",w:"Thu, Dec 24",t:"I Must Touch the Hem of His Garment",r:"Luke 8",c:"Isaiah 41:13",p:[["Every wind of sickness unto death launched against me,","backfire,","in Jesus' name."],["Any satanic label on my forehead, blood of Jesus,","wipe it off,","in Jesus' name."],["Witchcraft strong man of satanic delay standing in my way,","fall","and rise no more, "+J]]},
+{d:"2026-12-25",w:"Fri, Dec 25",t:"Wicked Elders Must Expire",r:"Ezekiel 11",c:"Psalm 37:20",p:[["Any cloud of darkness assigned to delay my breakthroughs,","clear away,",J],["Witchcraft sacrifice offered to delay my blessings,","be consumed by fire,",J],["Every satanic cord pulling my life backwards,","lose your hold,",J]]},
+{d:"2026-12-26",w:"Sat, Dec 26",t:"Swallowing the Serpents of the Magicians",r:"Exodus 7",c:"Psalm 21:9",p:[["O God,","arise","and defend Your interest in my life, "+J],["O Lord,","silence","the accuser of my destiny, "+J],["O Lord, let Your mercy","rewrite","my ugly story, "+J]]},
+{d:"2026-12-27",w:"Sun, Dec 27",t:"Destroying the Altars of Darkness",r:"Judges 6",c:"Numbers 23:23",p:[["O Lord, perform my requests","by Your fire,",J],["O Lord,","rain down","Your revival fire in my life, "+J],["O Lord, turn my life into a","mysterious wonder,",J]]},
+{d:"2026-12-28",w:"Mon, Dec 28",t:"O Heavens, Fight for Me",r:"Judges 5",c:"Psalm 35:1",p:[["O you, stubborn battles,","your end has come;","receive the judgement of God's fire, "+J],["My enemies","shall not prosper","in their mischievous devices against my destiny, "+J],["O Lord, let my harvest be","unstoppable,",J]]},
+{d:"2026-12-29",w:"Tue, Dec 29",t:"Recovery by Fire",r:"1 Samuel 30",c:"Joel 2:25-26",p:[["O Lord, let depression and disappointment","reject my address,",J],["O Rock of Ages,","crush to pieces","the battles overwhelming me, "+J],["O Lord,","catapult me","from the pit of the enemies to the palace of overflow, "+J]]},
+{d:"2026-12-30",w:"Wed, Dec 30",t:"O God, Arise and Multiply My Joy",r:"Psalm 30",c:"John 15:11",p:[["You, overwhelming situations meant to end my life,","be reversed now,","in Jesus' name."],["By the power in the blood of Jesus, I","overtake","my overtakers, "+J],["I receive the grace to be","ten times bigger,","by fire and by thunder, "+J]]},
+{d:"2026-12-31",w:"Thu, Dec 31",t:"Cross-Over Night: Prosperity Prayers",r:"The Prosperity confessions",c:"Deuteronomy 8:18",p:[["O heavens over my prosperity,","open by fire,",J],["Foundational poverty,","die,",J],["O star of my destiny,","arise and shine","this year, "+J]]}];
+var R=[
+["She pressed through the crowd.","In Luke 8 a woman who had bled for twelve years, and spent all she had on doctors, pushes through a crowd to touch the edge of Jesus' garment. Many people were touching Him that day. Only one touched Him with faith, and power went out to her. As this year closes, don't just stand in the crowd. Press in. Your touch can still stop what has drained you for years."],
+["God saw the meeting at the gate.","In Ezekiel 11 the prophet is shown twenty-five leaders at the gate of the temple, men who \"devise mischief, and give wicked counsel\" over the city. They thought nobody saw them. God did, and He answered. Then He made His people a promise: \"I will give them one heart, and I will put a new spirit within you.\" Whatever was decided against you in secret, God has the last word over it today."],
+["Aaron's rod swallowed up their rods.","In Exodus 7 Aaron throws down his rod before Pharaoh and it becomes a serpent. Pharaoh's magicians do the same with their enchantments. It looks like a match until \"Aaron's rod swallowed up their rods.\" The enemy may copy the sign, but he cannot match the power behind it. What God has put in your hand is greater than everything raised against you."],
+["Pull down the altar first.","In Judges 6 Gideon is hiding from the Midianites when the angel calls him a \"mighty man of valour.\" Before he leads any army, God sends him home to throw down his father's altar of Baal and build an altar to the Lord in its place. Then the Spirit of the Lord comes upon him. Some victories begin at home, with the altar that has to come down."],
+["The stars fought from heaven.","Judges 5 is the song Deborah and Barak sang after a battle Israel should have lost to Sisera's nine hundred iron chariots. \"They fought from heaven; the stars in their courses fought against Sisera,\" and the river Kishon swept the enemy away. When heaven joins your battle, the numbers against you stop mattering. Ask God to fight for you today."],
+["Pursue, overtake, recover all.","In 1 Samuel 30 David comes home to Ziklag and finds it burned, with every wife and child taken. He and his men weep until they have no more power to weep. Then \"David encouraged himself in the LORD his God\" and asked what to do. The answer was \"Pursue: for thou shalt surely overtake them, and without fail recover all.\" And David recovered all. The year is not over. Ask, then pursue."],
+["Joy cometh in the morning.","Psalm 30 is the song of a man God lifted up when it looked finished. \"Weeping may endure for a night, but joy cometh in the morning.\" He ends it this way: \"Thou hast turned for me my mourning into dancing.\" One more night stands between you and a new year. Whatever 2026 held, let your last word of this year be thanks."],
+["It is He that giveth thee power.","Tonight's confession is Deuteronomy 8:18: \"But thou shalt remember the LORD thy God: for it is he that giveth thee power to get wealth.\" Prosperity in Scripture begins with remembering who gave the strength, the open door and the idea. As you cross over, carry that with you into 2027. Bring your booklet to the cross-over service at your branch and pray the Prosperity points with the church."]];
+var q=new URLSearchParams(location.search),now=function(){return q.get('now')?new Date(q.get('now')):new Date()};
+function ymd(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(now())}
+var today=ymd(),idx=-1;D.forEach(function(x,i){if(x.d<=today)idx=i});
+var before=idx<0,after=today>"2026-12-31",cur=before?0:idx;
+var $=function(i){return document.getElementById(i)};
+function ptHtml(p){return p[0]+' <b>'+p[1].toUpperCase()+'</b> '+p[2]}
+var x=D[cur];
+/* the day's pray-along = that day's YouTube Short, shown only once it is public (4 PM CT on its day; Day 7 at 10 AM) */
+var V=[["JOZXAD6zRyI","2026-12-24T16:00:00-06:00"],["gLeonYdTD2U","2026-12-25T16:00:00-06:00"],["SMmziOAP-B4","2026-12-26T16:00:00-06:00"],["lfwFQ1wOpRo","2026-12-27T16:00:00-06:00"],["kPw9KN9FXmU","2026-12-28T16:00:00-06:00"],["22c8eYWI1DY","2026-12-29T16:00:00-06:00"],["O7Rpi5xBOiU","2026-12-30T10:00:00-06:00"],["b3WZ62IO6lk","2026-12-31T16:00:00-06:00"]];
+(function(){var b=$('pywVid'),v=V[cur];
+  if(before||now()<new Date(v[1])){b.parentNode.classList.add('pw-one');return}
+  b.hidden=false;b.onclick=function(){if(b.classList.contains('on'))return;b.classList.add('on');
+    b.innerHTML='<iframe title="Pray Your Way Into 2027, Day '+(cur+1)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0"></iframe>'};
+})();
+$('pywTodayEye').textContent=(before?'Starts Thursday · ':'Today · ')+'Day '+(cur+1)+' of 8';
+$('pywRefT').textContent=R[cur][0];$('pywRef').textContent=R[cur][1];$('pywTheme').textContent=x.t;$('pywRead').textContent=x.r;$('pywConf').textContent=x.c;
+$('pywPts').innerHTML=x.p.map(function(p,i){return '<div class="pyw-pt"><small>Prayer point '+(i+1)+' of 3</small><p>'+ptHtml(p)+'</p></div>'}).join('');
+var KEY='pyw2027',done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function paint(){
+ $('pywTrack').innerHTML=D.map(function(d,i){return '<span class="'+(done[d.d]?'pw-on':'')+(i===cur&&!before?' pw-today':'')+'">'+(done[d.d]?'&#10003;':(i+1))+'</span>'}).join('');
+ var n=Object.keys(done).length;if(n)$('pywStreak').textContent='You have prayed '+n+' of 8 days. Keep going.';
+ var b=$('pywDone');if(done[x.d]){b.textContent='\u2713 Prayed today';b.className='pyw-btn done'}
+ $('pywDays').innerHTML=D.map(function(d,i){var st=i<cur||(i===cur&&after)?'past':(i===cur&&!before?'today':'next');
+  return '<div class="pyw-day pw-'+st+'"><div class="n"><small>DAY</small>'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+d.w+' · Read '+d.r+' · Confess '+d.c+'</p></div><div class="st">'+(st==='today'?'Today':st==='past'?(done[d.d]?'Prayed \u2713':'Open'):'Opens '+d.w.split(', ')[1])+'</div></div>'}).join('')}
+paint();
+$('pywDone').onclick=function(){if(before)return;done[x.d]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()};
+var url='https://mfmmegaregion2usa.org/pray-your-way';
+$('pywWa').href='https://wa.me/?text='+encodeURIComponent('Pray Your Way into 2027 with MFM Mega Region 2. Day '+(cur+1)+': '+x.t+'. Three prayer points, a timer and the Bible reading for today: '+url);
+$('pywIcs').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:pyw2027@mfmmegaregion2usa.org\r\nDTSTART;TZID=America/Chicago:20261224T060000\r\nDURATION:PT15M\r\nRRULE:FREQ=DAILY;COUNT=8\r\nSUMMARY:Pray Your Way into 2027\r\nDESCRIPTION:Today\'s prayer points: '+url+'\r\nEND:VEVENT\r\nEND:VCALENDAR');
+$('pywIcs').setAttribute('download','pray-your-way-2027.ics');
+function tick(){var t=before?new Date('2026-12-24T00:00:00-06:00'):new Date('2027-01-01T00:00:00-06:00'),s=Math.max(0,Math.floor((t-now())/1000));
+ $('pywCountLab').textContent=before?'Day 1 begins in':'2027 begins in';
+ $('cd').textContent=Math.floor(s/86400);$('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);$('cs').textContent=s%60}
+tick();if(!q.get('now'))setInterval(tick,1000);
+var pi=0,left=60,iv=null;
+function show(){var p=x.p[pi];$('ppK').textContent='PRAYER POINT '+(pi+1)+' OF 3';$('ppT').innerHTML=ptHtml(p);left=60;ring();$('ppN').textContent=pi<2?'Next prayer point':'Amen. Finish';clearInterval(iv);iv=setInterval(function(){left--;ring();if(left<=0)clearInterval(iv)},1000)}
+function ring(){$('ppR').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+$('pywStart').onclick=function(){pi=0;$('pywPray').classList.add('open');show()};
+$('ppN').onclick=function(){if(pi<2){pi++;show()}else{clearInterval(iv);$('pywPray').classList.remove('open');$('pywDone').click()}};
+$('pywX').onclick=function(){clearInterval(iv);$('pywPray').classList.remove('open')};
+})();
+</script>
+</main>

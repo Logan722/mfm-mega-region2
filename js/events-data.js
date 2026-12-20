@@ -567,26 +567,28 @@ window.MFM_EVENTS = [
   {
     "date": "2026-12-24",
     "endDate": "2026-12-31",
-    "tz": "America/New_York",
-    "page": "/events/tampa-cross-over-2027",
-    "title": "Pray Your Way to 2027 & Cross Over — MFM Tampa",
-    "theme": "Cross Over into 2027",
-    "venue": "MFM Tampa — 4618 North Florida Avenue, Tampa, FL 33603",
-    "host": "MFM Tampa, Florida Regional Headquarters",
-    "image": "img/announcements/tampa-cross-over-2027.jpg",
-    "cardPos": "50% 84%",
-    "alt": "Mountain of Fire and Miracles Ministries, Tampa Florida Regional Headquarters — December Activities. Pray Your Way to 2027 begins December 24. Cross Over into 2027: 10 PM in the church hall.",
-    "anchor": "tampa-cross-over-2027",
+    "tz": "America/Chicago",
+    "page": "/pray-your-way",
+    "link": "https://mfmmegaregion2usa.org/pray-your-way",
+    "linkLabel": "Pray along each day",
+    "title": "Pray Your Way Into 2027 & Prosperity Night",
+    "theme": "8 Days of Prayer",
+    "venue": "Every MFM Mega Region 2 branch, and at home with your booklet",
+    "host": "MFM Mega Region 2 USA",
+    "image": "img/announcements/pray-your-way-2027.jpg",
+    "cardPos": "50% 46%",
+    "alt": "MFM Mega Region 2 USA. 8 Days of Prayer: Pray Your Way Into 2027 and Prosperity Night. Pray daily December 24 to 31 with your prayer booklet. Cross-Over Night Thursday, December 31 at your branch.",
+    "anchor": "pray-your-way-2027",
     "dateDisplay": "December 24–31, 2026",
     "dateLines": [
-      "Pray Your Way to 2027 · Dec 24–31",
-      "Cross Over · Thu, Dec 31 · 10 PM ET"
+      "Pray daily · Dec 24–31",
+      "Cross-Over Night · Thu, Dec 31 · at your branch"
     ],
     "schedule": [
-      { "label": "Part 1 — Pray Your Way to 2027", "when": "December 24–31, 2026" },
-      { "label": "Part 2 — Cross Over into 2027", "when": "Thursday, December 31, 2026 · 10:00 PM ET" }
+      { "label": "Pray Your Way Into 2027", "when": "December 24–31, 2026 · daily, with your booklet" },
+      { "label": "Cross-Over & Prosperity Night", "when": "Thursday, December 31, 2026 · at your branch" }
     ],
-    "description": "MFM Tampa prays its way into the new year from December 24 to 31, then crosses over into 2027 together in the church hall on the last night of the year.",
+    "description": "Eight days of prayer to close the year. Pray each day's points from the Pray Your Way Into 2027 booklet, follow along on our Pray Your Way page, then cross over into 2027 with your branch on the last night of the year. Get your booklet from your branch pastor or regional pastor.",
     "badgeStyle": "gold"
   },
   {
