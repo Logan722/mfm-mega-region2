@@ -7,13 +7,14 @@
 (function () {
   var X = window.PG, W = window.GOTW; if (!X || !X.lib || !W) return;
   var L = X.lib, esc = X.esc, ls = X.ls, fmt = X.fmt, G = W.G, ICON = W.ICON;
-  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch', 'more'];
+  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch', 'more', 'said'];
 
   /* ---------------------------------------------------------------- how to play */
   X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book.'];
   X.HOW.tline = ['You get the events of a Bible story, out of order.', 'Tap two cards to swap them until they are in the order they happened, then press Check.', 'Green cards are in the right place. Fewer checks = more points. Every card shows where it comes from.'];
   X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Every word you get right adds points straight away; longer words are worth more. Letters you show earn nothing. One new puzzle a day for each level.'];
   X.HOW.more = ['Two cards, each with something the Bible counts: years, people, days. A few come from the ministry.', 'Tap the card with the bigger number. On Challenge, read the question: sometimes it asks which is less.', 'Then see both numbers and read the verse (KJV). Right answers in a row earn a bonus.'];
+  X.HOW.said = ['A line from the Bible (KJV) appears on the card. A few are verses the ministry stands on.', 'Tap the person who said it: two choices on Easy, three on Normal, four on Challenge.', 'Then read the verse and who it was said to. Right answers in a row earn a bonus.'];
   X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
 
   /* ---------------------------------------------------------------- levels (same four in every new game) */
@@ -294,6 +295,92 @@
       rank: s.right === s.n ? 'Every one right!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every number comes from a verse you can read again. Best run: ' + s.best + ' in a row.',
       k: 'More or Less · ' + LV[s.lv].name, shareTitle: 'More or Less (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
       againLabel: 'Play again', again: function () { mlStart(s.lv, null); } });
+  }
+
+  /* ================================================================ Who Said It? (Play & Grow Studio, Dec 23 2026; Game of the Week Jan 11 2027)
+     A line from the KJV appears; tap who said it (2 choices on Easy, 3 on Normal, 4 on Challenge), then read the verse and who it was said to.
+     Every card carries its KJV verse (js/games/said.json, built and checked by tools/bank/gen/gen_said.py). */
+  var WS_N = 8, WS_T = { e: 0, n: 20, c: 12 }, WS_K = { e: 2, n: 3, c: 4 }, WS_POOL = { e: ['e'], n: ['e', 'n'], c: ['n', 'c'] };
+  X.games.said = function () { intro('said', function (lv) { wsStart(lv, null); }, function (o) { wsStart(o.T.opt.lv, o); }, 'Play 8 quotes', { perLabel: 'Quotes per team', pers: [2, 3, 5] }, function (n) { wsStart(window.PGL.cfg('said', n).lv, null, n); }); };
+  function wsPick(d, lv, n) {
+    /* each speaker once a round; from Normal up one card is a verse the ministry stands on */
+    var pool = L.shuffle(d.filter(function (x) { return WS_POOL[lv].indexOf(x.l) >= 0; })), out = [], who = {};
+    if (lv !== 'e') { var m = pool.filter(function (x) { return x.m; })[0]; if (m) { out.push(m); who[m.w] = 1; } }
+    for (var i = 0; i < pool.length && out.length < n; i++) if (!pool[i].m && !who[pool[i].w]) { who[pool[i].w] = 1; out.push(pool[i]); }
+    return L.shuffle(out).map(function (c) { return { c: c, o: L.shuffle([c.w].concat(L.shuffle(c.o.slice()).slice(0, WS_K[lv] - 1))) }; });
+  }
+  function wsStart(lv, team, lvn) {
+    L.loadingCard();
+    L.load('said').then(function (d) {
+      var list, c = lvn && window.PGL ? window.PGL.cfg('said', lvn) : null;
+      if (team) { var T = team.T; if (!T.wsList || T.turn === 0) T.wsList = wsPick(d, lv, T.per * T.teams.length); list = [T.wsList[T.turn % T.wsList.length]]; }   /* one quote a turn */
+      else list = wsPick(d, lv, c ? c.items : WS_N);
+      L.setS({ lvl: lvn || 0, c: c, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Who Said It? · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [], run: 0, best: 0 });
+      wsNext();
+    }, L.loadFail);
+  }
+  function wsNext() {
+    var s = L.S(); s.p = s.list[s.i]; s.over = false; s.pick = -1; s.t0 = Date.now(); s.phase = 'ws'; s.ans = s.p.o.indexOf(s.p.c.w);
+    wsFrame(); L.clearAll();
+    if (WS_T[s.lv]) L.every(function () {
+      var left = WS_T[s.lv] - (Date.now() - s.t0) / 1000, bar = document.querySelector('#play-app .ws .em-time i'), tx = document.querySelector('#play-app .ws .em-time b');
+      if (bar) bar.style.width = Math.max(0, left / WS_T[s.lv] * 100) + '%'; if (tx) tx.textContent = Math.max(0, Math.ceil(left));
+      if (left <= 0 && !s.over) { L.clearAll(); wsDone(-1); }
+    }, 200);
+  }
+  function wsWorth(s) {   /* 100 for the right speaker, up to 50 for speed on the timed levels, up to 50 for a run of right answers */
+    var t = WS_T[s.lv], left = t ? Math.max(0, t - (Date.now() - s.t0) / 1000) : 0;
+    return pts(s.lv, 100 + (t ? Math.round(50 * left / t) : 0) + Math.min(50, 10 * s.run));
+  }
+  function wsFrame() {
+    var s = L.S(), t = WS_T[s.lv], c = s.p.c;
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng ws">' + L.helpBtn('said') +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Who Said It?') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p>' +
+      '<p class="ws-h">Who said it?</p>' +
+      (t ? '<div class="em-time" aria-hidden="true"><span><i' + (s.over ? ' style="width:' + Math.round((s.leftAt || 0) / t * 100) + '%"' : '') + '></i></span><b>' + (s.over ? Math.ceil(s.leftAt || 0) : t) + '</b></div>' : '') +
+      '<blockquote class="ws-q"><span>&ldquo;' + esc(c.q) + '&rdquo;</span></blockquote>' +
+      '<div class="ws-opts k' + s.p.o.length + '">' + s.p.o.map(function (name, k) {
+        return '<button type="button" class="ws-o' + (!s.over ? '' : k === s.ans ? ' good' : k === s.pick ? ' bad' : ' rest') + '" data-k="' + k + '"' + (s.over ? ' disabled' : '') + '>' + esc(name) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="ml-run ws-run" aria-live="polite">' + (s.run > 1 ? s.run + ' right in a row' : s.over ? '' : c.m ? 'A verse the ministry stands on' : 'Tap the one who said it') + '</p>' +
+      (s.over ? wsReveal(s) + '<button type="button" class="pg-btn gold wide ws-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next quote' : s.team ? 'Done' : 'See my score') + '</button>' : '') +
+      '</div>', s.team ? 'team' : '');
+    if (s.over && X.sheet) X.sheet('.ws .wa-ans, .ws .ml-v, .ws .ml-x, .ws-next', s.got, 'pop');
+    L.bindAll('.ws-o', function (b) { wsDone(+b.getAttribute('data-k')); });
+    L.bind('.ws-next', function () {
+      if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">' + esc(c.w) + ' &middot; ' + esc(c.r) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; wsNext(); } else wsEnd();
+    });
+  }
+  function wsReveal(s) {
+    var c = s.p.c;
+    return '<div class="wa-ans ml-a ws-a ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : s.pick < 0 ? 'Time is up. ' : 'Not this time. ') + esc(c.w) + ' said it</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' +
+      '<blockquote class="wd-verse gx-v ml-v ws-v">&ldquo;' + (c.v ? esc(c.v) : '&hellip;' + esc(c.q) + '&hellip;') + '&rdquo;<cite><a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a></cite></blockquote>' +
+      '<p class="ml-x ws-x">' + esc(c.x) + '</p>' + (c.m ? '<p class="ml-x ws-m">' + esc(c.mn) + '</p>' : '');
+  }
+  function wsDone(k) {
+    var s = L.S(); if (s.over) return; L.clearAll(); s.over = true; s.pick = k; s.got = k === s.ans;
+    s.leftAt = WS_T[s.lv] ? Math.max(0, WS_T[s.lv] - (Date.now() - s.t0) / 1000) : 0;
+    if (s.got) { s.gain = wsWorth(s); s.run++; s.best = Math.max(s.best, s.run); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(s.run >= 3 ? '🔥' : '✅'); }
+    else { s.gain = 0; s.run = 0; s.marks.push(0); s.grid.push('❌'); }
+    L.topPts(); wsFrame(); if (s.got) X.puff('.wa-ans');
+  }
+  function wsEnd() {
+    var s = L.S(); s.score = s.right; s.n = s.list.length;
+    var rev = function (p, k) { return '<p class="lv-wh">' + (s.marks[k] ? '&#10003; ' : '&#10007; ') + '&ldquo;' + esc(p.c.q) + '&rdquo;<br><b>' + esc(p.c.w) + '</b> &middot; ' + esc(p.c.r) + '</p>'; };
+    if (s.lvl && window.PGL) {
+      var p0 = s.list[0].c, lvl = s.lvl;
+      window.PGL.card({ id: 'said', n: lvl, frac: s.right / s.n, lb: 'said', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">quotes right</span>',
+        line: s.right === s.n ? 'Every speaker right.' : s.right + ' of ' + s.n + ' right.', verse: { r: p0.r, u: p0.u, v: p0.v || p0.q },
+        review: s.list.map(rev).join(''),
+        shareLine: s.right + '/' + s.n + ' Bible quotes', grid: s.grid.join(''), gotw: X.gotwId() === 'said',
+        next: function (m) { wsStart(window.PGL.cfg('said', m).lv, null, m); }, retry: function () { wsStart(s.lv, null, lvl); } });
+      return;
+    }
+    L.result({ id: 'said', lb: 'said', win: s.right >= s.n - 1, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">quotes right</span>',
+      rank: s.right === s.n ? 'Every one right!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every line comes from a verse you can read again. Best run: ' + s.best + ' in a row.',
+      k: 'Who Said It? · ' + LV[s.lv].name, shareTitle: 'Who Said It? (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { wsStart(s.lv, null); } });
   }
 
   /* ================================================================ Timeline */

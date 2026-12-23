@@ -26,6 +26,7 @@ SLUG = {
     'tline':    ('bible-timeline', 'Quiz', 'Bible Timeline: Put the Story in Order'),
     'cross':    ('bible-crossword', 'Puzzle', 'Bible Mini Crossword: A Daily Bible Crossword'),
     'more':     ('bible-more-or-less', 'Quiz', 'More or Less: A Bible Numbers Game'),
+    'said':     ('bible-who-said-it', 'Quiz', 'Who Said It? A Bible Quotes Game'),
     'escape':   ('bible-escape-room', 'Puzzle', 'Bible Escape Room: Solve the Locks with Scripture'),
     'catch':    ('bible-catch', 'Arcade', 'Bible Catch: Catch the Fruit of the Spirit and More'),
 }

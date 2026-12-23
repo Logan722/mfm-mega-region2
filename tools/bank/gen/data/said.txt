@@ -1,0 +1,89 @@
+# Who Said It? (Play & Grow Studio, Dec 23 2026): quote cards for the game.
+# level|who said it|the KJV words (must be in the verse, word for word)|reference (one verse)|one line that teaches: who, to whom, when|three other people to offer (a;b;c)|optional ministry link
+# Ministry link: @<bank id>~words that are in that bank item~the line shown to the player. The verse must be cited in the item.
+# Levels: e = well-known (2 choices), n = a real test (3 choices), c = harder (4 choices). The speaker's name is never in the quote.
+# No Christmas or nativity verses. Wrong choices must be people who did not say these words.
+e|Ruth|whither thou goest, I will go; and where thou lodgest, I will lodge|Ruth 1:16|Ruth said this to Naomi, her mother-in-law, when she would not turn back to Moab.|Esther;Hannah;Deborah
+e|David|I come to thee in the name of the LORD of hosts|1 Samuel 17:45|David said this to Goliath in the valley of Elah before he ran to meet him.|Saul;Jonathan;Samson
+e|Samuel|Speak; for thy servant heareth|1 Samuel 3:10|Samuel was a child serving in the house of the LORD when the LORD called him by name in the night.|Eli;Joshua;Gideon
+e|Joshua|as for me and my house, we will serve the LORD|Joshua 24:15|Joshua said this to all the tribes of Israel at Shechem, near the end of his life.|Moses;Caleb;Gideon
+e|Esther|if I perish, I perish|Esther 4:16|Queen Esther sent this answer to Mordecai, after asking the Jews of Shushan to fast three days for her.|Ruth;Vashti;Deborah
+e|Cain|Am I my brother’s keeper?|Genesis 4:9|Cain answered the LORD this way when He asked, “Where is Abel thy brother?”|Esau;Jacob;Reuben
+e|Pharaoh|Who is the LORD, that I should obey his voice to let Israel go?|Exodus 5:2|Pharaoh said this to Moses and Aaron the first time they came before him.|Goliath;Nebuchadnezzar;Ahab
+e|Jesus|Suffer the little children to come unto me, and forbid them not|Mark 10:14|Jesus said this when His disciples rebuked those who brought young children to Him.|Peter;Paul;John the Baptist
+e|Peter|Thou art the Christ, the Son of the living God|Matthew 16:16|Simon Peter answered this when Jesus asked His disciples, “But whom say ye that I am?”|Thomas;Andrew;Philip
+e|John the Baptist|Behold the Lamb of God, which taketh away the sin of the world|John 1:29|John said this when he saw Jesus coming to him, beyond Jordan where he was baptizing.|Peter;Elijah;Andrew
+e|Daniel|My God hath sent his angel, and hath shut the lions’ mouths|Daniel 6:22|Daniel called this out of the den to King Darius, early in the morning.|Jonah;Darius;Joseph
+e|Joseph|ye thought evil against me; but God meant it unto good|Genesis 50:20|Joseph said this to his brothers in Egypt after their father Jacob died.|Reuben;Judah;Benjamin
+e|Elijah|How long halt ye between two opinions?|1 Kings 18:21|Elijah said this to all the people on mount Carmel, before the fire of the LORD fell.|Elisha;Ahab;Obadiah
+e|Zacchaeus|the half of my goods I give to the poor|Luke 19:8|Zacchaeus stood and said this to the Lord, who had come to stay at his house in Jericho.|Matthew;Nicodemus;Bartimaeus
+e|Moses|Fear ye not, stand still, and see the salvation of the LORD|Exodus 14:13|Moses said this to the people at the Red sea, with the Egyptians marching after them.|Joshua;Aaron;Caleb
+e|Jonah|Take me up, and cast me forth into the sea|Jonah 1:12|Jonah said this to the sailors in the storm, when he was fleeing from the presence of the LORD.|Paul;Peter;Noah
+e|Shadrach, Meshach and Abed-nego|our God whom we serve is able to deliver us from the burning fiery furnace|Daniel 3:17|The three young men answered King Nebuchadnezzar this way when they would not worship the golden image.|Daniel;Joshua and Caleb;Peter and John
+e|Isaiah|Here am I; send me|Isaiah 6:8|Isaiah said this when he heard the voice of the Lord asking, “Whom shall I send, and who will go for us?”|Jeremiah;Ezekiel;Jonah
+e|Mordecai|who knoweth whether thou art come to the kingdom for such a time as this?|Esther 4:14|Mordecai sent these words to Queen Esther when the decree went out against the Jews.|Haman;Ezra;Nehemiah
+e|Jesus|It is finished|John 19:30|Jesus said this on the cross, and He bowed His head and gave up the ghost.|Paul;Stephen;Peter
+e|God|I AM THAT I AM|Exodus 3:14|God said this to Moses at the burning bush, when Moses asked what name he should give to the children of Israel.|Moses;Pharaoh;Aaron
+e|Adam|she gave me of the tree, and I did eat|Genesis 3:12|Adam said this to the LORD God in the garden, after he had eaten of the tree.|Cain;Abel;Noah
+e|The serpent|Yea, hath God said, Ye shall not eat of every tree of the garden?|Genesis 3:1|The serpent said this to the woman in the garden of Eden.|Adam;Cain;Abel
+e|Jesus|I am the good shepherd: the good shepherd giveth his life for the sheep|John 10:11|Jesus said this of Himself. He is the shepherd who lays down His life for the sheep.|David;Moses;Peter
+e|Peter|Lord, if it be thou, bid me come unto thee on the water|Matthew 14:28|Peter said this from the ship when he saw Jesus walking on the sea.|John;James;Thomas
+e|David|The LORD is my shepherd; I shall not want|Psalms 23:1|These words open Psalm 23, a Psalm of David, who kept sheep as a boy.|Solomon;Moses;Asaph
+e|Paul|I can do all things through Christ which strengtheneth me|Philippians 4:13|Paul wrote this to the church at Philippi. He had learned to be content in every state.|Peter;James;John
+e|Jesus|Lazarus, come forth|John 11:43|Jesus cried this with a loud voice at the grave in Bethany, and the man who had been dead came out.|Peter;Elijah;Paul
+n|Goliath|Am I a dog, that thou comest to me with staves?|1 Samuel 17:43|Goliath the Philistine said this when he saw David coming to him with a staff.|Saul;Pharaoh;Haman
+n|Thomas|My Lord and my God|John 20:28|Thomas said this to the risen Jesus, eight days after he had said he would not believe.|Peter;Philip;Nathanael
+n|Jacob|I will not let thee go, except thou bless me|Genesis 32:26|Jacob said this to the man who wrestled with him until the breaking of the day.|Esau;Laban;Joseph
+n|Samson|strengthen me, I pray thee, only this once|Judges 16:28|Samson called this to the LORD as he stood, blind, between the two pillars of the house.|Gideon;Saul;Jephthah
+n|Caleb|Let us go up at once, and possess it; for we are well able to overcome it|Numbers 13:30|Caleb stilled the people before Moses and said this, though the other spies were afraid.|Moses;Aaron;Gideon
+n|Paul|I have fought a good fight, I have finished my course, I have kept the faith|2 Timothy 4:7|Paul wrote this to Timothy near the end of his life.|Peter;Barnabas;Stephen
+n|Bartimaeus|Jesus, thou son of David, have mercy on me|Mark 10:47|Blind Bartimaeus cried this out as he sat by the highway side at Jericho, begging.|Zacchaeus;Lazarus;Jairus
+n|Hannah|For this child I prayed; and the LORD hath given me my petition which I asked of him|1 Samuel 1:27|Hannah said this to Eli when she brought young Samuel to the house of the LORD in Shiloh.|Sarah;Rachel;Naomi
+n|Nathan|Thou art the man|2 Samuel 12:7|Nathan the prophet said this to King David after telling him of the rich man who took the poor man’s lamb.|Samuel;Gad;Elijah
+n|Solomon|Give therefore thy servant an understanding heart to judge thy people|1 Kings 3:9|Solomon asked this of the LORD, who appeared to him in a dream at Gibeon.|David;Hezekiah;Josiah
+n|The queen of Sheba|the half was not told me|1 Kings 10:7|The queen of Sheba said this to King Solomon after she had seen his wisdom and his house.|Esther;Abigail;Deborah
+n|Naaman|Are not Abana and Pharpar, rivers of Damascus, better than all the waters of Israel?|2 Kings 5:12|Naaman said this in a rage when Elisha told him to wash in Jordan seven times.|Gehazi;Ben-hadad;Elisha
+n|Elisha|I pray thee, let a double portion of thy spirit be upon me|2 Kings 2:9|Elisha asked this of Elijah, just before Elijah was taken up.|Gehazi;Obadiah;Samuel
+n|Nebuchadnezzar|Lo, I see four men loose, walking in the midst of the fire|Daniel 3:25|King Nebuchadnezzar said this as he looked into the burning fiery furnace.|Darius;Belshazzar;Pharaoh
+n|Pilate|What is truth?|John 18:38|Pilate said this to Jesus in the judgment hall, then went out and said, “I find in him no fault at all.”|Caiaphas;Festus;Felix
+n|A centurion|speak the word only, and my servant shall be healed|Matthew 8:8|A centurion in Capernaum said this to Jesus. Jesus marvelled at his faith.|Jairus;Nicodemus;Zacchaeus
+n|Peter|Silver and gold have I none; but such as I have give I thee|Acts 3:6|Peter said this to the lame man at the gate of the temple which is called Beautiful.|Paul;Philip;Barnabas
+n|Stephen|Lord, lay not this sin to their charge|Acts 7:60|Stephen kneeled down and cried this with a loud voice as he was being stoned.|Paul;James;Peter
+n|Paul and Silas|Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house|Acts 16:31|Paul and Silas said this to the keeper of the prison at Philippi, after the earthquake opened the doors.|Peter and John;Barnabas and Mark;Priscilla and Aquila
+n|The keeper of the prison|Sirs, what must I do to be saved?|Acts 16:30|The keeper of the prison at Philippi said this to Paul and Silas, trembling, after the earthquake.|Cornelius;King Agrippa;Nicodemus
+n|Nicodemus|How can a man be born when he is old?|John 3:4|Nicodemus, a ruler of the Jews, said this to Jesus when he came to Him by night.|Thomas;Philip;Zacchaeus
+n|Job|I know that my redeemer liveth|Job 19:25|Job said this in the middle of his suffering, while his friends accused him.|David;Isaiah;Jeremiah
+n|Abraham|God will provide himself a lamb for a burnt offering|Genesis 22:8|Abraham said this to his son Isaac as they went up together in the land of Moriah.|Isaac;Jacob;Moses
+n|Esau|what profit shall this birthright do to me?|Genesis 25:32|Esau said this when he came in faint from the field, and he sold his birthright to Jacob.|Jacob;Cain;Reuben
+n|Nehemiah|I am doing a great work, so that I cannot come down|Nehemiah 6:3|Nehemiah sent this answer to Sanballat and Geshem, who wanted him to leave the wall of Jerusalem.|Ezra;Zerubbabel;Solomon
+n|Jeremiah|I cannot speak: for I am a child|Jeremiah 1:6|Jeremiah said this when the LORD told him He had ordained him a prophet to the nations.|Samuel;Moses;David
+n|Peter|Lord, to whom shall we go? thou hast the words of eternal life|John 6:68|Simon Peter answered this when many disciples went back and Jesus asked the twelve, “Will ye also go away?”|Thomas;Philip;Andrew
+n|The woman of Samaria|Come, see a man, which told me all things that ever I did|John 4:29|The woman of Samaria left her waterpot at Jacob’s well and said this to the men of her city.|Mary Magdalene;Martha;Lydia
+n|Naaman’s little maid|Would God my lord were with the prophet that is in Samaria!|2 Kings 5:3|A little maid from the land of Israel said this to Naaman’s wife, and it led to his healing.|Naaman’s wife;Gehazi;The widow of Zarephath
+n|Jesus|Howbeit this kind goeth not out but by prayer and fasting|Matthew 17:21|Jesus said this to His disciples when they asked why they could not cast the devil out of the boy.|Paul;Elijah;Peter|@mf88~70-Day Prayer and Fasting 2026~MFM link: this verse was the scripture for the 70-Day Prayer and Fasting 2026.
+n|Jesus|Go ye therefore, and teach all nations|Matthew 28:19|Jesus said this to the eleven disciples on a mountain in Galilee, after He rose from the dead.|Paul;Peter;John the Baptist|@cm24~School of Discipleship~MFM link: this was the charge to the School of Discipleship graduates in December 2026.
+n|David|thou anointest my head with oil; my cup runneth over|Psalms 23:5|These words come from Psalm 23, a Psalm of David.|Solomon;Samuel;Aaron|@cm33~SOAR 2026~MFM link: SOAR 2026 closed with an anointing service on this verse.
+n|The LORD God|It is not good that the man should be alone|Genesis 2:18|The LORD God said this in the garden of Eden, before He made a help meet for Adam.|Adam;Abraham;Noah|@mf86~Gen218 Regional Prayer Conference~MFM link: the Gen218 Regional Prayer Conference takes its name from this verse.
+c|Eli|It is the LORD: let him do what seemeth him good|1 Samuel 3:18|Eli said this when young Samuel told him everything the LORD had spoken against his house.|Samuel;Job;David
+c|Gideon|if the LORD be with us, why then is all this befallen us?|Judges 6:13|Gideon said this to the angel of the LORD, who found him threshing wheat by the winepress.|Barak;Jephthah;Samson
+c|King Agrippa|Almost thou persuadest me to be a Christian|Acts 26:28|King Agrippa said this to Paul after Paul told how Jesus met him on the road to Damascus.|Festus;Felix;Gallio
+c|Gamaliel|if it be of God, ye cannot overthrow it|Acts 5:39|Gamaliel, a doctor of the law, said this to the council that wanted to put the apostles to death.|Nicodemus;Caiaphas;Joseph of Arimathaea
+c|Jabez|Oh that thou wouldest bless me indeed, and enlarge my coast|1 Chronicles 4:10|Jabez called this on the God of Israel, and God granted him that which he requested.|Jacob;Hezekiah;Asa
+c|Balaam’s ass|What have I done unto thee, that thou hast smitten me these three times?|Numbers 22:28|The LORD opened the mouth of the ass, and she said this to Balaam on the road.|Balak;The angel of the LORD;Balaam’s servant
+c|Rahab|the LORD your God, he is God in heaven above, and in earth beneath|Joshua 2:11|Rahab said this to the two spies whom she hid on the roof of her house in Jericho.|Deborah;Ruth;Jael
+c|Deborah|Up; for this is the day in which the LORD hath delivered Sisera into thine hand|Judges 4:14|Deborah the prophetess said this to Barak before he went down from mount Tabor.|Jael;Miriam;Huldah
+c|Jonathan|Whatsoever thy soul desireth, I will even do it for thee|1 Samuel 20:4|Jonathan said this to David, his friend, when David was hiding from King Saul.|Joab;Abner;Abishai
+c|Saul|I have played the fool, and have erred exceedingly|1 Samuel 26:21|King Saul said this to David, who had spared his life a second time.|Absalom;Ahab;Samson
+c|Micaiah|what the LORD saith unto me, that will I speak|1 Kings 22:14|Micaiah said this to the messenger who urged him to agree with the four hundred prophets before King Ahab.|Elijah;Nathan;Amos
+c|Hezekiah|remember now how I have walked before thee in truth and with a perfect heart|2 Kings 20:3|King Hezekiah prayed this with his face to the wall when he was sick, and the LORD added fifteen years to his life.|Josiah;David;Asa
+c|Jehoshaphat|neither know we what to do: but our eyes are upon thee|2 Chronicles 20:12|King Jehoshaphat prayed this before all Judah when a great multitude came against them.|Hezekiah;Asa;Nehemiah
+c|Amos|I was no prophet, neither was I a prophet’s son; but I was an herdman|Amos 7:14|Amos said this to Amaziah the priest of Beth-el, who told him to prophesy no more there.|Hosea;Micah;Elisha
+c|Mary Magdalene|they have taken away my Lord, and I know not where they have laid him|John 20:13|Mary Magdalene said this, weeping, to the two angels at the empty sepulchre.|Martha;Salome;Joanna
+c|Ittai the Gittite|whether in death or life, even there also will thy servant be|2 Samuel 15:21|Ittai said this to King David, who was fleeing from Absalom and had told him to go back.|Joab;Abishai;Hushai
+c|Mephibosheth|What is thy servant, that thou shouldest look upon such a dead dog as I am?|2 Samuel 9:8|Mephibosheth, the son of Jonathan, said this when King David gave him a place at his table.|Ziba;Shimei;Barzillai
+c|Naboth|The LORD forbid it me, that I should give the inheritance of my fathers unto thee|1 Kings 21:3|Naboth said this to King Ahab, who wanted his vineyard in Jezreel.|Obadiah;Jehu;Micaiah
+c|Cornelius|are we all here present before God, to hear all things that are commanded thee of God|Acts 10:33|Cornelius the centurion said this to Peter, who had come to his house in Caesarea.|Ananias;Simon the tanner;Festus
+c|Ananias|Brother Saul, the Lord, even Jesus, that appeared unto thee in the way as thou camest, hath sent me|Acts 9:17|Ananias, a disciple at Damascus, said this as he put his hands on Saul, and Saul received his sight.|Barnabas;Philip;Silas
+c|Eliphaz the Temanite|Thou shalt also decree a thing, and it shall be established unto thee|Job 22:28|Eliphaz, one of Job’s three friends, said this to Job.|Bildad the Shuhite;Zophar the Naamathite;Elihu|@cm22~Power Must Change Hands~MFM link: declarations of faith at the final Power Must Change Hands of 2026 stood on this verse.
+c|The LORD|though it tarry, wait for it; because it will surely come|Habakkuk 2:3|The LORD answered the prophet Habakkuk this way and told him to write the vision.|Isaiah;Daniel;Ezekiel|@cm25~It is not too late~MFM link: Mega Region 2’s declaration “It is not too late” stands on this verse.
+c|David|The LORD will perfect that which concerneth me|Psalms 138:8|These words come from Psalm 138, a Psalm of David.|Solomon;Asaph;Moses|@cm11~God perfects what concerns you~MFM link: Mega Region 2’s December 2026 declaration, “God perfects what concerns you”, stands on this verse.
