@@ -7,7 +7,8 @@
     {"id": "charades", "name": "Charades"}, {"id": "catch", "name": "Bible Catch", "monday": "2026-12-01"},
     {"id": "cross", "name": "Mini Crossword", "monday": "2026-12-07"}, {"id": "tline", "name": "Timeline", "monday": "2026-12-14"},
     {"id": "emoji", "name": "Emoji Bible", "monday": "2026-12-21"}, {"id": "escape", "name": "Escape Room", "monday": "2026-12-28"},
-    {"id": "more", "name": "More or Less", "monday": "2027-01-04", "note": "from the idea 'Higher or Lower'; 74 number cards, 3 from the ministry (bank items mf0, mf47, cm6); builder tools/bank/gen/gen_more.py"}
+    {"id": "more", "name": "More or Less", "monday": "2027-01-04", "note": "from the idea 'Higher or Lower'; 74 number cards, 3 from the ministry (bank items mf0, mf47, cm6); builder tools/bank/gen/gen_more.py"},
+    {"id": "said", "name": "Who Said It?", "monday": "2027-01-11", "note": "84 quote cards (2, 3 or 4 speakers to choose from by level), 7 of them verses the ministry stands on (bank items mf88, cm24, cm33, mf86, cm22, cm25, cm11); builder tools/bank/gen/gen_said.py"}
   ],
   "rejected": [
     {"id": "word", "name": "Word of the Day", "why": "Removed Dec 2 2026 (Dawn): brain-taxing; no games like it."}
@@ -16,7 +17,6 @@
     {"name": "Two Truths and a Lie", "line": "Three statements about a Bible person or the ministry; tap the one that is false, then read the verses.", "why": "fast, teaches with every reveal, great in Team mode"},
     {"name": "Sort It", "line": "Swipe each card into the right group: Old or New Testament, prophet or king, miracle or parable.", "why": "quick rounds, swipe play suits phones"},
     {"name": "Sword Drill", "line": "The classic church game: a reference appears, find the book's place fastest (before/after, which part of the Bible).", "why": "a church favourite, builds Bible navigation"},
-    {"name": "Bible Map Quest", "line": "Tap where a Bible event happened on a simple map of the lands of the Bible.", "why": "visual, teaches geography; needs a clean map drawing"},
-    {"name": "Who Said It?", "line": "A line from the KJV appears; tap who said it (two to four choices), then read the verse around it.", "why": "one tap, fast rounds, teaches who spoke well-known verses; added Dec 16 2026 from the weekly research"}
+    {"name": "Bible Map Quest", "line": "Tap where a Bible event happened on a simple map of the lands of the Bible.", "why": "visual, teaches geography; needs a clean map drawing"}
   ]
 }

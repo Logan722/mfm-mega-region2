@@ -15,7 +15,7 @@
   var esc = X.esc, ls = X.ls;
   var KEY = 'mfm-levels';   /* not 'mfm-lv': games2.js keeps each game's last Easy/Normal/Challenge there */
   /* number of levels per game (the path); n > N = Mastery rounds */
-  var N = { bquiz: 30, blitz: 15, connect: 30, wheel: 30, whoami: 20, build: 30, pairs: 15, catch: 15, cross: 30, tline: 20, emoji: 25, escape: 8, more: 20 };
+  var N = { bquiz: 30, blitz: 15, connect: 30, wheel: 30, whoami: 20, build: 30, pairs: 15, catch: 15, cross: 30, tline: 20, emoji: 25, escape: 8, more: 20, said: 20 };
   var NAME = { bquiz: 'Quiz Climb', blitz: '60-second Blitz' };
   var RANKS = ['Seeker', 'Learner', 'Disciple', 'Servant', 'Steward', 'Watchman', 'Warrior', 'Overcomer', 'Pillar', 'Elder'];
   var BANDS = { easy: 'Easy', normal: 'Normal', challenge: 'Challenge' }, MULT = { easy: 1, normal: 1.25, challenge: 1.5 };
@@ -72,6 +72,8 @@
         c.lv = n <= 4 ? 'k' : n <= 8 ? 'e' : n <= 16 ? 'n' : 'c'; c.items = n <= 4 ? 4 : n <= 16 ? 5 : 6; break;   /* choices and the clock come from the pool: 3, 4, 4, 6 choices */
       case 'more':
         c.lv = n <= 6 ? 'e' : n <= 13 ? 'n' : 'c'; c.items = n <= 3 ? 5 : n <= 13 ? 6 : 8; break;   /* pairs a level; the numbers get closer and the clock shorter by band */
+      case 'said':
+        c.lv = n <= 6 ? 'e' : n <= 13 ? 'n' : 'c'; c.items = n <= 3 ? 5 : n <= 13 ? 6 : 8; break;   /* quotes a level; more choices and a shorter clock by band */
       case 'escape':
         c.room = M ? ((n - 1) % t) + 1 : n; c.lv = M ? 'c' : n === 1 ? 'k' : n <= 3 ? 'e' : n <= 5 ? 'n' : 'c'; break;   /* one room a level; the room's locks get harder with the band */
     }
@@ -155,7 +157,7 @@
   /* games the player hasn't finished today, Game of the Week first */
   function keepGoing(id) {
     var s = get(), done = s.td.day === today() ? s.td.ids : [], T = today(), G = window.GOTW ? window.GOTW.G : {}, gw = X.gotwId ? X.gotwId() : null;
-    var ids = ['wheel', 'bquiz', 'connect', 'cross', 'whoami', 'build', 'pairs', 'catch', 'tline', 'emoji', 'escape', 'more'].filter(function (g) { return G[g] && X.games[g] && (!G[g].from || G[g].from <= T) && g !== id && done.indexOf(g) < 0 && !(id === 'blitz' && g === 'bquiz'); });
+    var ids = ['wheel', 'bquiz', 'connect', 'cross', 'whoami', 'build', 'pairs', 'catch', 'tline', 'emoji', 'escape', 'more', 'said'].filter(function (g) { return G[g] && X.games[g] && (!G[g].from || G[g].from <= T) && g !== id && done.indexOf(g) < 0 && !(id === 'blitz' && g === 'bquiz'); });
     if (gw && ids.indexOf(gw) > 0) { ids.splice(ids.indexOf(gw), 1); ids.unshift(gw); }
     return ids[0] || null;
   }

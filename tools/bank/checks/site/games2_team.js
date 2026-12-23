@@ -1,9 +1,9 @@
-// Team play (pass the phone) for Emoji Bible, Timeline and More or Less, Easy and Challenge levels (Dawn, Nov 28 2026)
+// Team play (pass the phone) for Emoji Bible, Timeline, More or Less and Who Said It?, Easy and Challenge levels (Dawn, Nov 28 2026)
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8095/play.html';
 (async () => {
   const b = await chromium.launch(); const res = [];
-  for (const [id, at] of [['emoji', '2026-12-22T16:00:00Z'], ['tline', '2026-12-15T16:00:00Z'], ['more', '2027-01-05T16:00:00Z']]) for (const lv of ['e', 'c']) {
+  for (const [id, at] of [['emoji', '2026-12-22T16:00:00Z'], ['tline', '2026-12-15T16:00:00Z'], ['more', '2027-01-05T16:00:00Z'], ['said', '2027-01-12T16:00:00Z']]) for (const lv of ['e', 'c']) {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await c.clock.install({ time: new Date(at) });
     const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
@@ -17,6 +17,7 @@ const BASE = process.env.BASE || 'http://localhost:8095/play.html';
       await ready.click(); await p.waitForTimeout(500);
       const s = await p.evaluate(() => { const s = window.PG.get(); return { ph: s.phase, lv: s.lv, a: s.p && s.p.a, ans: s.ans }; });
       if (s.ph === 'em') { await p.click(`#play-app .em-o[data-o="${s.a.replace(/"/g, '\\"')}"]`); await p.waitForTimeout(200); await p.click('#play-app .em-next'); }
+      else if (s.ph === 'ws') { await p.click(`#play-app .ws-o[data-k="${s.ans}"]`); await p.waitForTimeout(200); await p.click('#play-app .ws-next'); }
       else if (s.ph === 'ml') { await p.click(`#play-app .ml-c[data-k="${s.ans}"]`); await p.waitForTimeout(200); await p.click('#play-app .ml-next'); }
       else if (s.ph === 'tl') {
         for (let g = 0; g < 20; g++) { const pos = await p.evaluate(() => window.PG.get().cards.map((x) => x.pos)); const i = pos.findIndex((v, j) => v !== j); if (i < 0) break; await p.click(`#play-app .tl-c[data-i="${i}"]`); await p.click(`#play-app .tl-c[data-i="${pos.indexOf(i)}"]`); }
