@@ -86,16 +86,16 @@ when Dawn says something new in chat, add it here in the same session.
   Quiz is in the rotation like the rest. Word of the Day (Dec 2) and Daily Verse (Dec 8) are gone for good. The number 7 can go up or down later.
 - **New games:** design as many as we like; each comes out on a Monday as the Game of the Week (`DEBUT` in `js/gotw.js` and the leaderboard function),
   its tile appears only from that Monday (no "coming soon" cards), and a "New this week" tag shows for 7 days.
-  Schedule: Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28. More or Less Jan 4 2027 (Play & Grow Studio; the older games' turns start the first Monday with no new game). After the new games, each older game gets one turn
+  Schedule: Mini Crossword Dec 7, Timeline Dec 14, Emoji Bible Dec 21, Escape Room Dec 28. More or Less Jan 4 2027, Who Said It? Jan 11 2027 (Play & Grow Studio; the older games' turns start the first Monday with no new game). After the new games, each older game gets one turn
   (Connections Jan 4, then Quiz, Who Am I?, Verse Builder, Noah's Pairs, Bible Stories), then play stats decide.
 - **Every game is for all ages** with the same three levels (see 3b). Content for every level is written before a game ships, and every clue,
   card, puzzle and lock comes with its KJV verse (the verse text is taken from the KJV files, never retyped).
-  Builders: `tools/bank/gen/gen_emoji.py`, `gen_tline.py`, `gen_cross.py`, `gen_escape.py`, `gen_more.py` (each checks its data against the 3 KJV texts and exits 1 on a problem).
+  Builders: `tools/bank/gen/gen_emoji.py`, `gen_tline.py`, `gen_cross.py`, `gen_escape.py`, `gen_more.py`, `gen_said.py` (each checks its data against the 3 KJV texts and exits 1 on a problem).
   Checks: `site/games2_qc.js` (every level, computer + phone, release gate), `site/games2_team.js` (team play), `site/axe_games2.js` (accessibility).
 - **The ministry in every game, wherever it fits (Dawn, Nov 28 2026; standing, for every game from now on).** MFM, the G.O. (Dr. D.K. Olukoya),
   Pastor (Mrs.) Shade Olukoya, the G.O.'s books and Pastor Olumide Oni's books belong in the games, not only in the Quiz (which rotates off the shelf):
   Mini Crossword: one ministry clue in every Normal and Challenge puzzle (`data/cross_ministry.txt`); Emoji Bible: book-title puzzles (kind B);
-  Escape Room: about one room a month built on a book or MFM teaching (`"m":1`); More or Less: one pair in every Normal and Challenge round has a ministry number card (`data/more.txt`, `@<id>`); Timeline: "The story of MFM" set; Quiz: all of it, plus sermon
+  Escape Room: about one room a month built on a book or MFM teaching (`"m":1`); More or Less: one pair in every Normal and Challenge round has a ministry number card (`data/more.txt`, `@<id>`); Who Said It?: one card in every Normal and Challenge round is a verse the ministry stands on, with its MFM link line in the answer pop-up (`data/said.txt`, `@<id>`); Timeline: "The story of MFM" set; Quiz: all of it, plus sermon
   teaching points. Easy stays Bible-only unless the item is simple. **Every ministry item points at a bank item (`@<id>`) that was checked against
   the book or an official MFM source**, and the builders check (tools/bank/gen/ministry.py) that the answer, title or date really appears in it.
   When designing any new game, say how the ministry fits in it.
@@ -182,3 +182,9 @@ Every new game, and every change to an old one, is checked against this list bef
 - Every game opens on two choices, Solo and Team (Dawn, Dec 9 2026). Solo then shows that game's own ways to play (level path, daily puzzle, Quiz Climb / Blitz); with only one way, Solo goes straight to it. A game with no team play shows its solo ways directly. Use `chooser()` / `soloPick()` in js/games.js.
 - A correct answer gets a small confetti puff (`X.puff(el)`, Dec 9 2026): fixed-position, no layout change, no shake, none with reduced motion. Add it to every new game's correct-answer branch.
 - Cards that turn over (Noah's Pairs) must flip in place with the 3D turn and flip back on a miss; never redraw the whole grid per tap (Dec 9 2026).
+
+**Added Dec 23 2026 (Play & Grow Studio run)**
+- No rings in any picture, Bible Stories included (MFM rule, Dawn Dec 16 2026). Esther chapter 2 drew the king's ring; it now shows a sealed decree. Where the Bible text has a ring, say it in words and draw the sealed letter.
+- The answer pop-up must fit 320x568 with the longest answer line and a ministry line together ("Yes! Shadrach, Meshach and Abed-nego said it" ran 12 px over, a ministry card 20 px over). Test every new game's pop-up with its longest name, longest verse and a ministry card at 320x568, and give the pop-up compact sizes under 600 px tall.
+- The level result card ran past the screen at 320x640 and 360x640 (41 to 94 px) because its packing only applied under 620 px tall; it now applies under 660 px. Test result screens at 320x640, 360x640 and 360x740 as well as 375x667 and 320x568.
+- In a Bible Story, draw what the words say and keep it clear of the narration box: Esther 3 first showed Mordecai standing beside a small horse hidden behind the words while the text said he rode. Look at every scene's picture on phone and computer before shipping.

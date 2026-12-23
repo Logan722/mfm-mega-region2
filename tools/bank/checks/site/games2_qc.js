@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8095/play.html';
 const OUT = process.env.OUT || require('path').join(require('os').tmpdir(), 'games2-qc');
 require('fs').mkdirSync(OUT, { recursive: true });
-const ONLY = (process.env.GAMES || 'emoji,tline,cross,escape,more').split(',');
-const REL = { cross: '2026-12-07', tline: '2026-12-14', emoji: '2026-12-21', escape: '2026-12-28', more: '2027-01-04' };
+const ONLY = (process.env.GAMES || 'emoji,tline,cross,escape,more,said').split(',');
+const REL = { cross: '2026-12-07', tline: '2026-12-14', emoji: '2026-12-21', escape: '2026-12-28', more: '2027-01-04', said: '2027-01-11' };
 const res = []; const ok = (tag, name, cond, extra) => res.push({ tag, name, ok: !!cond, extra: extra == null ? '' : String(extra) });
 const ctx = async (br, at, o) => { const c = await br.newContext(o); await c.clock.install({ time: new Date(at) }); return c; };
 const after = (d, h = 16) => new Date(Date.parse(d + 'T00:00:00Z') + (1 + 0) * 864e5 + h * 36e5).toISOString();   // the day after release, 10-11 AM CT
@@ -81,6 +81,34 @@ const PLAY = {
       if (last) break;
     }
   },
+  // Who Said It?: tap the right speaker of every quote; nothing may move when the answer shows
+  async said(p, lv) {
+    for (let k = 0; k < 10; k++) {
+      const s = await p.evaluate(() => { const s = window.PG.get(); return s && s.phase === 'ws' ? { ans: s.ans, over: s.over, i: s.i, n: s.list.length, w: s.p.c.w, q: s.p.c.q, o: s.p.o } : null; });
+      if (!s) break;
+      if (k === 0) {
+        ok(p._tag, `said ${lv}: ${{ e: 2, n: 3, c: 4 }[lv]} different choices and the speaker is one of them`, s.o.length === { e: 2, n: 3, c: 4 }[lv] && new Set(s.o).size === s.o.length && s.o[s.ans] === s.w, s.o.join('|'));
+        ok(p._tag, `said ${lv}: the speaker's name is not on the quote card`, await p.evaluate((w) => !document.querySelector('#play-app .ws-q').textContent.toLowerCase().includes(w.replace(/^The |^King /, '').split(/[ ,’]/)[0].toLowerCase()), s.w));
+        const m = await p.evaluate(() => { const s = window.PG.get(); return { m: s.list.filter((q) => q.c.m).length, who: s.list.map((q) => q.c.w), ids: s.list.map((q) => q.c.id) }; });
+        ok(p._tag, `said ${lv}: ${lv === 'e' ? 'Easy is Bible-only' : 'one ministry verse in the round'}`, m.m === (lv === 'e' ? 0 : 1), m.m);
+        ok(p._tag, `said ${lv}: no quote twice, no speaker twice`, new Set(m.ids).size === m.ids.length && new Set(m.who).size === m.who.length);
+        ok(p._tag, `said ${lv}: play fits the screen without scrolling`, await p.evaluate(() => { const st = document.querySelector('#play-app'); const last = document.querySelector('#play-app .ws-run').getBoundingClientRect(); return last.bottom <= innerHeight + 1 && st.scrollHeight <= st.clientHeight + 1; }));
+      }
+      const pos = () => p.evaluate(() => [...document.querySelectorAll('#play-app .ws-q, #play-app .ws-o')].map((e) => Math.round(e.getBoundingClientRect().top) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '));
+      const y0 = await pos();
+      if (!s.over) { await p.click(`#play-app .ws-o[data-k="${s.ans}"]`); await p.waitForTimeout(250); }
+      if (k === 0) {
+        await p.screenshot({ path: `${OUT}/${p._tag}-said-${lv}-reveal.png` });
+        const y1 = await pos();
+        ok(p._tag, `said ${lv}: quote and choices do not jump when the answer shows`, y0 === y1, y0 + ' -> ' + y1);
+        ok(p._tag, `said ${lv}: pop-up with speaker, verse, the teaching line and Next`, await p.evaluate(() => { const sh = document.querySelector('#play-app .st-sheet.pop'); return !!(sh && sh.querySelector('.wa-ans') && sh.querySelector('.ml-v cite a') && sh.querySelector('.ws-x') && sh.querySelector('.ws-next')); }));
+        ok(p._tag, `said ${lv}: pop-up fits the screen`, await p.evaluate(() => { const r = document.querySelector('#play-app .st-sheet.pop').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && document.querySelector('#play-app .st-sheet.pop').scrollHeight <= document.querySelector('#play-app .st-sheet.pop').clientHeight + 1; }));
+      }
+      const last = s.i >= s.n - 1;
+      await p.click('#play-app .ws-next'); await p.waitForTimeout(350);
+      if (last) break;
+    }
+  },
   // answer every puzzle right; returns final state
   async emoji(p, lv) {
     for (let k = 0; k < 8; k++) {
@@ -144,7 +172,7 @@ async function closeHelp(p) { const b = await p.$('#play-app .gx-howok'); if (b)
         const st = await p.evaluate(() => { const s = window.PG.get(); return { pts: s.pts, score: s.score, n: s.n, res: !!document.querySelector('#play-app .gx-res, #play-app .lv-res') }; });
         ok(tag, `${id} ${lv}: result screen`, st.res, JSON.stringify(st));
         ok(tag, `${id} ${lv}: all right`, st.score === st.n, JSON.stringify(st));
-        ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000, more: 1600 })[id], st.pts);
+        ok(tag, `${id} ${lv}: points in range`, st.pts > 0 && st.pts <= ({ emoji: 1200, tline: 1500, cross: 1000, escape: 1000, more: 1600, said: 1600 })[id], st.pts);
         await p.keyboard.press('Escape'); await p.waitForTimeout(300);
       }
       // team play (games that have it)

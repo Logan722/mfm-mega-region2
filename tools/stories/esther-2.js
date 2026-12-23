@@ -19,7 +19,7 @@ const END={num:2,verse:'“…and who knoweth whether thou art come to the kingd
  q:'has God placed you somewhere so that you can help someone?',a:['Yes, I can think of a place','I am not sure yet'],
  r:['Esther could have stayed quiet and safe in the palace. Instead she fasted, and then she stepped forward. Your school, your job and your family are your “kingdom”. Pray first, then speak up for what is right.','Ask Him to show you. Esther did not know why she was queen until the day of trouble came. Stay close to God and ready, and when your moment comes you will know it.'],
  pray:'Father, You have put me where I am for such a time as this. Take away my fear, as You did for Esther. Teach me to fast and pray before I act, and use me to bring help and deliverance to others, in the name of Jesus.',
- next:null,more:'More of Esther’s story is coming: the king holds out the golden sceptre.'};
+ next:{ch:'esther-3',label:'Chapter 3',title:'The Golden Sceptre',ready:1}};
 //@@scenes
 /* Esther chapter 2 props */
 const TX=(x,k=.8,fx=640)=>portrait()?Math.round(fx+(x-fx)*k):x;
@@ -29,7 +29,7 @@ const hanging=(x1,x2,y,c)=>`<path d="M${x1} ${y} Q${(x1+x2)/2} ${y+90} ${x2} ${y
 const marble=`<rect x="-40" y="640" width="1360" height="120" fill="#efe6d6" ${sk(4)}/>${[...Array(12)].map((_,i)=>`<rect x="${-40+i*116}" y="${i%2?690:644}" width="116" height="46" fill="${['#c8312b','#2f4f8f','#f4efe6','#3a2e27'][i%4]}" opacity=".5"/>`).join('')}`;
 const gateK=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-300" y="-330" width="600" height="330" fill="#e2c99a" ${ol}/>${[...Array(9)].map((_,i)=>`<rect x="${-294+i*67}" y="-360" width="42" height="34" fill="#e2c99a" ${ol}/>`).join('')}<path d="M-110 0 V-180 Q0 -290 110 -180 V0Z" fill="#3b2a1a" ${ol}/><path d="M-110 -180 Q0 -290 110 -180" fill="none" stroke="#2f4f8f" stroke-width="12"/><rect x="-250" y="-250" width="80" height="90" rx="6" fill="#2f4f8f" ${sk(3)}/><rect x="170" y="-250" width="80" height="90" rx="6" fill="#2f4f8f" ${sk(3)}/></g>`;
 const tapRing=(id,x,y)=>`<g id="${id}" style="transition:opacity .3s"><circle cx="${x}" cy="${y}" r="46" fill="#fff" opacity=".78" ${sk(3)}/><path d="M${x-14} ${y-2} L${x} ${y+16} L${x+14} ${y-2} M${x} ${y+16} V${y-22}" fill="none" stroke="#142240" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-const ringBig=(id,x,y)=>`<g id="${id}" style="opacity:0;transition:opacity .7s"><g transform="translate(${x} ${y})"><circle r="84" fill="#fff" opacity=".85" ${sk(3)}/><circle cy="12" r="36" fill="none" stroke="${OL}" stroke-width="20"/><circle cy="12" r="36" fill="none" stroke="#ffd23f" stroke-width="11"/><rect x="-22" y="-46" width="44" height="30" rx="6" fill="#c8312b" ${ol}/></g></g>`;
+const sealBig=(id,x,y)=>`<g id="${id}" style="opacity:0;transition:opacity .7s"><g transform="translate(${x} ${y})"><circle r="84" fill="#fff" opacity=".85" ${sk(3)}/><rect x="-50" y="-36" width="100" height="72" rx="6" fill="#f6e9c8" ${ol}/>${[-16,0].map(b=>`<path d="M-32 ${b} H32" stroke="#8a6a3e" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cx="24" cy="20" r="15" fill="#c8312b" ${sk(3)}/></g></g>`;
 const decree=(id,x,y)=>`<g id="${id}" style="opacity:0;transition:opacity .7s"><g transform="translate(${x} ${y})"><rect x="-56" y="-40" width="112" height="80" rx="6" fill="#f6e9c8" ${ol}/>${[-18,-2,14].map(b=>`<path d="M-38 ${b} H38" stroke="#8a6a3e" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cx="34" cy="26" r="11" fill="#c8312b" ${sk(2.5)}/></g></g>`;
 const cityHouses=`${[[120,560,'#d9c49a'],[330,590,'#e2c48e'],[1000,580,'#d9c49a'],[1190,560,'#cdb589']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><rect x="-90" y="-150" width="180" height="150" fill="${c}" ${ol}/><rect x="-100" y="-166" width="200" height="22" rx="4" fill="${shade(c,-30)}" ${ol}/><rect x="-18" y="-70" width="36" height="70" rx="16" fill="#5a3d22" ${sk(3)}/><rect x="34" y="-116" width="30" height="28" rx="4" fill="#3b2a1a" ${sk(3)}/></g>`).join('')}`;
 const ashes=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="70" ry="14" fill="#8d8780" ${sk(3)}/><ellipse cx="-10" cy="-8" rx="36" ry="10" fill="#a9a39b"/></g>`;
@@ -59,7 +59,7 @@ S({id:'bow',focus:640,draw:()=>`<rect width="1280" height="720" fill="url(#skyD)
 
 S({id:'ring',focus:760,draw:()=>`<rect width="1280" height="720" fill="url(#roomG)"/>${marble}
  ${pillar(120,640,470)}${pillar(1200,640,470)}${hanging(120,660,160,'#2f6fd0')}${hanging(660,1200,160,'#f4efe6')}${dais(1010,614,300)}${throne(1040,620)}
- ${ringBig('rg',760,250)}
+ ${sealBig('rg',760,250)}
  ${put([['king',{x:1040,y:600,s:1.16,f:-1}],['haman',{x:700,y:662,s:1.1,f:1,expr:'jealous'}]])}`,
  run:async()=>{
   await narr('Haman thought it too small a thing to punish Mordecai alone. He looked for a way to destroy all the Jews in the whole kingdom, the people of Mordecai.','',6600);

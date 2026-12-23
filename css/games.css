@@ -283,7 +283,7 @@
 .pg-how .pg-steps:focus-visible{outline:3px solid #c9952c;outline-offset:4px;border-radius:12px}
 
 /* ===== newer games (Dawn, Nov 28 2026): Emoji Bible, Timeline, Mini Crossword, Escape Room ===== */
-.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}.c-more{--c:#3b5b92;--c2:#243b63}
+.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}.c-more{--c:#3b5b92;--c2:#243b63}.c-said{--c:#6b4a8f;--c2:#44305f}
 .gt-new{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:800 10.5px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#142240;border-radius:999px;padding:5px 10px 5px 8px}
 .gt-new i{width:7px;height:7px;border-radius:50%;background:#c9952c;box-shadow:0 0 0 3px rgba(201,149,44,.28)}
 /* level picker */
@@ -334,6 +334,22 @@
 @media(max-width:560px){.ml-cards{grid-template-columns:1fr;gap:6px}.ml-or{font-size:11.5px;line-height:14px;height:14px}.ml-c{min-height:0;height:118px;box-sizing:border-box;padding:10px 12px;gap:4px;border-radius:16px}.ml-t{font-size:15px;min-height:2.6em}.ml-n{font-size:32px}.ml-r{font-size:12px}.ml-q{margin-bottom:8px}.ml-run{margin-top:8px}.ml-v{font-size:15px}.ml-x{font-size:13.5px}}
 @media(max-width:560px) and (max-height:700px){.st-sheet .ml-v{font-size:13.5px;line-height:1.4;padding:10px 12px}.st-sheet .ml-x{font-size:12.5px;line-height:1.35}}
 @media(max-width:560px) and (max-height:600px){.ml-c{height:98px;padding:8px 10px}.ml-t{font-size:14px}.ml-n{font-size:28px}.ml .em-time{margin-bottom:8px}}
+/* Who Said It? (Play & Grow Studio, Dec 23 2026) */
+.ws-h{text-align:center;margin:2px 0 10px;font:700 clamp(20px,3.4vw,28px)/1.2 'Fraunces',serif;color:#fff}
+.ws .em-time{margin-bottom:12px}
+.ws-q{display:flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:680px;min-height:132px;margin:0 auto 14px;padding:18px 22px;border:0;border-radius:20px;background:#fff;color:#14213d;text-align:center;font:600 clamp(18px,2.5vw,24px)/1.4 'Fraunces',serif}
+.ws-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:680px;margin:0 auto}.ws-opts.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ws-o{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.16);background:#fff;color:#14213d;text-align:center;font:700 16px/1.25 'Inter Tight',sans-serif;cursor:pointer;box-shadow:0 4px 0 #c9cfdb;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.ws-o:not(:disabled):hover{background:#fff8e6}}
+.ws-o:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.ws-o:disabled{cursor:default;color:#14213d}
+.ws-o.good{border-color:#c9952c;box-shadow:0 4px 0 #c9952c}
+.ws-o.bad{background:#f6e3e3;border-color:#b8442f;box-shadow:0 4px 0 #b8442f;color:#8f2f1f}
+.ws-o.rest{background:#e9edf5;box-shadow:0 4px 0 #b8c0d2}
+.ws-x{text-align:center}.ws-m{text-align:center;margin-top:-6px}
+@media(max-width:560px){.ws-h{margin-bottom:8px}.ws-q{height:132px;min-height:0;padding:12px 14px;border-radius:16px;font-size:17px;line-height:1.35;margin-bottom:10px}.ws-opts{gap:8px}.ws-opts.k3{grid-template-columns:1fr}.ws-o{min-height:46px;padding:6px 10px;font-size:15px}.ws-opts.k4 .ws-o{min-height:58px;font-size:14px;line-height:1.2}.ws .ml-run{margin-top:8px}}
+@media(max-width:360px){.ws-q{font-size:15.5px}}
+@media(max-width:560px) and (max-height:600px){.ws-q{height:112px;font-size:15.5px;padding:10px 12px}.st-sheet .ws-a{padding:8px 12px;font-size:15px;margin-bottom:8px}.st-sheet .ws-v{font-size:13px;line-height:1.35;padding:8px 10px;margin-bottom:8px}.st-sheet .ws-x{margin-bottom:8px;font-size:12.5px;line-height:1.3}.st-sheet .ws-m{margin-top:0}.ws-o{min-height:42px}.ws-opts.k4 .ws-o{min-height:54px;font-size:13.5px}.ws .em-time{margin-bottom:8px}}
 .lv-kids .em-clue{font-size:clamp(56px,11vw,96px)}
 .lv-kids .em-o{min-height:78px;font-size:18px;border-radius:18px}
 @media(max-width:560px){.lv-grid{gap:10px}.lv-b{padding:14px 8px}.lv-b b{font-size:17px}.em-opts.n3{grid-template-columns:1fr}.em-opts.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.em-o{min-height:56px;font-size:14.5px}.lv-kids .em-o{min-height:64px;font-size:17px}}
@@ -596,7 +612,8 @@
 @media(max-width:560px) and (max-height:620px){.gx-res .lv-strip{padding:6px 10px}.gx-res .st-acts{gap:8px}.gx-res .st-acts .pg-btn{min-height:42px}}
 @media(max-width:560px) and (max-height:620px){.gx-res .st-rank{font-size:26px;margin:0 0 2px}.gx-res .st-msg{margin-bottom:6px}}
 /* level result card on the smallest phones (320x568) */
-@media(max-width:560px) and (max-height:620px){.lv-res.st-card{padding-top:12px;padding-bottom:12px}.lv-res .st-rank{font-size:24px;margin:0}.lv-res .lv-stars i svg{width:22px;height:22px}.lv-res .st-msg{font-size:13.5px;margin-bottom:6px}.lv-res .lv-verse{padding:6px 10px}.lv-res .lv-verse span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lv-res .pg-btn{min-height:42px;padding-top:7px;padding-bottom:7px}.lv-res .st-acts{gap:7px;margin-top:8px}.lv-res .st-acts.two{display:grid;grid-template-columns:1fr 1fr}.lv-res .st-acts.two .pg-btn{font-size:13px;line-height:1.2;padding-left:6px;padding-right:6px}.lv-res .lv-strip{padding:6px 10px;margin:6px 0}}
+@media(max-width:560px) and (max-height:760px){.lv-res .st-msg{margin-bottom:6px}.lv-res .st-acts{gap:8px;margin-top:8px}}
+@media(max-width:560px) and (max-height:660px){.lv-res.st-card{padding-top:12px;padding-bottom:12px}.lv-res .st-rank{font-size:24px;margin:0}.lv-res .lv-stars i svg{width:22px;height:22px}.lv-res .st-msg{font-size:13.5px;margin-bottom:6px}.lv-res .lv-verse{padding:6px 10px}.lv-res .lv-verse span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lv-res .pg-btn{min-height:42px;padding-top:7px;padding-bottom:7px}.lv-res .st-acts{gap:7px;margin-top:8px}.lv-res .st-acts.two{display:grid;grid-template-columns:1fr 1fr}.lv-res .st-acts.two .pg-btn{font-size:13px;line-height:1.2;padding-left:6px;padding-right:6px}.lv-res .lv-strip{padding:6px 10px;margin:6px 0}}
 @media(max-width:560px){.gx-res.st-card{padding-top:14px;padding-bottom:12px}.gx-res .gx-big{margin:2px 0 4px}.gx-res .st-rank{margin:2px 0 4px}}
 /* odd number of choices: the last one sits centred (Dawn: short rows centred) */
 @media(max-width:560px){.wa .wa-opts .wa-o:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}}

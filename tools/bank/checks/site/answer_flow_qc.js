@@ -128,6 +128,17 @@ const res = []; const ok = (w, name, cond, extra) => { res.push({ w, name, ok: !
       else ok(vw, 'more or less: opened', false, '');
       await p.evaluate(() => window.PG.close()); await p.waitForTimeout(400);
     }
+    // Who Said It? opens on its Monday (Jan 11 2027): the answer comes up as a pop-up with the speaker, the verse and Next
+    if (now >= new Date('2027-01-11T15:00:00Z')) {
+      await p.evaluate(() => window.PG.start('said')); await p.waitForTimeout(700);
+      const solo = await p.$('#play-app [data-m=solo]'); if (solo) { await solo.click(); await p.waitForTimeout(150); const s2 = await p.$('#play-app [data-s=solo]'); if (s2) await s2.click(); } await p.waitForTimeout(400);
+      const lv = await p.$('#play-app [data-lv="e"], #play-app [data-lv]'); if (lv) await lv.click(); await p.waitForTimeout(300);
+      const go = await p.$('#play-app .st-body .pg-btn.gold'); if (go && !(await p.$('#play-app .ws-o'))) await go.click();
+      await p.waitForSelector('#play-app .ws-o', { timeout: 10000 }).catch(() => {});
+      if (await p.$('#play-app .ws-o')) { await p.evaluate(() => { const S = window.PG.get(); document.querySelector('.ws-o[data-k="' + S.ans + '"]').click(); }); await p.waitForTimeout(450); await checkPop('who said it', null); if (vw === 390) await p.screenshot({ path: `${OUT}/${vw}-said.png` }); }
+      else ok(vw, 'who said it: opened', false, '');
+      await p.evaluate(() => window.PG.close()); await p.waitForTimeout(400);
+    }
     ok(vw, 'no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }

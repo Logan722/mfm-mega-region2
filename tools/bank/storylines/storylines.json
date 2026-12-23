@@ -174,8 +174,8 @@
    "note": "Dawn, Dec 2 2026: 'start working on more of the chapters ... as many as you can'. Built while she slept; Obadiah appears briefly in chapter 2 (his own story stays on the waiting list)."
   },
   "esther": {
-   "status": "chapters 1-2 built, on the shelf from Mon 2026-12-28 9:00 AM CT",
-   "ref": "Esther 1-4",
+   "status": "complete (4 chapters); chapters 1-2 on the shelf from Mon 2026-12-28, chapters 3-4 from Mon 2027-01-04 9:00 AM CT",
+   "ref": "Esther 1-10",
    "added": "2026-12-28",
    "chapters_done": [
     {
@@ -191,12 +191,23 @@
      "ref": "Esther 3-4",
      "added": "2026-12-28",
      "checked": "5 quotes, 0 mismatches; story traced Esther 3:1-4:17"
+    },
+    {
+     "id": "esther-3",
+     "title": "The Golden Sceptre",
+     "ref": "Esther 5-7",
+     "added": "2027-01-04",
+     "checked": "5 quotes, 0 mismatches; story traced Esther 5:1-7:10 (the hanging in 7:10 told in one plain line, not drawn)"
+    },
+    {
+     "id": "esther-4",
+     "title": "Sorrow Turned to Joy",
+     "ref": "Esther 8-10",
+     "added": "2027-01-04",
+     "checked": "5 quotes, 0 mismatches; story traced Esther 8:1-17, 9:1-5, 9:17-28 and 10:1-3 (the numbers slain and the ten sons left out for children; the king's ring said in words, not drawn)"
     }
    ],
-   "next": [
-    "esther-3: The golden sceptre and the two banquets (Esther 5-7)",
-    "esther-4: The decree turned and the days of Purim (Esther 8-10)"
-   ]
+   "content_choices": "no ring is drawn anywhere (MFM rule): chapter 2's ring picture was changed to a sealed decree on Dec 23 2026"
   },
   "jabez": {
    "status": "waiting list",
@@ -257,8 +268,18 @@
    ]
   },
   "hur": {
-   "status": "waiting list",
-   "ref": "Exodus 17"
+   "status": "built, on the shelf from Mon 2027-01-04 9:00 AM CT",
+   "ref": "Exodus 17",
+   "added": "2027-01-04",
+   "chapters_done": [
+    {
+     "id": "hur-1",
+     "title": "Hands Held High",
+     "ref": "Exodus 17:8-16",
+     "added": "2027-01-04",
+     "checked": "5 quotes, 0 mismatches; story traced Exodus 17:8-16"
+    }
+   ]
   }
  },
  "events": {
@@ -343,8 +364,18 @@
    ]
   },
   "pentecost": {
-   "status": "waiting list",
-   "ref": "Acts 2"
+   "status": "built, on the shelf from Mon 2027-01-04 9:00 AM CT",
+   "ref": "Acts 2",
+   "added": "2027-01-04",
+   "chapters_done": [
+    {
+     "id": "pentecost-1",
+     "title": "Tongues of Fire",
+     "ref": "Acts 1:13-15; 2:1-47",
+     "added": "2027-01-04",
+     "checked": "5 quotes, 0 mismatches; story traced Acts 1:13-15 and 2:1-47; God is not drawn, only wind, light and flames"
+    }
+   ]
   }
  },
  "returning_characters": "A character can come back in a later week with new chapters that continue the story (for example David's later years, Paul's journeys).",
@@ -387,6 +418,16 @@
    ],
    "events": [
     "furnace (The Fiery Furnace)"
+   ]
+  },
+  "2027-01-04": {
+   "status": "built and checked Dec 23 2026; on the shelf from Mon Jan 4 2027 9:00 AM CT (added-date gate in js/stories.js)",
+   "characters": [
+    "esther (ch 3-4, finishing)",
+    "hur (1 chapter, new, lesser-known)"
+   ],
+   "events": [
+    "pentecost (Tongues of Fire)"
    ]
   }
  }
