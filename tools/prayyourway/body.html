@@ -176,7 +176,7 @@ function paint(){
 paint();
 $('pywDone').onclick=function(){if(before)return;done[x.d]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()};
 var url='https://mfmmegaregion2usa.org/pray-your-way';
-$('pywWa').href='https://wa.me/?text='+encodeURIComponent('Pray Your Way into 2027 with MFM Mega Region 2. Day '+(cur+1)+': '+x.t+'. Three prayer points, a timer and the Bible reading for today: '+url);
+$('pywWa').href='https://wa.me/?text='+encodeURIComponent('Pray Your Way into 2027 with MFM (Mountain of Fire and Miracles Ministries). Day '+(cur+1)+': '+x.t+'. Three prayer points, a timer and the Bible reading for today: '+url);
 $('pywIcs').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:pyw2027@mfmmegaregion2usa.org\r\nDTSTART;TZID=America/Chicago:20261224T060000\r\nDURATION:PT15M\r\nRRULE:FREQ=DAILY;COUNT=8\r\nSUMMARY:Pray Your Way into 2027\r\nDESCRIPTION:Today\'s prayer points: '+url+'\r\nEND:VEVENT\r\nEND:VCALENDAR');
 $('pywIcs').setAttribute('download','pray-your-way-2027.ics');
 function tick(){var t=before?new Date('2026-12-24T00:00:00-06:00'):new Date('2027-01-01T00:00:00-06:00'),s=Math.max(0,Math.floor((t-now())/1000));

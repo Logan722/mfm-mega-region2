@@ -7,7 +7,7 @@ from pathlib import Path
 import game_pages as G
 
 TITLE = 'Pray Your Way Into 2027: 8 Days of Prayer'
-DESC = ('Pray your way into 2027 with MFM Mega Region 2 USA. From December 24 to 31, follow each day\'s Bible reading, '
+DESC = ('Pray Your Way Into 2027 is the end of year prayer programme of Mountain of Fire and Miracles Ministries (MFM). From December 24 to 31, follow each day\'s Bible reading, '
         'confession and three prayer points from the Pray Your Way Into 2027 booklet, then cross over with your branch.')
 PATH = '/pray-your-way'
 
