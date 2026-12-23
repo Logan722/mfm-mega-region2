@@ -577,7 +577,7 @@ window.MFM_EVENTS = [
     "host": "Mountain of Fire and Miracles Ministries (MFM)",
     "image": "img/announcements/pray-your-way-2027.jpg",
     "cardPos": "50% 46%",
-    "alt": "MFM Mega Region 2 USA. 8 Days of Prayer: Pray Your Way Into 2027 and Prosperity Night. Pray daily December 24 to 31 with your prayer booklet. Cross-Over Night Thursday, December 31 at your branch.",
+    "alt": "Mountain of Fire and Miracles Ministries. 8 Days of Prayer: Pray Your Way Into 2027 and Prosperity Night. Pray daily December 24 to 31 with your prayer booklet. Cross-Over Night Thursday, December 31 at your branch.",
     "anchor": "pray-your-way-2027",
     "dateDisplay": "December 24–31, 2026",
     "dateLines": [
