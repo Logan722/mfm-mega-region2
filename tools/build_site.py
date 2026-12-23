@@ -88,6 +88,47 @@ def write(path, text):
         p.write_text(text)
         changed.append(path)
 
+FEATURE_CSS = ('<style>.ev-feature{background:#f8f6f1;padding:0 0 8px;position:relative;z-index:2}.ev-feature-card{margin-top:-120px!important}.ev-feature-card{max-width:940px;width:calc(100% - 56px);margin:0 auto;display:grid;grid-template-columns:300px 1fr;'
+               'background:#fff;border:1px solid #e6dcc4;border-top:4px solid #c9952c;border-radius:0 0 18px 18px;overflow:hidden;box-shadow:0 14px 40px rgba(20,34,64,.10)}'
+               '.ev-feature-img{display:block;background:#142240}.ev-feature-img img{display:block;width:100%;height:100%;min-height:290px;object-fit:cover;object-position:50% 0}'
+               '.ev-feature-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 34px;gap:12px}'
+               '.ev-feature-k{font:700 12px "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a6a1f}'
+               '.ev-feature .ev-feature-title{font:600 1.6rem/1.15 Fraunces,serif!important;color:#142240;margin:0;text-wrap:balance}@media(min-width:1000px){.ev-feature .ev-feature-title{font-size:1.9rem!important;white-space:nowrap}}'
+               '.ev-feature-when{margin:0;color:#3d4658;font:500 1rem/1.5 "Inter Tight",sans-serif}'
+               '.ev-feature-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:6px}'
+               '.ev-feature-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:100px;background:#c9952c;color:#142240;'
+               'font:800 1.05rem "Inter Tight",sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(201,149,44,.35)}.ev-feature-go:hover{background:#d9a73f}'
+               '.ev-feature-more{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#142240;font:600 .95rem "Inter Tight",sans-serif;text-decoration:underline}'
+               '.ev-feature-note{margin:0;color:#596170;font:500 .88rem "Inter Tight",sans-serif}'
+               '@media(max-width:720px){.ev-feature-card{grid-template-columns:1fr;width:calc(100% - 32px);margin-top:-104px!important}'
+               '.ev-feature-img{display:none}.ev-feature-copy{padding:20px 16px 20px;gap:8px}.ev-feature .ev-feature-title{font-size:1.42rem!important}.ev-feature-k{letter-spacing:.1em;font-size:11px}'
+               '.ev-feature-go{width:100%;min-height:56px}.ev-feature-when{font-size:.95rem}}</style>')
+FEATURE_GUARD = ('<script>(function(){var s=document.querySelector(".ev-feature[data-ends]");'
+                 'if(s&&Date.now()>Date.parse(s.getAttribute("data-ends")))s.remove();})();</script>')
+
+def feature_block(ev):
+    """Top-of-page register banner for the one event flagged "featured" in events-data.js.
+    Leaves the page on its own when the event ends (build drops it; the guard hides it until then)."""
+    e = next((x for x in ev if x.get('featured') and x.get('_ticket') and not x.get('soldOut')), None)
+    if not e:
+        return ''
+    w_h = img_size(e['image'])
+    dims = ' width="%d" height="%d"' % w_h if w_h else ''
+    go = e['_ticket'] + ('&' if '?' in e['_ticket'] else '?') + 'aff=mr2eventstop'
+    f = e['featured'] if isinstance(e['featured'], dict) else {}
+    return ('<section class="ev-feature" data-ends="%s" aria-labelledby="evFeatureTitle"><div class="ev-feature-card">'
+            '<a class="ev-feature-img" href="%s"><img src="%s" alt="%s" decoding="async"%s%s></a>'
+            '<div class="ev-feature-copy"><span class="ev-feature-k">%s</span><p class="ev-feature-title" id="evFeatureTitle" role="heading" aria-level="2">%s</p>'
+            '<p class="ev-feature-when">%s</p>'
+            '<div class="ev-feature-btns"><a class="ev-feature-go" href="%s" target="_blank" rel="noopener">%s</a>'
+            '<a class="ev-feature-more" href="%s">Event details</a></div>'
+            '<p class="ev-feature-note">%s</p></div></div></section>'
+            % (esc(e['_end']), esc(href_of(e)), esc('/' + e['image'].lstrip('/')), esc(e.get('alt') or e['title']), dims,
+               '',
+               esc(f.get('kicker') or 'Register now'), esc(f.get('title') or e['title']),
+               '<br>'.join(esc(l) for l in (f.get('lines') or [e.get('dateDisplay') or e['date'], e.get('venue') or ''])),
+               esc(go), esc(f.get('button') or 'Register free'), esc(href_of(e)), esc(f.get('note') or ''))) + FEATURE_CSS + FEATURE_GUARD
+
 def build_grids(ev):
     # Women + Gen218 programme grids (section is hidden at runtime when empty)
     for page, ministry, badge in (('women.html', 'women', 'Women'), ('gen218.html', 'gen218', 'Gen218')):
@@ -105,6 +146,9 @@ def build_grids(ev):
     t = replace_inner(t, g, inner)
     t = re.sub(r'(<div class="filter-summary"><b>Upcoming &amp; ongoing</b><span>)[^<]*(</span>)',
                lambda m: m.group(1) + '%d event%s' % (len(ev), '' if len(ev) == 1 else 's') + m.group(2), t)
+    t = re.sub(r'<!-- feature:start -->.*?<!-- feature:end -->', '', t, flags=re.S)
+    t = t.replace('<section class="section wrap"><div class="filter-summary">',
+                  '<!-- feature:start -->' + feature_block(ev) + '<!-- feature:end --><section class="section wrap"><div class="filter-summary">', 1)
     write('events.html', t)
     # Homepage dock static text (runtime refreshes it)
     t = (ROOT / 'index.html').read_text()

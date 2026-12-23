@@ -697,6 +697,13 @@ window.MFM_EVENTS = [
     "anchor": "command-the-year-2027",
     "link": "https://www.eventbrite.com/e/command-the-year-2027-speak-to-the-womb-of-the-year-tickets-2005553924777",
     "linkLabel": "Register",
+    "featured": {
+      "kicker": "Free · Registration required",
+      "title": "Speak to the Womb of the Year 2027",
+      "lines": ["3 nights with Dr. D.K. Olukoya · January 15–17", "MFM USA Prayer City, Houston, TX"],
+      "button": "Register free",
+      "note": "One registration covers all three nights."
+    },
     "dateDisplay": "Friday, January 15 – Sunday, January 17, 2027",
     "dateLines": [
       "Night 1 · Fri, Jan 15 · 6–9 PM CT",
