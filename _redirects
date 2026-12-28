@@ -1,6 +1,8 @@
 # --- build_site.py: ended programmes (do not edit by hand) ---
 /events/austin-command-the-month-december-2026  /events  301!
 /events/austin-command-the-month-december-2026.html  /events  301!
+/events/austin-end-of-year-thanksgiving-2026  /events  301!
+/events/austin-end-of-year-thanksgiving-2026.html  /events  301!
 /events/austin-end-of-year-vigil  /events  301!
 /events/austin-end-of-year-vigil.html  /events  301!
 /events/austin-weekend-deliverance  /events  301!
@@ -17,6 +19,8 @@
 /events/duluth-genetic-deliverance.html  /events  301!
 /events/duluth-midnight-vigil  /events  301!
 /events/duluth-midnight-vigil.html  /events  301!
+/events/essence-of-praise-2026  /events  301!
+/events/essence-of-praise-2026.html  /events  301!
 /events/family-deliverance-rehoboth-2026  /events  301!
 /events/family-deliverance-rehoboth-2026.html  /events  301!
 /events/florida-deliverance-crusade  /events  301!
@@ -225,10 +229,13 @@
 /bible-quiz/revelation.html  /bible-quiz/revelation  301!
 /bible-quiz/romans.html  /bible-quiz/romans  301!
 /bible-quiz.html  /bible-quiz  301!
+/bible-stories/caleb.html  /bible-stories/caleb  301!
 /bible-stories/daniel.html  /bible-stories/daniel  301!
 /bible-stories/david.html  /bible-stories/david  301!
 /bible-stories/ebedmelech.html  /bible-stories/ebedmelech  301!
 /bible-stories/elijah.html  /bible-stories/elijah  301!
+/bible-stories/esther.html  /bible-stories/esther  301!
+/bible-stories/furnace.html  /bible-stories/furnace  301!
 /bible-stories/jericho.html  /bible-stories/jericho  301!
 /bible-stories/joseph.html  /bible-stories/joseph  301!
 /bible-stories/maid.html  /bible-stories/maid  301!
@@ -290,10 +297,8 @@
 /declaration/2026-12-04.html  /declaration/2026-12-04  301!
 /declaration/2026-12-05.html  /declaration/2026-12-05  301!
 /declaration/2026-12-06.html  /declaration/2026-12-06  301!
-/events/austin-end-of-year-thanksgiving-2026.html  /events/austin-end-of-year-thanksgiving-2026  301!
 /events/christmas-celebration-resurgence-2026.html  /events/christmas-celebration-resurgence-2026  301!
 /events/command-the-year-2027.html  /events/command-the-year-2027  301!
-/events/essence-of-praise-2026.html  /events/essence-of-praise-2026  301!
 /events/ministerial-schools-2027.html  /events/ministerial-schools-2027  301!
 /events/ministers-conference-2027.html  /events/ministers-conference-2027  301!
 /events/pray-your-way-americas-youth-2027.html  /events/pray-your-way-americas-youth-2027  301!
@@ -363,6 +368,7 @@
 /messages/my-time-of-restoration.html  /messages/my-time-of-restoration  301!
 /messages/nashville-church-dedication-2026-dr-d-k-olukoya-2026-11-18.html  /messages/nashville-church-dedication-2026-dr-d-k-olukoya-2026-11-18  301!
 /messages/nashville-church-dedication-2026-dr-d-k-olukoya.html  /messages/nashville-church-dedication-2026-dr-d-k-olukoya  301!
+/messages/o-lord-command-my-deliverance.html  /messages/o-lord-command-my-deliverance  301!
 /messages/o-lord-have-mercy-on-me.html  /messages/o-lord-have-mercy-on-me  301!
 /messages/oil-to-emerge-women-foundation-conference-mfm-dallas.html  /messages/oil-to-emerge-women-foundation-conference-mfm-dallas  301!
 /messages/open-heaven-encounter-november-12-2026.html  /messages/open-heaven-encounter-november-12-2026  301!
@@ -871,6 +877,7 @@
 /play/live.html  /play/live  301!
 /play/more.html  /play/more  301!
 /play/pairs.html  /play/pairs  301!
+/play/said.html  /play/said  301!
 /play/story.html  /play/story  301!
 /play/tline.html  /play/tline  301!
 /play/wheel.html  /play/wheel  301!
@@ -900,7 +907,10 @@
 /stories/elijah-2.html  /stories/elijah-2  301!
 /stories/esther-1.html  /stories/esther-1  301!
 /stories/esther-2.html  /stories/esther-2  301!
+/stories/esther-3.html  /stories/esther-3  301!
+/stories/esther-4.html  /stories/esther-4  301!
 /stories/furnace-1.html  /stories/furnace-1  301!
+/stories/hur-1.html  /stories/hur-1  301!
 /stories/jericho-1.html  /stories/jericho-1  301!
 /stories/joseph-1.html  /stories/joseph-1  301!
 /stories/joseph-2.html  /stories/joseph-2  301!
@@ -909,6 +919,7 @@
 /stories/joseph-5.html  /stories/joseph-5  301!
 /stories/maid-1.html  /stories/maid-1  301!
 /stories/noah-1.html  /stories/noah-1  301!
+/stories/pentecost-1.html  /stories/pentecost-1  301!
 /stories/redsea-1.html  /stories/redsea-1  301!
 /testimonies/a-4-million-lawsuit-withdrawn.html  /testimonies/a-4-million-lawsuit-withdrawn  301!
 /testimonies/a-baby-at-56-after-20-years.html  /testimonies/a-baby-at-56-after-20-years  301!
