@@ -21,7 +21,7 @@ const END={num:2,verse:'“The LORD, he is the God; the LORD, he is the God.”'
  q:'is anything trying to share God’s place in your heart?',a:['Yes, I need to choose God fully','No, the LORD is my God'],
  r:['Elijah asked the people, “How long halt ye between two opinions?” Today you can choose. Tell the LORD He alone is your God, and put Him first.','Then live it boldly, like Elijah. Pray, and expect God to answer. The God who answered by fire still hears His people.'],
  pray:'Father, You are the LORD; You alone are God. Turn my heart fully back to You. Let Your fire fall on my life and my prayers, and send showers of blessing, in the name of Jesus.',
- next:null,more:'More of Elijah’s story is coming.'};
+ next:Date.now()>=Date.parse('2027-01-11T15:00:00Z')?{ch:'elijah-3',label:'Chapter 3',title:'The Still Small Voice',ready:1}:null,more:'More of Elijah’s story is coming.'};
 //@@scenes
 /* Elijah 2 props */
 const TX=(x,k=.4,fx=640)=>portrait()?Math.round(fx+(x-fx)*k):x;   /* phones show only the middle of the scene: pull tap targets in */

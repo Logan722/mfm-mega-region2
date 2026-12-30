@@ -9,16 +9,17 @@ const wk = weekOf();
 ok('launch week = wheel', await gotw(store, '2026-11-30') === 'wheel');
 ok('More or Less Jan 4', await gotw(store, '2027-01-04') === 'more');
 ok('Who Said It? Jan 11', await gotw(store, '2027-01-11') === 'said');
-ok('connections gets its turn on Jan 18, the first Monday without a new game', await gotw(store, '2027-01-18') === 'connect');
-ok('Feb 15 = pairs (Word of the Day removed Dec 2, Daily Verse Dec 8)', await gotw(store, '2027-02-15') === 'pairs');
+ok('Sort It Jan 18', await gotw(store, '2027-01-18') === 'sort');
+ok('connections gets its turn on Jan 25, the first Monday without a new game', await gotw(store, '2027-01-25') === 'connect');
+ok('Feb 22 = pairs (Word of the Day removed Dec 2, Daily Verse Dec 8)', await gotw(store, '2027-02-22') === 'pairs');
 ok('new game debuts: crossword Dec 7', await gotw(store, '2026-12-07') === 'cross');
 ok('tline Dec 14', await gotw(store, '2026-12-14') === 'tline');
 ok('emoji Dec 21', await gotw(store, '2026-12-21') === 'emoji');
 ok('escape Dec 28', await gotw(store, '2026-12-28') === 'escape');
-ok('turns carry on: bquiz Jan 25', await gotw(store, '2027-01-25') === 'bquiz');
-ok('Feb 22 = story', await gotw(store, '2027-02-22') === 'story');
-ok('Daily Verse never Game of the Week again', await gotw(store, '2027-02-01') === 'whoami');
-ok('Mar 1 = Bible Catch', await gotw(store, '2027-03-01') === 'catch');
+ok('turns carry on: bquiz Feb 1', await gotw(store, '2027-02-01') === 'bquiz');
+ok('Mar 1 = story', await gotw(store, '2027-03-01') === 'story');
+ok('Daily Verse never Game of the Week again', await gotw(store, '2027-02-08') === 'whoami');
+ok('Mar 8 = Bible Catch', await gotw(store, '2027-03-08') === 'catch');
 ok('saved pick sticks', JSON.parse(mem.get('gotw/2026-11-30')).g === 'wheel');
 const g = await gotw(store, wk);
 const B = { dev: 'abcdefghijkl0001', nick: 'Grace', branch: 'MFM Dallas', place: 'MFM Dallas', day: '' };
@@ -48,14 +49,14 @@ ok('board counts all games now', v.totals.players >= 5, JSON.stringify(v.totals)
 const st = await playStats(store, wk);
 ok('stats include non-featured games', st.whoami && st.whoami.players === 1 && st.wheel && st.pairs, JSON.stringify(st));
 // stats-based pick after the first turns: make 'build' the most returned game two weeks back
-const w9 = '2027-03-08', w8 = '2027-03-01';
-for (const [h, days] of [['aa', ['2027-02-22', '2027-02-23']], ['bb', ['2027-02-23', '2027-02-25']], ['cc', ['2027-02-24']]]) for (const dd of days) mem.set(`s/${w8}/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
-mem.set(`s/${w8}/dd/2027-02-24/connect`, JSON.stringify({ h: 'dd', mode: 'connect', pts: 100 }));
+const w9 = '2027-03-15', w8 = '2027-03-08';
+for (const [h, days] of [['aa', ['2027-03-01', '2027-03-02']], ['bb', ['2027-03-02', '2027-03-04']], ['cc', ['2027-03-03']]]) for (const dd of days) mem.set(`s/${w8}/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
+mem.set(`s/${w8}/dd/2027-03-03/connect`, JSON.stringify({ h: 'dd', mode: 'connect', pts: 100 }));
 ok('week 10 picks the most-returned game', await gotw(store, w9) === 'build', JSON.parse(mem.get('gotw/' + w9)).g);
 // a game can't be featured 3 weeks running
-mem.set('gotw/2027-03-08', JSON.stringify({ g: 'build' })); mem.set('gotw/2027-03-01', JSON.stringify({ g: 'build' }));
-for (const [h, days] of [['aa', ['2027-03-08', '2027-03-09']]]) for (const dd of days) mem.set(`s/2027-03-08/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
-const w11 = await gotw(store, '2027-03-15'); ok('no 3rd week in a row', w11 !== 'build', w11);
+mem.set('gotw/2027-03-15', JSON.stringify({ g: 'build' })); mem.set('gotw/2027-03-08', JSON.stringify({ g: 'build' }));
+for (const [h, days] of [['aa', ['2027-03-15', '2027-03-16']]]) for (const dd of days) mem.set(`s/2027-03-15/${h}/${dd}/build`, JSON.stringify({ h, mode: 'build', pts: 100 }));
+const w11 = await gotw(store, '2027-03-22'); ok('no 3rd week in a row', w11 !== 'build', w11);
 // a new game can't score before it comes out (today is before Dec 7 only while testing early)
 if (weekOf() < '2026-12-21') { const [s2] = await post({ ...B, dev: 'abcdefghijkl0099', mode: 'emoji', pts: 600, score: 3, n: 6 }); ok('emoji refused before Dec 21', s2 === 400); }
 console.log(`${pass}/${pass + fail} passed`);

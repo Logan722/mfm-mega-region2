@@ -283,7 +283,7 @@
 .pg-how .pg-steps:focus-visible{outline:3px solid #c9952c;outline-offset:4px;border-radius:12px}
 
 /* ===== newer games (Dawn, Nov 28 2026): Emoji Bible, Timeline, Mini Crossword, Escape Room ===== */
-.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}.c-more{--c:#3b5b92;--c2:#243b63}.c-said{--c:#6b4a8f;--c2:#44305f}
+.c-emoji{--c:#f0a31a;--c2:#b36a00}.c-tline{--c:#2f8fd0;--c2:#1b5f91}.c-cross{--c:#5a6fd8;--c2:#3445a0}.c-escape{--c:#b8442f;--c2:#7d2817}.c-more{--c:#3b5b92;--c2:#243b63}.c-said{--c:#6b4a8f;--c2:#44305f}.c-sort{--c:#8a3d5c;--c2:#5a2139}
 .gt-new{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:800 10.5px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#142240;border-radius:999px;padding:5px 10px 5px 8px}
 .gt-new i{width:7px;height:7px;border-radius:50%;background:#c9952c;box-shadow:0 0 0 3px rgba(201,149,44,.28)}
 /* level picker */
@@ -349,6 +349,13 @@
 .ws-x{text-align:center}.ws-m{text-align:center;margin-top:-6px}
 @media(max-width:560px){.ws-h{margin-bottom:8px}.ws-q{height:132px;min-height:0;padding:12px 14px;border-radius:16px;font-size:17px;line-height:1.35;margin-bottom:10px}.ws-opts{gap:8px}.ws-opts.k3{grid-template-columns:1fr}.ws-o{min-height:46px;padding:6px 10px;font-size:15px}.ws-opts.k4 .ws-o{min-height:58px;font-size:14px;line-height:1.2}.ws .ml-run{margin-top:8px}}
 @media(max-width:360px){.ws-q{font-size:15.5px}}
+/* Sort It (Dec 30 2026): the card, then two group buttons side by side; shares the Who Said It? card and pop-up styles */
+.so-q{font-size:clamp(22px,3vw,30px)}.so-q.qt{font-size:clamp(18px,2.5vw,24px)}
+.so-o{min-height:64px;font-size:17px}
+.so-m{font-weight:600}
+@media(max-width:560px){.so-h{font-size:19px;white-space:nowrap}.so-q{font-size:20px}.so-q.qt{font-size:17px}.so-o{min-height:58px;font-size:15px}}
+@media(max-width:360px){.so-h{font-size:17px}.so-q{font-size:18px}.so-q.qt{font-size:15.5px}.so-o{font-size:14px;padding:6px 6px}}
+@media(max-width:560px) and (max-height:600px){.so-q{font-size:17px}.so-q.qt{font-size:15px}.so-o{min-height:52px}}
 @media(max-width:560px) and (max-height:600px){.ws-q{height:112px;font-size:15.5px;padding:10px 12px}.st-sheet .ws-a{padding:8px 12px;font-size:15px;margin-bottom:8px}.st-sheet .ws-v{font-size:13px;line-height:1.35;padding:8px 10px;margin-bottom:8px}.st-sheet .ws-x{margin-bottom:8px;font-size:12.5px;line-height:1.3}.st-sheet .ws-m{margin-top:0}.ws-o{min-height:42px}.ws-opts.k4 .ws-o{min-height:54px;font-size:13.5px}.ws .em-time{margin-bottom:8px}}
 .lv-kids .em-clue{font-size:clamp(56px,11vw,96px)}
 .lv-kids .em-o{min-height:78px;font-size:18px;border-radius:18px}

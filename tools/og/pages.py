@@ -105,6 +105,7 @@ GAMES = {
     'cross': ('Mini Crossword', 'A small Bible crossword every day, with a clue from the ministry. Every answer comes with its verse or book.'),
     'more': ('More or Less', 'Two Bible numbers, one tap: which is more? Methuselah’s years or Gideon’s men? Every card comes with its verse.'),
     'said': ('Who Said It?', 'A line from the Bible appears: who said it? Tap the speaker, then read the verse and the story behind it.'),
+    'sort': ('Sort It', 'A card appears: which group does it belong to? Old Testament or New, miracle or parable, Elijah or Elisha. Tap, then read the verse.'),
     'escape': ('Escape Room', 'A new escape room every Monday, from the Bible and the ministry. Solve the locks to get out.'),
     'catch': ('Bible Catch', 'Words fall from the sky. Catch the ones on the list, like the fruit of the Spirit or the twelve apostles, and let the rest fall.'),
 }

@@ -7,7 +7,7 @@
 (function () {
   var X = window.PG, W = window.GOTW; if (!X || !X.lib || !W) return;
   var L = X.lib, esc = X.esc, ls = X.ls, fmt = X.fmt, G = W.G, ICON = W.ICON;
-  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch', 'more', 'said'];
+  var NEW = ['emoji', 'tline', 'cross', 'escape', 'catch', 'more', 'said', 'sort'];
 
   /* ---------------------------------------------------------------- how to play */
   X.HOW.emoji = ['Look at the emojis. They tell a Bible story, a person, a verse, or a book by the G.O. or Pastor Oni.', 'Tap the answer you think it is. Faster answers earn more points.', 'Then read where it comes from: the verse (KJV) or the book.'];
@@ -15,6 +15,7 @@
   X.HOW.cross = ['A small crossword with Bible words. Tap a square, then type (or use the letters below).', 'Tap the clue bar to switch between Across and Down. On Normal and Challenge, one clue comes from the ministry.', 'Every word you get right adds points straight away; longer words are worth more. Letters you show earn nothing. One new puzzle a day for each level.'];
   X.HOW.more = ['Two cards, each with something the Bible counts: years, people, days. A few come from the ministry.', 'Tap the card with the bigger number. On Challenge, read the question: sometimes it asks which is less.', 'Then see both numbers and read the verse (KJV). Right answers in a row earn a bonus.'];
   X.HOW.said = ['A line from the Bible (KJV) appears on the card. A few are verses the ministry stands on.', 'Tap the person who said it: two choices on Easy, three on Normal, four on Challenge.', 'Then read the verse and who it was said to. Right answers in a row earn a bonus.'];
+  X.HOW.sort = ['A card appears: a person, a thing or a line from the Bible (KJV).', 'Tap the group it belongs to. The two groups stay the same for the whole round.', 'Then read the verse. Right answers in a row earn a bonus. Normal and Challenge are timed and end with a verse the ministry stands on.'];
   X.HOW.escape = ['You are locked in a room from a Bible story or the ministry. Each lock opens with an answer from the scripture or the book.', 'Read the clue and the verse, then enter the code. Hints help, but cost points.', 'Open every lock to escape. A new room every Monday. Play together on one phone, too.'];
 
   /* ---------------------------------------------------------------- levels (same four in every new game) */
@@ -381,6 +382,97 @@
       rank: s.right === s.n ? 'Every one right!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every line comes from a verse you can read again. Best run: ' + s.best + ' in a row.',
       k: 'Who Said It? · ' + LV[s.lv].name, shareTitle: 'Who Said It? (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
       againLabel: 'Play again', again: function () { wsStart(s.lv, null); } });
+  }
+
+  /* ================================================================ Sort It (Play & Grow Studio, Dec 30 2026; Game of the Week Jan 18 2027)
+     A card appears; tap the group it belongs to (two groups, side by side, the same for the whole round), then read the verse.
+     A round comes from one set; Normal and Challenge end with a verse the ministry stands on (Old Testament or New Testament?).
+     Every card carries its KJV verse (js/games/sort.json, built and checked by tools/bank/gen/gen_sort.py). */
+  var SO_N = 8, SO_T = { e: 0, n: 15, c: 9 };
+  X.games.sort = function () { intro('sort', function (lv) { soStart(lv, null); }, function (o) { soStart(o.T.opt.lv, o); }, 'Play 8 cards', { perLabel: 'Cards per team', pers: [2, 3, 5] }, function (n) { soStart(window.PGL.cfg('sort', n).lv, null, n); }); };
+  function soPick(d, lv, n, mixed) {
+    /* solo: one set a round, both groups in it, and from Normal up the last card is a ministry verse; team: one card a turn from any set of the level */
+    var sets = L.shuffle(d.sets.filter(function (x) { return x.l === lv; })), out = [], k;
+    var wrap = function (set) { return function (c) { return { c: c, set: set }; }; };
+    if (mixed) { for (k = 0; out.length < n; k++) out = out.concat(L.shuffle(sets[k % sets.length].cards.filter(function (c) { return !c.m; })).slice(0, 3).map(wrap(sets[k % sets.length]))); return L.shuffle(out).slice(0, n); }
+    var set = sets[0], plain = set.cards.filter(function (c) { return !c.m; }), bonus = lv === 'e' ? 0 : 1, m = n - bonus;
+    var a = L.shuffle(plain.filter(function (c) { return c.k === 0; })), b = L.shuffle(plain.filter(function (c) { return c.k === 1; })), na = Math.max(2, Math.min(m - 2, Math.floor(m / 2) + (Math.random() < 0.5 ? 0 : m % 2)));
+    out = L.shuffle(a.slice(0, na).concat(b.slice(0, m - na))).map(wrap(set));
+    if (bonus) { var vs = d.sets.filter(function (x) { return x.id === 'verse'; })[0]; out.push(wrap(vs)(L.shuffle(vs.cards.filter(function (c) { return c.m; }))[0])); }
+    return out;
+  }
+  function soStart(lv, team, lvn) {
+    L.loadingCard();
+    L.load('sort').then(function (d) {
+      var list, c = lvn && window.PGL ? window.PGL.cfg('sort', lvn) : null;
+      if (team) { var T = team.T; if (!T.soList || T.turn === 0) T.soList = soPick(d, lv, T.per * T.teams.length, 1); list = [T.soList[T.turn % T.soList.length]]; }   /* one card a turn */
+      else list = soPick(d, lv, c ? c.items : SO_N);
+      L.setS({ lvl: lvn || 0, c: c, title: lvn ? (c.mastery ? 'Mastery round' : 'Level ' + lvn) : 'Sort It · ' + LV[lv].name, today: L.today(), d: d, lv: lv, list: list, i: 0, team: team, right: 0, n: list.length, marks: [], grid: [], run: 0, best: 0 });
+      soNext();
+    }, L.loadFail);
+  }
+  function soNext() {
+    var s = L.S(); s.p = s.list[s.i]; s.over = false; s.pick = -1; s.t0 = Date.now(); s.phase = 'so'; s.ans = s.p.c.k;
+    soFrame(); L.clearAll();
+    if (SO_T[s.lv]) L.every(function () {
+      var left = SO_T[s.lv] - (Date.now() - s.t0) / 1000, bar = document.querySelector('#play-app .so .em-time i'), tx = document.querySelector('#play-app .so .em-time b');
+      if (bar) bar.style.width = Math.max(0, left / SO_T[s.lv] * 100) + '%'; if (tx) tx.textContent = Math.max(0, Math.ceil(left));
+      if (left <= 0 && !s.over) { L.clearAll(); soDone(-1); }
+    }, 200);
+  }
+  function soWorth(s) {   /* 100 for the right group, up to 50 for speed on the timed levels, up to 50 for a run of right answers */
+    var t = SO_T[s.lv], left = t ? Math.max(0, t - (Date.now() - s.t0) / 1000) : 0;
+    return pts(s.lv, 100 + (t ? Math.round(50 * left / t) : 0) + Math.min(50, 10 * s.run));
+  }
+  function soFrame() {
+    var s = L.S(), t = SO_T[s.lv], c = s.p.c, set = s.p.set;
+    L.frame((s.team ? L.teamBar(s.team.T, s.team.T.turn % s.team.T.teams.length) : '') + '<div class="st-card ng ws so">' + L.helpBtn('sort') +
+      '<p class="st-k">' + (s.list.length > 1 ? (s.i + 1) + ' of ' + s.list.length : 'Sort It') + ' &middot; ' + (s.lvl ? (s.c.mastery ? 'Mastery round' : 'Level ' + s.lvl) : LV[s.lv].name) + '</p>' +
+      '<p class="ws-h so-h">' + esc(set.q) + '</p>' +
+      (t ? '<div class="em-time" aria-hidden="true"><span><i' + (s.over ? ' style="width:' + Math.round((s.leftAt || 0) / t * 100) + '%"' : '') + '></i></span><b>' + (s.over ? Math.ceil(s.leftAt || 0) : t) + '</b></div>' : '') +
+      '<blockquote class="ws-q so-q' + (c.qt ? ' qt' : '') + '"><span>' + (c.qt ? '&ldquo;' + esc(c.t) + '&rdquo;' : esc(c.t)) + '</span></blockquote>' +
+      '<div class="ws-opts k2 so-opts">' + set.a.map(function (name, k) {
+        return '<button type="button" class="ws-o so-o' + (!s.over ? '' : k === s.ans ? ' good' : k === s.pick ? ' bad' : ' rest') + '" data-k="' + k + '"' + (s.over ? ' disabled' : '') + '>' + esc(name) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="ml-run ws-run" aria-live="polite">' + (s.run > 1 ? s.run + ' right in a row' : s.over ? '' : c.m ? 'Bonus: a verse the ministry stands on' : 'Tap the group it belongs to') + '</p>' +
+      (s.over ? soReveal(s) + '<button type="button" class="pg-btn gold wide ws-next so-next" data-focus>' + (s.i < s.list.length - 1 ? 'Next card' : s.team ? 'Done' : 'See my score') + '</button>' : '') +
+      '</div>', s.team ? 'team' : '');
+    if (s.over && X.sheet) X.sheet('.so .wa-ans, .so .ml-v, .so .ml-x, .so-next', s.got, 'pop');
+    L.bindAll('.so-o', function (b) { soDone(+b.getAttribute('data-k')); });
+    L.bind('.so-next', function () {
+      if (s.team) { s.team.done(s.pts, s.got, '<p class="gx-note-t">' + esc(c.t) + ': ' + esc(set.a[c.k]) + ' &middot; ' + esc(c.r) + '</p>'); return; }
+      if (s.i < s.list.length - 1) { s.i++; soNext(); } else soEnd();
+    });
+  }
+  function soReveal(s) {
+    var c = s.p.c, set = s.p.set;
+    return '<div class="wa-ans ml-a ws-a ' + (s.got ? 'ok' : 'no') + '"><b>' + (s.got ? 'Yes! ' : s.pick < 0 ? 'Time is up. ' : 'Not this time. ') + esc(set.a[c.k]) + '</b>' + (s.got ? '<span>+' + s.gain + '</span>' : '') + '</div>' +
+      '<blockquote class="wd-verse gx-v ml-v ws-v">&ldquo;' + (c.v ? esc(c.v) : '&hellip;' + esc(c.w) + '&hellip;') + '&rdquo;<cite><a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.r) + ' (KJV)</a></cite></blockquote>' +
+      (c.m ? '<p class="ml-x ws-x so-m">' + esc(c.mn) + '</p>' : set.x ? '<p class="ml-x ws-x">' + esc(set.x) + '</p>' : '');
+  }
+  function soDone(k) {
+    var s = L.S(); if (s.over) return; L.clearAll(); s.over = true; s.pick = k; s.got = k === s.ans;
+    s.leftAt = SO_T[s.lv] ? Math.max(0, SO_T[s.lv] - (Date.now() - s.t0) / 1000) : 0;
+    if (s.got) { s.gain = soWorth(s); s.run++; s.best = Math.max(s.best, s.run); s.pts += s.gain; s.right++; s.marks.push(1); s.grid.push(s.run >= 3 ? '🔥' : '✅'); }
+    else { s.gain = 0; s.run = 0; s.marks.push(0); s.grid.push('❌'); }
+    L.topPts(); soFrame(); if (s.got) X.puff('.wa-ans');
+  }
+  function soEnd() {
+    var s = L.S(); s.score = s.right; s.n = s.list.length;
+    var rev = function (p, k) { return '<p class="lv-wh">' + (s.marks[k] ? '&#10003; ' : '&#10007; ') + (p.c.qt ? '&ldquo;' + esc(p.c.t) + '&rdquo;' : esc(p.c.t)) + '<br><b>' + esc(p.set.a[p.c.k]) + '</b> &middot; ' + esc(p.c.r) + '</p>'; };
+    if (s.lvl && window.PGL) {
+      var p0 = s.list[0].c, lvl = s.lvl;
+      window.PGL.card({ id: 'sort', n: lvl, frac: s.right / s.n, lb: 'sort', big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">cards sorted right</span>',
+        line: s.right === s.n ? 'Every card in its place.' : s.right + ' of ' + s.n + ' right.', verse: { r: p0.r, u: p0.u, v: p0.v || p0.w },
+        review: s.list.map(rev).join(''),
+        shareLine: s.right + '/' + s.n + ' Bible cards sorted', grid: s.grid.join(''), gotw: X.gotwId() === 'sort',
+        next: function (m) { soStart(window.PGL.cfg('sort', m).lv, null, m); }, retry: function () { soStart(s.lv, null, lvl); } });
+      return;
+    }
+    L.result({ id: 'sort', lb: 'sort', win: s.right >= s.n - 1, big: '<span class="gx-num">' + s.right + '<small>/' + s.n + '</small></span><span class="gx-cap">cards sorted right</span>',
+      rank: s.right === s.n ? 'Every one right!' : s.right >= s.n - 2 ? 'Well done!' : 'Keep reading!', msg: 'Every card comes from a verse you can read again. Best run: ' + s.best + ' in a row.',
+      k: 'Sort It · ' + LV[s.lv].name, shareTitle: 'Sort It (' + LV[s.lv].name + ')', shareLine: s.right + '/' + s.n + ' (' + fmt(s.pts) + ' pts)', grid: s.grid.join(''),
+      againLabel: 'Play again', again: function () { soStart(s.lv, null); } });
   }
 
   /* ================================================================ Timeline */
