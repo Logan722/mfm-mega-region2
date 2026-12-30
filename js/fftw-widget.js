@@ -69,7 +69,7 @@
   var FLAME_SVG2 = FLAME_SVG.replace(/__fo/g, '__fo2');
 
   // Fetch this week's theme from a config file; fall back to defaults
-  var THEME = { title: 'Fire to Finish the Year', scripture: '"Better is the end of a thing than the beginning thereof."', ref: 'ECCLESIASTES 7:8' };
+  var THEME = { title: 'Fire to Cross Over', scripture: '"Sanctify yourselves: for to morrow the LORD will do wonders among you."', ref: 'JOSHUA 3:5' };
   try {
     fetch('/data/fftw-current.json', {cache: 'no-store'})
       .then(function(r){ if(r.ok) return r.json(); })

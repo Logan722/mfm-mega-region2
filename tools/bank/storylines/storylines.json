@@ -148,8 +148,8 @@
    "content_choices": "the hand that wrote on the wall is not drawn (writing appears in light, 5:24 it was sent from God); the angel in the den is light only; Daniel 6:24 (the accusers and their families) left out for children; verses naming eunuchs or concubines are quoted only in part"
   },
   "elijah": {
-   "status": "chapters 1-2 built, live Mon 2026-12-21 9:00 AM CT",
-   "ref": "1 Kings 17-18",
+   "status": "story complete (4 chapters): chapters 1-2 live since Mon 2026-12-21, chapters 3-4 from Mon 2027-01-11 9:00 AM CT",
+   "ref": "1 Kings 17 - 2 Kings 2",
    "added": "2026-12-21",
    "chapters_done": [
     {
@@ -165,11 +165,21 @@
      "ref": "1 Kings 18",
      "added": "2026-12-21",
      "checked": "5 quotes, 0 mismatches; story traced 1 Kings 18:1-46 (verses 18:28 and 18:40 left out for children, nothing added)"
+    },
+    {
+     "id": "elijah-3",
+     "title": "The Still Small Voice",
+     "ref": "1 Kings 19",
+     "added": "2027-01-11",
+     "checked": "5 quotes, 0 mismatches; story traced 1 Kings 19:1-21; God is not drawn, only light"
+    },
+    {
+     "id": "elijah-4",
+     "title": "The Chariot of Fire",
+     "ref": "2 Kings 2",
+     "added": "2027-01-11",
+     "checked": "5 quotes, 0 mismatches; story traced 2 Kings 2:1-15; God is not drawn, only light"
     }
-   ],
-   "next": [
-    "elijah-3: Under the juniper tree and the still small voice (1 Kings 19)",
-    "elijah-4: The chariot of fire (2 Kings 2)"
    ],
    "note": "Dawn, Dec 2 2026: 'start working on more of the chapters ... as many as you can'. Built while she slept; Obadiah appears briefly in chapter 2 (his own story stays on the waiting list)."
   },
@@ -210,9 +220,18 @@
    "content_choices": "no ring is drawn anywhere (MFM rule): chapter 2's ring picture was changed to a sealed decree on Dec 23 2026"
   },
   "jabez": {
-   "status": "waiting list",
+   "status": "built, on the shelf from Mon 2027-01-11 9:00 AM CT",
    "ref": "1 Chronicles 4:9-10",
-   "note": "short text: 1 chapter only"
+   "added": "2027-01-11",
+   "chapters_done": [
+    {
+     "id": "jabez-1",
+     "title": "The Prayer of Jabez",
+     "ref": "1 Chronicles 4:1, 9-10",
+     "added": "2027-01-11",
+     "checked": "5 quotes, 0 mismatches; story traced 1 Chronicles 4:9-10, nothing added"
+    }
+   ]
   },
   "ebedmelech": {
    "status": "built, live Mon 2026-12-21 9:00 AM CT",
@@ -376,6 +395,20 @@
      "checked": "5 quotes, 0 mismatches; story traced Acts 1:13-15 and 2:1-47; God is not drawn, only wind, light and flames"
     }
    ]
+  },
+  "babel": {
+   "status": "built, on the shelf from Mon 2027-01-11 9:00 AM CT",
+   "ref": "Genesis 11:1-9",
+   "added": "2027-01-11",
+   "chapters_done": [
+    {
+     "id": "babel-1",
+     "title": "A Name for Themselves",
+     "ref": "Genesis 11:1-9",
+     "added": "2027-01-11",
+     "checked": "5 quotes, 0 mismatches; story traced Genesis 11:1-9; God is not drawn, only light"
+    }
+   ]
   }
  },
  "returning_characters": "A character can come back in a later week with new chapters that continue the story (for example David's later years, Paul's journeys).",
@@ -428,6 +461,16 @@
    ],
    "events": [
     "pentecost (Tongues of Fire)"
+   ]
+  },
+  "2027-01-11": {
+   "status": "built and checked Dec 30 2026; on the shelf from Mon Jan 11 2027 9:00 AM CT (added-date gate in js/stories.js)",
+   "characters": [
+    "elijah (ch 3-4, finishing)",
+    "jabez (1 chapter, new, lesser-known)"
+   ],
+   "events": [
+    "babel (The Tower of Babel)"
    ]
   }
  }

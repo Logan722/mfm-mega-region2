@@ -1,0 +1,216 @@
+# Sort It (Play & Grow Studio, Dec 30 2026): cards for the game. A card appears; the player taps the group it belongs to.
+# A set starts with:  =id|level|the question|group A|group B|optional note shown under the verse
+# Then its cards:     A or B|what the card says (or ~ to show the KJV words themselves)|reference (one verse)|KJV words that must be in that verse, word for word|optional ministry link
+# Ministry link: @<bank id>~words that are in that bank item~the line shown to the player. The verse must be cited in the item.
+# Levels: e = Easy (no clock), n = Normal, c = Challenge. No Christmas or nativity verses. A card must belong to one group only.
+
+=people|e|Old or New Testament?|Old Testament|New Testament
+A|Noah|Genesis 6:8|Noah found grace
+A|Abraham|Genesis 17:5|thy name shall be Abraham
+A|Moses|Exodus 14:21|Moses stretched out his hand over the sea
+A|David|1 Samuel 16:13|the Spirit of the LORD came upon David
+A|Daniel|Daniel 6:23|Daniel was taken up out of the den
+A|Esther|Esther 2:17|the king loved Esther
+A|Ruth|Ruth 1:16|And Ruth said
+A|Samson|Judges 16:28|Samson called unto the LORD
+A|Joseph and his coat of many colours|Genesis 37:3|a coat of many colours
+A|Jonah|Jonah 1:17|a great fish to swallow up Jonah
+A|Solomon|1 Kings 4:29|God gave Solomon wisdom
+B|Peter|Matthew 14:29|Peter was come down out of the ship
+B|Paul and Silas|Acts 16:25|Paul and Silas prayed
+B|Zacchaeus|Luke 19:5|Zacchaeus, make haste
+B|Lazarus|John 11:43|Lazarus, come forth
+B|Stephen|Acts 6:8|Stephen, full of faith and power
+B|Timothy|2 Timothy 1:2|To Timothy, my dearly beloved son
+B|Nicodemus|John 3:1|named Nicodemus
+B|Martha|Luke 10:41|Martha, Martha
+B|Thomas|John 20:28|Thomas answered
+B|Lydia|Acts 16:14|a certain woman named Lydia
+B|Cornelius|Acts 10:1|called Cornelius
+
+=jesus|e|A miracle or a parable?|A miracle|A parable
+A|Water was made wine|John 2:9|the water that was made wine
+A|Five loaves and two fishes fed a multitude|Matthew 14:19|the five loaves, and the two fishes
+A|Jesus walked on the sea|Matthew 14:25|walking on the sea
+A|Lazarus came forth from the grave|John 11:44|he that was dead came forth
+A|A blind man received his sight|Mark 10:52|immediately he received his sight
+A|The wind ceased and there was a great calm|Mark 4:39|there was a great calm
+A|Ten men were cleansed as they went|Luke 17:14|as they went, they were cleansed
+A|A net broke with a great multitude of fishes|Luke 5:6|a great multitude of fishes
+A|A man's leprosy was cleansed at a touch|Matthew 8:3|his leprosy was cleansed
+A|A man washed in the pool of Siloam and came seeing|John 9:7|came seeing
+B|A shepherd leaves ninety and nine sheep to find one|Luke 15:4|leave the ninety and nine
+B|A sower went forth to sow|Matthew 13:3|a sower went forth to sow
+B|A Samaritan had compassion on a wounded man|Luke 10:33|a certain Samaritan
+B|A father ran to meet his son|Luke 15:20|his father saw him, and had compassion, and ran
+B|A grain of mustard seed|Matthew 13:31|a grain of mustard seed
+B|Servants were given five, two and one talents|Matthew 25:15|unto one he gave five talents
+B|A wise man built his house upon a rock|Matthew 7:24|built his house upon a rock
+B|Ten virgins took their lamps|Matthew 25:1|ten virgins, which took their lamps
+B|A merchant man was seeking goodly pearls|Matthew 13:45|seeking goodly pearls
+B|A Pharisee and a publican went up to pray|Luke 18:10|the one a Pharisee, and the other a publican
+
+=eden|e|Adam and Eve or Noah?|Adam and Eve|Noah
+A|The serpent|Genesis 3:1|the serpent was more subtil
+A|The tree of the knowledge of good and evil|Genesis 2:17|the tree of the knowledge of good and evil
+A|Coats of skins|Genesis 3:21|coats of skins
+A|Names given to every beast of the field|Genesis 2:20|Adam gave names
+A|A flaming sword|Genesis 3:24|a flaming sword
+A|The rib|Genesis 2:22|And the rib
+A|A river parted into four heads|Genesis 2:10|became into four heads
+A|A garden to dress and to keep|Genesis 2:15|to dress it and to keep it
+B|A dove with an olive leaf|Genesis 8:11|an olive leaf
+B|A raven sent forth|Genesis 8:7|he sent forth a raven
+B|A bow in the cloud|Genesis 9:13|my bow in the cloud
+B|Gopher wood|Genesis 6:14|gopher wood
+B|Rain for forty days and forty nights|Genesis 7:12|forty days and forty nights
+B|Two of every sort|Genesis 6:19|two of every sort
+B|The mountains of Ararat|Genesis 8:4|the mountains of Ararat
+B|The LORD shut him in|Genesis 7:16|the LORD shut him in
+
+=kingprophet|n|King or prophet?|King|Prophet
+A|Saul|1 Samuel 11:15|they made Saul king
+A|Solomon|1 Kings 1:39|God save king Solomon
+A|Hezekiah|2 Kings 18:1|Hezekiah the son of Ahaz king of Judah began to reign
+A|Josiah|2 Kings 22:1|Josiah was eight years old when he began to reign
+A|Ahab|1 Kings 16:29|Ahab the son of Omri reigned over Israel
+A|Jehoshaphat|1 Kings 22:41|Jehoshaphat the son of Asa began to reign
+A|Nebuchadnezzar|Daniel 3:1|Nebuchadnezzar the king
+A|Uzziah|2 Chronicles 26:3|Uzziah when he began to reign
+A|Belshazzar|Daniel 5:1|Belshazzar the king
+B|Elijah|1 Kings 18:22|I only, remain a prophet of the LORD
+B|Elisha|2 Kings 6:12|Elisha, the prophet that is in Israel
+B|Isaiah|2 Kings 20:1|the prophet Isaiah the son of Amoz
+B|Jeremiah|Jeremiah 1:5|I ordained thee a prophet unto the nations
+B|Nathan|2 Samuel 7:2|Nathan the prophet
+B|Samuel|1 Samuel 3:20|Samuel was established to be a prophet
+B|Habakkuk|Habakkuk 1:1|Habakkuk the prophet
+B|Jonah|2 Kings 14:25|Jonah, the son of Amittai, the prophet
+B|Haggai|Haggai 1:1|Haggai the prophet
+
+=peterpaul|n|Peter or Paul?|Peter|Paul
+A|He walked on the water to go to Jesus|Matthew 14:29|he walked on the water
+A|He stood up with the eleven and lifted up his voice|Acts 2:14|standing up with the eleven
+A|An angel raised him up and his chains fell off|Acts 12:7|his chains fell off from his hands
+A|He said, Silver and gold have I none|Acts 3:6|Silver and gold have I none
+A|He cut off the right ear of the high priest's servant|John 18:10|cut off his right ear
+A|He was a fisher, casting a net into the sea of Galilee|Matthew 4:18|Simon called Peter
+A|He remembered the word of Jesus and wept bitterly|Matthew 26:75|wept bitterly
+A|The sick were laid where his shadow might pass|Acts 5:15|the shadow of Peter
+A|He kneeled down, prayed and said, Tabitha, arise|Acts 9:40|Tabitha, arise
+A|He wanted to make three tabernacles on the mount|Matthew 17:4|let us make here three tabernacles
+B|He prayed and sang praises at midnight with Silas|Acts 16:25|at midnight Paul and Silas prayed
+B|A viper came out of the heat and fastened on his hand|Acts 28:3|a viper out of the heat
+B|He stood on Mars' hill and spoke to the men of Athens|Acts 17:22|stood in the midst of Mars' hill
+B|God wrought special miracles by his hands|Acts 19:11|special miracles by the hands of Paul
+B|A young man fell from a window while he preached long|Acts 20:9|as Paul was long preaching
+B|The Lord told him he must bear witness also at Rome|Acts 23:11|so must thou bear witness also at Rome
+B|He heard a voice say, why persecutest thou me?|Acts 9:4|why persecutest thou me
+B|He dwelt in Rome with a soldier that kept him|Acts 28:16|suffered to dwell by himself with a soldier that kept him
+B|They called him Mercurius, the chief speaker|Acts 14:12|he was the chief speaker
+
+=fruit|n|Spirit or flesh?|Fruit of the Spirit|Works of the flesh|Galatians 5:19 to 21 names the works of the flesh; verses 22 and 23 name the fruit of the Spirit.
+A|Love|Galatians 5:22|love
+A|Joy|Galatians 5:22|joy
+A|Peace|Galatians 5:22|peace
+A|Longsuffering|Galatians 5:22|longsuffering
+A|Gentleness|Galatians 5:22|gentleness
+A|Goodness|Galatians 5:22|goodness
+A|Faith|Galatians 5:22|faith
+A|Meekness|Galatians 5:23|Meekness
+A|Temperance|Galatians 5:23|temperance
+B|Idolatry|Galatians 5:20|Idolatry
+B|Witchcraft|Galatians 5:20|witchcraft
+B|Hatred|Galatians 5:20|hatred
+B|Wrath|Galatians 5:20|wrath
+B|Strife|Galatians 5:20|strife
+B|Seditions|Galatians 5:20|seditions
+B|Heresies|Galatians 5:20|heresies
+B|Envyings|Galatians 5:21|Envyings
+B|Drunkenness|Galatians 5:21|drunkenness
+B|Revellings|Galatians 5:21|revellings
+
+=verse|n|Old or New Testament?|Old Testament|New Testament
+A|~|Psalms 23:1|The LORD is my shepherd; I shall not want
+A|~|Genesis 1:1|In the beginning God created the heaven and the earth
+A|~|Proverbs 3:5|Trust in the LORD with all thine heart
+A|~|Joshua 1:9|Be strong and of a good courage
+A|~|Psalms 119:105|Thy word is a lamp unto my feet
+A|~|Isaiah 40:31|they that wait upon the LORD shall renew their strength
+A|~|Jeremiah 23:29|Is not my word like as a fire?
+A|~|Obadiah 1:17|upon mount Zion shall be deliverance
+A|~|Isaiah 54:17|No weapon that is formed against thee shall prosper
+B|~|John 3:16|For God so loved the world
+B|~|John 1:1|In the beginning was the Word
+B|~|Philippians 4:13|I can do all things through Christ which strengtheneth me
+B|~|Romans 6:23|the wages of sin is death
+B|~|Romans 10:17|faith cometh by hearing
+B|~|James 4:7|Resist the devil, and he will flee from you
+B|~|1 John 4:4|greater is he that is in you, than he that is in the world
+B|~|Matthew 6:33|seek ye first the kingdom of God
+B|~|Matthew 17:21|Howbeit this kind goeth not out but by prayer and fasting|@mf88~70-Day Prayer and Fasting 2026~MFM link: this verse was the scripture for the 70-Day Prayer and Fasting 2026.
+B|~|Matthew 28:19|Go ye therefore, and teach all nations|@cm24~School of Discipleship~MFM link: this was the charge to the School of Discipleship graduates in December 2026.
+A|~|Psalms 23:5|thou anointest my head with oil; my cup runneth over|@cm33~SOAR 2026~MFM link: SOAR 2026 closed with an anointing service on this verse.
+A|~|Genesis 2:18|It is not good that the man should be alone|@mf86~Gen218 Regional Prayer Conference~MFM link: the Gen218 Regional Prayer Conference takes its name from this verse.
+A|~|Job 22:28|Thou shalt also decree a thing, and it shall be established unto thee|@cm22~Power Must Change Hands~MFM link: declarations of faith at the final Power Must Change Hands of 2026 stood on this verse.
+A|~|Habakkuk 2:3|though it tarry, wait for it; because it will surely come|@cm25~It is not too late~MFM link: Mega Region 2’s declaration “It is not too late” stands on this verse.
+A|~|Psalms 138:8|The LORD will perfect that which concerneth me|@cm11~God perfects what concerns you~MFM link: Mega Region 2’s December 2026 declaration, “God perfects what concerns you”, stands on this verse.
+
+=elijah|c|Elijah or Elisha?|Elijah|Elisha
+A|The ravens brought him bread and flesh|1 Kings 17:6|the ravens brought him bread and flesh
+A|He ran before Ahab to the entrance of Jezreel|1 Kings 18:46|ran before Ahab
+A|He went up by a whirlwind into heaven|2 Kings 2:11|went up by a whirlwind into heaven
+A|He sat down under a juniper tree|1 Kings 19:4|sat down under a juniper tree
+A|At his word the barrel of meal wasted not|1 Kings 17:16|the barrel of meal wasted not
+A|He wrapped his face in his mantle at the cave|1 Kings 19:13|wrapped his face in his mantle
+A|He said, I only remain a prophet of the LORD|1 Kings 18:22|I only, remain a prophet of the LORD
+A|The LORD heard his voice and a child revived|1 Kings 17:22|the soul of the child came into him again
+A|He cast his mantle upon a man who was plowing|1 Kings 19:19|cast his mantle upon him
+B|He made the iron swim|2 Kings 6:6|the iron did swim
+B|He told a man to wash in Jordan seven times|2 Kings 5:10|wash in Jordan seven times
+B|He asked for a double portion of the spirit|2 Kings 2:9|a double portion of thy spirit
+B|He healed the waters with salt|2 Kings 2:21|cast the salt in there
+B|He prayed and a young man saw chariots of fire|2 Kings 6:17|horses and chariots of fire
+B|He was plowing with twelve yoke of oxen|1 Kings 19:19|plowing with twelve yoke of oxen
+B|A child sneezed seven times and opened his eyes|2 Kings 4:35|the child sneezed seven times
+B|He knew the words a king spoke in his bedchamber|2 Kings 6:12|the words that thou speakest in thy bedchamber
+B|He smote the waters with a fallen mantle and went over|2 Kings 2:14|they parted hither and thither
+
+=moses|c|Moses or Joshua?|Moses|Joshua
+A|God called to him out of the midst of a bush|Exodus 3:4|out of the midst of the bush
+A|He stretched out his hand over the sea|Exodus 14:21|stretched out his hand over the sea
+A|The skin of his face shone|Exodus 34:29|the skin of his face shone
+A|He smote the rock twice with his rod|Numbers 20:11|he smote the rock twice
+A|Pharaoh's daughter drew him out of the water|Exodus 2:10|I drew him out of the water
+A|He made a serpent of brass and put it upon a pole|Numbers 21:9|a serpent of brass
+A|He died in the land of Moab|Deuteronomy 34:5|died there in the land of Moab
+A|When he held up his hand, Israel prevailed|Exodus 17:11|held up his hand, that Israel prevailed
+A|He wrote the ten commandments upon the tables|Exodus 34:28|the ten commandments
+B|He told the people to shout at the seventh time|Joshua 6:16|Shout; for the LORD hath given you the city
+B|He said, Sun, stand thou still upon Gibeon|Joshua 10:12|Sun, stand thou still upon Gibeon
+B|He said, As for me and my house, we will serve the LORD|Joshua 24:15|as for me and my house, we will serve the LORD
+B|He pitched twelve stones in Gilgal|Joshua 4:20|pitch in Gilgal
+B|The captain of the LORD's host told him to loose his shoe|Joshua 5:15|Loose thy shoe from off thy foot
+B|He searched the land with Caleb|Numbers 14:6|and Caleb the son of Jephunneh
+B|He stretched out his spear toward Ai|Joshua 8:18|Stretch out the spear
+B|He was the son of Nun|Joshua 1:1|the son of Nun
+B|The LORD said, As I was with Moses, so I will be with thee|Joshua 3:7|as I was with Moses, so I will be with thee
+
+=judgeking|c|Judge or king?|Judge|King
+A|Deborah|Judges 4:4|she judged Israel
+A|Jephthah|Judges 12:7|Jephthah judged Israel six years
+A|Samson|Judges 15:20|he judged Israel in the days of the Philistines
+A|Othniel|Judges 3:10|he judged Israel
+A|Tola|Judges 10:2|he judged Israel twenty and three years
+A|Jair|Judges 10:3|judged Israel twenty and two years
+A|Samuel|1 Samuel 7:15|Samuel judged Israel
+A|Elon|Judges 12:11|judged Israel
+A|Abdon|Judges 12:14|he judged Israel eight years
+B|Omri|1 Kings 16:23|began Omri to reign over Israel
+B|Manasseh|2 Kings 21:1|Manasseh was twelve years old when he began to reign
+B|Zedekiah|2 Kings 24:18|Zedekiah was twenty and one years old when he began to reign
+B|Jehu|2 Kings 9:13|Jehu is king
+B|Asa|1 Kings 15:9|reigned Asa over Judah
+B|Jehoash|2 Kings 11:21|Seven years old was Jehoash when he began to reign
+B|Jeroboam|1 Kings 12:20|made him king over all Israel
+B|Rehoboam|1 Kings 14:21|Rehoboam the son of Solomon reigned in Judah

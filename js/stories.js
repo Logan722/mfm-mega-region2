@@ -43,9 +43,11 @@
         { id: 'daniel-2', title: 'The King’s Dream', ref: 'Daniel 2', ready: 1, added: '2026-12-14' },
         { id: 'daniel-3', title: 'The Writing on the Wall', ref: 'Daniel 5', ready: 1, added: '2026-12-14' },
         { id: 'daniel-4', title: 'The Lions’ Den', ref: 'Daniel 6', ready: 1, added: '2026-12-14' }] },
-      { id: 'elijah', name: 'Elijah', ref: '1 Kings 17–18', tag: 'The prophet of fire', ico: 'fire', col: '#c8312b', more: 1, chapters: [
+      { id: 'elijah', name: 'Elijah', ref: '1 Kings 17 – 2 Kings 2', tag: 'The prophet of fire', ico: 'fire', col: '#c8312b', chapters: [
         { id: 'elijah-1', title: 'Fed by the Ravens', ref: '1 Kings 17', ready: 1, added: '2026-12-21' },
-        { id: 'elijah-2', title: 'Fire on Mount Carmel', ref: '1 Kings 18', ready: 1, added: '2026-12-21' }] },
+        { id: 'elijah-2', title: 'Fire on Mount Carmel', ref: '1 Kings 18', ready: 1, added: '2026-12-21' },
+        { id: 'elijah-3', title: 'The Still Small Voice', ref: '1 Kings 19', ready: 1, added: '2027-01-11' },
+        { id: 'elijah-4', title: 'The Chariot of Fire', ref: '2 Kings 2', ready: 1, added: '2027-01-11' }] },
       { id: 'ebedmelech', name: 'Ebed-melech', ref: 'Jeremiah 38–39', tag: 'He spoke up and pulled the prophet out', ico: 'rope', col: '#2f6fd0', chapters: [
         { id: 'ebedmelech-1', title: 'Out of the Pit', ref: 'Jeremiah 38–39', ready: 1, added: '2026-12-21' }] },
       { id: 'esther', name: 'Esther', ref: 'Esther 1–10', tag: 'For such a time as this', ico: 'crown', col: '#8a2f6a', chapters: [
@@ -57,6 +59,8 @@
         { id: 'caleb-1', title: 'Give Me This Mountain', ref: 'Numbers 13–14 · Joshua 14', ready: 1, added: '2026-12-28' }] },
       { id: 'hur', name: 'Hur', ref: 'Exodus 17', tag: 'He held up tired hands', ico: 'hands', col: '#a0602a', chapters: [
         { id: 'hur-1', title: 'Hands Held High', ref: 'Exodus 17:8–16', ready: 1, added: '2027-01-04' }] },
+      { id: 'jabez', name: 'Jabez', ref: '1 Chronicles 4:9–10', tag: 'He called on the God of Israel', ico: 'pray', col: '#8a2f35', chapters: [
+        { id: 'jabez-1', title: 'The Prayer of Jabez', ref: '1 Chronicles 4:9–10', ready: 1, added: '2027-01-11' }] },
       { id: 'maid', name: 'The Little Maid', ref: '2 Kings 5', tag: 'She spoke up for God', ico: 'river', col: '#2f8fd0', chapters: [
         { id: 'maid-1', title: 'The Little Maid', ref: '2 Kings 5:1–15', ready: 1, added: '2026-12-14' }] }] },
     { id: 'events', title: 'Great Events', line: 'The great moments of the Bible, each one a story you can play in one go.', items: [
@@ -71,7 +75,9 @@
       { id: 'furnace', name: 'The Fiery Furnace', ref: 'Daniel 3', tag: 'Four men in the fire', ico: 'fire', col: '#b3541e', chapters: [
         { id: 'furnace-1', title: 'Four Men in the Fire', ref: 'Daniel 3', ready: 1, added: '2026-12-28' }] },
       { id: 'pentecost', name: 'Pentecost', ref: 'Acts 2', tag: 'The fire falls', ico: 'fire', col: '#c8312b', chapters: [
-        { id: 'pentecost-1', title: 'Tongues of Fire', ref: 'Acts 2', ready: 1, added: '2027-01-04' }] }] }
+        { id: 'pentecost-1', title: 'Tongues of Fire', ref: 'Acts 2', ready: 1, added: '2027-01-04' }] },
+      { id: 'babel', name: 'The Tower of Babel', ref: 'Genesis 11', tag: 'A name for themselves', ico: 'wall', col: '#a0502a', chapters: [
+        { id: 'babel-1', title: 'A Name for Themselves', ref: 'Genesis 11:1–9', ready: 1, added: '2027-01-11' }] }] }
   ];
   var MAX = 600;
   function prog() { return ls('mfm-story') || {}; }
