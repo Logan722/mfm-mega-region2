@@ -196,3 +196,4 @@ Every new game, and every change to an old one, is checked against this list bef
 - Every story chapter has five questions and exactly two tap games (600 points). Jabez first had one and could only reach 500.
 - A game heading that changes by set must fit one line at 320 px for every set. "Old Testament or New Testament?" did not; it is now "Old or New Testament?". Test each set's heading.
 - Measure a pop-up only after its animation ends (about half a second), or a good pop-up is reported as off the screen.
+- The Emoji Bible answer pop-up ran past short phones when the verse and "Did you know?" were long (up to 123 px at 320x640, 22 px at 375x667); the random check only met one by luck. Test a pop-up with every item in the game's data, not with one random card.

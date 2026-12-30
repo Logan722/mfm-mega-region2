@@ -349,6 +349,9 @@
 .ws-x{text-align:center}.ws-m{text-align:center;margin-top:-6px}
 @media(max-width:560px){.ws-h{margin-bottom:8px}.ws-q{height:132px;min-height:0;padding:12px 14px;border-radius:16px;font-size:17px;line-height:1.35;margin-bottom:10px}.ws-opts{gap:8px}.ws-opts.k3{grid-template-columns:1fr}.ws-o{min-height:46px;padding:6px 10px;font-size:15px}.ws-opts.k4 .ws-o{min-height:58px;font-size:14px;line-height:1.2}.ws .ml-run{margin-top:8px}}
 @media(max-width:360px){.ws-q{font-size:15.5px}}
+/* Emoji Bible answer pop-up on short phones (Dec 30 2026): the longest verse with its "Did you know?" fits without scrolling */
+@media(max-width:560px) and (max-height:700px){.st-sheet .em-v{font-size:14px;line-height:1.38;padding:10px 12px;margin-top:0;margin-bottom:8px}.st-sheet .em-v cite{margin-top:4px;font-size:12px}.st-sheet .em-x{font-size:13px;line-height:1.35;margin-top:0;margin-bottom:8px}.st-sheet:has(.em-v) .wa-ans{padding:9px 12px;margin-bottom:8px}}
+@media(max-width:560px) and (max-height:600px){.st-sheet .em-v{font-size:13px;line-height:1.32;padding:8px 10px}.st-sheet .em-x{font-size:12px;line-height:1.3}.st-sheet:has(.em-v) .wa-ans{padding:7px 10px;font-size:14.5px;line-height:1.2}}
 /* Sort It (Dec 30 2026): the card, then two group buttons side by side; shares the Who Said It? card and pop-up styles */
 .so-q{font-size:clamp(22px,3vw,30px)}.so-q.qt{font-size:clamp(18px,2.5vw,24px)}
 .so-o{min-height:64px;font-size:17px}
