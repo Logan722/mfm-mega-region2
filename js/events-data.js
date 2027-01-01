@@ -686,6 +686,38 @@ window.MFM_EVENTS = [
     "badgeStyle": "gold"
   },
   {
+    "date": "2027-01-01",
+    "endDate": "2027-01-03",
+    "start": "2027-01-01T22:00",
+    "tz": "America/Chicago",
+    "page": "/events/austin-command-the-month-january-2027",
+    "title": "Command the Month — MFM Austin",
+    "theme": "A New Dawn!",
+    "time": "10:00 PM CT nightly",
+    "venue": "Online via Zoom",
+    "ministering": "Pastor (Dr.) Segun Obatusin",
+    "host": "MFM Austin, Texas (The Lord Has Spoken Branch)",
+    "image": "img/announcements/austin-command-the-month-january-2027.jpg",
+    "cardPos": "50% 24%",
+    "alt": "Mountain of Fire and Miracles Ministries, Austin TX (The Lord Has Spoken Branch) — January 2027 Command the Month. A New Dawn! Isaiah 60:1, 52:1, Ephesians 5:14. Ministering: Pastor (Dr.) Segun Obatusin. January 1 to 3, 2027, 10 PM CST. Zoom Meeting ID 82916590228, passcode 316140.",
+    "anchor": "austin-command-the-month-january-2027",
+    "link": "https://zoom.us/j/82916590228",
+    "linkLabel": "Join on Zoom",
+    "dateDisplay": "Friday, January 1 – Sunday, January 3, 2027",
+    "dateLines": [
+      "Fri–Sun, Jan 1–3",
+      "10:00 PM CT each night"
+    ],
+    "schedule": [
+      { "label": "Night 1 — Prayer on Zoom", "when": "Friday, January 1, 2027 · 10:00 PM CT" },
+      { "label": "Night 2 — Prayer on Zoom", "when": "Saturday, January 2, 2027 · 10:00 PM CT" },
+      { "label": "Night 3 — Prayer on Zoom", "when": "Sunday, January 3, 2027 · 10:00 PM CT" }
+    ],
+    "scripture": "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee.|Isaiah 60:1",
+    "description": "Three nights of prayer to command January 2027, on the theme A New Dawn! (Isaiah 60:1, 52:1, Ephesians 5:14). Join on Zoom at 10:00 PM Central each night: Meeting ID 829 1659 0228, passcode 316140.",
+    "badgeStyle": "fire"
+  },
+  {
     "date": "2027-01-06",
     "endDate": "2027-01-15",
     "tz": "America/Chicago",
