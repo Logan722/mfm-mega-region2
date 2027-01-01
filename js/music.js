@@ -1,8 +1,7 @@
 /* Play & Grow background music (Dawn, Nov 28 2026): soft piano under every game and Bible Story,
    ON by default with a mute button in the game's top bar; each person's choice is remembered ("mfm-music").
    Browsers only allow sound after a tap, so it starts on the tap that opens a game or starts a story.
-   Music (Dawn, Nov 28: real Christian recordings; Dec 2: one seamless loop per kind of game, no hymns): audio/play/*.mp3, from Pixabay under the
-   Pixabay Content License (free on a website, no credit required). Sources: tools/music/SOURCES.md. */
+   Music: audio/play/*.mp3, one seamless loop at a time, no hymns, no singing. Sources: tools/music/SOURCES.md. */
 (function () {
   var KEY = 'mfm-music', BASE = (/\.html$/.test(location.pathname) || location.protocol === 'file:' ? (/\/stories\//.test(location.pathname) ? '../' : '') + 'audio/play/' : '/audio/play/');
   /* Dawn (Nov 29): no hymns. Beats under the games, soft worship under the Bible Stories.
@@ -20,34 +19,33 @@
      seamlessly. The loops are cut on whole bars with the next bar blended into the start (tools/music/make_loops.py),
      so the music carries straight on in time when it repeats. Tracks with no drums (church-organ/piano styles that
      can sound like hymns) are no longer used. */
-  var TRACK = { focus: 'loop-from-who-to-me', steady: 'loop-hope-praise-dance', lively: 'loop-afrobeat-instrumental', story: 'loop-soaking-prayer-piano' };
-  var LEN = { 'loop-from-who-to-me': 67.988027, 'loop-hope-praise-dance': 76.90449, 'loop-afrobeat-instrumental': 73.560816, 'loop-soaking-prayer-piano': 150,
-              'loop-ebenezer-afro': 72.817778, 'loop-dance-from-your-throne': 73.560816, 'loop-firelight-praise': 71.88898, 'loop-praise-revival-dance': 70.217143, 'loop-gospel-band-praise': 74.118095 };
+  /* Dawn (Dec 31 2026): new instrumentals made for the games in Google Flow Music (tools/music/SOURCES.md). Two songs for each
+     kind of game, taking turns, and two for the Bible Stories. LEN is each loop's exact length (tools/music/loops.json). */
+  var LISTS = { focus: ['loop-thinking-a', 'loop-thinking-b'], steady: ['loop-quiz-a', 'loop-quiz-b'],
+                lively: ['loop-lively-a', 'loop-lively-b'], story: ['loop-story-a', 'loop-story-b'] };
+  var LEN = { 'loop-thinking-a': 64, 'loop-thinking-b': 85.333333, 'loop-quiz-a': 64, 'loop-quiz-b': 72.453515, 'loop-lively-a': 64, 'loop-lively-b': 71.999274, 'loop-story-a': 68.571429, 'loop-story-b': 66.207347 };
   /* Dawn (Dec 9 2026): a different track for each game and for every 4 levels, and opening a game again never plays the
-     track it played last time. Eight seamless beat loops (no hymns, all with drums), still one track looping at a time.
-     Each game remembers where it is in the list ("mfm-mu"); a new open, a new game or a new block of 4 levels moves on
-     to the next track, never the one that just played. The Bible Stories keep the soft piano. */
-  var LIST = ['loop-from-who-to-me', 'loop-ebenezer-afro', 'loop-hope-praise-dance', 'loop-dance-from-your-throne', 'loop-afrobeat-instrumental', 'loop-gospel-band-praise', 'loop-firelight-praise', 'loop-praise-revival-dance'];
+     track it played last time. One track looping at a time. Each game remembers where it is in its list ("mfm-mu"); a new
+     open, a new game or a new block of 4 levels moves on to the other song, never the one that just played. */
   var MU = 'mfm-mu', ctxKey = null, curName = null, wasOn = false;
   function muGet() { try { return JSON.parse(localStorage.getItem(MU)) || { g: {} }; } catch (e) { return { g: {} }; } }
   function muPut(m) { try { localStorage.setItem(MU, JSON.stringify(m)); } catch (e) {} }
   function hashOf(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; }
   function stageEl() { return document.getElementById('play-app'); }
   function pick() {
-    if (isStory) return TRACK.story;
-    var a = stageEl(), g = (a && a.getAttribute('data-g')) || 'play', lv = +((a && a.getAttribute('data-lv')) || 0), blk = lv ? Math.floor((lv - 1) / 4) : 0, key = g + '|' + blk;
+    var a = stageEl(), g = isStory ? 'story' : (a && a.getAttribute('data-g')) || 'play', lv = isStory ? 0 : +((a && a.getAttribute('data-lv')) || 0), blk = lv ? Math.floor((lv - 1) / 4) : 0, key = g + '|' + blk;
     if (key === ctxKey && curName) return curName;
     ctxKey = key;
-    var m = muGet(); m.g = m.g || {}; var i = m.g[g]; if (typeof i !== 'number') i = hashOf(g);
-    var n = LIST[i % LIST.length]; if (n === m.last || n === curName) { i++; n = LIST[i % LIST.length]; }
-    m.g[g] = (i + 1) % LIST.length; m.last = n; muPut(m); curName = n; return n;
+    var L = LISTS[moodNow()], m = muGet(); m.g = m.g || {}; var i = m.g[g]; if (typeof i !== 'number') i = hashOf(g);
+    var n = L[i % L.length]; if (n === m.last || n === curName) { i++; n = L[i % L.length]; }
+    m.g[g] = (i + 1) % L.length; m.last = n; muPut(m); curName = n; return n;
   }
   function stageOpen() {   /* a fresh open of the game stage: forget the old level and pick the next track */
     var a = stageEl(), o = !!(a && a.classList.contains('on'));
     if (o && !wasOn) { if (a) a.removeAttribute('data-lv'); ctxKey = null; }
     wasOn = o;
   }
-  var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady',
+  var MOOD = { quiz: 'steady', daily: 'steady', bquiz: 'steady', kids: 'steady', pairs: 'steady', said: 'steady', sort: 'steady',
                blitz: 'lively', team: 'lively', imposter: 'lively', charades: 'lively', emoji: 'lively', catch: 'lively', more: 'lively', live: 'lively' };   /* every other game: focus */
   var VOLS = { focus: 0.2, steady: 0.24, lively: 0.28, story: 0.3 };
   function moodNow() { if (isStory) return 'story'; var a = document.getElementById('play-app'), g = a && a.getAttribute('data-g'); return MOOD[g] || 'focus'; }

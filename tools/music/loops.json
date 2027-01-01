@@ -1,65 +1,42 @@
 {
- "from-who-to-me": {
-  "seconds": 67.988027,
-  "samples": 2998272,
-  "tempo": 84.7,
-  "from": 6.43,
-  "of": 110.0
+ "thinking-a": {
+  "seconds": 64.0,
+  "tempo": 90,
+  "bars": 24
  },
- "hope-praise-dance": {
-  "seconds": 76.90449,
-  "samples": 3391488,
-  "tempo": 112.3,
-  "from": 6.42,
-  "of": 230.6
+ "thinking-b": {
+  "seconds": 85.333333,
+  "tempo": 90,
+  "bars": 32
  },
- "afrobeat-instrumental": {
-  "seconds": 73.560816,
-  "samples": 3244032,
-  "tempo": 143.6,
-  "from": 6.25,
-  "of": 177.8
+ "quiz-a": {
+  "seconds": 64.0,
+  "tempo": 105,
+  "bars": 28
  },
- "soaking-prayer-piano": {
-  "seconds": 150.0,
-  "samples": 6615000,
-  "tempo": 0.0,
-  "from": 4.0,
-  "of": 226.6
+ "quiz-b": {
+  "seconds": 72.453515,
+  "tempo": 106,
+  "bars": 32
  },
- "ebenezer-afro": {
-  "seconds": 72.817778,
-  "samples": 3211264,
-  "tempo": 103.4,
-  "from": 6.22,
-  "of": 198.6
+ "lively-a": {
+  "seconds": 64.0,
+  "tempo": 120,
+  "bars": 32
  },
- "dance-from-your-throne": {
-  "seconds": 73.560816,
-  "samples": 3244032,
-  "tempo": 117.5,
-  "from": 6.41,
-  "of": 150.4
+ "lively-b": {
+  "seconds": 71.999274,
+  "tempo": 120,
+  "bars": 36
  },
- "firelight-praise": {
-  "seconds": 71.88898,
-  "samples": 3170304,
-  "tempo": 120.2,
-  "from": 6.3,
-  "of": 269.8
+ "story-a": {
+  "seconds": 68.571429,
+  "tempo": 70,
+  "bars": 20
  },
- "praise-revival-dance": {
-  "seconds": 70.217143,
-  "samples": 3096576,
-  "tempo": 123.0,
-  "from": 6.44,
-  "of": 251.8
- },
- "gospel-band-praise": {
-  "seconds": 74.118095,
-  "samples": 3268608,
-  "tempo": 90.7,
-  "from": 6.06,
-  "of": 122.5
+ "story-b": {
+  "seconds": 66.207347,
+  "tempo": 72.5,
+  "bars": 20
  }
 }

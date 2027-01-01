@@ -1,10 +1,25 @@
 # Play & Grow music: sources and licence
 
+## On the site now (Dec 31 2026, Dawn: "replace all the music"; she heard all eight and approved using both in each group)
+
+Eight instrumentals made for the games in Google Flow Music (flowmusic.app, Dawn's Google AI Pro account; Google claims no ownership of what is made). No hymns, no singing. Each group's two songs take turns (`LISTS` in `js/music.js`).
+
+| Loop (audio/play/) | Used for | Flow song id |
+|---|---|---|
+| loop-thinking-a, loop-thinking-b | puzzles and word games | ca3b50a5-e582-4e0d-895c-12609ba69b47, 5217e118-3fcb-4789-9861-c385fb86e18d |
+| loop-quiz-a, loop-quiz-b | quizzes, Pairs, Who Said It?, Sort It | 30dbce8a-d03e-4099-ae54-4e001af15cb1, d527b003-06e6-4830-802c-8e6dd2734900 |
+| loop-lively-a, loop-lively-b | Emoji Bible, Bible Catch, More or Less, Blitz, team and live play | cc5fd503-2d2b-4219-b5cf-3271aa1a26c6, 1340b4ba-3b70-4076-94df-54244232d036 |
+| loop-story-a, loop-story-b | Bible Stories | 922690a1-6da5-4121-94a0-0571c015f133, b0b2b2a0-0dd0-410a-a9c2-b697adf91cd9 |
+
+Full songs: Cloudinary folder `game-music` and project files `play-grow-studio/music/songs/`. Loops: `python3 tools/music/make_loops.py --src DIR` (lengths in `loops.json`, copied into `LEN` in `js/music.js`). These songs are for the games only, not for videos.
+
+## Before Dec 31 2026 (no longer on the site)
+
 Dawn (Nov 28 2026): the made-up tracks were not good enough, so use real, free-to-use Christian recordings, rotated (hymns plus worship and gospel instrumentals).
 
 All tracks come from Pixabay under the **Pixabay Content License**: free to use on a website, commercial or not, no credit required. It does not allow selling or redistributing the files on their own; playing them in the background of the site is fine. Files are re-encoded to 128 kbps and loudness-matched (ffmpeg loudnorm I=-20) for the web.
 
-On the site now (`audio/play/`, playlists in `js/music.js`). Dawn (Nov 29 2026): no hymns; beats under the games, soft worship under the Bible Stories.
+Was on the site. Dawn (Nov 29 2026): no hymns; beats under the games, soft worship under the Bible Stories.
 
 Games (beats):
 

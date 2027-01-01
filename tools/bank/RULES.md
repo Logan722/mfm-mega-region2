@@ -133,6 +133,7 @@ when Dawn says something new in chat, add it here in the same session.
   `python3 tools/bank/checks/site/bank_qc.py`, `python3 tools/bank/checks/site/wording_lint.py`, `python3 tools/bank/checks/site/calendar_check.py`,
   `node tools/bank/checks/site/answer_flow_qc.js` (every width 320 to 430 + desktop; run it again with `AT=<the next debut Monday>`),
   `node tools/bank/checks/site/games_qc.js` and `node tools/bank/checks/site/games2_qc.js`. Dawn should never be the one who finds a game bug.
+- Music (Dec 31 2026): a new game needs its group in `MOOD` in js/music.js (steady = quiz songs, lively = lively songs, nothing = thinking songs) and in `WANT` in checks/site/music_qc.js; run that check at SIZE=m and SIZE=d.
 
 ## 7. New games every week (Dawn, Dec 4 2026)
 
