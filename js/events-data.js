@@ -1059,6 +1059,28 @@ window.MFM_EVT = (function () {
     recurring: true
   });
 
+  /* 2c-ii) MFM Dallas — "Hour of Divine Intervention", every Tuesday 10 AM - 12 noon CT,
+         in person only (branch weekly programme). Source: IG @mfmdallastexas flyer and
+         caption, Dec 28 2026 (added Jan 1 2027 for Dawn's review). */
+  var tueD = ymdU(nextDow(2, '12:00'));
+  A.push({
+    date: tueD, endDate: tueD, start: tueD + 'T10:00', end: tueD + 'T12:00', tz: 'America/Chicago',
+    title: 'Hour of Divine Intervention — MFM Dallas',
+    theme: 'Every Tuesday',
+    time: '10:00 AM – 12:00 Noon CT',
+    venue: 'MFM Dallas — 306 N Greenville Avenue, Richardson, TX 75081',
+    dateDisplay: 'Every Tuesday',
+    image: 'img/announcements/dallas-hour-of-divine-intervention.jpg',
+    cardPos: '50% 30%',
+    alt: 'MFM Dallas Texas: Hour of Divine Intervention, with Pastor David Popoola. Come with your instrument of labor or resume. Every Tuesday, 10 AM to 12 noon, 306 N Greenville Ave, Richardson, TX 75081.',
+    anchor: 'dallas-hour-of-divine-intervention',
+    ministering: 'Pastor David Popoola',
+    host: 'MFM Dallas, Texas',
+    description: 'For anyone trusting God for employment, a career breakthrough or a new opportunity. Come with your instrument of labor or your resume. Every Tuesday, 10:00 AM to 12:00 noon Central, in person only.',
+    scripture: 'And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.|Psalm 90:17',
+    recurring: true
+  });
+
   /* 2d) MFM Burlington, NC — "Night of Encounter and Restoration", every Friday
          11 PM ET (10 PM CT), in person (branch weekly programme). Source: branch
          flyer Dawn sent Dec 18 2026 (white overlay text removed). The flyer gives no end
